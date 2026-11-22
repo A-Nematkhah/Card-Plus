@@ -21,8 +21,13 @@ import gym
 import numpy as np
 
 from code_generation.self_reflection.crowdnav_observation import (
-    MAX_HUMANS_PAD, OBS_DIM, SENSOR_RANGE, _detected_human_num, _human_features,
-    _human_in_robot_fov, flatten_observation,
+    MAX_HUMANS_PAD,
+    OBS_DIM,
+    SENSOR_RANGE,
+    _detected_human_num as _detected_human_num,
+    _human_features as _human_features,
+    _human_in_robot_fov as _human_in_robot_fov,
+    flatten_observation,
 )
 from code_generation.self_reflection.utils import INFO_PREFIX
 

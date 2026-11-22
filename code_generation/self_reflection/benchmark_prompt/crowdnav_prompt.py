@@ -1,6 +1,6 @@
 from code_generation.self_reflection.crowdnav_env_utils import SENSOR_RANGE, build_config
 
-intro = f"""
+intro = """
 You are an expert in robotics, reinforcement learning and code generation.
 We are going to use a holonomic mobile robot to complete given navigation tasks in the CrowdNav++ / EvoNav circle-crossing simulator (~12×12 m, 20 ORCA pedestrians that react to other humans but not to the robot). The action is a two-element velocity command. The reward receives the raw command, whose elements may be outside [-1, 1]. Use obs[2:4] for the robot's observed velocity.
 

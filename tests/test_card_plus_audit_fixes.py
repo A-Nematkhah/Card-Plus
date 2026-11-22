@@ -7,7 +7,7 @@ import numpy as np
 from card_plus.archive import RewardArchive, VersionRecord, unified_diff_line_count
 from card_plus.config import CardPlusConfig
 from card_plus.hooks import apply_card_plus_after_baseline, maybe_score_final_version
-from card_plus.loop_control import another_coder_query_follows, is_final_train_step
+from card_plus.loop_control import is_final_train_step
 from card_plus.reward_utils import dense_totals, mean_per_step_return
 
 
@@ -16,8 +16,6 @@ def test_final_step_from_train_rounds_not_reflection_num():
     assert is_final_train_step(2, 3) is False
     assert is_final_train_step(10, 3) is True
     assert is_final_train_step(10, None) is False  # unknown horizon: do not guess
-    assert another_coder_query_follows(3, 3) is False
-    assert another_coder_query_follows(2, 3) is True
 
 
 def test_score_final_version_trains_unscored_on_last_step(tmp_path):
@@ -30,22 +28,12 @@ def test_score_final_version_trains_unscored_on_last_step(tmp_path):
         calls.append(code)
         return {"successes": np.array([0.2, 0.4, 0.6])}
 
-    scored = maybe_score_final_version(cfg, arch, is_final_step=True, train_fn=train_fn)
+    scored = maybe_score_final_version(cfg, arch, train_fn=train_fn)
     assert scored is not None
     assert calls == ["code_v3"]
     assert scored.rl_ran is True
     assert scored.version_score is not None
     assert arch.best_index() == 3
-
-
-def test_score_final_version_skipped_when_not_last_step(tmp_path):
-    cfg = CardPlusConfig(use_archive_rollback=True, score_final_version=True, card_plus_max_step=3)
-    arch = RewardArchive(run_dir=str(tmp_path), cfg=cfg)
-    arch.add(VersionRecord(iteration=2, reward_code="code_v2", rl_ran=False))
-    scored = maybe_score_final_version(
-        cfg, arch, is_final_step=False, train_fn=lambda c: (_ for _ in ()).throw(AssertionError("should not train"))
-    )
-    assert scored is None
 
 
 def test_final_scoring_does_not_retrain_an_already_trained_version(tmp_path):
@@ -56,7 +44,7 @@ def test_final_scoring_does_not_retrain_an_already_trained_version(tmp_path):
     def retrain(code):
         raise AssertionError("missing evaluation scores must not restart training")
 
-    assert maybe_score_final_version(cfg, archive, is_final_step=True, train_fn=retrain) is None
+    assert maybe_score_final_version(cfg, archive, train_fn=retrain) is None
 
 
 def test_no_rollback_on_last_iteration(tmp_path):

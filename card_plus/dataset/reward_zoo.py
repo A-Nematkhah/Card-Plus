@@ -69,7 +69,7 @@ def _drop_component_assignment(code: str, component: str) -> str:
     )
     if not pattern.search(code):
         return code
-    return pattern.sub(rf"\g<1>0.0", code, count=1)
+    return pattern.sub(r"\g<1>0.0", code, count=1)
 
 
 def mutate_reward_variants(base_code: str, base_id: str = "base") -> List[ZooReward]:

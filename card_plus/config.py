@@ -70,86 +70,55 @@ def card_plus_from_args(args: Any) -> CardPlusConfig:
     return CardPlusConfig(**kwargs)
 
 
+def add_dataclass_arguments(group: Any, config: Any, options: Mapping[str, Any], *, prefix: str = "") -> None:
+    """Register selected configuration fields, inheriting their types and defaults."""
+    defaults = {f.name: f.default for f in fields(config)}
+    for name, metadata in options.items():
+        default = defaults[name]
+        kwargs = dict(metadata)
+        if type(default) is bool:
+            kwargs.setdefault("action", "store_false" if default else "store_true")
+        elif default is not None:
+            kwargs.setdefault("type", type(default))
+        group.add_argument(f"--{prefix}{name}", default=default, **kwargs)
+
+
 def add_card_plus_arguments(parser: Any) -> None:
     """Register CARD+ CLI flags on an argparse parser (defaults keep baseline)."""
-    g = parser.add_argument_group("CARD+")
-    g.add_argument("--use_archive_rollback", action="store_true", default=False)
-    g.add_argument("--use_subreward_stats", action="store_true", default=False)
-    g.add_argument("--use_tpe_v2", action="store_true", default=False)
-    g.add_argument("--score_last_k_evals", type=int, default=3)
-    g.add_argument("--rollback_margin", type=float, default=0.05)
-    g.add_argument(
-        "--rollback_std_k",
-        type=float,
-        default=0.0,
-        help="Phase-4: extra rollback margin = k * score_std (0=disabled)",
-    )
-    g.add_argument(
-        "--use_asha_screen",
-        action="store_true",
-        default=False,
-        help="Phase-4: multi-seed ASHA screen for top candidates",
-    )
-    g.add_argument("--asha_n_seeds", type=int, default=2)
-    g.add_argument(
-        "--use_hypothesis_loop",
-        action="store_true",
-        default=False,
-        help="Phase-5: hypothesis / confirm-reject feedback loop",
-    )
-    g.add_argument(
-        "--use_failure_cluster_feedback",
-        action="store_true",
-        default=False,
-        help="Phase-5: cluster failure_tags into Coder feedback",
-    )
-    g.add_argument(
-        "--dataset_max_diff_gate",
-        action="store_true",
-        default=False,
-        help="Phase-5: reject candidates whose diff vs best exceeds max_diff_lines",
-    )
-    g.add_argument(
-        "--score_final_version",
-        action="store_true",
-        default=True,
-        help="Train last untrained version once so it can be scored (default True).",
-    )
-    g.add_argument(
-        "--no_score_final_version",
-        action="store_false",
-        dest="score_final_version",
+    group = parser.add_argument_group("CARD+")
+    add_dataclass_arguments(group, CardPlusConfig, {
+        'use_archive_rollback': {},
+        'use_subreward_stats': {},
+        'use_tpe_v2': {},
+        'score_last_k_evals': {},
+        'rollback_margin': {},
+        'rollback_std_k': {'help': 'Phase-4: extra rollback margin = k * score_std (0=disabled)'},
+        'use_asha_screen': {'help': 'Phase-4: multi-seed ASHA screen for top candidates'},
+        'asha_n_seeds': {},
+        'use_hypothesis_loop': {'help': 'Phase-5: hypothesis / confirm-reject feedback loop'},
+        'use_failure_cluster_feedback': {'help': 'Phase-5: cluster failure_tags into Coder feedback'},
+        'dataset_max_diff_gate': {'help': 'Phase-5: reject candidates whose diff vs best exceeds max_diff_lines'},
+    })
+    group.add_argument(
+        "--no_score_final_version", action="store_false", dest="score_final_version",
+        default=CardPlusConfig.score_final_version,
         help="Disable final short training for unscored last version.",
     )
-    g.add_argument("--max_diff_lines", type=int, default=60)
-    g.add_argument(
-        "--card_plus_max_step",
-        type=int,
-        default=None,
-        help="Last train step of the CARD loop (no further Coder query follows). "
-        "Used for score_final_version and to suppress rollback on the last iteration.",
-    )
-    g.add_argument("--dominant_share", type=float, default=0.6)
-    g.add_argument("--sparse_nonzero_frac", type=float, default=0.05)
-    g.add_argument("--inert_std_eps", type=float, default=1e-6)
-    g.add_argument("--neg_corr_threshold", type=float, default=-0.2)
-    g.add_argument("--max_feedback_lines", type=int, default=25)
-    g.add_argument("--tpe_v2_mode", type=str, default="warn", choices=["warn", "gate"])
-    g.add_argument("--tpe_v2_min_trajs", type=int, default=10)
-    g.add_argument("--tpe_v2_tau_dense", type=float, default=0.3)
-    g.add_argument(
-        "--tpe_v2_sparse_gap",
-        type=float,
-        default=0.2,
-        help="Min (rho_full - rho_dense) required with rho_full>=tau to flag hacked.",
-    )
-    g.add_argument(
-        "--suppress_hacked_feedback_score",
-        type=float,
-        default=0.9,
-        help="Omit dense-shaping feedback when version_score >= this (on-policy).",
-    )
-    g.add_argument("--progress_validation_auc_min", type=float, default=0.9)
+    add_dataclass_arguments(group, CardPlusConfig, {
+        'max_diff_lines': {},
+        'card_plus_max_step': {'type': int, 'help': 'Last train step of the CARD loop (no further Coder query follows). Used for score_final_version and to suppress rollback on the last iteration.'},
+        'dominant_share': {},
+        'sparse_nonzero_frac': {},
+        'inert_std_eps': {},
+        'neg_corr_threshold': {},
+        'max_feedback_lines': {},
+        'tpe_v2_mode': {'choices': ['warn', 'gate']},
+        'tpe_v2_min_trajs': {},
+        'tpe_v2_tau_dense': {},
+        'tpe_v2_sparse_gap': {'help': 'Min (rho_full - rho_dense) required with rho_full>=tau to flag hacked.'},
+        'suppress_hacked_feedback_score': {'help': 'Omit dense-shaping feedback when version_score >= this (on-policy).'},
+        'progress_validation_auc_min': {},
+    })
 
 
 def merge_card_plus_dict(cfg: CardPlusConfig, overrides: Optional[Mapping[str, Any]]) -> CardPlusConfig:

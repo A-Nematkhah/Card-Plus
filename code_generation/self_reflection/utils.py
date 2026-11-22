@@ -5,19 +5,13 @@ import numpy as np
 import torch
 import re
 import colorama
+from card_plus.logging_utils import print_with_color as print_with_color
+
 colorama.init()
 SUB_REWARD_PREFIX="sub_reward/"
 MEAN_SUFFIX="_mean"
 STD_SUFFIX="_std"
 INFO_PREFIX="convert_info/"
-COLOR_ENABLED=False
-
-
-def print_with_color(content: str, color: str = "GREEN") -> None:
-    if COLOR_ENABLED:
-        print(getattr(colorama.Fore, color) + content + colorama.Style.RESET_ALL)
-    else:
-        print(content)
 
 
 def set_seed_everywhere(seed: int, using_cuda: bool = False) -> None:

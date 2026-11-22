@@ -15,6 +15,7 @@ import json
 import math
 from dataclasses import dataclass, field
 from pathlib import Path
+from statistics import median
 from typing import Any, Callable, List, Optional, Tuple
 
 from card_plus.archive import unified_diff_line_count
@@ -31,8 +32,7 @@ from card_plus.dataset.gate import (
 )
 from card_plus.dataset.rescore import load_dataset_episodes
 from card_plus.dataset.reward_shaping import STRUCTURE_ONLY_PROMPT
-from card_plus.logging_utils import append_cost_event
-from code_generation.self_reflection.utils import print_with_color
+from card_plus.logging_utils import append_cost_event, print_with_color
 
 # Soft online-learnability guidance (not a hard magnitude ban): gate can still
 # pass huge collision terminals, but RL then sees ep_rew≈-700 and learns slowly.
@@ -56,8 +56,6 @@ def _alternative_prompt(structure_only: bool) -> str:
     return base + "Return only one Python reward function in a ```python``` block."
 
 
-ALTERNATIVE_PROMPT = _alternative_prompt(False)
-
 _SUICIDE_RULE = (
     "Hard constraint: the collision terminal penalty must be strictly larger in "
     "magnitude than (episode_horizon * per_step_stall_or_time_penalty), so an "
@@ -79,12 +77,6 @@ def _reject_rewrite_template(*, suicide: bool, structure_only: bool) -> str:
     if suicide:
         body += _SUICIDE_RULE + " "
     return body + "Return only one Python reward function in a ```python``` block."
-
-
-REJECT_REWRITE_TEMPLATE = _reject_rewrite_template(suicide=False, structure_only=False)
-REJECT_REWRITE_TEMPLATE_SUICIDE = _reject_rewrite_template(
-    suicide=True, structure_only=False
-)
 
 
 @dataclass
@@ -177,10 +169,10 @@ def _maybe_optimize_coeffs(
         specific_code,
         train_eps,
         val_episodes=val_eps,
-        method=str(getattr(gate_cfg, "dataset_coeff_method", "auto")),
-        max_evals=int(getattr(gate_cfg, "dataset_coeff_max_evals", 40)),
-        seed=int(getattr(gate_cfg, "dataset_split_seed", 0)),
-        use_suicide_probe=bool(getattr(gate_cfg, "dataset_suicide_probe", False)),
+        method=str(gate_cfg.dataset_coeff_method),
+        max_evals=int(gate_cfg.dataset_coeff_max_evals),
+        seed=int(gate_cfg.dataset_split_seed),
+        use_suicide_probe=bool(gate_cfg.dataset_suicide_probe),
     )
     print_with_color(
         f"  coeff optimize ({result.method}): "
@@ -251,6 +243,7 @@ def select_best_reward_candidates(
     base_history = list(code_generator.message_history)
     accepted: List[CandidateRecord] = []
     all_attempts: List[CandidateRecord] = []
+    retries_by_slot: List[int] = []
     budget = int(n_candidates * max_retries_per_slot)
     mode = str(gate_cfg.dataset_mode).lower()
     llm_calls = 0
@@ -262,12 +255,10 @@ def select_best_reward_candidates(
         "BLUE",
     )
 
-    structure_only = bool(getattr(gate_cfg, "dataset_structure_prompt", False)) or bool(
-        getattr(gate_cfg, "dataset_optimize_coeffs", False)
-    )
+    structure_only = gate_cfg.dataset_structure_prompt or gate_cfg.dataset_optimize_coeffs
     alt_prompt = _alternative_prompt(structure_only)
     rewrite_tmpl = _reject_rewrite_template(
-        suicide=bool(getattr(gate_cfg, "dataset_suicide_probe", False)),
+        suicide=bool(gate_cfg.dataset_suicide_probe),
         structure_only=structure_only,
     )
 
@@ -290,7 +281,7 @@ def select_best_reward_candidates(
                     f"  candidate slot={slot} try={attempt}: codegen failed: {exc}",
                     "YELLOW",
                 )
-                code_generator.append_human(REJECT_REWRITE_TEMPLATE.format(gate_feedback=str(exc)))
+                code_generator.append_human(rewrite_tmpl.format(gate_feedback=str(exc)))
                 continue
             suffix = f"cand{slot}_try{attempt}"
             gate = run_dataset_gate(
@@ -301,16 +292,18 @@ def select_best_reward_candidates(
                 report_suffix=suffix,
             )
             keep = bool(gate is not None and gate.keep)
+            reject_reason = None
 
             # Phase-5: reject oversized diffs vs best on disk (when enabled).
-            if keep and getattr(gate_cfg, "dataset_max_diff_gate", False) and run_dir:
+            if keep and gate_cfg.dataset_max_diff_gate and run_dir:
                 best_path = Path(run_dir) / "card_plus_best" / "specific.py"
-                max_lines = int(getattr(gate_cfg, "max_diff_lines", 60) or 60)
+                max_lines = int(gate_cfg.max_diff_lines or 60)
                 if best_path.is_file():
                     best_code = best_path.read_text(encoding="utf-8")
                     n_diff = unified_diff_line_count(best_code, specific_code)
                     if n_diff > max_lines:
                         keep = False
+                        reject_reason = f"Diff vs best is {n_diff} lines > {max_lines}; make a smaller edit."
                         print_with_color(
                             f"  candidate slot={slot} try={attempt}: "
                             f"diff_gate reject lines={n_diff}>{max_lines}",
@@ -318,7 +311,7 @@ def select_best_reward_candidates(
                         )
 
             # Phase-3: tune numeric coefficients on train split after a pass.
-            if keep and getattr(gate_cfg, "dataset_optimize_coeffs", False):
+            if keep and gate_cfg.dataset_optimize_coeffs:
                 specific_code, gate = _maybe_optimize_coeffs(
                     specific_code,
                     gate_cfg=gate_cfg,
@@ -326,6 +319,7 @@ def select_best_reward_candidates(
                     step=step,
                     suffix=suffix,
                 )
+                keep = gate is not None and gate.keep
 
             rec = CandidateRecord(
                 slot=slot,
@@ -350,11 +344,14 @@ def select_best_reward_candidates(
 
             # Reject: keep branch only for rewrite; discarded from final history later.
             code_generator.message_history.append(response)
-            feedback = gate.feedback_text() if gate is not None else "gate returned None"
+            feedback = reject_reason or (
+                gate.feedback_text() if gate is not None else "gate returned None"
+            )
             code_generator.append_human(
                 rewrite_tmpl.format(gate_feedback=feedback)
             )
 
+        retries_by_slot.append(attempt)
         if not slot_ok:
             # warn mode: after retries, soft-accept the best attempt of this slot.
             if mode == "warn":
@@ -414,7 +411,7 @@ def select_best_reward_candidates(
     else:
         persist_winner(winner.general_code, winner.specific_code)
 
-    # Persist every accepted candidate so successive halving can train them.
+    # Persist every accepted candidate for comparison and reproducibility.
     if run_dir is not None:
         cand_root = Path(run_dir) / f"code_{step}" / "candidates"
         cand_root.mkdir(parents=True, exist_ok=True)
@@ -440,10 +437,7 @@ def select_best_reward_candidates(
         if winner.gate is not None:
             write_dataset_gate_report(winner.gate, run_dir, step)
         out = Path(run_dir) / f"llm_candidates_{step}.json"
-        retries = [r.attempt for r in all_attempts]
-        median_retries = (
-            float(sorted(retries)[len(retries) // 2]) if retries else 0.0
-        )
+        median_retries = float(median(retries_by_slot))
         payload = {
             "step": step,
             "n_candidates_target": n_candidates,

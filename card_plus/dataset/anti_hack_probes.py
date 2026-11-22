@@ -15,7 +15,7 @@ import numpy as np
 
 from card_plus.dataset.rescore import _episode_return, _scalar_reward
 
-from code_generation.self_reflection.crowdnav_observation import OBS_DIM, flatten_observation
+from code_generation.self_reflection.crowdnav_observation import OBS_DIM as OBS_DIM, flatten_observation
 
 RewardFn = Callable[..., Any]
 

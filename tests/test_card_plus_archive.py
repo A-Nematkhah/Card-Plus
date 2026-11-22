@@ -117,7 +117,7 @@ def test_tie_break_prefers_higher_mean_return(tmp_path):
     assert arch.best_index() == 1
 
 
-def test_should_rollback_excludes_latest_by_default(tmp_path):
+def test_should_rollback_excludes_current_iteration(tmp_path):
     cfg = CardPlusConfig(use_archive_rollback=True, rollback_margin=0.05)
     arch = RewardArchive(run_dir=str(tmp_path), cfg=cfg)
     arch.add(
@@ -127,7 +127,7 @@ def test_should_rollback_excludes_latest_by_default(tmp_path):
         VersionRecord(iteration=2, reward_code="worse", rl_ran=True, version_score=0.2, success_curve=[0.2])
     )
     # Even after adding the bad version, comparing its score must not use itself as best.
-    assert arch.should_rollback(0.2) is True
+    assert arch.should_rollback_against(0.2, exclude_iteration=2) is True
 
 
 def test_best_record_excluding_matches_rollback_peer(tmp_path):

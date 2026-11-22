@@ -4,9 +4,6 @@ from __future__ import annotations
 
 import difflib
 import json
-import logging
-import os
-import tempfile
 from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
@@ -14,8 +11,8 @@ from typing import Any, Dict, List, Optional, Sequence
 import numpy as np
 
 from card_plus.config import CardPlusConfig
+from card_plus.io_utils import atomic_write_text
 
-logger = logging.getLogger(__name__)
 
 def unified_diff_line_count(a: str, b: str) -> int:
     """Number of lines in a unified diff from ``a`` to ``b`` (0 if identical)."""
@@ -32,10 +29,10 @@ def unified_diff_line_count(a: str, b: str) -> int:
 
 
 ROLLBACK_NOTICE_TEMPLATE = """# Rollback Notice
-Your last modification reduced the success rate from {best_score:.0%} to {score:.0%}.
-The on-disk reward for this step was restored to version {best_idx} (failed code kept as specific_*.failed.py). Below is the diff between the best version and the failed one (best -> failed):
+Your last modification reduced the score from {best_score:.0%} to {score:.0%}.
+Below is the diff between best version {best_idx} and the failed one (best -> failed):
 {unified_diff}
-Base your next version STRICTLY on the restored best code below and do NOT repeat the changes that were harmful. Prefer a single small dense-shaping edit.
+Base your next version STRICTLY on the best code below and do NOT repeat the changes that were harmful. Prefer a single small dense-shaping edit.
 {best_code}
 """
 
@@ -112,35 +109,11 @@ class RewardArchive:
         self.save()
 
     def best_index(self) -> Optional[int]:
-        scored = [v for v in self.versions if v.rl_ran and v.version_score is not None]
-        if not scored:
-            return None
-
-        def key(v: VersionRecord) -> tuple:
-            # Prefer higher last-k proxy/success, then AUC, then env progress, then return/rho.
-            mean_prog = v.mean_progress
-            mean_prog_key = float(mean_prog) if mean_prog is not None else float("-1e18")
-            mean_ret = v.mean_return
-            mean_ret_key = float(mean_ret) if mean_ret is not None else float("-1e18")
-            return (
-                float(v.version_score or 0.0),
-                float(v.curve_auc or 0.0),
-                mean_prog_key,
-                mean_ret_key,
-                float(v.rho_full or 0.0),
-            )
-
-        best = max(scored, key=key)
-        return best.iteration
+        best = self.best_record()
+        return best.iteration if best is not None else None
 
     def best_record(self) -> Optional[VersionRecord]:
-        idx = self.best_index()
-        if idx is None:
-            return None
-        for v in self.versions:
-            if v.iteration == idx:
-                return v
-        return None
+        return self.best_record_excluding()
 
     def best_record_excluding(
         self, exclude_iteration: Optional[int] = None
@@ -155,7 +128,7 @@ class RewardArchive:
         ]
         if not others:
             return None
-        return max(others, key=self._score_key)
+        return max(others, key=self.score_key)
 
     @property
     def best_code(self) -> Optional[str]:
@@ -166,7 +139,7 @@ class RewardArchive:
         rec = self.best_record()
         return rec.version_score if rec else None
 
-    def _score_key(self, v: VersionRecord) -> tuple:
+    def score_key(self, v: VersionRecord) -> tuple:
         mean_prog = v.mean_progress
         mean_prog_key = float(mean_prog) if mean_prog is not None else float("-1e18")
         mean_ret = v.mean_return
@@ -178,19 +151,6 @@ class RewardArchive:
             mean_ret_key,
             float(v.rho_full or 0.0),
         )
-
-    def should_rollback(
-        self, score: Optional[float], exclude_iteration: Optional[int] = None
-    ) -> bool:
-        """Compare ``score`` to best among *other* versions only.
-
-        Always prefer :meth:`should_rollback_against`. If ``exclude_iteration`` is
-        omitted, excludes the highest iteration already in the archive so a
-        just-added current record cannot become its own comparison target.
-        """
-        if exclude_iteration is None and self.versions:
-            exclude_iteration = max(v.iteration for v in self.versions)
-        return self.should_rollback_against(score, exclude_iteration=exclude_iteration)
 
     def should_rollback_against(
         self, score: Optional[float], exclude_iteration: Optional[int] = None
@@ -252,13 +212,7 @@ class RewardArchive:
             "versions": [v.to_dict() for v in self.versions],
             "best_iteration": self.best_index(),
         }
-        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
-            temporary = Path(tmp.name)
-        try:
-            temporary.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-            os.replace(temporary, path)
-        finally:
-            temporary.unlink(missing_ok=True)
+        atomic_write_text(path, json.dumps(payload, indent=2))
 
     def load(self, path: Path) -> None:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -269,25 +223,17 @@ def _curve_from_eval_matrix(learning_result: Any, keys: Sequence[str]) -> List[f
     """Average over episodes per eval row for the first present matrix key."""
     if learning_result is None or not isinstance(learning_result, dict):
         return []
-    for key in keys:
-        if key not in learning_result or learning_result[key] is None:
+    for values in (learning_result, learning_result.get("evaluations")):
+        if not isinstance(values, dict):
             continue
-        arr = np.asarray(learning_result[key], dtype=np.float64)
-        if arr.size == 0:
-            return []
-        if arr.ndim == 2:
-            # NaN-pad allowed when mid-eval and final-eval episode counts differ.
-            return [float(np.nanmean(row)) for row in arr]
-        return [float(x) for x in arr.ravel()]
-    ev = learning_result.get("evaluations")
-    if isinstance(ev, dict):
         for key in keys:
-            if key not in ev or ev[key] is None:
+            if values.get(key) is None:
                 continue
-            arr = np.asarray(ev[key], dtype=np.float64)
+            arr = np.asarray(values[key], dtype=np.float64)
             if arr.size == 0:
                 return []
             if arr.ndim == 2:
+                # Eval batches can have different episode counts and be NaN-padded.
                 return [float(np.nanmean(row)) for row in arr]
             return [float(x) for x in arr.ravel()]
     return []
@@ -346,8 +292,7 @@ def extract_mean_return(learning_result: Any, last_k: int = 3) -> Optional[float
                 rows = arr[-max(1, int(last_k)):]
                 means = [row[~np.isnan(row)].mean() for row in rows if not np.isnan(row).all()]
                 return float(np.mean(means)) if means else None
-            else:
-                per_eval = arr.ravel()
+            per_eval = arr.ravel()
             k = max(1, int(last_k))
             return float(np.mean(per_eval[-k:]))
         except Exception:

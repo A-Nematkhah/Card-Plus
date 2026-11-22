@@ -8,7 +8,20 @@ import time
 from pathlib import Path
 from typing import Any, Dict, Optional
 
+try:
+    import colorama
+except ImportError:
+    colorama = None
+
 COST_EVENTS_FILE = "crowdnav_cost_events.jsonl"
+COLOR_ENABLED = False
+
+
+def print_with_color(content: str, color: str = "GREEN") -> None:
+    if COLOR_ENABLED and colorama is not None:
+        print(getattr(colorama.Fore, color) + content + colorama.Style.RESET_ALL)
+    else:
+        print(content)
 
 
 def record_cost_event(run_dir, event: str, **details: Any) -> None:

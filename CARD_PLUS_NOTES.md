@@ -80,7 +80,7 @@ Full V2 obs frame-stacks previous curr-obs and appends goal (`_get_pos_goal()`).
 
 - **Stock CARD always trains after a TPE v1 failure.** In `metaworld_exp_one_step.py` this is explicit (`# 2.2 eval no matter pass_flag is True or False`). The paper text says skip RL; this clone does not. CARD+ preserves that baseline whenever all `use_*` flags are False. The only skip is `use_tpe_v2` + `tpe_v2_mode=gate` + `hacked`.
 - The “loop” is process-per-step; archive persistence + `card_plus_best/` replace an in-process `return best_code`.
-- Rollback does not rewrite `specific_*.py` on disk; it injects a notice + best code into the next Coder `feedback_str`. The separate `eval_best` entry point is what actually *evaluates* the archived file.
+- Rollback saves the failed reward as `specific_*.failed.py` and restores the archived best code to `specific_*.py` when the run supplies a writable reward path. The next Coder feedback includes the best code and confirms the on-disk restore if it succeeds. Use `eval_best` to evaluate the archived reward.
 - Golden regression vs git `6e1df1c` is implemented by `assemble_baseline_feedback` + `simulate_one_step` (same helpers both one-step scripts call). Importing the one-step modules in pytest would pull SAC/MuJoCo/CrowdNav.
 
 ## Phase 0 — measurement (Go)

@@ -24,6 +24,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
+from card_plus.config import add_dataclass_arguments
 from card_plus.dataset.anti_hack_probes import run_anti_hack_probes
 from card_plus.dataset.attribution import (
     failed_pair_attributions,
@@ -116,121 +117,36 @@ class DatasetGateConfig:
 
 
 def add_dataset_gate_arguments(parser: Any) -> None:
-    defaults = DatasetGateThresholds()
-    g = parser.add_argument_group("dataset gate (CrowdNav offline)")
-    g.add_argument(
-        "--use_dataset_rescore",
-        action="store_true",
-        default=False,
-        help="Rescore reward on a fixed CrowdNav dataset before/around RL",
-    )
-    g.add_argument(
-        "--dataset_path",
-        type=str,
-        default="",
-        help="Dataset directory with index.json (e.g. results/datasets/crowdnav_ds_v1)",
-    )
-    g.add_argument(
-        "--dataset_mode",
-        type=str,
-        default="gate",
-        choices=("warn", "gate"),
-        help="warn=feedback only; gate=skip RL when metrics fail",
-    )
-    g.add_argument("--dataset_min_success_collided", type=float, default=defaults.min_success_collided)
-    g.add_argument("--dataset_min_success_timeout", type=float, default=defaults.min_success_timeout)
-    g.add_argument("--dataset_min_timeout_collided", type=float, default=defaults.min_timeout_collided)
-    g.add_argument("--dataset_min_progress_auc", type=float, default=defaults.min_progress_auc)
-    g.add_argument(
-        "--dataset_min_composite",
-        type=float,
-        default=defaults.min_composite,
-        help="Min calibrated composite (rank+sep+anti_hack+intra)",
-    )
-    g.add_argument("--dataset_min_anti_hack", type=float, default=defaults.min_anti_hack)
-    g.add_argument("--dataset_min_separation", type=float, default=defaults.min_separation)
-    g.add_argument(
-        "--llm_candidates",
-        type=int,
-        default=5,
-        help="When dataset gate is on: generate this many passing rewards, then train the best",
-    )
-    g.add_argument(
-        "--llm_candidate_retries",
-        type=int,
-        default=5,
-        help="Max rewrite attempts per candidate slot after a gate reject",
-    )
-    g.add_argument(
-        "--dataset_gate_attribution",
-        action="store_true",
-        default=False,
-        help="Append per-sub-reward attribution on failed outcome pairs to gate feedback",
-    )
-    g.add_argument(
-        "--dataset_suicide_probe",
-        action="store_true",
-        default=False,
-        help="Require early-collision probe mean < long-wander mean",
-    )
-    g.add_argument(
-        "--dataset_counterfactual",
-        action="store_true",
-        default=False,
-        help="Write component drop/x2 counterfactual report next to gate JSON",
-    )
-    g.add_argument(
-        "--dataset_split",
-        type=str,
-        default="all",
-        choices=("all", "train", "val"),
-        help="Phase-2: score gate on train/val scenario split (default all)",
-    )
-    g.add_argument(
-        "--dataset_split_seed",
-        type=int,
-        default=0,
-        help="Seed for creating scenario_split.json when missing",
-    )
-    g.add_argument(
-        "--dataset_val_fraction",
-        type=float,
-        default=0.25,
-        help="Val fraction when creating scenario_split.json",
-    )
-    g.add_argument(
-        "--dataset_optimize_coeffs",
-        action="store_true",
-        default=False,
-        help="Phase-3: after a candidate passes, tune numeric coeffs on train composite",
-    )
-    g.add_argument(
-        "--dataset_coeff_method",
-        type=str,
-        default="auto",
-        choices=("auto", "de", "cma", "random"),
-        help="Optimizer for --dataset_optimize_coeffs",
-    )
-    g.add_argument(
-        "--dataset_coeff_max_evals",
-        type=int,
-        default=40,
-        help="Max objective evals for coefficient optimization",
-    )
-    g.add_argument(
-        "--dataset_structure_prompt",
-        action="store_true",
-        default=False,
-        help="Ask Coder for structure/placeholders; coeffs tuned offline",
-    )
-    # --dataset_max_diff_gate / --max_diff_lines live in card_plus.config
-    # (add_card_plus_arguments); do not re-register here.
-    g.add_argument(
-        "--dataset_learned_judge",
-        type=str,
-        default="",
-        help="G2: path to learned_judge JSON (signed offline→online proxy). Default off.",
-    )
+    group = parser.add_argument_group("dataset gate (CrowdNav offline)")
+    add_dataclass_arguments(group, DatasetGateConfig, {
+        'use_dataset_rescore': {'help': 'Rescore reward on a fixed CrowdNav dataset before/around RL'},
+        'dataset_path': {'help': 'Dataset directory with index.json (e.g. results/datasets/crowdnav_ds_v1)'},
+        'dataset_mode': {'choices': ('warn', 'gate'), 'help': 'warn=feedback only; gate=skip RL when metrics fail'},
+    })
+    add_dataclass_arguments(group, DatasetGateThresholds, {
+        'min_success_collided': {},
+        'min_success_timeout': {},
+        'min_timeout_collided': {},
+        'min_progress_auc': {},
+        'min_composite': {'help': 'Min calibrated composite (rank+sep+anti_hack+intra)'},
+        'min_anti_hack': {},
+        'min_separation': {},
+    }, prefix="dataset_")
+    group.add_argument("--llm_candidates", type=int, default=5, help='When dataset gate is on: generate this many passing rewards, then train the best')
+    group.add_argument("--llm_candidate_retries", type=int, default=5, help='Max rewrite attempts per candidate slot after a gate reject')
+    add_dataclass_arguments(group, DatasetGateConfig, {
+        'dataset_gate_attribution': {'help': 'Append per-sub-reward attribution on failed outcome pairs to gate feedback'},
+        'dataset_suicide_probe': {'help': 'Require early-collision probe mean < long-wander mean'},
+        'dataset_counterfactual': {'help': 'Write component drop/x2 counterfactual report next to gate JSON'},
+        'dataset_split': {'choices': ('all', 'train', 'val'), 'help': 'Phase-2: score gate on train/val scenario split (default all)'},
+        'dataset_split_seed': {'help': 'Seed for creating scenario_split.json when missing'},
+        'dataset_val_fraction': {'help': 'Val fraction when creating scenario_split.json'},
+        'dataset_optimize_coeffs': {'help': 'Phase-3: after a candidate passes, tune numeric coeffs on train composite'},
+        'dataset_coeff_method': {'choices': ('auto', 'de', 'cma', 'random'), 'help': 'Optimizer for --dataset_optimize_coeffs'},
+        'dataset_coeff_max_evals': {'help': 'Max objective evals for coefficient optimization'},
+        'dataset_structure_prompt': {'help': 'Ask Coder for structure/placeholders; coeffs tuned offline'},
+        'dataset_learned_judge': {'help': 'G2: path to learned_judge JSON (signed offline→online proxy). Default off.'},
+    })
 
 
 def dataset_gate_from_args(args: Any) -> DatasetGateConfig:

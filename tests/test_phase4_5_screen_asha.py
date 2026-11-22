@@ -12,7 +12,6 @@ from card_plus.dataset.successive_halving import (
     SHCandidate,
     aggregate_seed_scores,
     asha_rung,
-    apply_seed_scores,
 )
 from card_plus.failure_feedback import cluster_failure_tags, format_failure_feedback
 from card_plus.hypothesis_loop import (
