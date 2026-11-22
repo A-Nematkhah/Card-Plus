@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import numpy as np
 
-from card_plus.dataset.coeff_ast import extract_coeffs, inject_coeffs
-from card_plus.dataset.coeff_optimize import optimize_reward_coefficients
-from card_plus.dataset.reward_shaping import (
+from research.card_plus.dataset.coeff_ast import extract_coeffs, inject_coeffs
+from research.card_plus.dataset.coeff_optimize import optimize_reward_coefficients
+from research.card_plus.dataset.reward_shaping import (
     RunningScaleNormalizer,
     STRUCTURE_ONLY_PROMPT,
     potential_based_progress_value,

@@ -2,7 +2,7 @@
 """Collect dataset_gate_*.json (+ optional archives) into one summary table.
 
 Usage:
-  python scripts/collect_gate_table.py --roots results/runs/crowdnav --out results/gate_summary.json
+  python research/scripts/collect_gate_table.py --roots results/runs/crowdnav --out results/gate_summary.json
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-_ROOT = Path(__file__).resolve().parents[1]
+_ROOT = Path(__file__).resolve().parents[2]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 

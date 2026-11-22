@@ -6,7 +6,7 @@ Source locations refer to baseline commit `5ea0f2e`. The regression tests exerci
 
 | Finding | Disposition | Regression |
 |---|---|---|
-| Candidate selection used the pre-optimization pass flag after re-scoring a tuned candidate. | Fixed. The tuned gate verdict controls whether selection continues to the rewrite. | `test_failed_tuned_candidate_is_rewritten` |
+| Candidate selection used the pre-optimization pass flag after re-scoring a tuned candidate. | Fixed in Phase A. The later Phase C decoupling retired the inline optimization path. | `test_failed_tuned_candidate_is_rewritten` covered the former path. |
 | A candidate rejected by the diff limit received generic feedback from the passing gate. | Fixed. Feedback includes the actual diff and the configured limit. | `test_diff_rejection_explains_required_smaller_edit` |
 | Code generation exceptions dropped the configured prompt constraints. | Fixed. The runtime failure uses the same per-config rewrite as a scored rejection. | `test_generation_error_rewrite_keeps_configured_rules` |
 | Retry medians weighted individual attempts and omitted failed generation calls. | Fixed. Each attempted slot contributes the number of attempts after the initial call. | `test_retry_median_counts_generation_errors_and_weights_slots_equally` |
@@ -52,8 +52,8 @@ tests/test_phase4_5_screen_asha.py:143:def test_llm_cache(tmp_path):
 
 ## Phase C and E decisions
 
-- The static graph found `candidate_loop → coeff_optimize → {calibration, coeff_ast}` and `candidate_loop → reward_shaping`. The gate imports `learned_judge`, and `scoring`, `rescore`, `attribution` and `collect` import `labels`. Their runtime paths and optional flags remain available. The Phase-2 result recorded in the notes is a No-Go with Spearman about −0.92 for seven samples.
-- A read-only scan of 50 locally available `.pkl` and `.pt` files under `results/` found no candidate module names in raw pickle bytes or Torch archive pickle members. The PowerShell runner mentions `scripts/fit_learned_judge.py` in a recovery message. Automatic approval review rejected both proposed move batches because relocating the scripts and modules could break documented commands or imports. Their original locations remain available, including the benchmark and GIF commands.
+- Phase C first removed `candidate_loop → coeff_optimize → {calibration, coeff_ast}` and `candidate_loop → reward_shaping`, then moved those modules, the reward zoo, and related commands and tests into `research/`. The gate still imports `learned_judge`, and `scoring`, `rescore`, `attribution` and `collect` still import `labels` from their production paths. The Phase-2 result was a No-Go with Spearman about −0.92 for seven samples.
+- A read-only scan of 50 locally available `.pkl` and `.pt` files under `results/` found no relocated module names in raw pickle bytes or Torch archive pickle members. The runner recovery message points to `research/scripts/fit_learned_judge.py`. Both commits' CLI and AST checks are stored under `logs/phase-c/`. [Archived commands](research/README.md)
 - `ManiSkill2/README.md:106–110` links all five tracked tutorials. `CrowdNav_Prediction_AttnGraph/README.md:86` embeds `figures/visual.gif`. The conditional deletions therefore did not apply.
 - The three vendored benchmarks are ordinary Git trees. A file-level comparison against a separately obtained matching upstream revision is feasible. Identifying the matching revisions is a prerequisite to a meaningful comparison. No upstream equivalence was established.
 - The repository tracks 2,149 files under `results/`. Git LFS lists 1,755 tracked artifact files under its extension rules, including all 1,705 `.npz` files. The other LFS entries are 31 `.pkl`, 12 `.pt`, 6 `.gif` and 1 `.zip`. `.gitignore` excludes local logs and allows portable results, consistent with `.gitattributes`.

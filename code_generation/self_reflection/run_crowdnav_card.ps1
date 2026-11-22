@@ -174,7 +174,7 @@ if (-not $NoDatasetRescore) {
         }
         if ($LearnedJudge -ne "") {
             if (-not (Test-Path -LiteralPath $LearnedJudge)) {
-                throw "Learned judge not found: $LearnedJudge (run scripts/fit_learned_judge.py first)"
+                throw "Learned judge not found: $LearnedJudge (from the repository root, run python research/scripts/fit_learned_judge.py)"
             }
             $common += @("--dataset_learned_judge", "$LearnedJudge")
             Write-Host "G2 learned judge ON: $LearnedJudge"

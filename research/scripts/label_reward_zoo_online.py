@@ -13,7 +13,7 @@ online_success keeps peak_success for reporting. Continuous fields always in met
 
 Example::
 
-  python scripts/label_reward_zoo_online.py \\
+  python research/scripts/label_reward_zoo_online.py \\
     --zoo results/reward_zoo.json \\
     --from-archives results/runs/crowdnav \\
     --import-archives --add-progress-baseline \\
@@ -32,11 +32,11 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
-_ROOT = Path(__file__).resolve().parents[1]
+_ROOT = Path(__file__).resolve().parents[2]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-from card_plus.dataset.reward_zoo import ZooReward, load_zoo_json, save_zoo_json
+from research.card_plus.dataset.reward_zoo import ZooReward, load_zoo_json, save_zoo_json
 
 PROGRESS_BASELINE_CODE = '''
 def compute_dense_reward(self, action, obs):

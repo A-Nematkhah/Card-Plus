@@ -3,7 +3,7 @@
 
 Example::
 
-  python scripts/optimize_reward_coeffs.py \\
+  python research/scripts/optimize_reward_coeffs.py \\
     --reward path/to/specific.py \\
     --dataset results/datasets/crowdnav_ds_h15 \\
     --method random --max-evals 24 \\
@@ -16,11 +16,11 @@ import argparse
 import sys
 from pathlib import Path
 
-_ROOT = Path(__file__).resolve().parents[1]
+_ROOT = Path(__file__).resolve().parents[2]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-from card_plus.dataset.coeff_optimize import (
+from research.card_plus.dataset.coeff_optimize import (
     optimize_reward_coefficients,
     write_coeff_optimize_report,
 )

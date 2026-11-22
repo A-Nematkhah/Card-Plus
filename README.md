@@ -18,7 +18,8 @@ CARD can automatically design the reward functions throughout the entire process
 | `CrowdNav_Prediction_AttnGraph/`, `Metaworld/`, `ManiSkill2/` | Simulator and benchmark source trees |
 | `results/`, `logs/` | Versioned experiment artifacts and local working logs, respectively |
 | `tests/`, `install/` | Repository regression tests and environment setup or diagnostics |
-| `scripts/` | Standalone calibration, dataset split, ablation and reporting commands |
+| `scripts/` | Thesis ablation and reporting commands |
+| `research/` | Standalone calibration, reward zoo, and coefficient experiments with their tests |
 
 In CrowdNav, the PowerShell runner first writes a query file. The LLM step generates reward code, optionally screens it against the fixed dataset, and saves its response. The training step reads the selected reward, runs PPO, and saves the checkpoint and feedback for the next query. Finalists continue from their short checkpoints. The winner is evaluated with the configured test-phase seed. See the audit for the default training and test seed overlap. [Cleanup audit](CLEANUP_AUDIT_LOG.md)
 
@@ -164,13 +165,13 @@ For a small CrowdNav smoke run, start from the repository root in PowerShell:
 This exercises one reward generation and training round. It still calls the configured LLM and runs the simulator, so it needs a working CrowdNav environment and LLM credentials. For the local test suite on Windows, use a short repository-relative temporary path:
 
 ```powershell
-python -m pytest tests -q --basetemp .pytest_cache/card-tests
-ruff check card_plus code_generation scripts tests
+python -m pytest tests research/tests -q --basetemp .pytest_cache/card-tests
+ruff check card_plus code_generation scripts tests research
 ```
 
 The test suite skips simulator and LLM tests when their optional dependencies are missing. The archive, TPE v2, sub-reward statistics and offline scoring tests run without those dependencies.
 
-The calibration and coefficient-optimization commands remain under `scripts/`. Phase-2 calibration was a No-Go and Phase 3 requires an independent positive validation result. The benchmark and GIF tools remain in the self-reflection module map. [Experiment notes](CARD_PLUS_NOTES.md)
+Run the archived calibration and coefficient experiments from the repository root using the commands in the research notes. Phase-2 calibration was a No-Go. The Phase-3 research decision requires independent positive validation. [Research commands](research/README.md) · [Experiment notes](CARD_PLUS_NOTES.md)
 
 ### Fixed-budget CrowdNav reference run
 

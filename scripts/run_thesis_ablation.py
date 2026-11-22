@@ -3,6 +3,7 @@
 
 Writes a JSON plan of flag sets and optional shell commands. Does not launch
 multi-day GPU jobs by itself — use the emitted commands / matrix.
+The historical C4 optimizer is available as research/scripts/optimize_reward_coeffs.py.
 """
 
 from __future__ import annotations

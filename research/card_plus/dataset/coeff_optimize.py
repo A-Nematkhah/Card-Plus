@@ -11,8 +11,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 import numpy as np
 
 from card_plus.dataset.anti_hack_probes import run_anti_hack_probes
-from card_plus.dataset.calibration import score_reward_on_episodes
-from card_plus.dataset.coeff_ast import coeff_bounds, extract_coeffs, inject_coeffs
+from research.card_plus.dataset.calibration import score_reward_on_episodes
+from research.card_plus.dataset.coeff_ast import coeff_bounds, extract_coeffs, inject_coeffs
 from card_plus.dataset.schema import Episode
 
 logger = logging.getLogger(__name__)

@@ -4,7 +4,7 @@
 Examples::
 
   # Offline-only zoo scores + difficulty report (no Go without online labels)
-  python scripts/run_phase2_calibration.py \\
+  python research/scripts/run_phase2_calibration.py \\
     --dataset results/datasets/crowdnav_ds_h15 \\
     --split val \\
     --harvest-runs results/runs/crowdnav/SAC_H15_2026-11-21-10-50-39 \\
@@ -12,7 +12,7 @@ Examples::
     --out results/phase2_calibration.json
 
   # With a zoo JSON that already has online_success labels
-  python scripts/run_phase2_calibration.py \\
+  python research/scripts/run_phase2_calibration.py \\
     --dataset results/datasets/crowdnav_ds_h15 \\
     --zoo results/reward_zoo.json \\
     --out results/phase2_calibration.json
@@ -26,18 +26,18 @@ import sys
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-_ROOT = Path(__file__).resolve().parents[1]
+_ROOT = Path(__file__).resolve().parents[2]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-from card_plus.dataset.calibration import (
+from research.card_plus.dataset.calibration import (
     ZooEntryScore,
     calibrate_reward_zoo,
     difficulty_report_for_reward,
     score_reward_on_episodes,
 )
 from card_plus.dataset.rescore import load_dataset_episodes
-from card_plus.dataset.reward_zoo import (
+from research.card_plus.dataset.reward_zoo import (
     ZooReward,
     build_zoo,
     save_zoo_json,
