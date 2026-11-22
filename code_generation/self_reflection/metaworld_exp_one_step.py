@@ -1,34 +1,35 @@
-import os, argparse, glob
+import os, argparse, glob as glob
 import sys
-import json
-import pickle
+import json as json
+import pickle as pickle
 import traceback
-from datetime import datetime
+from datetime import datetime as datetime
 from typing import Dict, Tuple
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from stable_baselines3 import SAC
 from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecMonitor
-from stable_baselines3.common.callbacks import EvalCallback
-from stable_baselines3.common.logger import configure
+from stable_baselines3.common.callbacks import EvalCallback as EvalCallback
+from stable_baselines3.common.logger import configure as configure
 import metaworld.envs.mujoco.env_dict as _env_dict
 from rlkit.envs.wrappers import NormalizedBoxEnv
 import gym
 from code_generation.self_reflection.utils import (set_seed_everywhere,
-                                                   get_learning_result_feedback_simple,
-                                                   collect_trajectories,
-                                                   get_learning_result_mean,
+                                                   get_learning_result_feedback_simple as get_learning_result_feedback_simple,
+                                                   collect_trajectories as collect_trajectories,
+                                                   get_learning_result_mean as get_learning_result_mean,
                                                    trajectories_return_check,
-                                                   get_eval_feedback,
-                                                   SubRewardLog,
+                                                   get_eval_feedback as get_eval_feedback,
+                                                   SubRewardLog as SubRewardLog,
                                                    print_with_color,
                                                    convert_function_external,
                                                    Logger,
                                                    SUB_REWARD_PREFIX)
 import torch
 import numpy as np
-from wandb.integration.sb3 import WandbCallback
+from wandb.integration.sb3 import WandbCallback as WandbCallback
 import wandb
 from metaworld_exp import mapping_dicts
+from code_generation.self_reflection import one_step_common as _common
 from card_plus.baseline_feedback import assemble_baseline_feedback
 from card_plus.loop_control import load_llm_response
 from card_plus.config import add_card_plus_arguments, card_plus_from_args
@@ -155,20 +156,7 @@ def train_and_eval(args, seed, step, use_ground_truth_reward: bool, specific_cod
         assert (0)
 
     if args.use_wandb:
-        # initialize wandb
-        run = wandb.init(project=args.benchmark_name, entity=args.entity,
-                        dir=log_path_root,
-                        group=args.task_name,
-                        config=vars(args),
-                        name="-".join([args.llm_model_name, "zeroshot", args.task_name, args.exp_name, f"step_{step}", f"seed_{seed}"]),
-                        mode='offline' if args.offline else 'online',
-                        sync_tensorboard=True,
-                        save_code=True)
-        
-        # create a dir on wandb to store the codes, copy these to wandb
-        if specific_code_path is not None and glob.glob(os.path.join(os.path.dirname(specific_code_path), "*.py")):
-            os.makedirs(f"{wandb.run.dir}/reward_codes/{run.id}", exist_ok=True)
-            os.system(f"cp -r {os.path.dirname(specific_code_path)}/*.py {wandb.run.dir}/reward_codes/{run.id}")
+        run = _common.start_wandb_run(args, seed, step, log_path_root, specific_code_path)
 
     # set up eval environment
     VecEnvCls = DummyVecEnv if os.name == "nt" else SubprocVecEnv
@@ -190,19 +178,7 @@ def train_and_eval(args, seed, step, use_ground_truth_reward: bool, specific_cod
     env.seed(seed)
     env.reset()
 
-    # set up callback
-    eval_log_path = os.path.join(log_path_root, "tensorboard_log/eval")
-    os.makedirs(eval_log_path, exist_ok=True)
-    eval_callback = EvalCallback(eval_env, best_model_save_path=eval_log_path, log_path=eval_log_path,
-                                 eval_freq=args.eval_freq // args.train_num, deterministic=True, render=False,
-                                 n_eval_episodes=args.n_eval_episodes)
-    log_file_name="extra_info.npz"
-    extra_info_callback = SubRewardLog(eval_env=extra_eval_env,
-                                       eval_freq=args.eval_freq // args.train_num,
-                                       log_path=eval_log_path,
-                                       log_file_name=log_file_name,
-                                       n_eval_episodes=args.n_eval_episodes,
-                                       verbose=1)
+    eval_log_path, callbacks = _common.setup_eval_callbacks(args, log_path_root, eval_env, extra_eval_env)
     using_cuda = True if torch.cuda.is_available() else False
     set_seed_everywhere(seed, using_cuda)
 
@@ -215,23 +191,8 @@ def train_and_eval(args, seed, step, use_ground_truth_reward: bool, specific_cod
         model = SAC("MlpPolicy", env, policy_kwargs=policy_kwargs, verbose=1, batch_size=512, gamma=0.99, target_update_interval=2,
                     learning_rate=0.0003, tau=0.005, learning_starts=4000, ent_coef='auto_0.1',
                     seed=seed)
-        train_log_path = os.path.join(log_path_root, "tensorboard_log")
-        os.makedirs(train_log_path, exist_ok=True)
-        model.set_logger(configure(train_log_path, ["stdout", "csv", "tensorboard"]))
-        callback_list = [eval_callback, extra_info_callback]
-        if args.use_wandb:
-            callback_list.append(WandbCallback(verbose=2))
-        model.learn(args.train_max_steps, callback=callback_list)
-        model.save(os.path.join(train_log_path, "latest_model"))
-    # load evaluations.npz and add extra info
-    learning_result = np.load(os.path.join(eval_log_path, "evaluations.npz"))
-    learning_result = {key: learning_result[key] for key in learning_result.files}
-    extra_path = os.path.join(eval_log_path, log_file_name)
-    if os.path.isfile(extra_path):
-        extra_info = np.load(extra_path)
-        learning_result.update({key: extra_info[key] for key in extra_info.files})
-    else:
-        print_with_color(f"extra_info missing at {extra_path}; continuing without sub-reward series", "YELLOW")
+        _common.learn_and_save(args, model, log_path_root, callbacks)
+    learning_result = _common.load_eval_results(eval_log_path)
     # get trajectories, train env for same episode length
     check_traj_env = make_env(args, seed=seed, record_dir="logs/videos", is_eval=True,
                                        use_ground_truth_reward=use_ground_truth_reward)()
@@ -241,8 +202,9 @@ def train_and_eval(args, seed, step, use_ground_truth_reward: bool, specific_cod
                                        use_ground_truth_reward=use_ground_truth_reward)()
     diff_len_env.seed(seed)
     diff_len_env.reset()
-    trajectories_for_check = collect_trajectories(model=model, env=check_traj_env, mapping_dicts=mapping_dicts, trajectory_num=args.trajectory_num, benchmark_name=args.benchmark_name)
-    diff_len_trajectories = collect_trajectories(model=model, env=diff_len_env, mapping_dicts=mapping_dicts, trajectory_num=args.n_eval_episodes, benchmark_name=args.benchmark_name)
+    trajectories_for_check, diff_len_trajectories = _common.collect_eval_trajectories(
+        args, model, check_traj_env, diff_len_env, mapping_dicts,
+    )
     if args.use_wandb:
         run.finish()
         wandb.finish()
@@ -312,34 +274,15 @@ if __name__ == '__main__':
     args = parser.parse_args()
     card_plus_cfg = card_plus_from_args(args)
 
-    # log path to save result
-    if args.log_path == None:
-        current_time = datetime.now()
-        formatted_time = current_time.strftime("%Y-%m-%d-%H-%M-%S")
-        args.log_path = f"logs/{args.benchmark_name}/{args.llm_model_name}/t={args.temperature}/zero-shot/SAC_{args.seed}/{args.task_name}/{args.exp_name}/exclude={args.exclude}/{formatted_time}"
-    os.makedirs(args.log_path, exist_ok=True)
-
+    _common.prepare_log_directory(args)
 
     if args.exp_name == "card":
-        std_file = os.path.join(args.log_path, f"{RL_QUERY}_{args.step}.log")
-        logger = Logger(filename=std_file)
-        sys.stdout = logger
-        sys.stderr = logger
-        print("args is:")
-        print(json.dumps(vars(args), indent=4))
+        _common.start_query_log(args, args.log_path, RL_QUERY, args.step, Logger)
         if args.step == 0:
             # 1.fist generation
             message_history = []
             trajectories_for_check_list = []
-            query_file_path = os.path.join(args.log_path, f"{RL_QUERY}_{args.step}.pkl")
-            with open(query_file_path, 'wb') as file:
-                pickle.dump({
-                    "rl_args": args,
-                    "step": 0,
-                    "message_history": message_history,
-                    "trajectories_for_check_list": trajectories_for_check_list,
-                    "feedback_str": "",
-                }, file)
+            _common.write_coder_query(args, RL_QUERY, message_history, trajectories_for_check_list, "")
         else:
             # 2.step>0 introspection
             code_file = f"{LLM_RESPONSE}_{args.step-1}.pkl"
@@ -370,16 +313,9 @@ if __name__ == '__main__':
             reward_function = None
             archive = RewardArchive(run_dir=args.log_path, cfg=card_plus_cfg) if card_plus_cfg.any_enabled else None
             if args.checkpoint:
-                # load from checkpoint
-                checkpoint_file = os.path.join(args.log_path, f"{CHECKPOINT}_{args.step}.pkl")
-                with open(checkpoint_file, 'rb') as f:
-                    loaded_data = pickle.load(f)
-                correct_count, correct_all, correct_rate, pass_flag, check_feedback = loaded_data["return_check_info"]
-                learning_result, trajectories_for_check_need_update, diff_len_trajectories = loaded_data["train_info"]
-                tpe_v2_result = loaded_data.get("tpe_v2_result")
-                rl_ran = loaded_data.get("rl_ran", learning_result is not None)
-                print("="*20 + f"{args.exp_name} load checkpoint successfully!" + "="*20)
-                print(f"checkpoint path is: {checkpoint_file}" + "="*20)
+                return_info, train_info, tpe_v2_result, rl_ran = _common.read_step_checkpoint(args, CHECKPOINT)
+                correct_count, correct_all, correct_rate, pass_flag, check_feedback = return_info
+                learning_result, trajectories_for_check_need_update, diff_len_trajectories = train_info
             else:
                 # save checkpoint
                 if args.use_return_check and trajectories_for_check_list:
@@ -437,31 +373,18 @@ if __name__ == '__main__':
                                                                     load_model=args.load_model)
                     rl_ran = True
 
-                checkpoint_file = os.path.join(args.log_path, f"{CHECKPOINT}_{args.step}.pkl")
-                with open(checkpoint_file, 'wb') as f:
-                    pickle.dump({
-                        "return_check_info": [correct_count, correct_all, correct_rate, pass_flag, check_feedback],
-                        "train_info": [learning_result, trajectories_for_check_need_update, diff_len_trajectories],
-                        "tpe_v2_result": tpe_v2_result,
-                        "rl_ran": rl_ran,
-                    }, f)
-                    print("="*20 + f"{args.exp_name} checkpoint saved!" + "="*20)
-                    print(f"load path is: {checkpoint_file}" + "="*20)
+                _common.write_step_checkpoint(
+                    args, CHECKPOINT,
+                    [correct_count, correct_all, correct_rate, pass_flag, check_feedback],
+                    [learning_result, trajectories_for_check_need_update, diff_len_trajectories],
+                    tpe_v2_result, rl_ran,
+                )
 
-                # only for eval performance, not for feedback
+                # Additional seeds contribute to evaluation, while feedback uses the primary seed.
                 if rl_ran and args.train_seed_num > 1:
-                    learning_result_list = [learning_result]
-                    for seed in range(args.seed+1, args.seed+args.train_seed_num):
-                        learning_result_more, _, _ = train_and_eval(args=args,
-                                                                        seed=seed, step=args.step,
-                                                                        use_ground_truth_reward=False,
-                                                                        specific_code=specific_code,
-                                                                        specific_code_path=specific_code_path,
-                                                                        load_model=args.load_model)
-                        learning_result_list.append(learning_result_more)
-                    learning_result_mean = get_learning_result_mean(learning_result_list=learning_result_list,
-                                                                    save_path=os.path.join(os.path.dirname(specific_code_path),
-                                                                                    "evaluations_mean.npz"))
+                    learning_result_mean = _common.evaluate_extra_seeds(
+                        args, train_and_eval, learning_result, specific_code, specific_code_path,
+                    )
             # after load checkpoint or train
             # Preference / gate-skip path: treat like TPE fail for feedback assembly when RL skipped by v2 gate
             effective_pass = pass_flag
@@ -471,23 +394,9 @@ if __name__ == '__main__':
             learning_result_feedback = ""
             eval_feedback = ""
             if rl_ran and learning_result is not None:
-                try:
-                    learning_result_feedback = get_learning_result_feedback_simple(
-                        learning_result=learning_result, log_point_num=args.log_point_num
-                    )
-                except Exception as exc:
-                    learning_result_feedback = f"learning-result feedback unavailable: {exc}\n"
-                    print_with_color(learning_result_feedback, "YELLOW")
-                try:
-                    eval_feedback = get_eval_feedback(
-                        trajectory_list=diff_len_trajectories,
-                        mapping_dicts=mapping_dicts,
-                        log_interval=args.log_interval,
-                        benchmark_name=args.benchmark_name,
-                    )
-                except Exception as exc:
-                    eval_feedback = f"trajectory feedback unavailable: {exc}\n"
-                    print_with_color(eval_feedback, "YELLOW")
+                learning_result_feedback, eval_feedback = _common.format_training_feedback(
+                    args, learning_result, diff_len_trajectories, mapping_dicts,
+                )
 
             # Baseline assembly. Gate-skip uses effective_pass so preference
             # feedback is sent when RL was skipped; flags-False never skips.
@@ -504,15 +413,9 @@ if __name__ == '__main__':
             except Exception as exc:
                 feedback_str += learning_result_feedback + "\n" + eval_feedback
                 print_with_color(f"feedback assembly fallback used: {exc}", "YELLOW")
-            if not args.use_return_check:
-                with open(os.path.join(os.path.dirname(specific_code_path), "no check.txt"), "w", encoding="utf-8") as file:
-                    file.write("no check")
-            elif baseline_pass and rl_ran:
-                with open(os.path.join(os.path.dirname(specific_code_path), "check pass.txt"), "w", encoding="utf-8") as file:
-                    file.write("check pass")
-            elif not baseline_pass:
-                with open(os.path.join(os.path.dirname(specific_code_path), "check fail.txt"), "w", encoding="utf-8") as file:
-                    file.write("check fail" if pass_flag or rl_ran else "tpe_v2 gate fail")
+            _common.write_return_check_marker(
+                os.path.dirname(specific_code_path), args.use_return_check, baseline_pass, pass_flag, rl_ran,
+            )
             # Always grow the offline pool after RL. Next TPE recomputes returns
             # from obs/actions; env success/fail labels stay valid even when TPE failed.
             if rl_ran and trajectories_for_check_need_update:
@@ -568,15 +471,8 @@ if __name__ == '__main__':
                     mutate_archive=not bool(args.checkpoint),
                 )
 
-            # save data
-            query_file_path = os.path.join(args.log_path, f"{RL_QUERY}_{args.step}.pkl")
-            with open(query_file_path, 'wb') as file:
-                pickle.dump({
-                    "rl_args": args,
-                    "step": args.step,
-                    "message_history": message_history,
-                    "trajectories_for_check_list": trajectories_for_check_list,
-                    "feedback_str": feedback_str,
-                }, file)
+            _common.write_coder_query(
+                args, RL_QUERY, message_history, trajectories_for_check_list, feedback_str,
+            )
 
     print(args.exp_name, "finished!")
