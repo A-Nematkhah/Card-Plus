@@ -155,6 +155,7 @@ def main():
             max_retries_per_slot=max_retries,
             run_dir=real_log_path,
             persist_winner=persist_reward,
+            use_learnability=not sac_h10,
         )
     else:
         response, general_code, specific_code = code_generator.propose_reward(

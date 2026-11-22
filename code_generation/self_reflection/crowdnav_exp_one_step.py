@@ -19,6 +19,7 @@ from code_generation.self_reflection.crowdnav_run_state import (
 from code_generation.self_reflection.crowdnav_step import run_step
 from code_generation.self_reflection.crowdnav_training import (
     env_is_valid as env_is_valid,
+    resolve_crowdnav_algo as resolve_crowdnav_algo,
     train_and_eval as train_and_eval,
 )
 from code_generation.self_reflection.utils import Logger
@@ -28,6 +29,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--exp_name", type=str, default="card")
     parser.add_argument("--task_name", type=str, default="circle-crossing-v0")
+    parser.add_argument(
+        "--algo",
+        type=str,
+        default=None,
+        choices=["sac", "ppo", "flat", "gst", "crowdnav_pp"],
+        help="Train backend: sac=flat SB3 SAC (H=10 legacy); ppo=CrowdNav++/GST. "
+        "Default from CARD_ALGO env (else ppo).",
+    )
     parser.add_argument("--log_path", type=str, default=None)
     parser.add_argument("--llm_model_name", type=str, default="grok-4.3")
     parser.add_argument("--reasoning_effort", type=str, default=None)

@@ -99,7 +99,7 @@ def _collect_feedback_trajectories(args, model, seed, reward_code, trajectory_nu
         env.close()
 
 
-def train_and_eval(
+def train_and_eval_ppo(
     args,
     seed,
     step,
@@ -273,3 +273,57 @@ def train_and_eval(
         run.finish()
         wandb.finish()
     return learning_result, trajectories_for_check, diff_len_trajectories
+
+
+def resolve_crowdnav_algo(args=None) -> str:
+    """Return ``sac`` (flat) or ``ppo`` (CrowdNav++ / GST)."""
+    raw = ""
+    if args is not None:
+        raw = str(getattr(args, "algo", "") or "").strip().lower()
+    if not raw:
+        raw = os.environ.get("CARD_ALGO", "ppo").strip().lower()
+    if raw in ("sac", "sb3_sac", "flat"):
+        return "sac"
+    if raw in ("ppo", "gst", "crowdnav_pp", "pp", "srnn"):
+        return "ppo"
+    raise ValueError(f"Unknown CrowdNav algo {raw!r}; use sac or ppo")
+
+
+def train_and_eval(
+    args,
+    seed,
+    step,
+    use_ground_truth_reward: bool,
+    specific_code,
+    specific_code_path: str,
+    load_model,
+    *,
+    resume_model_path: str = None,
+    train_steps: int = None,
+):
+    """Dispatch to SAC flat or PPO/GST train path."""
+    if resolve_crowdnav_algo(args) == "sac":
+        from code_generation.self_reflection.crowdnav_sac_train import train_and_eval_sac
+
+        return train_and_eval_sac(
+            args,
+            seed,
+            step,
+            use_ground_truth_reward,
+            specific_code,
+            specific_code_path,
+            load_model,
+            resume_model_path=resume_model_path,
+            train_steps=train_steps,
+        )
+    return train_and_eval_ppo(
+        args,
+        seed,
+        step,
+        use_ground_truth_reward,
+        specific_code,
+        specific_code_path,
+        load_model,
+        resume_model_path=resume_model_path,
+        train_steps=train_steps,
+    )

@@ -469,12 +469,31 @@ def dataset_episode_paths(dataset_dir: PathLike) -> List[Path]:
     return paths
 
 
-def load_dataset_episodes(dataset_dir: PathLike) -> List[Episode]:
+def load_dataset_episodes(
+    dataset_dir: PathLike, *, split: str = "all", split_seed: int = 0,
+    val_fraction: float = 0.25, force_resplit: bool = False,
+) -> List[Episode]:
     """Load the indexed episodes and prepare their scoring inputs."""
-    episodes = [load_episode(p) for p in dataset_episode_paths(dataset_dir)]
+    root = Path(dataset_dir)
+    episodes = [load_episode(p) for p in dataset_episode_paths(root)]
     # Warm gate arrays/labels once so candidate retries avoid repeated stacking.
     for ep in episodes:
         ensure_episode_gate_arrays(ep)
+    which = str(split or "all").lower()
+    if which not in ("all", "*", "full"):
+        from card_plus.dataset.split import (
+            ensure_dataset_split,
+            filter_episodes_by_split,
+        )
+
+        split_doc = ensure_dataset_split(
+            root,
+            episodes,
+            val_fraction=float(val_fraction),
+            seed=int(split_seed),
+            force=bool(force_resplit),
+        )
+        episodes = filter_episodes_by_split(episodes, split_doc, which)
     return episodes
 
 
