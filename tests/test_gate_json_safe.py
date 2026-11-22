@@ -6,8 +6,9 @@ import shutil
 
 import pytest
 
+from card_plus.io_utils import json_safe
 from card_plus.dataset.gate import (
-    DatasetGateConfig, _json_safe, load_dataset_gate_result_json, run_dataset_gate,
+    DatasetGateConfig, load_dataset_gate_result_json, run_dataset_gate,
 )
 from card_plus.dataset import gate
 from card_plus.dataset.anti_hack_probes import AntiHackProbeResult
@@ -16,7 +17,7 @@ from card_plus.dataset.rescore import PairAccuracy, RescoreReport
 
 def test_json_safe_replaces_nan_inf():
     payload = {"a": float("nan"), "b": float("inf"), "c": {"d": -float("inf")}, "e": 1.5}
-    out = _json_safe(payload)
+    out = json_safe(payload)
     assert out["a"] is None
     assert out["b"] is None
     assert out["c"]["d"] is None

@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from card_plus.io_utils import json_safe
 from card_plus.dataset import gate, scoring
 
 from card_plus.dataset.schema import AgentState, Episode, EpisodeLabels, ScenarioSpec, StepRecord
@@ -123,7 +124,7 @@ def test_gate_prepares_reference_once_per_dataset_version(tmp_path, monkeypatch)
     second = gate.run_dataset_gate(cfg, reward_code=code)
 
     assert calls == ["goal", "wait", "random"]
-    assert gate._json_safe(first.to_dict()) == gate._json_safe(second.to_dict())
+    assert json_safe(first.to_dict()) == json_safe(second.to_dict())
     index.write_text("[]\n", encoding="utf-8")
     gate.run_dataset_gate(cfg, reward_code=code)
     assert calls == ["goal", "wait", "random"] * 2

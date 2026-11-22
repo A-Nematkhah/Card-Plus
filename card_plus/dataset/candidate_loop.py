@@ -18,6 +18,7 @@ from pathlib import Path
 from statistics import median
 from typing import Any, Callable, List, Optional, Tuple
 
+from card_plus.io_utils import json_safe
 from card_plus.archive import unified_diff_line_count
 from card_plus.dataset.coeff_optimize import (
     optimize_reward_coefficients,
@@ -26,7 +27,6 @@ from card_plus.dataset.coeff_optimize import (
 from card_plus.dataset.gate import (
     DatasetGateConfig,
     DatasetGateResult,
-    _json_safe,
     run_dataset_gate,
     write_dataset_gate_report,
 )
@@ -430,7 +430,7 @@ def select_best_reward_candidates(
                 "metrics": r.gate.metrics if r.gate else {},
             }
             (slot_dir / "meta.json").write_text(
-                json.dumps(_json_safe(meta), indent=2), encoding="utf-8"
+                json.dumps(json_safe(meta), indent=2), encoding="utf-8"
             )
 
     if run_dir is not None:
@@ -480,7 +480,7 @@ def select_best_reward_candidates(
                 for r in all_attempts
             ],
         }
-        out.write_text(json.dumps(_json_safe(payload), indent=2), encoding="utf-8")
+        out.write_text(json.dumps(json_safe(payload), indent=2), encoding="utf-8")
         print_with_color(f"Wrote candidate summary to {out}", "GREEN")
         append_cost_event(
             run_dir,

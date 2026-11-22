@@ -1,7 +1,5 @@
 import argparse
-import json
 import os
-import pickle
 import sys
 from pathlib import Path
 
@@ -32,6 +30,11 @@ from code_generation.self_reflection.utils import (
     Logger,
     print_with_color,
     sanitize_trajectories,
+)
+from code_generation.self_reflection.query_llm_common import (
+    make_generator,
+    read_query,
+    start_query_log,
 )
 from card_plus.dataset.candidate_loop import select_best_reward_candidates
 from card_plus.dataset.gate import dataset_gate_from_args
@@ -69,8 +72,7 @@ def main():
     run_dir = question_path.parent
     if args.resume_step is not None and reuse_saved_response(run_dir, args.resume_step):
         return
-    with question_path.open("rb") as file:
-        loaded_objects_dict = pickle.load(file)
+    loaded_objects_dict = read_query(question_path)
     step = loaded_objects_dict["step"]
     if args.resume_step is not None and step != args.resume_step:
         raise SystemExit(f"Step {step} in {question_path} does not match --resume-step {args.resume_step}")
@@ -83,23 +85,10 @@ def main():
     response_path = run_dir / f"{LLM_RESPONSE}_{step}.pkl"
     real_log_path = str(run_dir)
 
-    std_file = os.path.join(real_log_path, f"{LLM_RESPONSE}_{step}.log")
-    logger = Logger(filename=std_file)
-    sys.stdout = logger
-    sys.stderr = logger
-    print("args is:")
-    print(json.dumps(vars(args), indent=4))
-
-    code_generator = ZeroShotGenerator(
-        log_path=real_log_path,
-        model_name=rl_args.llm_model_name,
-        temperature=rl_args.temperature,
-        benchmark_name=rl_args.benchmark_name,
-        validation_function=env_is_valid,
-        max_try_num=rl_args.max_try_num,
-        args=rl_args,
+    start_query_log(args, real_log_path, LLM_RESPONSE, step, Logger)
+    code_generator = make_generator(
+        ZeroShotGenerator, real_log_path, rl_args, env_is_valid, message_history
     )
-    code_generator.message_history = message_history
     code_generator.on_llm_call = lambda round_step: record_cost_event(
         run_dir, "llm_call", step=round_step
     )

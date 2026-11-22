@@ -19,9 +19,10 @@ from typing import List, Optional, Tuple
 import numpy as np
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
+from card_plus.io_utils import json_safe
 from card_plus.archive import RewardArchive, VersionRecord, extract_success_curve
 from card_plus.config import add_card_plus_arguments
-from card_plus.dataset.gate import _json_safe, add_dataset_gate_arguments
+from card_plus.dataset.gate import add_dataset_gate_arguments
 from card_plus.logging_utils import record_cost_event
 from code_generation.self_reflection.crowdnav_exp_one_step import (
     resolve_crowdnav_algo,
@@ -499,7 +500,7 @@ def main() -> None:
                 f"finalist_iter_{v.iteration}", encoding="utf-8"
             )
             (best_dir / "finalist_meta.json").write_text(
-                json.dumps(_json_safe(entry), indent=2), encoding="utf-8"
+                json.dumps(json_safe(entry), indent=2), encoding="utf-8"
             )
             if best_model_path and Path(best_model_path).is_file():
                 suffix = ".zip" if algo == "sac" else ".pt"
@@ -536,7 +537,7 @@ def main() -> None:
         best_dir = log_path / "card_plus_best"
         best_dir.mkdir(parents=True, exist_ok=True)
         (best_dir / "final_eval.json").write_text(
-            json.dumps(_json_safe(final_eval), indent=2), encoding="utf-8"
+            json.dumps(json_safe(final_eval), indent=2), encoding="utf-8"
         )
 
     report = {
@@ -550,7 +551,7 @@ def main() -> None:
         "held_out_eval": final_eval,
     }
     report_path = out_root / "report.json"
-    report_path.write_text(json.dumps(_json_safe(report), indent=2), encoding="utf-8")
+    report_path.write_text(json.dumps(json_safe(report), indent=2), encoding="utf-8")
     print_with_color(f"Wrote finalists report to {report_path}", "GREEN")
 
     try:

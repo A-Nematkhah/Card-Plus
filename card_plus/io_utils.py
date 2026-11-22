@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import os
 import pickle
 from contextlib import contextmanager
@@ -39,3 +40,16 @@ def atomic_write_text(path: PathLike, content: str) -> None:
 def atomic_write_pickle(path: PathLike, payload: Any) -> None:
     with _atomic_output(path) as stream:
         pickle.dump(payload, stream)
+
+
+def json_safe(obj: Any) -> Any:
+    """Replace NaN/Inf so serialized reports are valid JSON."""
+    if isinstance(obj, dict):
+        return {str(k): json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [json_safe(v) for v in obj]
+    if isinstance(obj, float):
+        if math.isnan(obj) or math.isinf(obj):
+            return None
+        return obj
+    return obj

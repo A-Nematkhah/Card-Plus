@@ -37,6 +37,7 @@ import wandb
 
 from code_generation.self_reflection.utils import INFO_PREFIX
 from card_plus.baseline_feedback import assemble_baseline_feedback
+from card_plus.loop_control import load_llm_response
 from card_plus.config import add_card_plus_arguments, card_plus_from_args
 from card_plus.archive import RewardArchive
 from card_plus.hooks import (
@@ -396,17 +397,6 @@ def train_and_eval(args, seed, step, use_ground_truth_reward: bool, specific_cod
     diff_len_env.close()
     return learning_result, trajectories_for_check, diff_len_trajectories
 
-
-def load_llm_response(args, llm_response_file_name):
-    llm_ans_file = os.path.join(args.log_path, llm_response_file_name)
-    try:
-        with open(llm_ans_file, 'rb') as file:
-            loaded_objects_dict = pickle.load(file)
-    except Exception as e:
-        print(f"{e}")
-        return False, {}
-    else:
-        return True, loaded_objects_dict
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()

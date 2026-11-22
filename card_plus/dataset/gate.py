@@ -44,6 +44,7 @@ from card_plus.dataset.rescore import (
     rescore_episodes_detailed,
 )
 from card_plus.dataset.reward_static import check_reward_code_static
+from card_plus.io_utils import json_safe
 from card_plus.logging_utils import record_cost_event
 from card_plus.dataset.learned_judge import LearnedJudge, load_judge
 from card_plus.dataset.scoring import (
@@ -330,19 +331,6 @@ def evaluate_pair_floors(
     return (len(reasons) == 0), reasons, rank, metrics
 
 
-def _json_safe(obj: Any) -> Any:
-    """Replace NaN/Inf so dataset_gate_*.json stays valid JSON."""
-    if isinstance(obj, dict):
-        return {str(k): _json_safe(v) for k, v in obj.items()}
-    if isinstance(obj, list):
-        return [_json_safe(v) for v in obj]
-    if isinstance(obj, float):
-        if math.isnan(obj) or math.isinf(obj):
-            return None
-        return obj
-    return obj
-
-
 def _dataset_digest(dataset_path: PathLike) -> str:
     root = Path(dataset_path).resolve()
     paths = dataset_episode_paths(root)
@@ -400,7 +388,7 @@ def write_dataset_gate_report(
     if report_suffix:
         tag = f"{tag}_{report_suffix}"
     out = out_dir / f"dataset_gate{tag}.json"
-    out.write_text(json.dumps(_json_safe(result.to_dict()), indent=2), encoding="utf-8")
+    out.write_text(json.dumps(json_safe(result.to_dict()), indent=2), encoding="utf-8")
     logger.info("Wrote dataset gate report to %s", out)
 
 
