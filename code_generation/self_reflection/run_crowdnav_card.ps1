@@ -299,7 +299,6 @@ if (-not $NoFinalists) {
                 "--top_k", "$FinalistTopK",
                 "--train_max_steps", "$FinalistSteps",
                 "--short_train_steps", "$TrainMaxSteps",
-                "--final_eval_seed", "1001",
                 "--final_eval_episodes", "$FinalEvalEpisodes",
                 "--eval_freq", "$EvalFreq",
                 "--torch_threads", "4",

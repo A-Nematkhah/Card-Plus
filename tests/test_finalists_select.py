@@ -124,7 +124,21 @@ def test_finalist_evaluates_checkpoint_with_best_final_success(tmp_path, monkeyp
     assert report["best_iteration"] == 2
     assert report["held_out_eval"]["checkpoint"] == "final 2"
     assert report["held_out_eval"]["reward_code"] == "code_2"
+    assert report["held_out_eval"]["eval_seed"] == 0
     assert (tmp_path / "card_plus_best" / "best_model.pt").read_bytes() == b"final 2"
+
+
+@pytest.mark.parametrize(("eval_seed", "first_overlap"), [(1001, 2001), (502, 2001)])
+def test_finalists_reject_overlapping_effective_ppo_seeds(tmp_path, monkeypatch, eval_seed, first_overlap):
+    monkeypatch.setattr(sys, "argv", [
+        "crowdnav_finalists", "--log_path", str(tmp_path), "--algo", "ppo",
+        "--seed", "1", "--final_eval_seed", str(eval_seed),
+    ])
+
+    with pytest.raises(SystemExit, match=rf"scenario seed ranges overlap.*{first_overlap}"):
+        crowdnav_finalists.main()
+
+    assert not list(tmp_path.iterdir())
 
 
 def test_held_out_eval_runs_on_loaded_policy_vector_env(monkeypatch):

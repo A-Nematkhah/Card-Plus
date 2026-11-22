@@ -128,6 +128,12 @@ Full V2 obs frame-stacks previous curr-obs and appends goal (`_get_pos_goal()`).
 - **G2:** `card_plus.dataset.learned_judge` + `research/scripts/fit_learned_judge.py` → `results/learned_judge_g2.json` (signed weights; report train + LOO Spearman). Gate flag: `--dataset_learned_judge PATH` (default off; composite = `gate_score` ∈(0,1); absolute `min_composite` skipped under G2 — pair/anti_hack floors + max-composite selection remain). Phase 3 stays locked until honest Go.
 - A Phase-2 Go needs Spearman at least 0.5 on credible leave-one-out or held-out validation. Phase 3 remains locked pending that result.
 
+## PPO finalist evaluation seeds
+
+Older PPO finalist results produced with the defaults reused training scenarios. Training seed 1 and test seed 1001 both start at effective scenario seed 2001 because CrowdSim adds phase offsets of 2000 for train and 1000 for test. The finalized PPO protocol uses test seed 0 by default, giving effective seeds 1000 through 1499. The finalists command checks the full configured test range against all valid training counter values before it loads or continues a finalist.
+
+Compare the older default-seed finalist results separately from the isolated-seed results. Existing reports retain their original evaluations.
+
 ## Candidate diff gate
 
 - Use `--dataset_max_diff_gate` and `--max_diff_lines` to limit changes relative to the best archived reward.

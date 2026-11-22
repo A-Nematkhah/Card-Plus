@@ -24,12 +24,15 @@ from card_plus.archive import RewardArchive, VersionRecord, extract_success_curv
 from card_plus.config import add_card_plus_arguments
 from card_plus.dataset.gate import add_dataset_gate_arguments
 from card_plus.logging_utils import record_cost_event
+from code_generation.self_reflection.crowdnav_env_utils import build_config
 from code_generation.self_reflection.crowdnav_exp_one_step import (
     resolve_crowdnav_algo,
 )
 from code_generation.self_reflection.utils import Logger, print_with_color
 
 LOW_SCORE_SPREAD = 0.05
+PPO_FINAL_EVAL_SEED = 0
+SAC_FINAL_EVAL_SEED = 1001
 
 
 def _peak_success(v: VersionRecord) -> float:
@@ -127,6 +130,27 @@ def resolve_finalist_model_path(
     return None
 
 
+def _check_ppo_scenario_seeds(task_name: str, train_seed: int, eval_seed: int) -> None:
+    """Check the complete valid train and test counter ranges of CrowdSim."""
+    # CrowdSim offsets train by the val and test capacities, and test by val.
+    # Include all test counters because the vector environment can auto-reset.
+    test_offset = 1000
+    train_offset = 2000
+    max_seed = int(np.iinfo(np.uint32).max)
+    train_start = train_offset + train_seed
+    train_stop = min(train_start + (max_seed - train_offset), max_seed + 1)
+    test_start = test_offset + eval_seed
+    test_stop = test_start + int(build_config(task_name, stack="crowdnav_pp").env.test_size)
+    if not (0 <= train_start < train_stop and 0 <= test_start < test_stop <= max_seed + 1):
+        raise SystemExit("PPO train and test scenario seeds must be valid uint32 values.")
+    overlap_start = max(train_start, test_start)
+    if overlap_start < min(train_stop, test_stop):
+        raise SystemExit(
+            f"PPO train and test scenario seed ranges overlap at {overlap_start} "
+            f"(train seed {train_seed}, final_eval_seed {eval_seed})."
+        )
+
+
 def held_out_eval(
     args,
     *,
@@ -135,7 +159,7 @@ def held_out_eval(
     eval_seed: int,
     n_episodes: int,
 ) -> dict:
-    """Deterministic rollout eval; seed must differ from training seed."""
+    """Evaluate the selected policy with deterministic actions."""
     algo = resolve_crowdnav_algo(args)
     successes: List[float] = []
     returns: List[float] = []
@@ -234,7 +258,10 @@ def main() -> None:
         help="Steps already done in the CARD short screen (continue = target - short)",
     )
     parser.add_argument("--seed", type=int, default=1)
-    parser.add_argument("--final_eval_seed", type=int, default=1001)
+    parser.add_argument(
+        "--final_eval_seed", type=int,
+        help=f"Final evaluation seed (default: {PPO_FINAL_EVAL_SEED} for PPO, {SAC_FINAL_EVAL_SEED} for SAC).",
+    )
     parser.add_argument("--final_eval_episodes", type=int, default=50)
     parser.add_argument("--task_name", type=str, default="circle-crossing-v0")
     parser.add_argument("--benchmark_name", type=str, default="crowdnav")
@@ -265,7 +292,11 @@ def main() -> None:
     algo = resolve_crowdnav_algo(args)
     args.algo = algo
 
-    if int(args.final_eval_seed) == int(args.seed):
+    if args.final_eval_seed is None:
+        args.final_eval_seed = PPO_FINAL_EVAL_SEED if algo == "ppo" else SAC_FINAL_EVAL_SEED
+    if algo == "ppo":
+        _check_ppo_scenario_seeds(args.task_name, args.seed, args.final_eval_seed)
+    elif args.final_eval_seed == args.seed:
         raise SystemExit(
             f"final_eval_seed ({args.final_eval_seed}) must differ from train seed ({args.seed})"
         )
