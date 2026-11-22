@@ -14,16 +14,8 @@ class CardPlusConfig:
     # archive / rollback
     score_last_k_evals: int = 3
     rollback_margin: float = 0.05
-    # Phase-4: rollback only if drop > margin + rollback_std_k * score_std.
-    rollback_std_k: float = 0.0
-    rollback_score_std: Optional[float] = None
-    use_asha_screen: bool = False
-    asha_n_seeds: int = 2
     score_final_version: bool = True
     max_diff_lines: int = 60
-    # Phase-5
-    use_hypothesis_loop: bool = False
-    use_failure_cluster_feedback: bool = False
     dataset_max_diff_gate: bool = False
     # Last train step of this run (no further Coder query follows). None = unknown.
     card_plus_max_step: Optional[int] = None
@@ -54,9 +46,6 @@ class CardPlusConfig:
             self.use_archive_rollback
             or self.use_subreward_stats
             or self.use_tpe_v2
-            or self.use_asha_screen
-            or self.use_hypothesis_loop
-            or self.use_failure_cluster_feedback
             or self.dataset_max_diff_gate
         )
 
@@ -92,11 +81,6 @@ def add_card_plus_arguments(parser: Any) -> None:
         'use_tpe_v2': {},
         'score_last_k_evals': {},
         'rollback_margin': {},
-        'rollback_std_k': {'help': 'Phase-4: extra rollback margin = k * score_std (0=disabled)'},
-        'use_asha_screen': {'help': 'Phase-4: multi-seed ASHA screen for top candidates'},
-        'asha_n_seeds': {},
-        'use_hypothesis_loop': {'help': 'Phase-5: hypothesis / confirm-reject feedback loop'},
-        'use_failure_cluster_feedback': {'help': 'Phase-5: cluster failure_tags into Coder feedback'},
         'dataset_max_diff_gate': {'help': 'Phase-5: reject candidates whose diff vs best exceeds max_diff_lines'},
     })
     group.add_argument(

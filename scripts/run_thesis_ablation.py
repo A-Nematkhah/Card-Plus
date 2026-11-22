@@ -55,13 +55,10 @@ ABLATIONS: Dict[str, Dict[str, Any]] = {
         },
     },
     "C5": {
-        "desc": "+ asha screen / seed-aware rollback",
+        "desc": "+ archive rollback",
         "flags": {
             "use_dataset_rescore": True,
-            "use_asha_screen": True,
-            "asha_n_seeds": 2,
             "use_archive_rollback": True,
-            "rollback_std_k": 1.0,
         },
     },
     "C6": {
@@ -72,11 +69,7 @@ ABLATIONS: Dict[str, Dict[str, Any]] = {
             "dataset_suicide_probe": True,
             "dataset_split": "train",
             "dataset_optimize_coeffs": True,
-            "use_asha_screen": True,
             "use_archive_rollback": True,
-            "rollback_std_k": 1.0,
-            "use_hypothesis_loop": True,
-            "use_failure_cluster_feedback": True,
             "dataset_max_diff_gate": True,
         },
     },

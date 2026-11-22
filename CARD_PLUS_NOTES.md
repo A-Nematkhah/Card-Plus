@@ -129,18 +129,10 @@ Full V2 obs frame-stacks previous curr-obs and appends goal (`_get_pos_goal()`).
 - **G2:** `card_plus.dataset.learned_judge` + `scripts/fit_learned_judge.py` → `results/learned_judge_g2.json` (signed weights; report train + LOO Spearman). Gate flag: `--dataset_learned_judge PATH` (default off; composite = `gate_score` ∈(0,1); absolute `min_composite` skipped under G2 — pair/anti_hack floors + max-composite selection remain). Phase 3 stays locked until honest Go.
 - **Hard rule:** Phase 4–6 flags may ship defaults-off; **thesis Phase-2 Go** needs Spearman≥0.5 with honest validation (prefer LOO / held-out), not all-zero short SAC.
 
-## Phase 4 — screen / ASHA / seed-aware rollback
+## Candidate diff gate
 
-- `card_plus/dataset/screen_rank.py` + `scripts/eval_screen_predictors.py` (current archive scan: best=success_at_1 Spearman≈0.87, `go=true` vs baseline).
-- ASHA multi-seed: `successive_halving.asha_rung` / `asha_bracket` (median across seeds).
-- Flags: `--use_asha_screen`, `--asha_n_seeds`, `--rollback_std_k` (`VersionRecord.score_std` / `n_seeds`).
-
-## Phase 5 — Coder feedback
-
-- `card_plus/hypothesis_loop.py` + `--use_hypothesis_loop`
-- `card_plus/failure_feedback.py` + `--use_failure_cluster_feedback`
-- `--dataset_max_diff_gate` / `--dataset_max_diff_lines` in candidate loop
-- Coder model ablation harness: `scripts/ablate_coder_models.py`
+- Use `--dataset_max_diff_gate` and `--max_diff_lines` to limit changes relative to the best archived reward.
+- The Coder model ablation harness is `scripts/ablate_coder_models.py`.
 
 ## Phase 6 — thesis matrix
 
@@ -150,7 +142,7 @@ Full V2 obs frame-stacks previous curr-obs and appends goal (`_get_pos_goal()`).
 
 ## H2-lite (parallel)
 
-- `card_plus/llm_cache.py`: prompt/response disk cache + `llm_prompt_response.jsonl` audit
+- `card_plus/llm_cache.py` is an opt-in research utility for reading/writing cached responses and `llm_prompt_response.jsonl` audit entries. The Coder runners do not call it.
 - H1 Python orchestrator deferred until after Phase-6 tables
 
 ## Stretch (Phase 7)

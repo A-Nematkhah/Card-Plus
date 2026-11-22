@@ -2,8 +2,25 @@
 
 from __future__ import annotations
 
+import json
+
 from card_plus.archive import RewardArchive, VersionRecord
 from card_plus.config import CardPlusConfig
+
+
+def test_loads_legacy_archive_seed_fields(tmp_path):
+    path = tmp_path / "card_plus_archive.json"
+    path.write_text(json.dumps({
+        "versions": [{
+            "iteration": 3, "reward_code": "reward", "rl_ran": True,
+            "version_score": 0.7, "score_std": 0.08, "n_seeds": 2,
+        }],
+        "best_iteration": 3,
+    }), encoding="utf-8")
+    archive = RewardArchive(str(tmp_path))
+    assert archive.best_index() == 3
+    assert archive.best_score() == 0.7
+    assert archive.best_code == "reward"
 
 
 def test_picks_best_skips_unscored_and_rollback_message(tmp_path):

@@ -25,11 +25,6 @@ from card_plus.archive import (
     unified_diff_line_count,
 )
 from card_plus.config import CardPlusConfig
-from card_plus.failure_feedback import format_failure_feedback
-from card_plus.hypothesis_loop import (
-    hypothesis_prompt_instruction,
-    rejected_memory_block,
-)
 from card_plus.logging_utils import (
     append_card_plus_log,
     append_cost_event,
@@ -84,8 +79,6 @@ def enrich_feedback(
     benchmark_name: str = "metaworld",
     version_index: Optional[int] = None,
     version_score: Optional[float] = None,
-    run_dir: Optional[str] = None,
-    dataset_episodes: Optional[Sequence[Any]] = None,
 ) -> str:
     """Append dense-shaping then sub-reward stats after process/traj/preference text.
 
@@ -132,20 +125,6 @@ def enrich_feedback(
         )
         out = _append_block(out, note)
 
-    if cfg.use_hypothesis_loop:
-        block = hypothesis_prompt_instruction()
-        if run_dir:
-            mem = rejected_memory_block(run_dir)
-            if mem:
-                block = block + "\n\n" + mem
-        out = _append_block(out, block)
-
-    if cfg.use_failure_cluster_feedback and dataset_episodes:
-        fail_txt = format_failure_feedback(
-            dataset_episodes, max_lines=int(cfg.max_feedback_lines)
-        )
-        if fail_txt:
-            out = _append_block(out, fail_txt)
     return out
 
 
