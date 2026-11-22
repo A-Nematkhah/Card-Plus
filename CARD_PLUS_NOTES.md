@@ -61,13 +61,13 @@ Full V2 obs frame-stacks previous curr-obs and appends goal (`_get_pos_goal()`).
 
 ## Assumptions
 
-1. CARD+ hooks are wired into both `metaworld_exp_one_step.py` and `crowdnav_exp_one_step.py`. CrowdNav progress uses robot→goal distance (`obs[0:2]` vs `obs[4:6]`). ManiSkill is not wired yet.
+1. CARD+ hooks are wired into the Meta-World, CrowdNav PPO and ManiSkill one-step loops. CrowdNav progress uses robot-to-goal distance (`obs[0:2]` and `obs[4:6]`).
 2. TPE v2 “discounted” return matches **this repo’s** mean-per-step (undiscounted `sum(r)/T`), not a new γ-sum. The original TPE in this clone is also not pairwise: it is the fraction of successful trajs whose mean-per-step beats the **max** failed mean.
 3. Archive/rollback spans process boundaries via JSON on disk + text injected into `feedback_str` (no extra LLM call beyond the scheduled reflection).
 4. **Last step** is `--card_plus_max_step` (the real last train round of the runner: drawer default 3, CrowdNav `$TrainRounds`). It is **not** `reflection_num` (default 10). `score_final_version` trains the last version once with the same `train_and_eval` protocol **only if it has no score yet** (typically TPE-v2 gate skip), then re-picks best. Extra cost is printed and written to `card_plus_log.jsonl` (`extra_score_final_version`, `extra_train_cost`).
 5. scipy is used for Spearman when available; numpy rank-correlation / Mann–Whitney AUC fallbacks are provided.
 6. Sub-reward names for offline re-eval come from the reward dict returned by `compute_dense_reward`.
-7. TPE v2 runs only when `--use_return_check` is also on (needs the same stored pool + candidate re-score path as v1).
+7. Pre-training TPE v2 uses the return-check trajectory pool. Post-training TPE v2 can also produce diagnostics from the on-policy pool when v1 was skipped.
 8. Tiny non-CARD+ fix while wiring: `correct_all` is initialized to `0` so checkpoints work if `--use_return_check` is off (previously an unbound name).
 9. **No-success pool:** `pass_v1 := (rho_full >= tpe_v2_tau_dense)`, then `hacked` is computed normally. Skip-RL is still **only** `tpe_v2_mode=gate` AND `hacked`. The override is logged (`no_success_pool`, `pass_v1_overridden`).
 10. Feedback order when CARD+ is on: process/trajectory (or preference) → dense-shaping check (if hacked) → sub-reward stats → rollback notice. If a rollback notice is appended, the stats header is labeled `for reward version {current_idx}` (the failed version the stats describe).
@@ -97,7 +97,7 @@ Full V2 obs frame-stacks previous curr-obs and appends goal (`_get_pos_goal()`).
 - `--dataset_gate_attribution`: failed-pair sub-reward attribution in `DatasetGateResult.feedback_text`.
 - `--dataset_suicide_probe`: early-collision **sum** must be worse than long-wander sum; rewrite prompt adds collision > horizon × per-step rule.
 - `--dataset_counterfactual`: writes `dataset_gate*_counterfactual.json` (drop / ×2 components).
-- Gate metrics include `gap_*` (value − floor) for threshold miscalibration diagnosis.
+- Gate metrics include `floor_gap_*` and `gap_progress_auc` for threshold diagnosis. The other pairwise `gap_*` fields measure differences in mean return.
 - Candidate summary also logs `llm_calls_per_accepted`, `median_retries`, `gate_pass_rate`.
 - **Exit criteria (revised):** features behind flags; golden unchanged with flags off; track cost metrics on real runs — do not require a hard 40% call cut without an LLM run.
 
@@ -127,7 +127,7 @@ Full V2 obs frame-stacks previous curr-obs and appends goal (`_get_pos_goal()`).
 - Diagnosis: `intra_scenario` strongly anti-correlated (ρ≈−0.96); `anti_hack` only positive core signal (ρ≈+0.52). Positive-only weight grid still negative (best≈−0.63).
 - Score redesign v2 defaults: `w_rank=0.05, w_sep=0.15, w_hack=0.65, w_intra=0.15` in `calibrated_composite`.
 - **G2:** `card_plus.dataset.learned_judge` + `scripts/fit_learned_judge.py` → `results/learned_judge_g2.json` (signed weights; report train + LOO Spearman). Gate flag: `--dataset_learned_judge PATH` (default off; composite = `gate_score` ∈(0,1); absolute `min_composite` skipped under G2 — pair/anti_hack floors + max-composite selection remain). Phase 3 stays locked until honest Go.
-- **Hard rule:** Phase 4–6 flags may ship defaults-off; **thesis Phase-2 Go** needs Spearman≥0.5 with honest validation (prefer LOO / held-out), not all-zero short SAC.
+- A Phase-2 Go needs Spearman at least 0.5 on credible leave-one-out or held-out validation. Phase 3 remains locked pending that result.
 
 ## Candidate diff gate
 

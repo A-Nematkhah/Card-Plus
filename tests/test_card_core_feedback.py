@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import pytest
+
 import numpy as np
 
 from code_generation.post_process.post_process import RewardFunctionConverter
+pytest.importorskip("torch")
+pytest.importorskip("stable_baselines3")
 from code_generation.self_reflection.utils import (
     convert_traj_to_str,
     get_eval_feedback,

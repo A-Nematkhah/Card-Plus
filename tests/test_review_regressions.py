@@ -4,7 +4,6 @@ from unittest.mock import Mock
 import numpy as np
 import pytest
 
-import key_manager
 from card_plus.archive import RewardArchive, extract_mean_return
 from card_plus.dataset.rescore import load_reward_fn_from_code
 
@@ -29,6 +28,9 @@ def test_return_ignores_padding_and_empty_evaluations():
 
 
 def test_wait_for_first_available_key(monkeypatch):
+    pytest.importorskip("openai")
+    import key_manager
+
     manager = object.__new__(key_manager.XAIKeyManager)
     manager.keys = ["a", "b"]
     manager.index = 0

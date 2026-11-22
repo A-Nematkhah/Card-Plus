@@ -35,6 +35,9 @@ def test_difficulty_counts_humans_near_path():
 
 
 def test_capture_scenario_deterministic():
+    pytest.importorskip("gym")
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
     a = capture_scenario(3, this_seed=42)
     b = capture_scenario(3, this_seed=42)
     assert a.scenario_id == b.scenario_id
@@ -50,6 +53,9 @@ def test_capture_scenario_deterministic():
 
 
 def test_different_cases_differ():
+    pytest.importorskip("gym")
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
     a = capture_scenario(0, this_seed=42)
     b = capture_scenario(1, this_seed=42)
     assert a.scenario_id != b.scenario_id
@@ -57,6 +63,9 @@ def test_different_cases_differ():
 
 
 def test_manifest_save_load(tmp_path: Path):
+    pytest.importorskip("gym")
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
     specs = build_manifest(4, this_seed=42)
     path = save_manifest(specs, tmp_path / "manifest.json")
     loaded = load_manifest(path)

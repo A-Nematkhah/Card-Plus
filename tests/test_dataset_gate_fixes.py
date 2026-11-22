@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 import json
 from argparse import Namespace
 from pathlib import Path
@@ -15,7 +17,6 @@ from card_plus.dataset.gate import (
 from card_plus.dataset.rescore import PairAccuracy, RescoreReport
 from card_plus.dataset.scoring import calibrated_composite, intra_scenario_score
 from card_plus.archive import VersionRecord
-from code_generation.self_reflection.crowdnav_finalists import select_top_versions
 
 
 def test_dataset_gate_from_args_matches_threshold_defaults():
@@ -95,6 +96,11 @@ def test_load_dataset_gate_result_json_roundtrip(tmp_path: Path):
 
 
 def test_finalists_prefer_higher_mean_return_on_tie():
+    pytest.importorskip("gym")
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
+    from code_generation.self_reflection.crowdnav_finalists import select_top_versions
+
     versions = [
         VersionRecord(
             iteration=1,

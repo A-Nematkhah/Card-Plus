@@ -1,7 +1,12 @@
 """Atomic PPO checkpoint save / corrupt detection."""
 
+import pytest
+
 from pathlib import Path
 
+pytest.importorskip("gym")
+pytest.importorskip("torch")
+pytest.importorskip("stable_baselines3")
 import torch
 
 from code_generation.self_reflection.crowdnav_ppo_train import (

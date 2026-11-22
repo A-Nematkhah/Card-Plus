@@ -67,6 +67,9 @@ def test_gate_report_reuse_requires_matching_inputs(tmp_path, change):
 
 @pytest.mark.parametrize("final_round", [False, True])
 def test_training_step_rescores_legacy_gate_report(tmp_path, final_round):
+    pytest.importorskip("gym")
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
     root = Path(__file__).resolve().parents[1]
     dataset = tmp_path / "dataset"
     dataset.mkdir()

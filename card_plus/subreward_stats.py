@@ -56,6 +56,9 @@ def compute_subreward_rows(
     if traj_components is None:
         _, traj_components = load_totals_and_components_from_stored(list(trajs))
 
+    step_counts = [
+        len(traj.get("rewards", traj.get("obs", ()))) for traj in trajs
+    ]
     all_keys: List[str] = []
     seen = set()
     for comps in traj_components:
@@ -84,7 +87,9 @@ def compute_subreward_rows(
         all_vals: List[float] = []
         traj_means: List[float] = []
         for i, comps in enumerate(traj_components):
-            arr = comps.get(k, np.zeros(0, dtype=np.float64))
+            arr = comps.get(k)
+            if arr is None:
+                arr = np.zeros(step_counts[i], dtype=np.float64)
             all_vals.extend(np.asarray(arr, dtype=np.float64).ravel().tolist())
             traj_means.append(_per_step_mean(arr) if arr.size else 0.0)
             if i in succ_idx:
@@ -157,8 +162,7 @@ def format_subreward_stats_feedback(
         f"# Sub-reward Statistics{version_bit} (computed offline from {n} trajectories: "
         f"{n_succ} successful, {n_fail} failed)"
     )
-    if header_note:
-        header = header + f"\n{header_note}"
+    header_lines = [header, *header_note.splitlines()]
 
     table_lines = [
         "name | mean per-step succ / fail | share of total |reward| | corr. with progress | non-zero steps"
@@ -178,35 +182,13 @@ def format_subreward_stats_feedback(
 
     findings.sort(key=lambda x: x[0])
 
-    # Cap total lines: header + blank + table header + rows + Findings: + findings
-    # Drop lowest-severity findings first (highest sev number)
-    body_prefix = [header, ""] + table_lines + ["Findings:"]
-    # max_feedback_lines caps the whole block
-    max_lines = cfg.max_feedback_lines
-    remaining = max_lines - len(body_prefix)
-    if remaining < 0:
-        # Truncate table first if needed
-        keep = max(0, max_lines - 3)
-        body_prefix = [header, ""] + table_lines[:keep]
-        finding_lines: List[str] = []
-    else:
-        # Keep highest severity (lowest sev number); drop from the end of sorted list
-        selected = findings[:remaining] if remaining > 0 else []
-        # If over budget somehow, drop lowest severity first = from end
-        while len(body_prefix) + len(selected) > max_lines and selected:
-            selected.pop()  # pop lowest severity among selected (last in sort)
-        finding_lines = [t[1] for t in selected]
-
-    if not finding_lines and any(r.flags for r in rows):
-        # All findings dropped by cap — still note that
-        finding_lines = []
-    if not finding_lines and not any(r.flags for r in rows):
-        finding_lines = ["- (none)"]
-
-    lines = body_prefix + finding_lines
-    if len(lines) > max_lines:
-        lines = lines[:max_lines]
-    return "\n".join(lines)
+    max_lines = max(0, cfg.max_feedback_lines)
+    table = header_lines + [""] + table_lines
+    if len(table) + 1 > max_lines:
+        return "\n".join(table[:max_lines])
+    remaining = max_lines - len(table) - 1
+    finding_lines = [line for _, line in findings] or ["- (none)"]
+    return "\n".join(table + ["Findings:"] + finding_lines[:remaining])
 
 
 def append_subreward_stats(

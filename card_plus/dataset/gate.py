@@ -1,8 +1,8 @@
 """Offline dataset gate: keep only rewards that separate outcomes well.
 
 Composite (calibrated redesign v2)::
-  composite = 0.05*offline_rank + 0.15*separation + 0.65*anti_hack
-              + 0.15*intra_scenario
+  composite = 0.10*offline_rank + 0.30*separation + 0.30*anti_hack
+              + 0.30*intra_scenario
 
 Optional G2: ``--dataset_learned_judge PATH`` replaces composite with a signed
 learned judge mapped to ~(0,1) via ``gate_score`` (pair/anti_hack floors remain).
@@ -44,9 +44,10 @@ from card_plus.dataset.rescore import (
     rescore_episodes_detailed,
 )
 from card_plus.dataset.reward_static import check_reward_code_static
-from card_plus.io_utils import json_safe
+from card_plus.dataset.split import SPLIT_FILENAME
+from card_plus.io_utils import atomic_write_text, json_safe
 from card_plus.logging_utils import record_cost_event
-from card_plus.dataset.learned_judge import LearnedJudge, load_judge
+from card_plus.dataset.learned_judge import LearnedJudge
 from card_plus.dataset.scoring import (
     build_calibrated_metrics,
     offline_rank_score,
@@ -58,17 +59,21 @@ PathLike = Union[str, Path]
 
 # Module-level cache: one-step processes are short-lived; helps within a step.
 _EPISODE_CACHE: Dict[str, tuple] = {}
-_JUDGE_CACHE: Dict[str, LearnedJudge] = {}
+_JUDGE_CACHE: Dict[Path, tuple] = {}
 
 
-def _load_judge_cached(path: str) -> Optional[LearnedJudge]:
-    p = str(path or "").strip()
-    if not p:
+def _load_judge_cached(path: str, content: Optional[bytes] = None) -> Optional[LearnedJudge]:
+    if not path.strip():
         return None
-    if p not in _JUDGE_CACHE:
-        _JUDGE_CACHE[p] = load_judge(p)
-    return _JUDGE_CACHE[p]
-
+    resolved = Path(path).resolve()
+    if content is None:
+        content = resolved.read_bytes()
+    digest = hashlib.sha256(content).digest()
+    cached = _JUDGE_CACHE.get(resolved)
+    if cached is None or cached[0] != digest:
+        cached = (digest, LearnedJudge.from_dict(json.loads(content.decode("utf-8"))))
+        _JUDGE_CACHE[resolved] = cached
+    return cached[1]
 
 @dataclass
 class DatasetGateThresholds:
@@ -246,9 +251,9 @@ class DatasetGateResult:
         ]
         # Floor gaps help diagnose miscalibrated thresholds.
         for key, gap_key in (
-            ("success/collided", "gap_success_collided"),
-            ("success/timeout", "gap_success_timeout"),
-            ("timeout/collided", "gap_timeout_collided"),
+            ("success/collided", "floor_gap_success_collided"),
+            ("success/timeout", "floor_gap_success_timeout"),
+            ("timeout/collided", "floor_gap_timeout_collided"),
             ("progress_auc", "gap_progress_auc"),
         ):
             if gap_key in self.metrics:
@@ -331,17 +336,22 @@ def evaluate_pair_floors(
     return (len(reasons) == 0), reasons, rank, metrics
 
 
-def _dataset_digest(dataset_path: PathLike) -> str:
+def _dataset_digest(dataset_path: PathLike, *, include_split: bool = False) -> str:
     root = Path(dataset_path).resolve()
     paths = dataset_episode_paths(root)
     index = root / "index.json"
     if index.is_file():
         paths.insert(0, index)
+    split = root / SPLIT_FILENAME
+    if include_split and split.is_file():
+        paths.insert(0, split)
     contents = [(str(path), hashlib.sha256(path.read_bytes()).hexdigest()) for path in paths]
     return hashlib.sha256(json.dumps([str(root), contents]).encode("utf-8")).hexdigest()
 
 
-def _gate_fingerprint(cfg: DatasetGateConfig, code: str) -> Dict[str, str]:
+def _gate_fingerprint(
+    cfg: DatasetGateConfig, code: str, *, judge_content: Optional[bytes] = None,
+) -> Dict[str, str]:
     settings = {
         # Keep the settings digest stable for historical configurations.
         "thresholds": {**asdict(cfg.thresholds), "min_offline_rank": 0.75},
@@ -353,13 +363,17 @@ def _gate_fingerprint(cfg: DatasetGateConfig, code: str) -> Dict[str, str]:
         and value != getattr(DatasetGateConfig(), key)
     }
     if cfg.dataset_learned_judge:
-        optional["judge_digest"] = hashlib.sha256(Path(cfg.dataset_learned_judge).read_bytes()).hexdigest()
+        if judge_content is None:
+            judge_content = Path(cfg.dataset_learned_judge).read_bytes()
+        optional["judge_digest"] = hashlib.sha256(judge_content).hexdigest()
     if optional:
         settings.update(optional)
     return {
         "scoring_version": "3",
         "reward": hashlib.sha256(code.replace("\r\n", "\n").encode("utf-8")).hexdigest(),
-        "dataset": _dataset_digest(cfg.dataset_path),
+        "dataset": _dataset_digest(
+            cfg.dataset_path, include_split=str(cfg.dataset_split).lower() in ("train", "val"),
+        ),
         "settings": hashlib.sha256(json.dumps(settings, sort_keys=True).encode("utf-8")).hexdigest(),
     }
 
@@ -388,7 +402,7 @@ def write_dataset_gate_report(
     if report_suffix:
         tag = f"{tag}_{report_suffix}"
     out = out_dir / f"dataset_gate{tag}.json"
-    out.write_text(json.dumps(json_safe(result.to_dict()), indent=2), encoding="utf-8")
+    atomic_write_text(out, json.dumps(json_safe(result.to_dict()), indent=2))
     logger.info("Wrote dataset gate report to %s", out)
 
 
@@ -418,7 +432,10 @@ def run_dataset_gate(
 
     th = cfg.thresholds
     mode = str(cfg.dataset_mode).lower()
-    fingerprint = _gate_fingerprint(cfg, code_text)
+    judge_content = Path(cfg.dataset_learned_judge).read_bytes() if cfg.dataset_learned_judge else None
+    split_path = path / SPLIT_FILENAME
+    split_may_be_created = str(cfg.dataset_split).lower() in ("train", "val") and not split_path.is_file()
+    fingerprint = _gate_fingerprint(cfg, code_text, judge_content=judge_content)
     static_ok, static_reasons = check_reward_code_static(code_text)
     if static_ok:
         try:
@@ -434,6 +451,9 @@ def run_dataset_gate(
                 "val_fraction": cfg.dataset_val_fraction,
             }
         episodes, scenario_reference = _load_episodes_cached(path, fingerprint["dataset"], **split_options)
+        if split_may_be_created and split_path.is_file():
+            # The first split load can create the file used for this evaluation.
+            fingerprint = _gate_fingerprint(cfg, code_text, judge_content=judge_content)
         try:
             report, labeled, returns = rescore_episodes_detailed(
                 episodes,
@@ -485,7 +505,7 @@ def run_dataset_gate(
     if not probe.ok:
         reasons = list(reasons) + [f"anti_hack: {r}" for r in probe.reasons]
 
-    judge = _load_judge_cached(str(cfg.dataset_learned_judge or ""))
+    judge = _load_judge_cached(str(cfg.dataset_learned_judge or ""), judge_content)
     composite, metrics = build_calibrated_metrics(
         report, labeled, returns, probe.metrics, offline_rank=rank,
         scenario_reference=scenario_reference,

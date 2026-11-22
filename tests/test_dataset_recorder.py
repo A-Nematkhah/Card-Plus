@@ -22,6 +22,9 @@ from card_plus.dataset.schema import load_episode, save_episode
 
 @pytest.fixture(scope="module")
 def scenario0():
+    pytest.importorskip("gym")
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
     return capture_scenario(0, this_seed=42)
 
 

@@ -90,6 +90,9 @@ def test_winner_report_reuses_candidate_score(tmp_path, monkeypatch):
 
 
 def test_candidate_budget_limits_generation_calls():
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
+    pytest.importorskip("openai")
     from code_generation.self_reflection.generation import AIMessage, ZeroShotGenerator
 
     generator = object.__new__(ZeroShotGenerator)

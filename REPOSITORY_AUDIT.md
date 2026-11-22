@@ -1,6 +1,6 @@
 # Repository maintenance audit
 
-The checked-out research workflow combines an upstream CARD implementation, CrowdNav-specific experiment code, three simulator source trees, and versioned experimental artifacts. The initial regression baseline was 149 passing tests and 20 warnings in the existing Windows Python environment.
+This note records fixes from an earlier maintenance pass. The current findings and verification are in the [cleanup audit](CLEANUP_AUDIT_LOG.md).
 
 | Priority | Finding and rationale | Change and verification |
 |---|---|---|
@@ -17,4 +17,4 @@ The on-disk pickle schema and benchmark protocols are compatible with the prior 
 - The CrowdNav entry point delegates to separate step orchestration, training, feedback, and checkpoint modules. The checkpoint reader still accepts earlier reports with missing optional fields.
 - New CrowdNav responses atomically store the chosen reward and Coder history together. The runner repairs reward files from that response, and a completed step checkpoint can recreate its archive entry. An older run with a missing response and existing training artifacts still requires recovery of the original response before it can safely continue.
 - The vendored benchmarks have separate dependency constraints. The legacy installer and a clean-environment dependency resolution need separate verification before changing native or scientific package versions.
-- The archived PPO/GST H20 finalist reward is compatible with the numeric compiler after adding support for local component dictionaries and bounded literal powers. Other archived rewards may still use unsupported syntax. The H20 checkpoint was verified with a short held-out rollout using its original reward.
+- The archived PPO/GST H20 finalist reward ran in a short test-phase rollout after support for local component dictionaries and bounded literal powers was added. Other archived rewards may still use unsupported syntax.

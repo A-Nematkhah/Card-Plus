@@ -106,3 +106,22 @@ def format_ci(mean: float, low: float, high: float, digits: int = 3) -> str:
     if any(x != x for x in (mean, low, high)):  # NaN check
         return "nan"
     return f"{mean:.{digits}f} [{low:.{digits}f}, {high:.{digits}f}]"
+
+
+def average_ranks(a: np.ndarray) -> np.ndarray:
+    """Return 1-based ranks, averaging tied values."""
+    order = np.argsort(a)
+    ranks = np.empty_like(a, dtype=np.float64)
+    ranks[order] = np.arange(1, len(a) + 1, dtype=np.float64)
+    # average ties
+    sorted_a = a[order]
+    i = 0
+    while i < len(sorted_a):
+        j = i + 1
+        while j < len(sorted_a) and sorted_a[j] == sorted_a[i]:
+            j += 1
+        if j - i > 1:
+            avg = 0.5 * (ranks[order[i]] + ranks[order[j - 1]])
+            ranks[order[i:j]] = avg
+        i = j
+    return ranks

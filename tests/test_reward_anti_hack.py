@@ -12,7 +12,7 @@ from card_plus.dataset import anti_hack_probes as probes
     probes._success_steps, probes._progress_steps, probes._flee_steps, probes._orbit_steps,
 ])
 def test_probe_features_match_crowdnav_geometry(trajectory):
-    from code_generation.self_reflection.crowdnav_env_utils import OBS_DIM, SENSOR_RANGE
+    from code_generation.self_reflection.crowdnav_observation import OBS_DIM, SENSOR_RANGE
 
     for _, obs, _ in trajectory():
         assert obs.shape == (OBS_DIM,)

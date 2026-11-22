@@ -9,6 +9,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence
 import numpy as np
 
 from card_plus.config import CardPlusConfig
+from card_plus.stats_utils import average_ranks
 from card_plus.progress import (
     compute_progress_values,
     traj_success_flag,
@@ -82,46 +83,29 @@ def spearman_rho(x: np.ndarray, y: np.ndarray) -> float:
     if x.size < 2 or y.size < 2 or x.size != y.size:
         logger.info("spearman_rho: insufficient / mismatched length → 0.0")
         return 0.0
+    if not (np.isfinite(x).all() and np.isfinite(y).all()):
+        logger.info("spearman_rho: nonfinite input; returning 0.0.")
+        return 0.0
     if np.allclose(x, x[0]) or np.allclose(y, y[0]):
         logger.info("spearman_rho: constant input → 0.0")
         return 0.0
     try:
         from scipy.stats import spearmanr
-
-        rho, _ = spearmanr(x, y)
-        if rho is None or np.isnan(rho):
-            logger.info("spearman_rho: NaN from scipy → 0.0")
-            return 0.0
-        return float(rho)
-    except Exception:
-        # Numpy fallback: Pearson of ranks
-        rx = _rankdata(x)
-        ry = _rankdata(y)
+    except ImportError:
+        rx = average_ranks(x)
+        ry = average_ranks(y)
         rx = rx - rx.mean()
         ry = ry - ry.mean()
         denom = float(np.sqrt(np.sum(rx * rx) * np.sum(ry * ry)))
         if denom < 1e-12:
-            logger.info("spearman_rho: zero variance after ranking → 0.0")
+            logger.info("spearman_rho: zero variance after ranking; returning 0.0.")
             return 0.0
         return float(np.sum(rx * ry) / denom)
-
-
-def _rankdata(a: np.ndarray) -> np.ndarray:
-    order = np.argsort(a)
-    ranks = np.empty_like(a, dtype=np.float64)
-    ranks[order] = np.arange(1, len(a) + 1, dtype=np.float64)
-    # average ties
-    sorted_a = a[order]
-    i = 0
-    while i < len(sorted_a):
-        j = i
-        while j < len(sorted_a) and sorted_a[j] == sorted_a[i]:
-            j += 1
-        if j - i > 1:
-            avg = 0.5 * (ranks[order[i]] + ranks[order[j - 1]])
-            ranks[order[i:j]] = avg
-        i = j
-    return ranks
+    rho, _ = spearmanr(x, y)
+    if not np.isfinite(rho):
+        logger.info("spearman_rho: nonfinite correlation; returning 0.0.")
+        return 0.0
+    return float(rho)
 
 
 def format_dense_shaping_feedback(
@@ -154,7 +138,9 @@ def run_tpe_v2(
 
     If ``reward_fn`` is given, recompute totals/components offline.
     Else use stored ``rewards`` / ``sub_reward/*`` (post-training rollouts).
+    ``use_stored_components`` is retained for callers that pass it explicitly.
     """
+    del use_stored_components
     n = len(trajs)
     if n < cfg.tpe_v2_min_trajs:
         logger.info(
@@ -192,12 +178,12 @@ def run_tpe_v2(
             )
             totals_list.append(totals)
             comps_list.append(comps)
-    elif use_stored_components:
-        totals_list, comps_list = load_totals_and_components_from_stored(trajs)
     else:
         totals_list, comps_list = load_totals_and_components_from_stored(trajs)
 
-    sparse_keys = sparse_keys_from_pool(comps_list, cfg.sparse_nonzero_frac)
+    sparse_keys = sparse_keys_from_pool(
+        comps_list, cfg.sparse_nonzero_frac, step_counts=[arr.size for arr in totals_list],
+    )
     ret_full, ret_dense = pool_returns(trajs, totals_list, comps_list, sparse_keys)
 
     rho_full = spearman_rho(ret_full, progress)

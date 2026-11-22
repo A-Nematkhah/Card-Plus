@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import pytest
+
+pytest.importorskip("torch")
 import torch
 
 from code_generation.self_reflection.torch_compat import install_torch_load_compat, torch_load

@@ -133,6 +133,11 @@ def _expand_policy_jobs(
                 )
         else:
             jobs.append((key, key, {}))
+    seen = set()
+    for name, _, _ in jobs:
+        if name in seen:
+            raise ValueError(f"Duplicate policy run: {name}")
+        seen.add(name)
     return jobs
 
 
@@ -162,11 +167,6 @@ def collect(
         raise ValueError("human_num must be between 1 and 20")
     out_dir = Path(out_dir)
     episodes_dir = out_dir / "episodes"
-    if episodes_dir.exists():
-        for old in episodes_dir.glob("*"):
-            if old.is_file():
-                old.unlink()
-    episodes_dir.mkdir(parents=True, exist_ok=True)
 
     human_num = int(human_num)
     if human_num < 1:
@@ -176,6 +176,14 @@ def collect(
         "human_num": human_num,
     }
     pool_n = int(pool) if pool is not None else int(n_cases)
+    jobs = _expand_policy_jobs(
+        policies,
+        random_seeds=random_seeds,
+        noise_seeds=noise_seeds,
+        noise_std=float(noise_std),
+        sac_path=sac_path,
+    )
+    prepared_jobs = [(name, get_policy(key, **kwargs)) for name, key, kwargs in jobs]
 
     print(
         f"[collect] scanning pool={pool_n} keep={n_cases} seed={this_seed} "
@@ -203,6 +211,11 @@ def collect(
             f"{specs[0].human_num}. Unset CARD_HUMAN_NUM or pass human_num via "
             f"--human-num only (explicit collect config must win)."
         )
+    if episodes_dir.exists():
+        for old in episodes_dir.glob("*"):
+            if old.is_file():
+                old.unlink()
+    episodes_dir.mkdir(parents=True, exist_ok=True)
     save_manifest(specs, out_dir / "manifest.json")
     summary = summarize_manifest(specs)
     summary["pool_scanned"] = pool_n
@@ -217,17 +230,8 @@ def collect(
     )
     print(f"[collect] manifest done in {time.time() - t0:.1f}s — {summary}")
 
-    jobs = _expand_policy_jobs(
-        policies,
-        random_seeds=random_seeds,
-        noise_seeds=noise_seeds,
-        noise_std=float(noise_std),
-        sac_path=sac_path,
-    )
-
     index = []
-    for run_name, policy_key, kwargs in jobs:
-        policy = get_policy(policy_key, **kwargs)
+    for run_name, policy in prepared_jobs:
         print(f"[collect] policy={run_name} over {len(specs)} cases")
         for spec in specs:
             ep = record_episode(
@@ -284,7 +288,7 @@ def collect(
     # Write stratified train/val scenario split for Phase-2 gate calibration.
     try:
         eps = [load_episode(out_dir / row["path"]) for row in index]
-        ensure_dataset_split(out_dir, eps, seed=int(this_seed))
+        ensure_dataset_split(out_dir, eps, seed=int(this_seed), force=True)
     except Exception as exc:
         print(f"[collect] warning: could not write scenario_split.json: {exc}")
     print(f"[collect] wrote {len(index)} episodes -> {out_dir}")

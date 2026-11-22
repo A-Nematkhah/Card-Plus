@@ -2,10 +2,16 @@
 
 from __future__ import annotations
 
+import pytest
+
 from types import SimpleNamespace
 
 import numpy as np
 
+pytest.importorskip("gym")
+pytest.importorskip("torch")
+pytest.importorskip("stable_baselines3")
+pytest.importorskip("openai")
 from code_generation.self_reflection.crowdnav_env_utils import (
     CROWDNAV_TASKS,
     SENSOR_RANGE,

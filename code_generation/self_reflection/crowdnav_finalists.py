@@ -19,7 +19,7 @@ from typing import List, Optional, Tuple
 import numpy as np
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from card_plus.io_utils import json_safe
+from card_plus.io_utils import atomic_write_text, json_safe
 from card_plus.archive import RewardArchive, VersionRecord, extract_success_curve
 from card_plus.config import add_card_plus_arguments
 from card_plus.dataset.gate import add_dataset_gate_arguments
@@ -359,8 +359,8 @@ def main() -> None:
             if extra <= 0:
                 learning_result = {}
                 if (eval_dir / "evaluations.npz").is_file():
-                    raw = np.load(eval_dir / "evaluations.npz")
-                    learning_result = {k: raw[k] for k in raw.files}
+                    with np.load(eval_dir / "evaluations.npz") as raw:
+                        learning_result = {k: raw[k] for k in raw.files}
                 continue_curve = extract_success_curve(learning_result) or list(
                     v.success_curve
                 )
@@ -442,8 +442,8 @@ def main() -> None:
             if extra <= 0 or reuse_complete:
                 learning_result = {}
                 if (eval_dir / "evaluations.npz").is_file():
-                    raw = np.load(eval_dir / "evaluations.npz")
-                    learning_result = {k: raw[k] for k in raw.files}
+                    with np.load(eval_dir / "evaluations.npz") as raw:
+                        learning_result = {k: raw[k] for k in raw.files}
                 continue_curve = extract_success_curve(learning_result) or list(v.success_curve)
                 resumed = True
             else:
@@ -463,7 +463,7 @@ def main() -> None:
                 resumed = True
 
         short_curve = list(v.success_curve or [])
-        # Prefer full curve from continued evaluations.npz (includes copied short evals).
+        # Continued training can replace evaluations.npz with a fresh curve.
         full_curve = continue_curve if continue_curve else short_curve
         final_s = float(full_curve[-1]) if full_curve else 0.0
         peak_s = float(max(full_curve)) if full_curve else 0.0
@@ -551,7 +551,7 @@ def main() -> None:
         "held_out_eval": final_eval,
     }
     report_path = out_root / "report.json"
-    report_path.write_text(json.dumps(json_safe(report), indent=2), encoding="utf-8")
+    atomic_write_text(report_path, json.dumps(json_safe(report), indent=2))
     print_with_color(f"Wrote finalists report to {report_path}", "GREEN")
 
     try:

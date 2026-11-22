@@ -22,7 +22,7 @@ import numpy as np
 from card_plus.dataset.labels import label_episode
 from card_plus.dataset.rescore import RescoreReport
 from card_plus.dataset.schema import Episode
-from card_plus.tpe_v2 import _rankdata
+from card_plus.stats_utils import average_ranks
 
 _OUTCOME_RANK = {
     "success": 3.0,
@@ -152,7 +152,7 @@ def prepare_scenario_reference(episodes: Sequence[Episode]) -> ScenarioReference
             by_id[sid].append(index)
 
     return [
-        (np.asarray(indices), _rankdata(np.asarray(
+        (np.asarray(indices), average_ranks(np.asarray(
             [rule_quality_score(episodes[index]) for index in indices], dtype=np.float64,
         )))
         for indices in by_id.values()
@@ -171,7 +171,7 @@ def intra_scenario_score(
         reference = prepare_scenario_reference(episodes[:len(returns)])
     values = np.asarray(returns, dtype=np.float64)
     corrs = [
-        _correlate_ranks(rule_ranks, _rankdata(values[indices]))
+        _correlate_ranks(rule_ranks, average_ranks(values[indices]))
         for indices, rule_ranks in reference
     ]
 
@@ -238,9 +238,10 @@ def offline_rank_score(
         if v == v:
             vals.append(float(v))
             weights.append(float(w))
-    if not vals:
+    total_weight = sum(weights)
+    if not total_weight:
         return 0.0
-    return float(sum(v * w for v, w in zip(vals, weights)) / sum(weights))
+    return float(sum(v * w for v, w in zip(vals, weights)) / total_weight)
 
 
 def calibrated_composite(

@@ -7,6 +7,9 @@ import pytest
 from card_plus.dataset.recorder import record_episode
 from card_plus.dataset.rescore import load_reward_fn_from_code, score_episode
 from card_plus.dataset.scenarios import capture_scenario, make_dataset_env
+pytest.importorskip("gym")
+pytest.importorskip("torch")
+pytest.importorskip("stable_baselines3")
 from code_generation.self_reflection.crowdnav_env_utils import (
     ContinuousTaskWrapper,
     load_reward_function,

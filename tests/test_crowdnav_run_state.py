@@ -8,6 +8,10 @@ import pytest
 
 
 def test_query_recovers_interrupted_reward_write_without_another_llm_call(tmp_path, monkeypatch):
+    pytest.importorskip("gym")
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
+    pytest.importorskip("openai")
     from code_generation.self_reflection import query_llm_crowdnav as query
 
     reward = "def compute_dense_reward(action, obs):\n    return 0.0\n"
@@ -60,6 +64,8 @@ def test_query_recovers_interrupted_reward_write_without_another_llm_call(tmp_pa
 
 
 def test_response_rejects_incomplete_pickle_payload(tmp_path):
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
     from code_generation.self_reflection.crowdnav_run_state import load_llm_response
 
     path = tmp_path / "llm_response_code_0.pkl"
@@ -69,6 +75,9 @@ def test_response_rejects_incomplete_pickle_payload(tmp_path):
 
 
 def test_corrupt_step_checkpoint_reuses_completed_ppo_weights(tmp_path, monkeypatch):
+    pytest.importorskip("gym")
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
     import numpy as np
     import torch
     from card_plus.archive import RewardArchive
@@ -122,6 +131,9 @@ def test_corrupt_step_checkpoint_reuses_completed_ppo_weights(tmp_path, monkeypa
 
 
 def test_corrupt_response_fails_training_step(tmp_path):
+    pytest.importorskip("gym")
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
     path = tmp_path / "llm_response_code_0.pkl"
     path.write_bytes(b"")
     root = Path(__file__).resolve().parents[1]
@@ -149,6 +161,9 @@ def test_failed_pickle_serialization_preserves_previous_state(tmp_path):
 
 
 def test_checkpoint_recovery_registers_missing_archive_version(tmp_path):
+    pytest.importorskip("gym")
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
     from card_plus.archive import RewardArchive
 
     code_dir = tmp_path / "code_0"

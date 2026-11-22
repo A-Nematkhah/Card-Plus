@@ -7,6 +7,8 @@ from typing import Any, Callable, Dict, Optional, Sequence
 
 import numpy as np
 
+from card_plus.stats_utils import average_ranks
+
 logger = logging.getLogger(__name__)
 
 ProgressFn = Callable[[Dict[str, Any]], float]
@@ -37,7 +39,7 @@ def _object_and_goal(traj: Dict[str, Any]) -> tuple:
         if goal_arr.ndim == 1:
             goal = goal_arr[:3]
         else:
-            # use last non-zero or last row
+            # Prefer the last row. Fall back to the first nonzero goal.
             goal = goal_arr[-1, :3]
             if not np.any(np.abs(goal) > 1e-12) and goal_arr.shape[0] > 0:
                 for i in range(goal_arr.shape[0]):
@@ -60,7 +62,7 @@ def generic_object_to_goal_progress(traj: Dict[str, Any]) -> float:
     dists = np.linalg.norm(obj - goal.reshape(1, 3), axis=1)
     d0 = float(dists[0])
     if d0 < 1e-12:
-        # Already at goal at t=0: progress = 1 if stayed close, else 0
+        # Progress measures best approach, including the initial position.
         return float(np.clip(1.0 - float(np.min(dists)) / 1e-6, 0.0, 1.0)) if float(np.min(dists)) > 1e-12 else 1.0
     return float(np.clip(1.0 - float(np.min(dists)) / d0, 0.0, 1.0))
 
@@ -218,26 +220,14 @@ def _roc_auc(scores: np.ndarray, labels: np.ndarray) -> float:
     """Mann–Whitney AUC of scores vs binary labels (numpy-only)."""
     scores = np.asarray(scores, dtype=np.float64).ravel()
     labels = np.asarray(labels, dtype=np.float64).ravel()
+    if scores.size != labels.size or not (np.isfinite(scores).all() and np.isfinite(labels).all()):
+        return float("nan")
     pos = scores[labels > 0.5]
     neg = scores[labels <= 0.5]
     if len(pos) == 0 or len(neg) == 0:
         return float("nan")
     # AUC = P(score_pos > score_neg) + 0.5 P(equal)
-    # Efficient: rank all
-    order = np.argsort(scores)
-    ranks = np.empty_like(scores, dtype=np.float64)
-    ranks[order] = np.arange(1, len(scores) + 1, dtype=np.float64)
-    # average ranks for ties
-    sorted_scores = scores[order]
-    i = 0
-    while i < len(sorted_scores):
-        j = i
-        while j < len(sorted_scores) and sorted_scores[j] == sorted_scores[i]:
-            j += 1
-        if j - i > 1:
-            avg = 0.5 * (ranks[order[i]] + ranks[order[j - 1]])
-            ranks[order[i:j]] = avg
-        i = j
+    ranks = average_ranks(scores)
     sum_ranks_pos = float(np.sum(ranks[labels > 0.5]))
     n_pos = float(len(pos))
     n_neg = float(len(neg))
@@ -261,7 +251,7 @@ def validate_progress_fn(
     auc = _roc_auc(progress, labels)
     if np.isnan(auc):
         logger.warning(
-            "Progress validation AUC is undefined (need both successful and failed trajectories)."
+            "Progress validation AUC is undefined (need finite progress and both successful and failed trajectories)."
         )
     elif auc < auc_min:
         logger.warning(

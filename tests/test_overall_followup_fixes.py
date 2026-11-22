@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+import pytest
+
 from card_plus.dataset.scoring import calibrated_composite
-from code_generation.self_reflection.utils import trajectories_return_check
 
 
 def test_calibrated_nan_intra_does_not_inflate():
@@ -18,6 +19,10 @@ def test_calibrated_nan_intra_does_not_inflate():
 
 
 def test_maniskill_return_check_resets_between_trajs():
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
+    from code_generation.self_reflection.utils import trajectories_return_check
+
     class _Env:
         def __init__(self):
             self.resets = 0

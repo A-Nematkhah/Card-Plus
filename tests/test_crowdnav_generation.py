@@ -6,6 +6,9 @@ import pytest
 
 @pytest.mark.parametrize("setting, expected", [(None, "constant-velocity"), (" YES ", "neural GST")])
 def test_prompt_matches_policy_predictor(monkeypatch, setting, expected):
+    pytest.importorskip("gym")
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
     from code_generation.self_reflection.benchmark_prompt import crowdnav_prompt
 
     if setting is None:
@@ -21,6 +24,9 @@ def test_prompt_matches_policy_predictor(monkeypatch, setting, expected):
 
 
 def test_crowdnav_generation_retries_malformed_reply():
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
+    pytest.importorskip("openai")
     from code_generation.self_reflection.generation import AIMessage, ZeroShotGenerator
 
     source = "def compute_dense_reward(self, action, obs):\n    return 0.0, {}"
@@ -41,6 +47,9 @@ def test_crowdnav_generation_retries_malformed_reply():
 
 @pytest.mark.parametrize("reward, component", [(float("nan"), 0.0), (0.0, float("inf"))])
 def test_crowdnav_validator_rejects_nonfinite_values(monkeypatch, reward, component):
+    pytest.importorskip("gym")
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
     from code_generation.self_reflection import crowdnav_training
     from code_generation.self_reflection.crowdnav_env_utils import SUB_REWARD_PREFIX_LOCAL
 

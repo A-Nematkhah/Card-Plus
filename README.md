@@ -18,8 +18,23 @@ CARD can automatically design the reward functions throughout the entire process
 | `CrowdNav_Prediction_AttnGraph/`, `Metaworld/`, `ManiSkill2/` | Simulator and benchmark source trees |
 | `results/`, `logs/` | Versioned experiment artifacts and local working logs, respectively |
 | `tests/`, `install/` | Repository regression tests and environment setup or diagnostics |
+| `scripts/` | Standalone calibration, dataset split, ablation and reporting commands |
 
-In CrowdNav, the PowerShell runner first writes a query file. The LLM step generates reward code, optionally screens it against the fixed dataset, and saves its response. The training step reads the selected reward, runs PPO, and saves the checkpoint and feedback for the next query. Finalists continue from their short checkpoints and the winning checkpoint is evaluated on a separate seed.
+In CrowdNav, the PowerShell runner first writes a query file. The LLM step generates reward code, optionally screens it against the fixed dataset, and saves its response. The training step reads the selected reward, runs PPO, and saves the checkpoint and feedback for the next query. Finalists continue from their short checkpoints. The winner is evaluated with the configured test-phase seed. See the audit for the default training and test seed overlap. [Cleanup audit](CLEANUP_AUDIT_LOG.md)
+
+### Self-reflection module map
+
+Names below are relative to `code_generation/self_reflection/`.
+
+| Role | Modules and commands |
+|---|---|
+| Meta-World | `metaworld_exp.py`, `metaworld_exp_one_step.py`, `query_llm_metaworld.py`, `run_drawer_open_card.ps1`, `record_drawer_gif.py`, `benchmark_prompt/metaworld_prompt.py` |
+| ManiSkill | `maniskill_exp_one_step.py`, `query_llm_maniskill.py`, `benchmark_prompt/{panda,mobile_panda,mobile_dual_arm}_prompt.py`, `benchmark_prompt/maniskill_common.py` |
+| CrowdNav PPO | `crowdnav_exp_one_step.py`, `crowdnav_step.py`, `crowdnav_training.py`, `crowdnav_feedback.py`, `crowdnav_run_state.py`, `crowdnav_ppo_train.py`, `crowdnav_pp_env.py`, `crowdnav_gst.py`, `crowdnav_baseline.py`, `crowdnav_finalists.py`, `run_crowdnav_card.ps1` |
+| CrowdNav SAC-H10 | `crowdnav_sac_h10.py`, `crowdnav_card_sac_h10.py`, `crowdnav_sac_train.py`, `run_crowdnav_sac_h10.ps1` |
+| Shared CrowdNav | `crowdnav_exp.py` (task instructions and reward mapping), `crowdnav_env_utils.py`, `crowdnav_observation.py`, `query_llm_crowdnav.py`, `benchmark_prompt/crowdnav_prompt.py` |
+| Shared Coder and RL utilities | `__init__.py`, `query_llm_common.py`, `generation.py`, `utils.py`, `torch_compat.py`, `benchmark_prompt/common_prompt.py` |
+| CrowdNav reporting and developer commands | `crowdnav_cost_report.py`, `crowdnav_results.py`, `sync_crowdnav_progress.ps1`, `plot_crowdnav_run.py`, `record_crowdnav_gif.py`, `_bench_ppo_speed.py`, `_bench_device_split.py`, `bench_crowdnav_fps.py` |
 
 ## Dependencies
 
@@ -108,13 +123,16 @@ The instructions are the same as "3. Reward Introspection and Reward Improvement
 
 ## CARD+
 
-Optional improvements on top of CARD. **All flags default to False** so baseline runs stay bit-identical.
+The one-step Python commands leave CARD+ features off by default. The PowerShell runners can supply their own defaults.
 
 | Flag | Effect |
 |------|--------|
 | `--use_tpe_v2` | Dense-shaping / reward-hacking check (Spearman of mean-per-step return vs task progress, with sparse components removed). Mode `warn` (default): RL still runs; appends feedback. Mode `gate`: skip RL and send preference + dense-shaping feedback. |
 | `--use_subreward_stats` | Offline per-component stats + rule-based flags (`DOMINANT`, `NEG_CORR`, …) appended to feedback. |
-| `--use_archive_rollback` | Keep scored versions; roll back the next Coder prompt to the best code if success drops by more than `--rollback_margin`. At the end, prefer `card_plus_best/` over the last code. |
+| `--use_archive_rollback` | Keep scored versions and roll back to the best code if the evaluation score drops by more than `--rollback_margin`. The score uses the proxy curve when available and falls back to success. Find the best reward in `card_plus_best/`. |
+| `--no_score_final_version` | Disable the optional short training run for a final archived reward that has never trained. |
+| `--use_dataset_rescore`, `--dataset_path` | Score CrowdNav candidates against a fixed dataset. Use `--dataset_mode warn` for feedback only or `gate` to reject low-scoring candidates. |
+| `--dataset_max_diff_gate`, `--max_diff_lines` | Reject CrowdNav candidate edits that exceed the line limit against the archived best reward. |
 
 Ready ablation configs (do not launch RL by themselves): `card_plus/configs/{baseline,plus_archive,plus_stats,plus_tpe2,all}.json`.
 
@@ -147,7 +165,12 @@ This exercises one reward generation and training round. It still calls the conf
 
 ```powershell
 python -m pytest tests -q --basetemp .pytest_cache/card-tests
+ruff check card_plus code_generation scripts tests
 ```
+
+The test suite skips simulator and LLM tests when their optional dependencies are missing. The archive, TPE v2, sub-reward statistics and offline scoring tests run without those dependencies.
+
+The calibration and coefficient-optimization commands remain under `scripts/`. Phase-2 calibration was a No-Go and Phase 3 requires an independent positive validation result. The benchmark and GIF tools remain in the self-reflection module map. [Experiment notes](CARD_PLUS_NOTES.md)
 
 ### Fixed-budget CrowdNav reference run
 

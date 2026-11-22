@@ -1,5 +1,7 @@
 """Unit tests for across-step SH finalist selection."""
 
+import pytest
+
 import json
 from pathlib import Path
 import sys
@@ -8,6 +10,9 @@ from types import SimpleNamespace
 import numpy as np
 
 from card_plus.archive import RewardArchive, VersionRecord
+pytest.importorskip("gym")
+pytest.importorskip("torch")
+pytest.importorskip("stable_baselines3")
 from code_generation.self_reflection import crowdnav_finalists
 from code_generation.self_reflection.crowdnav_finalists import (
     resolve_finalist_model_path,

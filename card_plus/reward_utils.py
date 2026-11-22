@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from inspect import signature
+from types import SimpleNamespace
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
@@ -62,6 +64,20 @@ def recompute_reward_on_traj(
     n = len(obs)
     totals: List[float] = []
     step_comps: List[Dict[str, float]] = []
+    method_style = False
+    if benchmark_name == "crowdnav" and n:
+        try:
+            reward_signature = signature(reward_fn)
+        except (TypeError, ValueError):
+            # Some built-in callables have no inspectable signature.
+            pass
+        else:
+            try:
+                reward_signature.bind(action=None, obs=None, pre_obs=None)
+            except TypeError:
+                # Legacy unbound compute_dense_reward(self, action, obs).
+                reward_signature.bind(None, None, None)
+                method_style = True
 
     for i in range(n):
         if benchmark_name == "metaworld":
@@ -73,18 +89,11 @@ def recompute_reward_on_traj(
             )
         elif benchmark_name == "crowdnav":
             pre_obs = obs[i - 1] if i > 0 else obs[i]
-            try:
-                result = reward_fn(
-                    action=traj["actions"][i],
-                    obs=obs[i],
-                    pre_obs=pre_obs,
-                )
-            except TypeError:
-                # Method-style ``compute_dense_reward(self, action, obs)``:
-                # attach pre_obs on a tiny holder when reward_fn is unbound.
-                holder = type("PreObsHolder", (), {})()
-                holder.pre_obs = pre_obs
+            if method_style:
+                holder = SimpleNamespace(pre_obs=pre_obs)
                 result = reward_fn(holder, traj["actions"][i], obs[i])
+            else:
+                result = reward_fn(action=traj["actions"][i], obs=obs[i], pre_obs=pre_obs)
         else:
             result = reward_fn(action=traj["actions"][i], obs=obs[i])
 
@@ -102,29 +111,19 @@ def recompute_reward_on_traj(
 def sparse_keys_from_pool(
     traj_components: Sequence[Dict[str, np.ndarray]],
     sparse_nonzero_frac: float,
+    *,
+    step_counts: Optional[Sequence[int]] = None,
 ) -> List[str]:
-    """A key is sparse if fraction of non-zero steps over the whole pool < threshold."""
-    all_keys: List[str] = []
-    seen = set()
+    """A key is sparse if its nonzero fraction over all steps is below the threshold."""
+    if step_counts is None:
+        step_counts = [max((arr.size for arr in comps.values()), default=0) for comps in traj_components]
+    total_steps = sum(step_counts)
+    nonzero: Dict[str, int] = {}
     for comps in traj_components:
-        for k in comps:
-            if k not in seen:
-                seen.add(k)
-                all_keys.append(k)
-    sparse: List[str] = []
-    for k in all_keys:
-        vals: List[float] = []
-        for comps in traj_components:
-            if k in comps:
-                vals.extend(comps[k].tolist())
-        if not vals:
-            sparse.append(k)
-            continue
-        arr = np.asarray(vals, dtype=np.float64)
-        nz = float(np.mean(np.abs(arr) > 1e-12))
-        if nz < sparse_nonzero_frac:
-            sparse.append(k)
-    return sparse
+        for key, arr in comps.items():
+            nonzero[key] = nonzero.get(key, 0) + int(np.count_nonzero(np.abs(arr) > 1e-12))
+    return [key for key, count in nonzero.items()
+            if not total_steps or count / total_steps < sparse_nonzero_frac]
 
 
 def dense_totals(

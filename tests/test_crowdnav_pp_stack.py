@@ -4,6 +4,9 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
+pytest.importorskip("gym")
+pytest.importorskip("torch")
+pytest.importorskip("stable_baselines3")
 from code_generation.self_reflection.crowdnav_env_utils import build_config
 from code_generation.self_reflection.crowdnav_gst import (
     GST_RAND_NAME,
