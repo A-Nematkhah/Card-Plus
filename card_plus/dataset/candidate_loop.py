@@ -16,22 +16,16 @@ import math
 from dataclasses import dataclass, field
 from pathlib import Path
 from statistics import median
-from typing import Any, Callable, List, Optional, Tuple
+from typing import Any, Callable, List, Optional
 
-from card_plus.io_utils import json_safe
 from card_plus.archive import unified_diff_line_count
-from card_plus.dataset.coeff_optimize import (
-    optimize_reward_coefficients,
-    write_coeff_optimize_report,
-)
 from card_plus.dataset.gate import (
     DatasetGateConfig,
     DatasetGateResult,
     run_dataset_gate,
     write_dataset_gate_report,
 )
-from card_plus.dataset.rescore import load_dataset_episodes
-from card_plus.dataset.reward_shaping import STRUCTURE_ONLY_PROMPT
+from card_plus.io_utils import json_safe
 from card_plus.logging_utils import append_cost_event, print_with_color
 
 # Soft online-learnability guidance (not a hard magnitude ban): gate can still
@@ -44,16 +38,12 @@ _LEARNABILITY_HINT = (
     "Outcome ranking must still be: success > timeout > collision."
 )
 
-def _alternative_prompt(structure_only: bool) -> str:
-    base = (
-        "Write a DIFFERENT reward function from any previous candidate. "
-        "Use a distinct structure and weighting; do not lightly edit a prior version. "
-    )
-    if structure_only:
-        base += STRUCTURE_ONLY_PROMPT + " "
-    else:
-        base += _LEARNABILITY_HINT + " "
-    return base + "Return only one Python reward function in a ```python``` block."
+_RESPONSE_INSTRUCTION = "Return only one Python reward function in a ```python``` block."
+_ALTERNATIVE_PROMPT = (
+    "Write a DIFFERENT reward function from any previous candidate. "
+    "Use a distinct structure and weighting; do not lightly edit a prior version. "
+    + _LEARNABILITY_HINT + " " + _RESPONSE_INSTRUCTION
+)
 
 
 _SUICIDE_RULE = (
@@ -62,7 +52,7 @@ _SUICIDE_RULE = (
     "early collision scores worse than waiting out a long no-progress episode."
 )
 
-def _reject_rewrite_template(*, suicide: bool, structure_only: bool) -> str:
+def _reject_rewrite_template(*, suicide: bool) -> str:
     body = (
         "Your previous reward FAILED the offline dataset gate and is discarded.\n"
         "{gate_feedback}\n"
@@ -70,13 +60,10 @@ def _reject_rewrite_template(*, suicide: bool, structure_only: bool) -> str:
         "success trajectories above timeout and collision, encourages progress "
         "toward the goal, and does not reward fleeing or clearance farming. "
     )
-    if structure_only:
-        body += STRUCTURE_ONLY_PROMPT + " "
-    else:
-        body += _LEARNABILITY_HINT + " "
+    body += _LEARNABILITY_HINT + " "
     if suicide:
         body += _SUICIDE_RULE + " "
-    return body + "Return only one Python reward function in a ```python``` block."
+    return body + _RESPONSE_INSTRUCTION
 
 
 @dataclass
@@ -132,85 +119,6 @@ def selection_score(rec: CandidateRecord) -> float:
     return float(rec.composite) + learnability_bonus(rec.gate)
 
 
-def _maybe_optimize_coeffs(
-    specific_code: str,
-    *,
-    gate_cfg: DatasetGateConfig,
-    run_dir: Optional[str],
-    step: int,
-    suffix: str,
-) -> Tuple[str, Optional[DatasetGateResult]]:
-    """Optimize coeffs on train episodes; re-gate tuned code. Returns (code, gate)."""
-    try:
-        train_eps = load_dataset_episodes(
-            gate_cfg.dataset_path,
-            split="train",
-            split_seed=int(gate_cfg.dataset_split_seed),
-            val_fraction=float(gate_cfg.dataset_val_fraction),
-        )
-        val_eps = load_dataset_episodes(
-            gate_cfg.dataset_path,
-            split="val",
-            split_seed=int(gate_cfg.dataset_split_seed),
-            val_fraction=float(gate_cfg.dataset_val_fraction),
-        )
-    except Exception as exc:
-        print_with_color(f"  coeff optimize skipped (load failed): {exc}", "YELLOW")
-        gate = run_dataset_gate(
-            gate_cfg,
-            reward_code=specific_code,
-            run_dir=run_dir,
-            step=step,
-            report_suffix=suffix,
-        )
-        return specific_code, gate
-
-    result = optimize_reward_coefficients(
-        specific_code,
-        train_eps,
-        val_episodes=val_eps,
-        method=str(gate_cfg.dataset_coeff_method),
-        max_evals=int(gate_cfg.dataset_coeff_max_evals),
-        seed=int(gate_cfg.dataset_split_seed),
-        use_suicide_probe=bool(gate_cfg.dataset_suicide_probe),
-    )
-    print_with_color(
-        f"  coeff optimize ({result.method}): "
-        f"train {result.train_composite_before:.4f}→{result.train_composite_after:.4f} "
-        f"val {result.val_composite_before}→{result.val_composite_after} "
-        f"evals={result.n_evals}",
-        "BLUE",
-    )
-    if run_dir is not None:
-        write_coeff_optimize_report(
-            result,
-            Path(run_dir) / f"coeff_optimize_{step}_{suffix}.json",
-        )
-        append_cost_event(
-            run_dir,
-            stage="coeff_optimize",
-            iteration=step,
-            extra={
-                "method": result.method,
-                "n_evals": result.n_evals,
-                "train_before": result.train_composite_before,
-                "train_after": result.train_composite_after,
-                "val_before": result.val_composite_before,
-                "val_after": result.val_composite_after,
-                "ok": result.ok,
-            },
-        )
-    tuned = result.tuned_code
-    gate = run_dataset_gate(
-        gate_cfg,
-        reward_code=tuned,
-        run_dir=run_dir,
-        step=step,
-        report_suffix=f"{suffix}_tuned",
-    )
-    return tuned, gate
-
-
 def pick_best_accepted(accepted: List[CandidateRecord]) -> CandidateRecord:
     if not accepted:
         raise ValueError("pick_best_accepted requires at least one accepted candidate")
@@ -255,17 +163,12 @@ def select_best_reward_candidates(
         "BLUE",
     )
 
-    structure_only = gate_cfg.dataset_structure_prompt or gate_cfg.dataset_optimize_coeffs
-    alt_prompt = _alternative_prompt(structure_only)
-    rewrite_tmpl = _reject_rewrite_template(
-        suicide=bool(gate_cfg.dataset_suicide_probe),
-        structure_only=structure_only,
-    )
+    rewrite_tmpl = _reject_rewrite_template(suicide=gate_cfg.dataset_suicide_probe)
 
     while len(accepted) < n_candidates and llm_calls < budget:
         code_generator.message_history = list(base_history)
         if slot > 0:
-            code_generator.append_human(alt_prompt)
+            code_generator.append_human(_ALTERNATIVE_PROMPT)
 
         slot_ok = False
         for attempt in range(max_retries_per_slot):
@@ -309,17 +212,6 @@ def select_best_reward_candidates(
                             f"diff_gate reject lines={n_diff}>{max_lines}",
                             "YELLOW",
                         )
-
-            # Phase-3: tune numeric coefficients on train split after a pass.
-            if keep and gate_cfg.dataset_optimize_coeffs:
-                specific_code, gate = _maybe_optimize_coeffs(
-                    specific_code,
-                    gate_cfg=gate_cfg,
-                    run_dir=run_dir,
-                    step=step,
-                    suffix=suffix,
-                )
-                keep = gate is not None and gate.keep
 
             rec = CandidateRecord(
                 slot=slot,

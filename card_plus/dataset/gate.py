@@ -107,11 +107,6 @@ class DatasetGateConfig:
     dataset_split: str = "all"  # all | train | val
     dataset_split_seed: int = 0
     dataset_val_fraction: float = 0.25
-    # Phase-3: structure vs coefficient separation (default off).
-    dataset_optimize_coeffs: bool = False
-    dataset_coeff_method: str = "auto"  # auto | de | cma | random
-    dataset_coeff_max_evals: int = 40
-    dataset_structure_prompt: bool = False
     dataset_max_diff_gate: bool = False
     max_diff_lines: int = 60
     # G2 learned judge (default off). Path to results/learned_judge_g2.json.
@@ -147,10 +142,6 @@ def add_dataset_gate_arguments(parser: Any) -> None:
         'dataset_split': {'choices': ('all', 'train', 'val'), 'help': 'Phase-2: score gate on train/val scenario split (default all)'},
         'dataset_split_seed': {'help': 'Seed for creating scenario_split.json when missing'},
         'dataset_val_fraction': {'help': 'Val fraction when creating scenario_split.json'},
-        'dataset_optimize_coeffs': {'help': 'Phase-3: after a candidate passes, tune numeric coeffs on train composite'},
-        'dataset_coeff_method': {'choices': ('auto', 'de', 'cma', 'random'), 'help': 'Optimizer for --dataset_optimize_coeffs'},
-        'dataset_coeff_max_evals': {'help': 'Max objective evals for coefficient optimization'},
-        'dataset_structure_prompt': {'help': 'Ask Coder for structure/placeholders; coeffs tuned offline'},
         'dataset_learned_judge': {'help': 'G2: path to learned_judge JSON (signed offline→online proxy). Default off.'},
     })
 
@@ -186,10 +177,6 @@ def dataset_gate_from_args(args: Any) -> DatasetGateConfig:
         dataset_split=str(getattr(args, "dataset_split", "all") or "all"),
         dataset_split_seed=int(getattr(args, "dataset_split_seed", 0) or 0),
         dataset_val_fraction=float(getattr(args, "dataset_val_fraction", 0.25) or 0.25),
-        dataset_optimize_coeffs=bool(getattr(args, "dataset_optimize_coeffs", False)),
-        dataset_coeff_method=str(getattr(args, "dataset_coeff_method", "auto") or "auto"),
-        dataset_coeff_max_evals=int(getattr(args, "dataset_coeff_max_evals", 40) or 40),
-        dataset_structure_prompt=bool(getattr(args, "dataset_structure_prompt", False)),
         dataset_max_diff_gate=bool(getattr(args, "dataset_max_diff_gate", False)),
         max_diff_lines=int(
             getattr(args, "dataset_max_diff_lines", None)

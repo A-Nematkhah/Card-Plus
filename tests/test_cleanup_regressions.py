@@ -1,6 +1,8 @@
 """Regression tests for CARD+ candidate selection, rollback, and accounting."""
 
 import json
+import subprocess
+import sys
 from unittest.mock import Mock
 
 import pytest
@@ -11,6 +13,23 @@ from card_plus.config import CardPlusConfig
 from card_plus.dataset import candidate_loop
 from card_plus.dataset.gate import DatasetGateConfig, DatasetGateResult
 from card_plus.dataset.rescore import RescoreReport
+
+
+def test_candidate_selection_imports_without_coefficient_research():
+    subprocess.run(
+        [sys.executable, "-c", """
+import sys
+from card_plus.dataset import candidate_loop, gate
+
+research_modules = {"coeff_ast", "coeff_optimize", "reward_shaping", "calibration", "reward_zoo"}
+loaded_research = {
+    name for name in sys.modules if name.rsplit(".", 1)[-1] in research_modules
+}
+assert not loaded_research, sorted(loaded_research)
+"""],
+        check=True,
+        timeout=15,
+    )
 
 
 def _select(tmp_path, monkeypatch, proposals, *, slots=1, **config):
@@ -29,17 +48,6 @@ def _gate(keep=True):
     return DatasetGateResult(keep, False, "gate", 0.8, [], RescoreReport(0, 0, {}, 0), {})
 
 
-def test_failed_tuned_candidate_is_rewritten(tmp_path, monkeypatch):
-    optimize = Mock(side_effect=[("tuned", _gate(False)), ("replacement", _gate())])
-    monkeypatch.setattr(candidate_loop, "_maybe_optimize_coeffs", optimize)
-    result, _ = _select(
-        tmp_path, monkeypatch, [("a", "g", "original"), ("b", "g", "replacement")],
-        dataset_optimize_coeffs=True,
-    )
-    assert [attempt.accepted for attempt in result.all_attempts] == [False, True]
-    assert result.winner.specific_code == "replacement"
-
-
 def test_diff_rejection_explains_required_smaller_edit(tmp_path, monkeypatch):
     best = tmp_path / "card_plus_best"
     best.mkdir()
@@ -54,12 +62,12 @@ def test_diff_rejection_explains_required_smaller_edit(tmp_path, monkeypatch):
 def test_generation_error_rewrite_keeps_configured_rules(tmp_path, monkeypatch):
     _, generator = _select(
         tmp_path, monkeypatch, [RuntimeError("invalid reward"), ("a", "g", "best")],
-        dataset_suicide_probe=True, dataset_structure_prompt=True,
+        dataset_suicide_probe=True,
     )
     prompt = generator.append_human.call_args.args[0]
     assert "invalid reward" in prompt
     assert candidate_loop._SUICIDE_RULE in prompt
-    assert candidate_loop.STRUCTURE_ONLY_PROMPT in prompt
+    assert candidate_loop._LEARNABILITY_HINT in prompt
 
 
 def test_retry_median_counts_generation_errors_and_weights_slots_equally(tmp_path, monkeypatch):

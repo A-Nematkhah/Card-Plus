@@ -114,11 +114,10 @@ Full V2 obs frame-stacks previous curr-obs and appends goal (`_get_pos_goal()`).
 ## Phase 3 — structure vs coefficients
 
 - **C1:** `card_plus.dataset.coeff_ast` extract/inject numeric literals; `card_plus.dataset.coeff_optimize` maximizes train composite with hard anti-hack probe constraint; validates val composite. Methods: `auto` (CMA if installed → scipy DE → random), `cma`, `de`, `random`.
-- **Flags (default off):** `--dataset_optimize_coeffs`, `--dataset_coeff_method`, `--dataset_coeff_max_evals`, `--dataset_structure_prompt` (also auto-enabled when optimize is on in candidate prompts).
-- **Wiring:** after a candidate passes the gate, coeffs are tuned on `split=train`, re-gated, report → `coeff_optimize_{step}_{suffix}.json`.
+- Run coefficient optimization through its standalone CLI. The production candidate loop scores the generated reward directly.
 - **C2/C3:** `card_plus.dataset.reward_shaping` — `RunningScaleNormalizer`, `potential_based_progress_value`, `STRUCTURE_ONLY_PROMPT`, helper snippet for potential-based progress.
 - **CLI:** `python scripts/optimize_reward_coeffs.py --reward specific.py --dataset DIR --method random --out results/coeff_optimize.json`
-- **Exit:** meaningful train/val composite gain without val drop (`CoeffOptimizeResult.ok`); online success non-regression checked later in Phase-6 ablations (`C4` = +coeff optimize).
+- **Exit:** meaningful train/val composite gain without val drop (`CoeffOptimizeResult.ok`); online success non-regression still needs independent validation.
 
 ## Phase 2 close-out (tooling + current evidence)
 
@@ -136,7 +135,7 @@ Full V2 obs frame-stacks previous curr-obs and appends goal (`_get_pos_goal()`).
 
 ## Phase 6 — thesis matrix
 
-- `scripts/run_thesis_ablation.py` → `results/thesis_ablation_matrix.json` (C0–C6 flag sets)
+- `scripts/run_thesis_ablation.py` → `results/thesis_ablation_matrix.json` (C0–C3, C5 and C6 flag sets; historical C4 tested inline coefficient optimization)
 - `scripts/summarize_thesis_tables.py` → Wilson/bootstrap cost×success tables
 - Protocol locked: ≥3 train seeds, eval seed 1001, 100–200 eps
 

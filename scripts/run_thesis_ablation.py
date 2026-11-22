@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Orchestrate thesis ablation configs C0–C6 (Phase 6).
+"""Emit the supported thesis ablation configs (C0–C3, C5, C6).
 
 Writes a JSON plan of flag sets and optional shell commands. Does not launch
 multi-day GPU jobs by itself — use the emitted commands / matrix.
@@ -45,15 +45,6 @@ ABLATIONS: Dict[str, Dict[str, Any]] = {
             "dataset_split": "train",
         },
     },
-    "C4": {
-        "desc": "+ coeff optimize",
-        "flags": {
-            "use_dataset_rescore": True,
-            "dataset_split": "train",
-            "dataset_optimize_coeffs": True,
-            "dataset_structure_prompt": True,
-        },
-    },
     "C5": {
         "desc": "+ archive rollback",
         "flags": {
@@ -68,7 +59,6 @@ ABLATIONS: Dict[str, Dict[str, Any]] = {
             "dataset_gate_attribution": True,
             "dataset_suicide_probe": True,
             "dataset_split": "train",
-            "dataset_optimize_coeffs": True,
             "use_archive_rollback": True,
             "dataset_max_diff_gate": True,
         },
