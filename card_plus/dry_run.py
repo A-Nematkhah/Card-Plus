@@ -10,7 +10,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List
 
 import numpy as np
 
@@ -19,7 +19,7 @@ _ROOT = Path(__file__).resolve().parents[1]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-from card_plus.archive import RewardArchive, VersionRecord, score_from_curve, success_curve_auc
+from card_plus.archive import RewardArchive
 from card_plus.config import CardPlusConfig
 from card_plus.hooks import enrich_feedback, update_archive_after_version, write_iteration_log
 from card_plus.tpe_v2 import run_tpe_v2, should_skip_rl_for_tpe_v2

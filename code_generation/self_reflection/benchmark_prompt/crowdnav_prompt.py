@@ -1,8 +1,8 @@
-from code_generation.self_reflection.crowdnav_env_utils import SENSOR_RANGE, describe_action_space
+from code_generation.self_reflection.crowdnav_env_utils import SENSOR_RANGE, build_config
 
 intro = f"""
 You are an expert in robotics, reinforcement learning and code generation.
-We are going to use a holonomic mobile robot to complete given navigation tasks in the CrowdNav++ / EvoNav circle-crossing simulator (~12×12 m, 20 ORCA pedestrians that react to other humans but not to the robot). The navigation policy is CrowdNav++ (PPO + self-attention SRNN) with GST human-trajectory predictions in the observation; your reward function still reads the engineered flat feature vector described below. {describe_action_space()}
+We are going to use a holonomic mobile robot to complete given navigation tasks in the CrowdNav++ / EvoNav circle-crossing simulator (~12×12 m, 20 ORCA pedestrians that react to other humans but not to the robot). The action is a two-element velocity command. The reward receives the raw command, whose elements may be outside [-1, 1]. Use obs[2:4] for the robot's observed velocity.
 
 Now I want you to help me write a reward function for reinforcement learning.
 Typically, the reward function of a crowd-navigation task consists of these parts (include a part only if it is necessary):
@@ -41,10 +41,10 @@ self.detected_human_num : float
 # obs[0:2] robot pos, obs[2:4] vel, obs[4:6] goal, obs[6] radius, obs[7] min_separation,
 # obs[8] nearest dist, obs[9:11] nearest rel pos, obs[11:13] nearest rel vel,
 # obs[13] second nearest dist, obs[14] third nearest dist, obs[15] detected_human_num,
-# then per-human [rel_px, rel_py, vx, vy, radius] sorted by distance.
+# then per-human [rel_px, rel_py, rel_vx, rel_vy, radius] sorted by clearance, with zero padding.
 
 Sensor range is about {SENSOR_RANGE} meters. Prefer distances and relative quantities that are listed above.
-You are allowed to use any existing python package if applicable, but only when necessary.
+Use local assignments, arithmetic, conditionals, and supported numeric operations such as abs, min, max, np.clip, np.sqrt, and np.linalg.norm. NumPy is available as np. Do not import packages, use loops, or define helper functions.
 """.strip()
 
 additional_knowledge = """
@@ -53,14 +53,14 @@ Additional knowledge:
 2. A large positive terminal reward for success and a large negative terminal penalty for collision are common.
 3. Dense shaping should encourage moving closer to the goal while keeping a safe clearance.
 4. Do not invent sensors, maps, or human IDs that are not listed.
+5. Use clearance only to penalize unsafe proximity. Increasing already-safe clearance should earn no bonus.
 """.strip()
 
 zero_shot_example = ""
 
 zero_shot_hint = """
 I want it to fulfill the following task: {instruction}
-1. Please think step by step and tell me what does this task mean;
-2. Then write a function that strictly follows the following format, and the return value of the function strictly follows the Type Annotation.
+Write a complete function with the following signature and return type.
 `
 def compute_dense_reward(self, action: np.ndarray, obs: np.ndarray) -> Tuple[float, Dict[str, float]]:
     ...
@@ -69,10 +69,27 @@ def compute_dense_reward(self, action: np.ndarray, obs: np.ndarray) -> Tuple[flo
 The output of the reward function should consist of two items:
     (1) the total reward,
     (2) a dictionary of each individual reward component.
-The code output should be formatted as a python code string: "```python ... ```". Just the function body is fine.
-3. Do not invent any variable or attribute that is not given. Always use the listed names exactly (e.g. self.robot.goal_distance, never self.goal_distance).
-4. When you writing code, you can also add some comments as your thought.
+Return exactly one complete function inside a ```python fence. Use comments inside the function for any explanation.
+Use only the listed input attributes and their exact names (e.g. self.robot.goal_distance).
 """.strip()
 
-crowdnav_system_prompt = intro + "\n\n" + environment_description + "\n\n" + additional_knowledge
+def build_crowdnav_system_prompt(task_name: str, *, sac_h10: bool = False) -> str:
+    if sac_h10:
+        setup = (
+            "Train a plain SAC policy in CrowdNav circle-crossing with 10 ORCA pedestrians "
+            "in a roughly 12 by 12 meter workspace. Pedestrians react to one another and "
+            "ignore the robot. Both SAC and the reward use flat observations without GST "
+            "or predicted trajectories. Action is a two-element command in [-1, 1], scaled "
+            "by preferred speed by the simulator. Use obs[2:4] for observed velocity."
+        )
+        return "\n\n".join((setup, environment_description, additional_knowledge))
+    config = build_config(task_name, stack="crowdnav_pp")
+    predictor = "neural GST" if config.sim.predict_method == "inferred" else "constant-velocity extrapolation"
+    policy_description = (
+        f"The CrowdNav++ policy (PPO + self-attention SRNN) predicts pedestrian trajectories using {predictor}. "
+        "Prediction trajectories are unavailable to the reward function, which reads the flat observations below."
+    )
+    return "\n\n".join((intro, policy_description, environment_description, additional_knowledge))
+
+
 crowdnav_first_generation_prompt = zero_shot_hint

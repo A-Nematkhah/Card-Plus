@@ -14,13 +14,14 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, List, Optional
+from typing import Any, Callable, List, Optional
 
 from card_plus.dataset.gate import (
     DatasetGateConfig,
     DatasetGateResult,
     _json_safe,
     run_dataset_gate,
+    write_dataset_gate_report,
 )
 from code_generation.self_reflection.utils import print_with_color
 
@@ -79,6 +80,7 @@ def select_best_reward_candidates(
     n_candidates: int = 5,
     max_retries_per_slot: int = 5,
     run_dir: Optional[str] = None,
+    persist_winner: Optional[Callable[[str, str], None]] = None,
 ) -> CandidateSelectionResult:
     """Generate until ``n_candidates`` pass the gate, then pick max composite."""
     if n_candidates < 1:
@@ -92,6 +94,7 @@ def select_best_reward_candidates(
     accepted: List[CandidateRecord] = []
     all_attempts: List[CandidateRecord] = []
     budget = int(n_candidates * max_retries_per_slot)
+    mode = str(gate_cfg.dataset_mode).lower()
     llm_calls = 0
     slot = 0
 
@@ -113,13 +116,14 @@ def select_best_reward_candidates(
             llm_calls += 1
             try:
                 response, general_code, specific_code = code_generator.propose_reward(
-                    map_dict, step, generate_type=f"candidate_s{slot}_a{attempt}"
+                    map_dict, step, generate_type=f"candidate_s{slot}_a{attempt}", max_tries=1,
                 )
             except RuntimeError as exc:
                 print_with_color(
                     f"  candidate slot={slot} try={attempt}: codegen failed: {exc}",
                     "YELLOW",
                 )
+                code_generator.append_human(REJECT_REWRITE_TEMPLATE.format(gate_feedback=str(exc)))
                 continue
             suffix = f"cand{slot}_try{attempt}"
             gate = run_dataset_gate(
@@ -159,10 +163,11 @@ def select_best_reward_candidates(
             )
 
         if not slot_ok:
-            mode = str(getattr(gate_cfg, "dataset_mode", "gate") or "gate").lower()
             # warn mode: after retries, soft-accept the best attempt of this slot.
             if mode == "warn":
-                slot_attempts = [r for r in all_attempts if r.slot == slot]
+                slot_attempts = [
+                    r for r in all_attempts if r.slot == slot and r.gate is not None and r.gate.scored
+                ]
                 if slot_attempts:
                     best_slot = max(slot_attempts, key=lambda r: r.composite)
                     best_slot.accepted = True
@@ -181,29 +186,15 @@ def select_best_reward_candidates(
         slot += 1
 
     if not accepted:
-        mode = str(getattr(gate_cfg, "dataset_mode", "gate") or "gate").lower()
-        if mode == "warn" and all_attempts:
-            best_fail = max(all_attempts, key=lambda r: r.composite)
-            best_fail.accepted = True
-            accepted = [best_fail]
-            print_with_color(
-                f"dataset_mode=warn: soft-accepting best failed candidate "
-                f"slot={best_fail.slot} composite={best_fail.composite:.4f}",
-                "YELLOW",
-            )
-        else:
-            best_fail = (
-                max(all_attempts, key=lambda r: r.composite) if all_attempts else None
-            )
-            detail = (
-                f"best_fail_composite={best_fail.composite:.4f}"
-                if best_fail is not None
-                else "no attempts"
-            )
-            raise RuntimeError(
-                f"No reward candidate passed the dataset gate after {llm_calls} LLM calls "
-                f"({detail})."
-            )
+        scored = [r for r in all_attempts if r.gate is not None and r.gate.scored]
+        detail = (
+            f"best_fail_composite={max(r.composite for r in scored):.4f}"
+            if scored else "no candidate could be scored"
+        )
+        raise RuntimeError(
+            f"No reward candidate passed the dataset gate after {llm_calls} LLM calls "
+            f"({detail})."
+        )
 
     if len(accepted) < n_candidates:
         print_with_color(
@@ -214,7 +205,10 @@ def select_best_reward_candidates(
 
     winner = pick_best_accepted(accepted)
     code_generator.message_history = list(base_history) + [winner.response]
-    code_generator.save_code(winner.general_code, winner.specific_code, step)
+    if persist_winner is None:
+        code_generator.save_code(winner.general_code, winner.specific_code, step)
+    else:
+        persist_winner(winner.general_code, winner.specific_code)
 
     # Persist every accepted candidate so successive halving can train them.
     if run_dir is not None:
@@ -238,15 +232,9 @@ def select_best_reward_candidates(
                 json.dumps(_json_safe(meta), indent=2), encoding="utf-8"
             )
 
-    # Canonical gate report for this step = winner.
-    run_dataset_gate(
-        gate_cfg,
-        reward_code=winner.specific_code,
-        run_dir=run_dir,
-        step=step,
-    )
-
     if run_dir is not None:
+        if winner.gate is not None:
+            write_dataset_gate_report(winner.gate, run_dir, step)
         out = Path(run_dir) / f"llm_candidates_{step}.json"
         payload = {
             "step": step,

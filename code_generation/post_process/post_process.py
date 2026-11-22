@@ -1,15 +1,4 @@
 import re
-from typing import Dict
-
-# Optional legacy LangChain imports (unused by RewardFunctionConverter).
-try:
-    from langchain.chains import LLMChain  # noqa: F401
-except ImportError:
-    LLMChain = None  # type: ignore
-try:
-    from langchain.base_language import BaseLanguageModel  # noqa: F401
-except ImportError:
-    BaseLanguageModel = None  # type: ignore
 
 
 def _safe_token_replace(text: str, old: str, new: str) -> str:

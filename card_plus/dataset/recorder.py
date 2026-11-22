@@ -126,6 +126,7 @@ def record_episode(
     cfg = dict(DEFAULT_ENV_CONFIG)
     if env_config:
         cfg.update(env_config)
+    cfg["human_num"] = scenario.human_num
     # Prefer scenario randomization if present.
     if scenario.randomization:
         cfg.setdefault("randomization", scenario.randomization)

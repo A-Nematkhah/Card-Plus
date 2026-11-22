@@ -4,23 +4,27 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
 
+from card_plus.dataset.numeric_reward import compile_numeric_reward
 from card_plus.dataset.labels import label_episode
 from card_plus.dataset.schema import Episode, load_episode
 
 PathLike = Union[str, Path]
 RewardFn = Callable[[np.ndarray, np.ndarray], Any]  # (action, obs) -> float | (float, dict)
 
-# Parallel rescore is opt-in (CARD_GATE_WORKERS>1). Default serial: packing +
-# vectorized pairwise already make one gate pass ~sub-second; LLM dominates wall time.
+
+class RewardEvaluationError(ValueError):
+    """A reward could not produce a finite scalar for a trajectory step."""
+
+# Use serial scoring unless the caller explicitly requests workers.
 _DEFAULT_GATE_WORKERS = 1
 
 
@@ -59,11 +63,7 @@ def load_reward_fn_from_code(code: str) -> RewardFn:
     The bound ``self`` exposes ``pre_obs`` (previous flat obs) so rewards can use
     delta goal-distance. Callers may set it via ``fn.set_pre_obs(obs)``.
     """
-    namespace: Dict[str, Any] = {"np": np, "Dict": Dict, "Tuple": Tuple}
-    exec(code, namespace)
-    if "compute_dense_reward" not in namespace:
-        raise ValueError("Code must define compute_dense_reward(self, action, obs).")
-    fn = namespace["compute_dense_reward"]
+    fn = compile_numeric_reward(code)
 
     class _Holder:
         pre_obs = None
@@ -80,7 +80,10 @@ def load_reward_fn_from_code(code: str) -> RewardFn:
         obs_arr = np.asarray(obs, dtype=np.float64)
         if holder.pre_obs is None:
             holder.pre_obs = obs_arr
-        return fn(holder, action, obs_arr)
+        try:
+            return fn(holder.pre_obs, np.asarray(action, dtype=np.float64), obs_arr)
+        except (ArithmeticError, IndexError, NameError, TypeError, ValueError) as exc:
+            raise RewardEvaluationError(str(exc)) from exc
 
     _call.set_pre_obs = set_pre_obs  # type: ignore[attr-defined]
     _call.reset_pre_obs = reset_pre_obs  # type: ignore[attr-defined]
@@ -92,9 +95,24 @@ def load_reward_fn_from_path(path: PathLike) -> RewardFn:
 
 
 def _scalar_reward(result: Any) -> float:
-    if isinstance(result, tuple):
-        return float(result[0])
-    return float(result)
+    try:
+        if isinstance(result, tuple):
+            total, components = result
+            if not isinstance(components, Mapping):
+                raise RewardEvaluationError("reward components must be a mapping")
+            for name, value in components.items():
+                if not np.isfinite(float(value)):
+                    raise RewardEvaluationError(f"non-finite reward component {name}")
+        else:
+            total = result
+        reward = float(total)
+    except RewardEvaluationError:
+        raise
+    except (IndexError, OverflowError, TypeError, ValueError) as exc:
+        raise RewardEvaluationError(str(exc)) from exc
+    if not np.isfinite(reward):
+        raise RewardEvaluationError("non-finite scalar reward")
+    return reward
 
 
 def ensure_episode_gate_arrays(episode: Episode) -> None:
@@ -151,16 +169,6 @@ def score_episode(episode: Episode, reward_fn: RewardFn) -> np.ndarray:
     )
 
 
-def _gate_workers() -> int:
-    raw = os.environ.get("CARD_GATE_WORKERS", "").strip()
-    if raw:
-        try:
-            return max(0, int(raw))
-        except ValueError:
-            return _DEFAULT_GATE_WORKERS
-    return _DEFAULT_GATE_WORKERS
-
-
 def _score_pack_chunk(
     payload: Tuple[str, List[Tuple[np.ndarray, np.ndarray, Optional[np.ndarray]]]],
 ) -> List[float]:
@@ -169,7 +177,7 @@ def _score_pack_chunk(
     reward_fn = load_reward_fn_from_code(code)
     out: List[float] = []
     for actions, obs, initial in packs:
-        out.append(float(np.sum(score_episode_arrays(reward_fn, actions, obs, initial))))
+        out.append(_episode_return(score_episode_arrays(reward_fn, actions, obs, initial)))
     return out
 
 
@@ -181,8 +189,6 @@ def episode_returns_for_reward(
     workers: Optional[int] = None,
 ) -> List[float]:
     """Score all episodes; optionally parallelize across processes when code is given."""
-    for ep in episodes:
-        ensure_episode_gate_arrays(ep)
     n_workers = _DEFAULT_GATE_WORKERS if workers is None else int(workers)
     use_pool = (
         reward_code is not None
@@ -191,10 +197,12 @@ def episode_returns_for_reward(
     )
     if not use_pool:
         return [
-            float(np.sum(score_episode(ep, reward_fn)))
+            _episode_return(score_episode(ep, reward_fn))
             for ep in episodes
         ]
 
+    for ep in episodes:
+        ensure_episode_gate_arrays(ep)
     packs = [
         (
             ep._gate_actions,  # type: ignore[attr-defined]
@@ -215,10 +223,12 @@ def episode_returns_for_reward(
             for part in pool.map(_score_pack_chunk, payloads):
                 returns.extend(part)
         return returns
+    except RewardEvaluationError:
+        raise
     except Exception:
         # Windows spawn / nested __main__ issues → safe serial fallback.
         return [
-            float(np.sum(score_episode(ep, reward_fn)))
+            _episode_return(score_episode(ep, reward_fn))
             for ep in episodes
         ]
 
@@ -227,7 +237,11 @@ def _episode_return(rewards: np.ndarray) -> float:
     """Episode score aligned with RL: cumulative (sum) return, not mean step reward."""
     if rewards.size == 0:
         return 0.0
-    return float(np.sum(rewards))
+    with np.errstate(over="ignore", invalid="ignore"):
+        total = float(np.sum(rewards))
+    if not np.isfinite(total):
+        raise RewardEvaluationError("non-finite cumulative reward")
+    return total
 
 
 # Back-compat name; implementation is sum (matches online SAC objective).
@@ -407,8 +421,6 @@ def rescore_episodes_detailed(
 ) -> Tuple[RescoreReport, List[Episode], List[float]]:
     """Like ``rescore_episodes`` but also returns labeled episodes and cumulative returns."""
     labeled: List[Episode] = list(episodes)
-    for ep in labeled:
-        ensure_episode_gate_arrays(ep)
     returns = episode_returns_for_reward(
         labeled, reward_fn, reward_code=reward_code, workers=workers
     )
@@ -442,8 +454,8 @@ def rescore_paths(
     return rescore_episodes(episodes, reward_fn, **kwargs)
 
 
-def load_dataset_episodes(dataset_dir: PathLike) -> List[Episode]:
-    """Load all episodes listed in ``index.json`` (or every ``episodes/*`` file)."""
+def dataset_episode_paths(dataset_dir: PathLike) -> List[Path]:
+    """List the episode files consumed by offline scoring, in scoring order."""
     root = Path(dataset_dir)
     index_path = root / "index.json"
     paths: List[Path] = []
@@ -454,7 +466,12 @@ def load_dataset_episodes(dataset_dir: PathLike) -> List[Episode]:
     else:
         ep_dir = root / "episodes"
         paths = sorted(ep_dir.glob("*.pkl")) + sorted(ep_dir.glob("*.npz"))
-    episodes = [load_episode(p) for p in paths]
+    return paths
+
+
+def load_dataset_episodes(dataset_dir: PathLike) -> List[Episode]:
+    """Load the indexed episodes and prepare their scoring inputs."""
+    episodes = [load_episode(p) for p in dataset_episode_paths(dataset_dir)]
     # Warm gate arrays/labels once so candidate retries avoid repeated stacking.
     for ep in episodes:
         ensure_episode_gate_arrays(ep)

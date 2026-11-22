@@ -16,7 +16,7 @@ from code_generation.self_reflection.crowdnav_env_utils import (
     _ensure_crowdnav_path,
     load_reward_function,
 )
-from code_generation.self_reflection.crowdnav_pp_env import make_dual_view_env, make_pp_vec_env
+from code_generation.self_reflection.crowdnav_pp_env import make_pp_vec_env
 
 
 def checkpoint_meta_path(ckpt_path: str) -> str:
@@ -309,12 +309,14 @@ def train_ppo(
     Mid-train evals run only if ``eval_freq_steps > 0``. After training, a single
     end-of-short eval with ``final_eval_episodes`` (default 100) is always run.
     """
-    from code_generation.self_reflection.torch_compat import install_torch_load_compat, torch_load
+    from code_generation.self_reflection.torch_compat import install_torch_load_compat
 
     install_torch_load_compat()
     _ensure_crowdnav_path()
     prev_cwd = os.getcwd()
     os.chdir(CROWDNAV_ROOT)
+    envs = None
+    eval_envs = None
     try:
         from rl import ppo as ppo_mod  # type: ignore
         from rl.networks.model import Policy  # type: ignore
@@ -411,6 +413,17 @@ def train_ppo(
             else None
         )
         end_eps = int(final_eval_episodes) if final_eval_episodes is not None else 0
+        if do_mid_eval and num_updates > 1:
+            # Evaluation resets its environment while PPO still holds a live rollout.
+            eval_envs, _, _ = make_pp_vec_env(
+                task_name,
+                seed=seed,
+                use_ground_truth_reward=use_ground_truth_reward,
+                reward_code=reward_code,
+                max_episode_steps=max_episode_steps,
+                device=device,
+                restore_llm_reward=(not use_ground_truth_reward),
+            )
 
         for j in range(num_updates):
             for step in range(algo_args.num_steps):
@@ -473,9 +486,9 @@ def train_ppo(
             total_num_steps = (j + 1) * algo_args.num_processes * algo_args.num_steps
             # Mid-train eval for SH success curves (skip duplicate on last update;
             # end-of-short final_eval runs below with more episodes).
-            if do_mid_eval and eval_every is not None and (j % eval_every == 0) and (j < num_updates - 1):
+            if eval_envs is not None and eval_every is not None and (j % eval_every == 0) and (j < num_updates - 1):
                 metrics = _eval_episodes(
-                    actor_critic, envs, device, algo_args, n_eval_episodes
+                    actor_critic, eval_envs, device, algo_args, n_eval_episodes
                 )
                 timesteps_log.append(total_num_steps)
                 results_log.append(metrics["results"].reshape(-1))
@@ -509,7 +522,8 @@ def train_ppo(
 
         # End-of-short evaluation only (default 100 episodes).
         if end_eps > 0:
-            metrics = _eval_episodes(actor_critic, envs, device, algo_args, end_eps)
+            final_envs = eval_envs if eval_envs is not None else envs
+            metrics = _eval_episodes(actor_critic, final_envs, device, algo_args, end_eps)
             timesteps_log.append(total_num_steps)
             results_log.append(metrics["results"].reshape(-1))
             lengths_log.append(metrics["ep_lengths"].reshape(-1))
@@ -574,7 +588,13 @@ def train_ppo(
         adapter = PolicyPredictAdapter(actor_critic, device, algo_args)
         return adapter, learning_result, ckpt_path
     finally:
-        os.chdir(prev_cwd)
+        try:
+            if eval_envs is not None:
+                eval_envs.close()
+            if envs is not None:
+                envs.close()
+        finally:
+            os.chdir(prev_cwd)
 
 
 def load_policy_adapter(
@@ -582,6 +602,9 @@ def load_policy_adapter(
     *,
     task_name: str = "circle-crossing-v0",
     seed: int = 0,
+    phase: str = "train",
+    reward_code: Optional[str] = None,
+    max_episode_steps: Optional[int] = None,
 ) -> Tuple[PolicyPredictAdapter, Any]:
     """Load a ``.pt`` policy and return (adapter, vec_env) for rollouts."""
     _ensure_crowdnav_path()
@@ -591,7 +614,12 @@ def load_policy_adapter(
         from rl.networks.model import Policy  # type: ignore
 
         envs, config, device = make_pp_vec_env(
-            task_name, seed=seed, use_ground_truth_reward=True, reward_code=None
+            task_name,
+            seed=seed,
+            phase=phase,
+            use_ground_truth_reward=reward_code is None,
+            reward_code=reward_code,
+            max_episode_steps=max_episode_steps,
         )
         # Must match CARD_DEVICE / vec device: SRNN allocates edge RNN zeros via args.no_cuda.
         algo_args = default_algo_args(

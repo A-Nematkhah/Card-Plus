@@ -15,13 +15,14 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
-from typing import Dict, List, Mapping, Sequence, Tuple
+from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
 from card_plus.dataset.labels import label_episode
 from card_plus.dataset.rescore import RescoreReport
 from card_plus.dataset.schema import Episode
+from card_plus.tpe_v2 import _rankdata
 
 _OUTCOME_RANK = {
     "success": 3.0,
@@ -130,11 +131,7 @@ def rule_quality_score(ep: Episode) -> float:
     return base * 1000.0 + progress * 50.0 - 0.05 * float(t)
 
 
-def _spearman(x: np.ndarray, y: np.ndarray) -> float:
-    if x.size < 2:
-        return float("nan")
-    rx = np.argsort(np.argsort(x)).astype(np.float64)
-    ry = np.argsort(np.argsort(y)).astype(np.float64)
+def _correlate_ranks(rx: np.ndarray, ry: np.ndarray) -> float:
     if float(np.std(rx)) < 1e-12 or float(np.std(ry)) < 1e-12:
         return 0.0
     corr = float(np.corrcoef(rx, ry)[0, 1])
@@ -143,33 +140,43 @@ def _spearman(x: np.ndarray, y: np.ndarray) -> float:
     return corr
 
 
+ScenarioReference = List[Tuple[np.ndarray, np.ndarray]]
+
+
+def prepare_scenario_reference(episodes: Sequence[Episode]) -> ScenarioReference:
+    """Group episode indices and compute the fixed, tie-aware reference ranks."""
+    by_id: Dict[str, List[int]] = defaultdict(list)
+    for index, ep in enumerate(episodes):
+        sid = str(getattr(ep.scenario, "scenario_id", "") or "")
+        if sid:
+            by_id[sid].append(index)
+
+    return [
+        (np.asarray(indices), _rankdata(np.asarray(
+            [rule_quality_score(episodes[index]) for index in indices], dtype=np.float64,
+        )))
+        for indices in by_id.values()
+        if len(indices) >= 2
+    ]
+
+
 def intra_scenario_score(
     episodes: Sequence[Episode],
     returns: Sequence[float],
+    *,
+    reference: Optional[ScenarioReference] = None,
 ) -> Dict[str, float]:
     """Mean Spearman(rule ranks, reward ranks) within each scenario → [0, 1]."""
-    by_id: Dict[str, List[Tuple[Episode, float]]] = defaultdict(list)
-    for ep, ret in zip(episodes, returns):
-        sid = str(getattr(ep.scenario, "scenario_id", "") or "")
-        if not sid:
-            continue
-        by_id[sid].append((ep, float(ret)))
-
-    corrs: List[float] = []
-    n_used = 0
-    for group in by_id.values():
-        if len(group) < 2:
-            continue
-        rule = np.asarray([rule_quality_score(ep) for ep, _ in group], dtype=np.float64)
-        rew = np.asarray([ret for _, ret in group], dtype=np.float64)
-        s = _spearman(rule, rew)
-        if s != s:
-            continue
-        corrs.append(s)
-        n_used += 1
+    if reference is None:
+        reference = prepare_scenario_reference(episodes[:len(returns)])
+    values = np.asarray(returns, dtype=np.float64)
+    corrs = [
+        _correlate_ranks(rule_ranks, _rankdata(values[indices]))
+        for indices, rule_ranks in reference
+    ]
 
     if not corrs:
-        # Undefined (no multi-episode scenarios) — NaN so composite can drop this term.
+        # Undefined without a scenario containing multiple episodes.
         return {
             "intra_scenario": float("nan"),
             "intra_spearman_raw": float("nan"),
@@ -181,7 +188,7 @@ def intra_scenario_score(
     return {
         "intra_scenario": float(mapped),
         "intra_spearman_raw": raw,
-        "intra_n_scenarios": float(n_used),
+        "intra_n_scenarios": float(len(corrs)),
     }
 
 
@@ -277,15 +284,17 @@ def build_calibrated_metrics(
     returns: Sequence[float],
     probe_metrics: Mapping[str, float],
     *,
+    offline_rank: Optional[float] = None,
+    scenario_reference: Optional[ScenarioReference] = None,
     w_rank: float = 0.10,
     w_sep: float = 0.30,
     w_hack: float = 0.30,
     w_intra: float = 0.30,
 ) -> Tuple[float, Dict[str, float]]:
     """Return (composite, metrics dict including breakdown)."""
-    rank = offline_rank_score(report)
+    rank = offline_rank_score(report) if offline_rank is None else offline_rank
     sep_map = separation_scores(episodes, returns)
-    intra_map = intra_scenario_score(episodes, returns)
+    intra_map = intra_scenario_score(episodes, returns, reference=scenario_reference)
     hack = anti_hack_score(probe_metrics)
     sep = float(sep_map.get("separation", 0.0))
     intra = float(intra_map.get("intra_scenario", 0.0))

@@ -13,5 +13,5 @@ for p in parts:
     if "mujoco" in p.lower():
         print(" PATH entry:", repr(p))
 
-import mujoco_py
+import mujoco_py  # noqa: F401  # Verify that the native bindings load.
 print("mujoco_py OK")

@@ -2,6 +2,11 @@
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
+import subprocess
+import sys
+
 import numpy as np
 
 from card_plus.dataset.collect import _expand_policy_jobs
@@ -33,3 +38,16 @@ def test_noisy_policy_changes_action():
     assert a0.shape == (2,)
     assert a1.shape == (2,)
     assert not np.allclose(a0, a1)
+
+
+def test_collect_help_works_on_windows_code_page():
+    result = subprocess.run(
+        [sys.executable, "-m", "card_plus.dataset", "--help"],
+        cwd=Path(__file__).resolve().parents[1],
+        env={**os.environ, "PYTHONIOENCODING": "cp1252"},
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "--selection" in result.stdout

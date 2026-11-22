@@ -1,6 +1,11 @@
 """Intra-scenario ranking should discriminate rewards that only pass pair floors."""
 
+from pathlib import Path
+
 import numpy as np
+import pytest
+
+from card_plus.dataset import gate, scoring
 
 from card_plus.dataset.schema import AgentState, Episode, EpisodeLabels, ScenarioSpec, StepRecord
 from card_plus.dataset.scoring import (
@@ -81,6 +86,68 @@ def test_intra_low_when_returns_invert_rule_order():
     returns = [-2.0, 1.0, 3.0]
     m = intra_scenario_score(eps, returns)
     assert m["intra_scenario"] < 0.3
+
+
+def test_intra_ties_get_average_rank_independent_of_episode_order():
+    episodes = [
+        _ep("s1", "success", 15, 1.0, "goal"),
+        _ep("s1", "timeout", 40, 0.4, "wait"),
+        _ep("s1", "collided", 8, 0.1, "random"),
+    ]
+    expected = np.sqrt(3) / 2
+    assert intra_scenario_score(episodes, [2, 2, 0])["intra_spearman_raw"] == pytest.approx(expected)
+    assert intra_scenario_score(episodes[::-1], [0, 2, 2])["intra_spearman_raw"] == pytest.approx(expected)
+    assert intra_scenario_score(episodes, [0, 0, 0])["intra_scenario"] == 0.5
+
+
+def test_gate_prepares_reference_once_per_dataset_version(tmp_path, monkeypatch):
+    episodes = [
+        _ep("s1", "success", 12, 1.0, "goal"),
+        _ep("s1", "timeout", 8, 0.4, "wait"),
+        _ep("s1", "collided", 4, 0.1, "random"),
+    ]
+    monkeypatch.setattr(gate, "load_dataset_episodes", lambda path: episodes)
+    index = tmp_path / "index.json"
+    index.write_text("[]", encoding="utf-8")
+    calls = []
+    original = scoring.rule_quality_score
+
+    def track_reference(episode):
+        calls.append(episode.policy_name)
+        return original(episode)
+
+    monkeypatch.setattr(scoring, "rule_quality_score", track_reference)
+    cfg = gate.DatasetGateConfig(True, str(tmp_path))
+    code = "def compute_dense_reward(action, obs):\n    return 0.0\n"
+    first = gate.run_dataset_gate(cfg, reward_code=code)
+    second = gate.run_dataset_gate(cfg, reward_code=code)
+
+    assert calls == ["goal", "wait", "random"]
+    assert gate._json_safe(first.to_dict()) == gate._json_safe(second.to_dict())
+    index.write_text("[]\n", encoding="utf-8")
+    gate.run_dataset_gate(cfg, reward_code=code)
+    assert calls == ["goal", "wait", "random"] * 2
+
+
+def test_cached_reference_preserves_full_dataset_gate_scores_and_decisions():
+    results = Path(__file__).resolve().parents[1] / "results"
+    dataset = results / "datasets/crowdnav_ds_v1"
+    candidate = results / (
+        "runs/crowdnav/PPO_GST_H20_2026-11-19-07-42-55/code_0/candidates/cand_3/specific.py"
+    )
+    cfg = gate.DatasetGateConfig(True, str(dataset))
+
+    accepted = gate.run_dataset_gate(cfg, reward_code=candidate.read_text(encoding="utf-8"))
+    rejected = gate.run_dataset_gate(
+        cfg, reward_code="def compute_dense_reward(action, obs):\n    return 0.0\n",
+    )
+
+    assert accepted.keep and not accepted.skip_rl
+    assert accepted.composite == pytest.approx(0.8569663655372782, abs=1e-12, rel=0)
+    assert accepted.metrics["intra_scenario"] == pytest.approx(0.8662911589819019, abs=1e-12, rel=0)
+    assert not rejected.keep and rejected.skip_rl
+    assert rejected.composite == 0.5
+    assert rejected.metrics["intra_scenario"] == 0.5
 
 
 def test_composite_weights_spread_more_than_rank_alone():

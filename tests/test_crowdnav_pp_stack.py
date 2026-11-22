@@ -137,3 +137,69 @@ def test_smoke_reset_with_gst(monkeypatch):
     assert out["predict_method"] == "inferred"
     assert out["robot_visible"] is False
     assert out["human_num"] == 20
+
+
+@pytest.mark.skipif(not gst_checkpoint_ready(randomized=True), reason="GST checkpoint not downloaded")
+def test_feedback_and_ppo_evaluation_receive_same_gst_observations(tmp_path, monkeypatch):
+    import os
+    from types import SimpleNamespace
+
+    from code_generation.self_reflection import crowdnav_ppo_train as ppo
+    from code_generation.self_reflection.crowdnav_pp_env import make_pp_vec_env
+    from code_generation.self_reflection.crowdnav_training import train_and_eval
+
+    monkeypatch.setenv("CARD_GST", "1")
+    monkeypatch.setenv("CARD_DEVICE", "cpu")
+
+    class RecordingPolicy:
+        def __init__(self, *args):
+            self.observations = []
+
+        def reset_hidden(self):
+            pass
+
+        def predict(self, obs, deterministic=True):
+            self.observations.append({key: np.asarray(value).copy() for key, value in obs.items()})
+            return np.array([0.2, -0.1], dtype=np.float32), None
+
+    feedback_policy = RecordingPolicy()
+    eval_policy = RecordingPolicy()
+    reward = (
+        "def compute_dense_reward(action, obs):\n"
+        '    return 2.0, {"motion": 0.5}\n'
+    )
+    monkeypatch.setattr(ppo, "train_ppo", lambda **kwargs: (feedback_policy, {}, str(tmp_path / "model.pt")))
+    monkeypatch.setattr(ppo, "PolicyPredictAdapter", lambda *args: eval_policy)
+    args = SimpleNamespace(
+        task_name="circle-crossing-v0", benchmark_name="crowdnav", use_wandb=False,
+        train_max_steps=30, max_episode_steps=3, trajectory_num=1, n_eval_episodes=1,
+    )
+    _, trajectories, _ = train_and_eval(
+        args, 1001, 1, False, reward, str(tmp_path / "specific.py"), False,
+    )
+
+    original_cwd = os.getcwd()
+    env, _, device = make_pp_vec_env(
+        args.task_name, seed=1001, phase="test", use_ground_truth_reward=False,
+        reward_code=reward, max_episode_steps=3,
+    )
+    try:
+        metrics = ppo._eval_episodes(None, env, device, None, 1)
+    finally:
+        env.close()
+        os.chdir(original_cwd)
+
+    trajectory = trajectories[0]
+    assert len(trajectory["obs"]) == len(eval_policy.observations) == 3
+    expected_edges = eval_policy.observations[0]["spatial_edges"]
+    feedback_edges = feedback_policy.observations[0]["spatial_edges"].reshape(expected_edges.shape)
+    np.testing.assert_allclose(feedback_edges[..., 2:], expected_edges[..., 2:], atol=1e-6)
+    for step, expected in enumerate(eval_policy.observations):
+        actual = feedback_policy.observations[step]
+        for key in expected:
+            np.testing.assert_array_equal(actual[key], expected[key], err_msg=key)
+    assert trajectory["obs"].ndim == 2
+    np.testing.assert_array_equal(trajectory["obs"][0], trajectory["infos"][0]["flat_obs"])
+    np.testing.assert_array_equal(trajectory["sub_reward/motion"], [0.5, 0.5, 0.5])
+    assert trajectory["rewards"].sum() == metrics["results"][0, 0]
+    assert trajectory["dones"].tolist() == [False, False, True]

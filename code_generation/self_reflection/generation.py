@@ -22,6 +22,7 @@ AZURE_MODELS = ["gpt-3.5-turbo", "gpt-35-turbo-1106", "gpt-4", "gpt-4-0314", "gp
 XAI_MAX_TOKENS = 16384
 DEFAULT_XAI_REASONING_EFFORT = "high"
 _CHAT_ROLES = {"system": "system", "human": "user", "ai": "assistant"}
+_PYTHON_FENCE = re.compile(r"^[ \t]*```python[ \t]*\r?\n(.*?)^[ \t]*```[ \t]*\r?$", re.I | re.M | re.S)
 
 
 # ---------------------------------------------------------------------------
@@ -176,16 +177,21 @@ class ZeroShotGenerator:
         self.model_name = model_name
         self.message_history = []
 
-    def generate_code(self, chat_message, map_dict: dict, step, generate_type):
+    def generate_code(self, chat_message, map_dict: dict, step, generate_type, *, max_tries=None):
         try_num = 0
+        try_limit = self.max_try_num if max_tries is None else min(self.max_try_num, max_tries)
+        last_error = ""
         converter = RewardFunctionConverter(map_dict)
         # Local copy so validation retries do not pollute CARD message_history.
         messages = list(chat_message)
         success_flag = False
         response = general_code = specific_code = None
 
-        while try_num + 1 <= self.max_try_num:
+        while try_num < try_limit:
             try_num += 1
+            on_llm_call = getattr(self, "on_llm_call", None)
+            if on_llm_call is not None:
+                on_llm_call(step)
             response = self.llm.invoke(messages)
             patterns = [
                 r'```python(.*?)```',
@@ -194,13 +200,18 @@ class ZeroShotGenerator:
                 r'""(.*?)""',
                 r'"(.*?)"',
             ]
-            match = None
-            for pattern in patterns:
-                match = re.search(pattern, response.content, re.DOTALL)
-                if match:
-                    break
-            if match:
-                general_code = match.group(1)
+            general_code = None
+            if getattr(self, "benchmark_name", None) == "crowdnav":
+                blocks = _PYTHON_FENCE.findall(response.content or "")
+                if len(blocks) == 1:
+                    general_code = blocks[0].strip("\r\n")
+            else:
+                for pattern in patterns:
+                    match = re.search(pattern, response.content, re.DOTALL)
+                    if match:
+                        general_code = match.group(1)
+                        break
+            if general_code and general_code.strip():
                 specific_code = converter.general_to_specific(general_code)
 
                 is_valid, check_msg = self.validation_function(specific_code, self.args)
@@ -208,6 +219,7 @@ class ZeroShotGenerator:
                     success_flag = True
                     break
                 print(check_msg)
+                last_error = check_msg
                 messages.append(response)
                 messages.append(
                     HumanMessage(
@@ -222,24 +234,26 @@ class ZeroShotGenerator:
                 )
                 continue
             # No fenced code block: ask explicitly instead of blind sleep/retry.
+            last_error = "The reply must contain one non-empty Python code block."
             messages.append(response)
             messages.append(
                 HumanMessage(
                     content=(
-                        "Your previous reply did not contain a Python code block. "
+                        f"{last_error} "
                         "Return exactly one reward function inside a ```python``` fence "
                         "and nothing else outside that fence."
                     )
                 )
             )
-            time.sleep(1)
+            if try_num < try_limit:
+                time.sleep(1)
             continue
 
         if success_flag:
             return response, general_code, specific_code
         raise RuntimeError(
-            f"Maximum number of tries ({self.max_try_num}) reached while generating "
-            f"reward ({generate_type}, step={step})."
+            f"Maximum number of tries ({try_limit}) reached while generating "
+            f"reward ({generate_type}, step={step}). {last_error}"
         )
 
     def save_code(self, general_code, specific_code, step):
@@ -279,7 +293,7 @@ class ZeroShotGenerator:
     def append_human(self, content: str) -> None:
         self.message_history.append(HumanMessage(content=content))
 
-    def propose_reward(self, map_dict: dict, step: int, generate_type: str = "propose"):
+    def propose_reward(self, map_dict: dict, step: int, generate_type: str = "propose", *, max_tries=None):
         """Generate one reward from current message_history without saving or appending."""
         chat_message = (
             ChatPromptTemplate.from_messages(self.message_history)
@@ -291,6 +305,7 @@ class ZeroShotGenerator:
             map_dict=map_dict,
             step=step,
             generate_type=generate_type,
+            max_tries=max_tries,
         )
 
     def first_generation(self, system_prompt: str, first_generation_prompt: str, instruction: str, map_dict: dict, step=0) -> Tuple[str, str]:

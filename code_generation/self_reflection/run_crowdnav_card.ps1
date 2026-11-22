@@ -2,7 +2,7 @@
 # - Dataset gate (results/datasets/crowdnav_ds_v1) + LLM multi-candidate selection
 # - CARD+ archive / TPE / SH finalists
 # - Short screen then top-K finalist continue
-# - Single-process DummyVecEnv (PPO+GST stack; TrainNum>1 does not parallelize yet)
+# - Single-process DummyVecEnv (PPO/GST)
 #
 # H=20 GST/PPO budget (if short still weak vs H=10): 5x250k screen + 2x1.2M finalists.
 # Approx RL ~3.5M env steps. Override with -TrainMaxSteps / -FinalistSteps etc.
@@ -16,6 +16,7 @@ param(
     [switch]$NoFinalists,
     # Mid-train eval ON (needed for SH / success curves). End-of-short also runs FinalEvalEpisodes.
     [int]$EvalFreq = 20000,
+    # Accepted for compatibility with older invocation scripts.
     [int]$TrainNum = 1,
     [int]$EvalNum = 1,
     [int]$NEvalEpisodes = 5,
@@ -41,6 +42,9 @@ $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 # repo root = card-v1.0 (two levels above self_reflection/)
 $repo = (Resolve-Path (Join-Path $here "..\..")).Path
+if ($ResumeLogPath -ne "") {
+    $ResumeLogPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ResumeLogPath)
+}
 Set-Location $here
 
 if ($TrainRounds -lt 1) { throw "TrainRounds must be >= 1" }
@@ -89,11 +93,7 @@ $common = @(
     "--eval_freq", "$EvalFreq",
     "--train_max_steps", "$TrainMaxSteps",
     "--max_episode_steps", "200",
-    "--train_num", "$TrainNum",
-    "--eval_num", "$EvalNum",
-    "--vec_env", "$VecEnv",
     "--torch_threads", "4",
-    "--sub_reward_eval_mult", "4",
     "--train_seed_num", "1",
     "--n_eval_episodes", "$NEvalEpisodes",
     "--final_eval_episodes", "$FinalEvalEpisodes",
@@ -123,13 +123,6 @@ if (-not $NoDatasetRescore) {
             "--use_dataset_rescore",
             "--dataset_path", "$DatasetPath",
             "--dataset_mode", "$DatasetMode",
-            "--dataset_min_success_collided", "0.85",
-            "--dataset_min_success_timeout", "0.80",
-            "--dataset_min_timeout_collided", "0.60",
-            "--dataset_min_progress_auc", "0.75",
-            "--dataset_min_composite", "0.75",
-            "--dataset_min_anti_hack", "0.65",
-            "--dataset_min_separation", "0.70",
             "--llm_candidates", "$LlmCandidates",
             "--llm_candidate_retries", "4"
         )
@@ -143,7 +136,6 @@ if (-not $NoDatasetRescore) {
         }
     }
 }
-Write-Host "TrainNum=$TrainNum EvalNum=$EvalNum VecEnv=$VecEnv CardPlus=$CardPlus"
 $continueSteps = [Math]::Max(0, $FinalistSteps - $TrainMaxSteps)
 $approxShort = $TrainRounds * $TrainMaxSteps
 $approxFinal = $FinalistTopK * $continueSteps
@@ -168,7 +160,6 @@ function Invoke-Card([string[]]$arguments, [string]$name) {
 Write-Host "Starting CARD CrowdNav++ circle-crossing-v0 run"
 Write-Host "cwd=$here TrainRounds=$TrainRounds TrainMaxSteps=$TrainMaxSteps Smoke=$Smoke"
 Write-Host "XAI_KEYS_PATH=$($env:XAI_KEYS_PATH)"
-Write-Host "XAI_PROXY=$($env:XAI_PROXY)"
 
 $runsRoot = Join-Path $repo "results\runs\crowdnav"
 New-Item -ItemType Directory -Force -Path $runsRoot | Out-Null
@@ -181,11 +172,19 @@ if ($ResumeLogPath -ne "") {
     $runLogPath = Join-Path $runsRoot "PPO_GST_H20_$stamp"
     New-Item -ItemType Directory -Force -Path $runLogPath | Out-Null
     $StartStep = 0
-    Invoke-Card (@("crowdnav_exp_one_step.py") + $common + @("--step", "0", "--log_path", $runLogPath)) "step0"
 }
 
-if (-not (Test-Path -LiteralPath $runLogPath)) {
+if (-not (Test-Path -LiteralPath $runLogPath -PathType Container)) {
     throw "LOG_PATH does not exist: $runLogPath"
+}
+if ($ResumeLogPath -eq "" -or (
+    $StartStep -le 1 -and
+    -not (Test-Path -LiteralPath (Join-Path $runLogPath "rl_query_code_0.pkl")) -and
+    -not (Test-Path -LiteralPath (Join-Path $runLogPath "llm_response_code_0.pkl")) -and
+    -not (Test-Path -LiteralPath (Join-Path $runLogPath "code_0")) -and
+    -not (Test-Path -LiteralPath (Join-Path $runLogPath "checkpoint_1.pkl"))
+)) {
+    Invoke-Card (@("crowdnav_exp_one_step.py") + $common + @("--step", "0", "--log_path", $runLogPath)) "step0"
 }
 Write-Host "LOG_PATH=$runLogPath"
 Set-Content -LiteralPath (Join-Path $here "last_crowdnav_logpath.txt") -Value $runLogPath
@@ -193,24 +192,14 @@ Set-Content -LiteralPath (Join-Path $runsRoot "LAST_LOGPATH.txt") -Value $runLog
 
 # For train round k=1..TrainRounds:
 #   query(k-1) generates code_(k-1), then step k trains it (short budget).
-# Resume: StartStep=1 skips query0 and reruns step1 (matches drawer-open).
+# The query script validates the saved response and repairs reward files before training.
 for ($k = 1; $k -le $TrainRounds; $k++) {
     $queryStep = $k - 1
-    if ($StartStep -le $queryStep) {
-        $qPath = Join-Path $runLogPath "rl_query_code_$queryStep.pkl"
-        if (-not (Test-Path -LiteralPath $qPath)) { throw "Missing $qPath" }
-        $respPath = Join-Path $runLogPath "llm_response_code_$queryStep.pkl"
-        $codePath = Join-Path $runLogPath "code_$queryStep\specific_$queryStep.py"
-        if (Test-Path -LiteralPath $respPath) {
-            Write-Host "Found $respPath -> skip query$queryStep"
-        } elseif (Test-Path -LiteralPath $codePath) {
-            # Winner code already saved (e.g. crash after save_code); skip costly LLM redo.
-            Write-Host "Found $codePath -> skip query$queryStep (reward already generated)"
-        } else {
-            Invoke-Card @("query_llm_crowdnav.py", "--rl_question_file_path", $qPath) "query$queryStep"
-        }
-    }
     if ($StartStep -le $k) {
+        $respPath = Join-Path $runLogPath "llm_response_code_$queryStep.pkl"
+        $qPath = Join-Path $runLogPath "rl_query_code_$queryStep.pkl"
+        Invoke-Card @("query_llm_crowdnav.py", "--resume-step", "$queryStep", "--rl_question_file_path", $qPath) "query$queryStep"
+        if (-not (Test-Path -LiteralPath $respPath -PathType Leaf)) { throw "Missing $respPath after query$queryStep" }
         $stepArgs = @("crowdnav_exp_one_step.py") + $common + @("--step", "$k", "--log_path", $runLogPath)
         # If train already finished and checkpoint exists, skip re-training.
         $ckpt = Join-Path $runLogPath "checkpoint_$k.pkl"
@@ -252,11 +241,7 @@ if (-not $NoFinalists) {
                 "--final_eval_seed", "1001",
                 "--final_eval_episodes", "50",
                 "--eval_freq", "$EvalFreq",
-                "--train_num", "$TrainNum",
-                "--eval_num", "$EvalNum",
-                "--vec_env", "$VecEnv",
                 "--torch_threads", "4",
-                "--sub_reward_eval_mult", "2",
                 "--max_episode_steps", "200",
                 "--n_eval_episodes", "$NEvalEpisodes",
                 "--trajectory_num", "20",
@@ -281,6 +266,12 @@ if ($EvalBest) {
         "--selection_seed", "1"
     ) "eval_best"
 }
+
+Invoke-Card @(
+    "-m", "code_generation.self_reflection.crowdnav_cost_report",
+    "--run-dir", $runLogPath,
+    "--out", (Join-Path $runLogPath "cost_report.json")
+) "cost_report"
 
 Write-Host "DONE $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
 Write-Host "log: $runLogPath"

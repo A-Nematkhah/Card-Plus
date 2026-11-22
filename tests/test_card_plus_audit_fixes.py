@@ -48,6 +48,17 @@ def test_score_final_version_skipped_when_not_last_step(tmp_path):
     assert scored is None
 
 
+def test_final_scoring_does_not_retrain_an_already_trained_version(tmp_path):
+    cfg = CardPlusConfig(use_archive_rollback=True)
+    archive = RewardArchive(run_dir=str(tmp_path), cfg=cfg)
+    archive.add(VersionRecord(iteration=3, reward_code="reward", rl_ran=True, version_score=None))
+
+    def retrain(code):
+        raise AssertionError("missing evaluation scores must not restart training")
+
+    assert maybe_score_final_version(cfg, archive, is_final_step=True, train_fn=retrain) is None
+
+
 def test_no_rollback_on_last_iteration(tmp_path):
     cfg = CardPlusConfig(
         use_archive_rollback=True,

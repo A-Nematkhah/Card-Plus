@@ -6,7 +6,6 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
-from card_plus.progress import traj_success_flag
 
 RewardFn = Callable[..., Any]
 

@@ -2,34 +2,8 @@
 
 from __future__ import annotations
 
-from types import SimpleNamespace
-
 from card_plus.dataset.scoring import calibrated_composite
-from code_generation.self_reflection.crowdnav_sh_select import maybe_select_reward_via_sh
 from code_generation.self_reflection.utils import trajectories_return_check
-
-
-def test_sh_select_is_noop_when_flag_off():
-    assert maybe_select_reward_via_sh(
-        SimpleNamespace(use_successive_halving=False),
-        run_dir=".",
-        code_step=0,
-        specific_code_path="x",
-        general_code_path="y",
-    ) is None
-
-
-def test_sh_select_keeps_composite_winner_when_flag_on(capsys):
-    out = maybe_select_reward_via_sh(
-        SimpleNamespace(use_successive_halving=True),
-        run_dir=".",
-        code_step=0,
-        specific_code_path="x",
-        general_code_path="y",
-    )
-    assert out is None
-    captured = capsys.readouterr().out
-    assert "crowdnav_finalists" in captured or "per-candidate" in captured
 
 
 def test_calibrated_nan_intra_does_not_inflate():

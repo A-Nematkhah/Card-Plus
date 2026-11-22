@@ -8,15 +8,14 @@ These short synthetic rollouts close that gap.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from types import SimpleNamespace
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-from card_plus.dataset.rescore import _scalar_reward
+from card_plus.dataset.rescore import _episode_return, _scalar_reward
 
-# Match crowdnav_env_utils.OBS_DIM without importing gym-heavy utils.
-_MAX_HUMANS_PAD = 20
-OBS_DIM = 16 + 5 * _MAX_HUMANS_PAD
+from code_generation.self_reflection.crowdnav_observation import OBS_DIM, flatten_observation
 
 RewardFn = Callable[..., Any]
 
@@ -32,23 +31,17 @@ def _make_obs(
     vx: float = 0.0,
     vy: float = 0.0,
 ) -> np.ndarray:
-    obs = np.zeros(OBS_DIM, dtype=np.float64)
-    obs[0] = px
-    obs[1] = py
-    obs[2] = vx
-    obs[3] = vy
-    obs[4] = gx
-    obs[5] = gy
-    obs[6] = radius
-    obs[7] = float(min_sep)
-    # Nearest-human distance ≈ separation + radii (rough).
-    obs[8] = float(min_sep) + 2.0 * radius
-    obs[9] = 1.0
-    obs[10] = 0.0
-    obs[13] = float(min_sep) + 3.0
-    obs[14] = float(min_sep) + 4.0
-    obs[15] = 5.0
-    return obs
+    robot = SimpleNamespace(px=px, py=py, gx=gx, gy=gy, vx=vx, vy=vy, radius=radius)
+    human_radius = 0.3
+    # Three synthetic pedestrians at the original prescribed clearances.
+    humans = []
+    for extra, dx, dy in ((0.0, 1, 0), (3.0, 0, 1), (4.0, -1, 0)):
+        distance = min_sep + extra + radius + human_radius
+        humans.append(SimpleNamespace(
+            px=px + dx * distance, py=py + dy * distance,
+            vx=0.0, vy=0.0, radius=human_radius,
+        ))
+    return flatten_observation(SimpleNamespace(robot=robot, humans=humans))
 
 
 def _score_traj(
@@ -68,7 +61,8 @@ def _score_traj(
     if not rewards:
         return 0.0, 0.0
     arr = np.asarray(rewards, dtype=np.float64)
-    return float(arr.mean()), float(arr.sum())
+    total = _episode_return(arr)
+    return total / arr.size, total
 
 
 def _success_steps(n: int = 12) -> List[Tuple[np.ndarray, np.ndarray, Optional[np.ndarray]]]:

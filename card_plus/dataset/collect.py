@@ -116,6 +116,7 @@ def collect(
     pool: Optional[int] = None,
     case_offset: int = 0,
     this_seed: int = DEFAULT_THIS_SEED,
+    human_num: Optional[int] = None,
     policies: Sequence[str] = ("go_to_goal", "stationary", "random"),
     sac_path: Optional[str] = None,
     max_steps: Optional[int] = None,
@@ -130,6 +131,8 @@ def collect(
     allow_soft_fill: bool = False,
     selection: str = "hardest",
 ) -> dict:
+    if human_num is not None and not 1 <= human_num <= 20:
+        raise ValueError("human_num must be between 1 and 20")
     out_dir = Path(out_dir)
     episodes_dir = out_dir / "episodes"
     if episodes_dir.exists():
@@ -139,6 +142,8 @@ def collect(
     episodes_dir.mkdir(parents=True, exist_ok=True)
 
     env_config: Dict[str, Any] = {"randomization": str(randomization)}
+    if human_num is not None:
+        env_config["human_num"] = human_num
     pool_n = int(pool) if pool is not None else int(n_cases)
 
     print(
@@ -169,6 +174,7 @@ def collect(
     summary["max_clearance"] = max_clearance
     summary["selection"] = str(selection)
     summary["randomization"] = str(randomization)
+    summary["human_num"] = specs[0].human_num if specs else human_num
     (out_dir / "manifest_summary.json").write_text(
         json.dumps(summary, indent=2), encoding="utf-8"
     )
@@ -195,6 +201,8 @@ def collect(
                 env_config=env_config,
             )
             attach_labels(ep)
+            if ep.scenario.human_num != spec.human_num:
+                raise RuntimeError(f"Pedestrian count changed for {spec.scenario_id}")
             fname = f"{spec.scenario_id}__{run_name}.pkl"
             path = save_episode(ep, episodes_dir / fname)
             row = {
@@ -226,6 +234,7 @@ def collect(
         "noise_seeds": list(noise_seeds),
         "noise_std": float(noise_std),
         "randomization": str(randomization),
+        "human_num": summary["human_num"],
         "min_near_path": float(min_near_path),
         "min_clearance": min_clearance,
         "max_clearance": max_clearance,
@@ -255,6 +264,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     )
     p.add_argument("--case-offset", type=int, default=0)
     p.add_argument("--this-seed", type=int, default=DEFAULT_THIS_SEED)
+    p.add_argument("--human-num", type=int, choices=range(1, 21), help="Fixed pedestrian count")
     p.add_argument(
         "--randomization",
         type=str,
@@ -285,7 +295,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         type=str,
         default="hardest",
         choices=("hardest", "spread", "balanced"),
-        help="hardest|spread|balanced (balanced≈50/30/20 easy/med/hard for gate)",
+        help="hardest|spread|balanced (balanced uses roughly 50/30/20 easy/med/hard)",
     )
     p.add_argument(
         "--allow-soft-fill",
@@ -329,6 +339,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         pool=None if args.pool is None else int(args.pool),
         case_offset=int(args.case_offset),
         this_seed=int(args.this_seed),
+        human_num=args.human_num,
         policies=_parse_csv_strs(args.policies),
         sac_path=args.sac_path,
         max_steps=args.max_steps,

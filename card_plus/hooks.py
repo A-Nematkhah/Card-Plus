@@ -12,7 +12,6 @@ import os
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-import numpy as np
 
 from card_plus.archive import (
     RewardArchive,
@@ -30,7 +29,7 @@ from card_plus.logging_utils import append_card_plus_log, make_iteration_log
 from card_plus.loop_control import another_coder_query_follows, is_final_train_step
 from card_plus.reward_utils import recompute_reward_on_traj
 from card_plus.subreward_stats import append_subreward_stats
-from card_plus.tpe_v2 import TPEv2Result, run_tpe_v2, should_skip_rl_for_tpe_v2
+from card_plus.tpe_v2 import TPEv2Result, run_tpe_v2
 
 logger = logging.getLogger(__name__)
 
@@ -337,7 +336,7 @@ def maybe_score_final_version(
     if not archive.versions:
         return None
     last = max(archive.versions, key=lambda v: v.iteration)
-    if last.rl_ran and last.version_score is not None:
+    if last.rl_ran:
         return None
     cost_msg = (
         f"CARD+ extra training cost: one short-protocol train_and_eval for "

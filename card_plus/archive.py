@@ -5,6 +5,8 @@ from __future__ import annotations
 import difflib
 import json
 import logging
+import os
+import tempfile
 from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
@@ -228,7 +230,13 @@ class RewardArchive:
             "versions": [v.to_dict() for v in self.versions],
             "best_iteration": self.best_index(),
         }
-        path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+            temporary = Path(tmp.name)
+        try:
+            temporary.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+            os.replace(temporary, path)
+        finally:
+            temporary.unlink(missing_ok=True)
 
     def load(self, path: Path) -> None:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -313,7 +321,9 @@ def extract_mean_return(learning_result: Any, last_k: int = 3) -> Optional[float
             if arr.size == 0:
                 return None
             if arr.ndim == 2:
-                per_eval = arr.mean(axis=1)
+                rows = arr[-max(1, int(last_k)):]
+                means = [row[~np.isnan(row)].mean() for row in rows if not np.isnan(row).all()]
+                return float(np.mean(means)) if means else None
             else:
                 per_eval = arr.ravel()
             k = max(1, int(last_k))

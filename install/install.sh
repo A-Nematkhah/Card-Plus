@@ -3,7 +3,6 @@ set -e
 conda install -c menpo osmesa
 conda install -c conda-forge patchelf
 conda install -c conda-forge vulkan-tools
-conda install -c conda-forge hdfs3
 
 pip install pip==24.0
 
@@ -22,11 +21,8 @@ pip install -e .
 cd ..
 
 # set up data
-cd run_maniskill
-bash download_data.sh
-cd ..
+python -m mani_skill2.utils.download_asset all -y
 
 # set up code generation
-pip install transformers langchain_community json5 openai httpx[socks]
-pip install langchain chromadb==0.4.0
+pip install "httpx[socks]" openai langchain langchain_community
 pip install pandas==1.5.3 matplotlib==3.4 kiwisolver==1.0.1

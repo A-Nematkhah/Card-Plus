@@ -11,7 +11,7 @@ from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecMoni
 from stable_baselines3.common.callbacks import EvalCallback
 from stable_baselines3.common.logger import configure
 import gym
-import mani_skill2.envs
+import mani_skill2.envs  # noqa: F401  # Register Gym environments.
 from mani_skill2.utils.geometry import transform_points
 from mani_skill2.utils.sapien_utils import (check_actor_static, get_entity_by_name)
 import sapien.core as sapien
@@ -29,7 +29,6 @@ from code_generation.self_reflection.utils import (set_seed_everywhere,
                                                    get_eval_feedback,
                                                    SubRewardLog,
                                                    print_with_color,
-                                                   convert_function_external,
                                                    Logger)
 import torch
 import numpy as np
@@ -219,7 +218,6 @@ class SuccessInfoWrapper(gym.Wrapper):
 def make_env(env_id, seed, max_episode_steps: int = None, record_dir: str = None, is_eval: bool = False,
              use_ground_truth_reward: bool = True, control_mode=None, exp_name=None, reward_code=None):
     def _init() -> gym.Env:
-        import mani_skill2.envs
         if (not use_ground_truth_reward) and reward_code:
             # Load inside the worker so SubprocVecEnv (spawn) sees the LLM reward.
             load_reward_function(code=reward_code)
@@ -270,7 +268,6 @@ def env_is_valid(reward_code_str, args):
     try:
         train_env = make_env(args.task_name, seed=args.seed, max_episode_steps=args.max_episode_steps, is_eval=False, use_ground_truth_reward=False, control_mode=args.control_mode, exp_name=args.exp_name)()
         eval_env = make_env(args.task_name, seed=args.seed, record_dir="logs/videos", is_eval=True, use_ground_truth_reward=False, control_mode=args.control_mode, exp_name=args.exp_name)()
-        external_reward_code = convert_function_external(reward_code_str, benchmark_name=args.benchmark_name)
         for env in (train_env, eval_env):
             obs = env.reset()
             action = env.action_space.sample()
@@ -280,7 +277,7 @@ def env_is_valid(reward_code_str, args):
             assert isinstance(reward, float), "reward is not float type"
         train_env.close()
         eval_env.close()
-    except Exception as e:
+    except Exception:
         return False, traceback.format_exc()
     else:
         return True, ""

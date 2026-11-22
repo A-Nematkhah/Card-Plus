@@ -1,0 +1,37 @@
+{
+  "n_cases": 80,
+  "pool": 400,
+  "case_offset": 0,
+  "this_seed": 42,
+  "policies": [
+    "sac",
+    "noisy_sac",
+    "go_to_goal",
+    "noisy_go_to_goal",
+    "stationary",
+    "flee"
+  ],
+  "policy_runs": [
+    "sac",
+    "noisy_sac_n0.2_s0",
+    "go_to_goal",
+    "noisy_goto_n0.2_s0",
+    "stationary",
+    "flee"
+  ],
+  "random_seeds": [
+    0
+  ],
+  "noise_seeds": [
+    0
+  ],
+  "noise_std": 0.2,
+  "randomization": "with_random",
+  "human_num": 10,
+  "min_near_path": 0.0,
+  "min_clearance": null,
+  "max_clearance": null,
+  "selection": "balanced",
+  "n_episodes": 480,
+  "seconds": 171.93
+}

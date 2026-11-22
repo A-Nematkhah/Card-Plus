@@ -7,17 +7,35 @@ CARD can automatically design the reward functions throughout the entire process
 ![CARD pipeline](figs/card.png)
 
 
+## Repository layout
+
+| Path | Responsibility |
+|---|---|
+| `code_generation/self_reflection/` | Experiment runners, LLM prompts and generation, simulator adapters, PPO training, and finalist evaluation |
+| `code_generation/post_process/` | Convert generated reward code into the benchmark's observation interface |
+| `card_plus/` | Feedback, trajectory checks, reward history, rollback, and experiment configuration |
+| `card_plus/dataset/` | Record, load, and score fixed CrowdNav trajectories and select reward candidates |
+| `CrowdNav_Prediction_AttnGraph/`, `Metaworld/`, `ManiSkill2/` | Simulator and benchmark source trees |
+| `results/`, `logs/` | Versioned experiment artifacts and local working logs, respectively |
+| `tests/`, `install/` | Repository regression tests and environment setup or diagnostics |
+
+In CrowdNav, the PowerShell runner first writes a query file. The LLM step generates reward code, optionally screens it against the fixed dataset, and saves its response. The training step reads the selected reward, runs PPO, and saves the checkpoint and feedback for the next query. Finalists continue from their short checkpoints and the winning checkpoint is evaluated on a separate seed.
+
 ## Dependencies
-To set up the environment, run these commands in the shell:
+
+CrowdNav uses the bundled CrowdNav++ tree, Python-RVO2, PyTorch, Gym and the CARD Python libraries. Run `python -m card_plus.dataset --help` to inspect the offline tools and the test command below to check the installed environment. `CARD_PYTHON` can point the PowerShell runner to a prepared interpreter. The default runner uses constant-velocity predictions. Set `CARD_GST=1` to enable the neural predictor and make the GST checkpoint available.
+
+The default CrowdNav runner uses the xAI client. Set `XAI_API_KEY`, or configure a local ignored `xai_keys.json` using `XAI_KEYS_PATH`. Azure model names use the optional LangChain Azure client and its Azure credentials.
+
+### Legacy Meta-World and ManiSkill2 setup
+
+Run the Linux installer from the repository root in a dedicated environment. It installs the CUDA 11.3 PyTorch stack and both simulator packages, and downloads ManiSkill assets.
 ```shell
 # conda
 conda create -n card python=3.8
 conda activate card
 # set up environment
-cd CARD
 bash install/install.sh
-# please add the environment variable to your `.bashrc` (or `.zshrc`, etc.)
-export OPENAI_API_KEY=YOUR_OPENAI_API_KEY
 ```
 
 ## How to run
@@ -109,15 +127,47 @@ python metaworld_exp_one_step.py --exp_name card --task_name drawer-open-v2 \
   --use_tpe_v2 --use_subreward_stats --use_archive_rollback
 ```
 
-CrowdNav / Meta-World runners. Without `-CardPlus` the loop is unchanged. With it, all three flags are on and `--card_plus_max_step` is the last train round (no further Coder query).
+The CrowdNav runner enables CARD+, the offline dataset gate, and finalist training by default. The Meta-World drawer runner enables CARD+ with `-CardPlus`. Both runners pass the last training round as `--card_plus_max_step`.
 
 ```powershell
 cd code_generation/self_reflection
-.\run_crowdnav_card.ps1 -CardPlus
+.\run_crowdnav_card.ps1
 .\run_drawer_open_card.ps1 -CardPlus
 # optional: -TpeV2Mode gate
 # optional: -EvalBest   # after the loop, evaluate card_plus_best/specific.py with seed 1001
 ```
+
+For a small CrowdNav smoke run, start from the repository root in PowerShell:
+
+```powershell
+.\code_generation\self_reflection\run_crowdnav_card.ps1 -Smoke -TrainRounds 1 -NoCardPlus -NoDatasetRescore -NoFinalists
+```
+
+This exercises one reward generation and training round. It still calls the configured LLM and runs the simulator, so it needs a working CrowdNav environment and LLM credentials. For the local test suite on Windows, use a short repository-relative temporary path:
+
+```powershell
+python -m pytest tests -q --basetemp .pytest_cache/card-tests
+```
+
+### Fixed-budget CrowdNav reference run
+
+From the repository root, run this command with a new output directory:
+
+```powershell
+python -m code_generation.self_reflection.crowdnav_baseline --out logs/crowdnav_baseline/reference
+```
+
+This runs PPO on `circle-crossing-v0` with the simulator reward, constant-velocity prediction, and one CPU thread. It trains for 3,000 environment steps with seed 1, then evaluates the saved policy deterministically for 20 test episodes with seed 1001 and a 200-step episode limit. It makes no LLM calls. The output directory contains the checkpoint and `baseline_report.json`, which records the actual training steps, training and evaluation wall time, success and collision rates, and per-episode outcomes.
+
+### CrowdNav CARD run costs
+
+The PowerShell runner writes `cost_report.json` at the end of a run. To inspect a historical or interrupted run from the repository root:
+
+```powershell
+python -m code_generation.self_reflection.crowdnav_cost_report --run-dir <run-directory>
+```
+
+Pass `--out <report.json>` to save the summary elsewhere. New runs record model invocations, measured offline gate time, completed PPO sessions, and reuse in `crowdnav_cost_events.jsonl`. Historical runs may only record candidate proposal attempts and the steps in the latest checkpoint for each training phase. Unavailable measurements are written as JSON `null`. Checkpoint snapshots and completed-session counts are reported separately.
 
 Final eval of the archived winner (selection seed 1, eval seed 1001):
 

@@ -22,6 +22,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(
 from card_plus.archive import RewardArchive, VersionRecord, extract_success_curve
 from card_plus.config import add_card_plus_arguments
 from card_plus.dataset.gate import _json_safe, add_dataset_gate_arguments
+from card_plus.logging_utils import record_cost_event
 from code_generation.self_reflection.utils import Logger, print_with_color
 
 LOW_SCORE_SPREAD = 0.05
@@ -88,11 +89,11 @@ def short_checkpoint_path(log_path: Path, iteration: int, seed: int) -> Optional
 
 
 def resolve_finalist_model_path(code_dir: Path, seed: int) -> Optional[Path]:
-    """Prefer PPO ``.pt`` artifacts written under a finalist code dir."""
+    """Prefer the checkpoint corresponding to the end-of-training evaluation."""
     tb = code_dir / f"seed_{seed}" / "tensorboard_log"
     for rel in (
-        Path("eval") / "best_model.pt",
         Path("latest_model.pt"),
+        Path("eval") / "best_model.pt",
         # Legacy SAC leftovers (held-out PPO loader cannot use these).
         Path("eval") / "best_model.zip",
         Path("latest_model.zip"),
@@ -112,55 +113,37 @@ def held_out_eval(
     n_episodes: int,
 ) -> dict:
     """Deterministic rollout eval; seed must differ from training seed."""
-    from code_generation.self_reflection.crowdnav_pp_env import make_dual_view_env
-    from code_generation.self_reflection.crowdnav_ppo_train import load_policy_adapter
-
-    model, _vec = load_policy_adapter(
-        model_path, task_name=str(getattr(args, "task_name", "circle-crossing-v0")), seed=int(eval_seed)
+    from code_generation.self_reflection.crowdnav_ppo_train import (
+        _eval_episodes,
+        load_policy_adapter,
     )
-    _vec.close()
-    env = make_dual_view_env(
-        str(getattr(args, "task_name", "circle-crossing-v0")),
+
+    model, env = load_policy_adapter(
+        model_path,
+        task_name=str(getattr(args, "task_name", "circle-crossing-v0")),
         seed=int(eval_seed),
         phase="test",
-        use_ground_truth_reward=False,
         reward_code=reward_code,
         max_episode_steps=int(getattr(args, "max_episode_steps", 200)),
     )
-    successes: List[float] = []
-    returns: List[float] = []
-    lengths: List[int] = []
     try:
-        for _ in range(int(n_episodes)):
-            model.reset_hidden()
-            obs = env.reset()
-            done = False
-            ep_ret = 0.0
-            steps = 0
-            success = 0.0
-            while not done and steps < int(getattr(args, "max_episode_steps", 200)):
-                action, _ = model.predict(obs, deterministic=True)
-                obs, reward, done, info = env.step(action)
-                ep_ret += float(reward)
-                steps += 1
-                success = float(info.get("success", info.get("is_success", 0.0)) or 0.0)
-                if success >= 1.0:
-                    done = True
-            successes.append(success)
-            returns.append(ep_ret)
-            lengths.append(steps)
+        metrics = _eval_episodes(
+            model.actor_critic, env, model.device, model.algo_args, int(n_episodes)
+        )
     finally:
         env.close()
 
-    succ_arr = np.asarray(successes, dtype=float)
+    successes = metrics["successes"].reshape(-1)
+    returns = metrics["results"].reshape(-1)
+    lengths = metrics["ep_lengths"].reshape(-1)
     return {
         "eval_seed": int(eval_seed),
         "n_episodes": int(n_episodes),
-        "success_rate": float(succ_arr.mean()) if succ_arr.size else 0.0,
-        "success_std": float(succ_arr.std()) if succ_arr.size else 0.0,
-        "mean_return": float(np.mean(returns)) if returns else 0.0,
-        "mean_length": float(np.mean(lengths)) if lengths else 0.0,
-        "successes": successes,
+        "success_rate": float(successes.mean()) if successes.size else 0.0,
+        "success_std": float(successes.std()) if successes.size else 0.0,
+        "mean_return": float(returns.mean()) if returns.size else 0.0,
+        "mean_length": float(lengths.mean()) if lengths.size else 0.0,
+        "successes": successes.tolist(),
     }
 
 
@@ -185,11 +168,11 @@ def main() -> None:
     parser.add_argument("--final_eval_episodes", type=int, default=50)
     parser.add_argument("--task_name", type=str, default="circle-crossing-v0")
     parser.add_argument("--benchmark_name", type=str, default="crowdnav")
-    parser.add_argument("--train_num", type=int, default=4)
-    parser.add_argument("--eval_num", type=int, default=4)
-    parser.add_argument("--vec_env", type=str, default="auto", choices=["auto", "dummy", "subproc"])
+    parser.add_argument("--train_num", type=int, default=4, help=argparse.SUPPRESS)
+    parser.add_argument("--eval_num", type=int, default=4, help=argparse.SUPPRESS)
+    parser.add_argument("--vec_env", type=str, default="auto", choices=["auto", "dummy", "subproc"], help=argparse.SUPPRESS)
     parser.add_argument("--torch_threads", type=int, default=1)
-    parser.add_argument("--sub_reward_eval_mult", type=int, default=2)
+    parser.add_argument("--sub_reward_eval_mult", type=int, default=2, help=argparse.SUPPRESS)
     parser.add_argument("--eval_freq", type=int, default=5_000)
     parser.add_argument("--max_episode_steps", type=int, default=200)
     parser.add_argument("--n_eval_episodes", type=int, default=10)
@@ -278,6 +261,8 @@ def main() -> None:
         else:
             # Seed finalist TB dir with short PPO checkpoint (and eval history if present).
             from code_generation.self_reflection.crowdnav_ppo_train import (
+                checkpoint_meta_path,
+                default_algo_args,
                 is_usable_torch_checkpoint,
                 read_checkpoint_meta,
             )
@@ -299,14 +284,19 @@ def main() -> None:
             )
             dest_done = int(dest_meta.get("steps", 0) or 0)
             dest_complete = bool(dest_meta.get("complete"))
-            reuse_partial = (
-                dest_model.is_file()
-                and is_usable_torch_checkpoint(str(dest_model))
-                and dest_done > 0
-                and not dest_complete
+            update_steps = default_algo_args().num_steps
+            expected_steps = max(1, extra // update_steps) * update_steps
+            reuse_complete = (
+                dest_complete and dest_done >= expected_steps
+                and (eval_dir / "evaluations.npz").is_file()
             )
-            if not reuse_partial:
+            reuse_partial = dest_done > 0 and not dest_complete
+            if reuse_complete:
+                record_cost_event(log_path, "finalist_checkpoint_reused", iteration=v.iteration)
+                print_with_color(f"Finalist iter={v.iteration}: reusing completed training", "BLUE")
+            elif not reuse_partial:
                 shutil.copy2(ckpt, dest_model)
+                Path(checkpoint_meta_path(str(dest_model))).unlink(missing_ok=True)
                 short_eval = (
                     log_path
                     / f"code_{int(v.iteration) - 1}"
@@ -318,7 +308,6 @@ def main() -> None:
                 if short_eval.is_file():
                     shutil.copy2(short_eval, eval_dir / "evaluations.npz")
                 dest_done = 0
-                dest_complete = False
                 print_with_color(
                     f"Finalist iter={v.iteration}: resume {ckpt.name} +{extra} -> {code_dir}",
                     "BLUE",
@@ -329,7 +318,7 @@ def main() -> None:
                     f"{dest_model.name} done={dest_done}/{extra} -> {code_dir}",
                     "BLUE",
                 )
-            if extra <= 0 or dest_complete or (reuse_partial and dest_done >= int(extra)):
+            if extra <= 0 or reuse_complete:
                 learning_result = {}
                 if (eval_dir / "evaluations.npz").is_file():
                     raw = np.load(eval_dir / "evaluations.npz")
@@ -385,7 +374,7 @@ def main() -> None:
             f"(resumed={resumed})",
             "GREEN",
         )
-        if (peak_s, final_s) > (best_peak, best_final):
+        if model_for_eval and (final_s, peak_s) > (best_final, best_peak):
             best_peak, best_final, best_iteration = peak_s, final_s, v.iteration
             best_model_path = model_for_eval or None
             best_reward_code = v.reward_code

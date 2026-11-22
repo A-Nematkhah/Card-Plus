@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import os
 from types import SimpleNamespace
-from typing import Any, Callable, Dict, Optional, Tuple
+from typing import Any, Dict, Optional
 
 import gym
 import numpy as np
@@ -292,6 +292,7 @@ def make_pp_vec_env(
     task_name: str = "circle-crossing-v0",
     *,
     seed: int = 0,
+    phase: str = "train",
     use_ground_truth_reward: bool = True,
     reward_code: Optional[str] = None,
     max_episode_steps: Optional[int] = None,
@@ -332,7 +333,7 @@ def make_pp_vec_env(
         return make_dual_view_env(
             task_name,
             seed=seed,
-            phase="train",
+            phase=phase,
             use_ground_truth_reward=use_ground_truth_reward,
             reward_code=reward_code,
             max_episode_steps=max_episode_steps,

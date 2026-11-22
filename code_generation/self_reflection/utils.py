@@ -41,7 +41,7 @@ class SubRewardLog(BaseCallback):
         self.n_eval_episodes = n_eval_episodes
         self.learning_result = {}
         # init learning_result
-        obs = self.eval_env.reset()
+        self.eval_env.reset()
         next_obs, reward, done, info = self.eval_env.step(self.eval_env.action_space.sample())
         for k, v in info.items():
             if k.startswith(SUB_REWARD_PREFIX):
@@ -449,23 +449,6 @@ def get_eval_feedback(trajectory_list: list, mapping_dicts, log_interval=100, be
     print("eval feedback is:")
     print(eval_feedback)
     return eval_feedback
-
-def ensure_crowdnav_method_signature(reward_function_code: str) -> str:
-    """Make ``compute_dense_reward`` a bound-method style ``(self, ...)`` if needed.
-
-    Soft LLM prompts sometimes omit ``self``; patching that function onto
-    ContinuousTaskWrapper / DualViewRewardWrapper then shifts ``action``/``obs``
-    and crashes with broadcast errors like shapes (2,) (0,).
-    """
-    if re.search(r"def\s+compute_dense_reward\s*\(\s*self\b", reward_function_code):
-        return reward_function_code
-    return re.sub(
-        r"def\s+compute_dense_reward\s*\(",
-        "def compute_dense_reward(self, ",
-        reward_function_code,
-        count=1,
-    )
-
 
 def convert_function_external(reward_function_code: str, benchmark_name="metaworld"):
     if benchmark_name == "metaworld":

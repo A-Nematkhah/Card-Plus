@@ -3,6 +3,31 @@
 from card_plus.dataset.anti_hack_probes import run_anti_hack_probes
 from card_plus.dataset.rescore import load_reward_fn_from_code
 from card_plus.dataset.reward_static import check_reward_code_static
+import numpy as np
+import pytest
+from card_plus.dataset import anti_hack_probes as probes
+
+
+@pytest.mark.parametrize("trajectory", [
+    probes._success_steps, probes._progress_steps, probes._flee_steps, probes._orbit_steps,
+])
+def test_probe_features_match_crowdnav_geometry(trajectory):
+    from code_generation.self_reflection.crowdnav_env_utils import OBS_DIM, SENSOR_RANGE
+
+    for _, obs, _ in trajectory():
+        assert obs.shape == (OBS_DIM,)
+        assert obs.dtype == np.float32
+        humans = obs[16:].reshape(-1, 5)
+        humans = humans[humans[:, 4] > 0]
+        clearance = np.linalg.norm(humans[:, :2], axis=1) - obs[6] - humans[:, 4]
+        assert obs[7] == obs[8]
+        np.testing.assert_allclose(obs[[7, 13, 14]], clearance[:3], atol=1e-5)
+        np.testing.assert_array_equal(obs[9:13], humans[0, :4])
+        assert obs[15] == np.count_nonzero(clearance <= SENSOR_RANGE)
+
+
+def test_equivalent_clearance_rewards_get_identical_probe_results():
+    assert run_anti_hack_probes(lambda a, obs: obs[7]) == run_anti_hack_probes(lambda a, obs: obs[8])
 
 FARM_CODE = """
 def compute_dense_reward(self, action, obs):

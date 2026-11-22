@@ -252,7 +252,10 @@ class XAIKeyManager:
             if self.cooldown_until[key] <= now:
                 return key
             self._advance()
-        return self._current_key()
+        self.index = min(range(len(self.keys)), key=lambda i: self.cooldown_until[self.keys[i]])
+        key = self._current_key()
+        time.sleep(max(0.0, self.cooldown_until[key] - now))
+        return key
 
     def get_client(self) -> Tuple[Any, str]:
         key = self._select_available_key()

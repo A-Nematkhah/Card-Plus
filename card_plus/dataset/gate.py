@@ -18,10 +18,12 @@ Mode ``gate``: skip RL when keep is False.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import math
-from dataclasses import dataclass, field
+from time import perf_counter
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
@@ -29,21 +31,25 @@ from card_plus.dataset.anti_hack_probes import run_anti_hack_probes
 from card_plus.dataset.rescore import (
     PairAccuracy,
     RescoreReport,
+    RewardEvaluationError,
+    dataset_episode_paths,
     load_dataset_episodes,
     load_reward_fn_from_code,
     rescore_episodes_detailed,
 )
 from card_plus.dataset.reward_static import check_reward_code_static
+from card_plus.logging_utils import record_cost_event
 from card_plus.dataset.scoring import (
     build_calibrated_metrics,
     offline_rank_score,
+    prepare_scenario_reference,
 )
 
 logger = logging.getLogger(__name__)
 PathLike = Union[str, Path]
 
 # Module-level cache: one-step processes are short-lived; helps within a step.
-_EPISODE_CACHE: Dict[str, list] = {}
+_EPISODE_CACHE: Dict[str, tuple] = {}
 
 
 @dataclass
@@ -55,7 +61,6 @@ class DatasetGateThresholds:
     # Calibrated for discriminative composite (low rank weight + intra/sep/hack).
     # Empirically: farm≈0.53, weak-but-passing LLM≈0.74, strong≈0.79–0.80.
     min_composite: float = 0.75
-    min_offline_rank: float = 0.75  # legacy pair/AUC floor (evaluate_keep / diagnostics)
     min_anti_hack: float = 0.65
     min_separation: float = 0.70
     w_success_collided: float = 0.35
@@ -78,6 +83,7 @@ class DatasetGateConfig:
 
 
 def add_dataset_gate_arguments(parser: Any) -> None:
+    defaults = DatasetGateThresholds()
     g = parser.add_argument_group("dataset gate (CrowdNav offline)")
     g.add_argument(
         "--use_dataset_rescore",
@@ -98,18 +104,18 @@ def add_dataset_gate_arguments(parser: Any) -> None:
         choices=("warn", "gate"),
         help="warn=feedback only; gate=skip RL when metrics fail",
     )
-    g.add_argument("--dataset_min_success_collided", type=float, default=0.85)
-    g.add_argument("--dataset_min_success_timeout", type=float, default=0.80)
-    g.add_argument("--dataset_min_timeout_collided", type=float, default=0.60)
-    g.add_argument("--dataset_min_progress_auc", type=float, default=0.75)
+    g.add_argument("--dataset_min_success_collided", type=float, default=defaults.min_success_collided)
+    g.add_argument("--dataset_min_success_timeout", type=float, default=defaults.min_success_timeout)
+    g.add_argument("--dataset_min_timeout_collided", type=float, default=defaults.min_timeout_collided)
+    g.add_argument("--dataset_min_progress_auc", type=float, default=defaults.min_progress_auc)
     g.add_argument(
         "--dataset_min_composite",
         type=float,
-        default=0.75,
+        default=defaults.min_composite,
         help="Min calibrated composite (rank+sep+anti_hack+intra)",
     )
-    g.add_argument("--dataset_min_anti_hack", type=float, default=0.65)
-    g.add_argument("--dataset_min_separation", type=float, default=0.70)
+    g.add_argument("--dataset_min_anti_hack", type=float, default=defaults.min_anti_hack)
+    g.add_argument("--dataset_min_separation", type=float, default=defaults.min_separation)
     g.add_argument(
         "--llm_candidates",
         type=int,
@@ -179,6 +185,11 @@ class DatasetGateResult:
     reasons: List[str]
     report: RescoreReport
     metrics: Dict[str, float]
+    fingerprint: Optional[Dict[str, str]] = None
+
+    @property
+    def scored(self) -> bool:
+        return self.report.n_episodes > 0 and math.isfinite(self.composite)
 
     def feedback_text(self) -> str:
         status = "PASS" if self.keep else "FAIL"
@@ -220,6 +231,7 @@ class DatasetGateResult:
             "reasons": list(self.reasons),
             "metrics": dict(self.metrics),
             "report": self.report.to_dict(),
+            "fingerprint": self.fingerprint,
         }
 
 
@@ -275,30 +287,55 @@ def _json_safe(obj: Any) -> Any:
     return obj
 
 
-# Back-compat alias used by older tests/imports
-def evaluate_keep(
-    report: RescoreReport,
-    th: Optional[DatasetGateThresholds] = None,
-) -> tuple:
-    """Pair/AUC keep check only (no probes). ``composite`` key = offline_rank."""
-    ok, reasons, rank, metrics = evaluate_pair_floors(report, th)
-    metrics = dict(metrics)
-    metrics["composite"] = rank  # legacy callers expected this key as rank
-    th = th or DatasetGateThresholds()
-    floor = float(th.min_offline_rank)
-    if rank < floor:
-        # Legacy key name in metrics remains "composite" (== offline_rank here).
-        reasons = list(reasons) + [f"offline_rank={rank:.4f} < {floor:.2f}"]
-        ok = False
-    return ok, reasons, rank, metrics
+def _dataset_digest(dataset_path: PathLike) -> str:
+    root = Path(dataset_path).resolve()
+    paths = dataset_episode_paths(root)
+    index = root / "index.json"
+    if index.is_file():
+        paths.insert(0, index)
+    contents = [(str(path), hashlib.sha256(path.read_bytes()).hexdigest()) for path in paths]
+    return hashlib.sha256(json.dumps([str(root), contents]).encode("utf-8")).hexdigest()
 
 
-def _load_episodes_cached(dataset_path: PathLike) -> list:
+def _gate_fingerprint(cfg: DatasetGateConfig, code: str) -> Dict[str, str]:
+    settings = {
+        # Keep the settings digest stable for historical configurations.
+        "thresholds": {**asdict(cfg.thresholds), "min_offline_rank": 0.75},
+        "tpe_v1_threshold": cfg.tpe_v1_threshold,
+    }
+    return {
+        "scoring_version": "3",
+        "reward": hashlib.sha256(code.replace("\r\n", "\n").encode("utf-8")).hexdigest(),
+        "dataset": _dataset_digest(cfg.dataset_path),
+        "settings": hashlib.sha256(json.dumps(settings, sort_keys=True).encode("utf-8")).hexdigest(),
+    }
+
+
+def _load_episodes_cached(dataset_path: PathLike, digest: str) -> tuple:
     key = str(Path(dataset_path).resolve())
-    if key not in _EPISODE_CACHE:
+    cached = _EPISODE_CACHE.get(key)
+    if cached is None or cached[0] != digest:
         logger.info("Loading dataset episodes from %s", key)
-        _EPISODE_CACHE[key] = load_dataset_episodes(key)
-    return _EPISODE_CACHE[key]
+        episodes = load_dataset_episodes(key)
+        cached = (digest, episodes, prepare_scenario_reference(episodes))
+        _EPISODE_CACHE[key] = cached
+    return cached[1], cached[2]
+
+
+def write_dataset_gate_report(
+    result: DatasetGateResult,
+    run_dir: PathLike,
+    step: Optional[int] = None,
+    report_suffix: Optional[str] = None,
+) -> None:
+    out_dir = Path(run_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tag = f"_{step}" if step is not None else ""
+    if report_suffix:
+        tag = f"{tag}_{report_suffix}"
+    out = out_dir / f"dataset_gate{tag}.json"
+    out.write_text(json.dumps(_json_safe(result.to_dict()), indent=2), encoding="utf-8")
+    logger.info("Wrote dataset gate report to %s", out)
 
 
 def run_dataset_gate(
@@ -313,6 +350,7 @@ def run_dataset_gate(
     """Rescore reward on dataset and decide keep/skip. None if disabled."""
     if not cfg.enabled:
         return None
+    started = perf_counter()
     path = Path(cfg.dataset_path)
     if not path.is_dir():
         raise FileNotFoundError(f"dataset_path not found: {path}")
@@ -326,8 +364,27 @@ def run_dataset_gate(
 
     th = cfg.thresholds
     mode = str(cfg.dataset_mode).lower()
+    fingerprint = _gate_fingerprint(cfg, code_text)
     static_ok, static_reasons = check_reward_code_static(code_text)
-    if not static_ok:
+    if static_ok:
+        try:
+            reward_fn = load_reward_fn_from_code(code_text)
+        except ValueError as exc:
+            static_ok, static_reasons = False, [str(exc)]
+    reasons = [f"static: {reason}" for reason in static_reasons] if not static_ok else []
+    if not reasons:
+        episodes, scenario_reference = _load_episodes_cached(path, fingerprint["dataset"])
+        try:
+            report, labeled, returns = rescore_episodes_detailed(
+                episodes,
+                reward_fn,
+                threshold=cfg.tpe_v1_threshold,
+                reward_code=code_text,
+            )
+            probe = run_anti_hack_probes(reward_fn)
+        except RewardEvaluationError as exc:
+            reasons = [f"runtime: {exc}"]
+    if reasons:
         empty = RescoreReport(
             n_episodes=0,
             mean_return=0.0,
@@ -340,7 +397,6 @@ def run_dataset_gate(
                 PairAccuracy("timeout/collided", 0, float("nan")),
             ],
         )
-        reasons = [f"static: {r}" for r in static_reasons]
         result = DatasetGateResult(
             keep=False,
             skip_rl=bool(mode == "gate"),
@@ -349,40 +405,26 @@ def run_dataset_gate(
             reasons=reasons,
             report=empty,
             metrics={"composite": 0.0, "offline_rank": 0.0, "separation": 0.0, "anti_hack": 0.0},
+            fingerprint=fingerprint,
         )
         if run_dir is not None:
-            out_dir = Path(run_dir)
-            out_dir.mkdir(parents=True, exist_ok=True)
-            tag = f"_{step}" if step is not None else ""
-            if report_suffix:
-                tag = f"{tag}_{report_suffix}"
-            out = out_dir / f"dataset_gate{tag}.json"
-            out.write_text(
-                json.dumps(_json_safe(result.to_dict()), indent=2), encoding="utf-8"
-            )
+            record_cost_event(run_dir, "gate_evaluated", step=step, candidate=report_suffix,
+                              seconds=perf_counter() - started)
+            write_dataset_gate_report(result, run_dir, step, report_suffix)
         print(
             f"[dataset_gate] keep=False skip_rl={result.skip_rl} composite=0.0000 "
             f"reasons={reasons}"
         )
         return result
 
-    reward_fn = load_reward_fn_from_code(code_text)
+    _pairs_ok, reasons, rank, _pair_metrics = evaluate_pair_floors(report, th)
 
-    episodes = _load_episodes_cached(path)
-    report, labeled, returns = rescore_episodes_detailed(
-        episodes,
-        reward_fn,
-        threshold=cfg.tpe_v1_threshold,
-        reward_code=code_text,
-    )
-    _pairs_ok, reasons, _rank, _pair_metrics = evaluate_pair_floors(report, th)
-
-    probe = run_anti_hack_probes(reward_fn)
     if not probe.ok:
         reasons = list(reasons) + [f"anti_hack: {r}" for r in probe.reasons]
 
     composite, metrics = build_calibrated_metrics(
-        report, labeled, returns, probe.metrics
+        report, labeled, returns, probe.metrics, offline_rank=rank,
+        scenario_reference=scenario_reference,
     )
 
     if composite < th.min_composite:
@@ -404,19 +446,13 @@ def run_dataset_gate(
         reasons=reasons,
         report=report,
         metrics=metrics,
+        fingerprint=fingerprint,
     )
 
     if run_dir is not None:
-        out_dir = Path(run_dir)
-        out_dir.mkdir(parents=True, exist_ok=True)
-        tag = f"_{step}" if step is not None else ""
-        if report_suffix:
-            tag = f"{tag}_{report_suffix}"
-        out = out_dir / f"dataset_gate{tag}.json"
-        out.write_text(
-            json.dumps(_json_safe(result.to_dict()), indent=2), encoding="utf-8"
-        )
-        logger.info("Wrote dataset gate report to %s", out)
+        record_cost_event(run_dir, "gate_evaluated", step=step, candidate=report_suffix,
+                          seconds=perf_counter() - started)
+        write_dataset_gate_report(result, run_dir, step, report_suffix)
 
     print(
         f"[dataset_gate] keep={keep} skip_rl={skip_rl} composite={composite:.4f} "
@@ -433,21 +469,51 @@ def should_skip_rl_for_dataset_gate(result: Optional[DatasetGateResult]) -> bool
     return bool(result is not None and result.skip_rl)
 
 
+def load_or_run_dataset_gate(
+    cfg: DatasetGateConfig, *, reward_code: str, run_dir: PathLike, reward_step: int,
+) -> Optional[DatasetGateResult]:
+    """Use a matching report or refresh it for the same reward round."""
+    if not cfg.enabled:
+        return None
+    report_path = Path(run_dir) / f"dataset_gate_{reward_step}.json"
+    result = load_dataset_gate_result_json(report_path, cfg=cfg, reward_code=reward_code)
+    if result is not None:
+        logger.info("Reusing dataset gate report %s", report_path)
+        record_cost_event(run_dir, "gate_reused", step=reward_step)
+        return result
+    return run_dataset_gate(cfg, reward_code=reward_code, run_dir=run_dir, step=reward_step)
+
+
 def load_dataset_gate_result_json(
     path: PathLike,
     *,
     mode: Optional[str] = None,
+    cfg: Optional[DatasetGateConfig] = None,
+    reward_code: Optional[str] = None,
 ) -> Optional[DatasetGateResult]:
-    """Reload a previously written ``dataset_gate_*.json`` (skip duplicate rescore)."""
+    """Read a report, verifying its inputs when it is used for a new decision."""
     p = Path(path)
     if not p.is_file():
         return None
     try:
         data = json.loads(p.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+        result = _parse_dataset_gate_report(data, mode or (cfg.dataset_mode if cfg is not None else None))
+    except (OSError, ValueError, TypeError, OverflowError) as exc:
         logger.warning("Could not load dataset gate json %s: %s", p, exc)
         return None
+    if cfg is not None:
+        if reward_code is None or not result.fingerprint or result.fingerprint != _gate_fingerprint(cfg, reward_code):
+            return None
+    return result
+
+
+def _parse_dataset_gate_report(data: Any, mode: Optional[str]) -> DatasetGateResult:
+    if not isinstance(data, dict) or type(data.get("keep")) is not bool:
+        raise ValueError("expected a gate report with a boolean keep field")
     report_data = data.get("report") or {}
+    metrics_raw = data.get("metrics") or {}
+    if not isinstance(report_data, dict) or not isinstance(metrics_raw, dict):
+        raise ValueError("expected report and metrics objects")
     pairs_raw = report_data.get("pair_accuracies") or []
     pair_accuracies = [
         PairAccuracy(
@@ -476,15 +542,19 @@ def load_dataset_gate_result_json(
         extras=dict(report_data.get("extras") or {}),
     )
     mode_s = str(mode or data.get("mode") or "gate")
-    keep = bool(data.get("keep", False))
-    skip_rl = bool(data.get("skip_rl", mode_s == "gate" and not keep))
-    metrics = {str(k): float(v) if v is not None else float("nan") for k, v in (data.get("metrics") or {}).items()}
+    keep = data["keep"]
+    skip_rl = mode_s.lower() == "gate" and not keep
+    metrics = {str(k): float(v) if v is not None else float("nan") for k, v in metrics_raw.items()}
+    composite = float(data.get("composite", 0.0) or 0.0)
+    if not math.isfinite(composite):
+        raise ValueError("expected a finite composite score")
     return DatasetGateResult(
         keep=keep,
         skip_rl=skip_rl,
         mode=mode_s,
-        composite=float(data.get("composite", 0.0) or 0.0),
+        composite=composite,
         reasons=[str(r) for r in (data.get("reasons") or [])],
         report=report,
         metrics=metrics,
+        fingerprint=data.get("fingerprint"),
     )

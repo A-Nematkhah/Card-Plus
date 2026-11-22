@@ -2,9 +2,28 @@
 
 from __future__ import annotations
 
-from typing import Optional
+import os
+import pickle
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from typing import Optional, Union
 
 from card_plus.config import CardPlusConfig
+
+
+def write_run_pickle(path: Union[str, Path], payload: dict) -> None:
+    """Publish a complete run artifact using an atomic same-directory rename."""
+    target = Path(path)
+    stream = NamedTemporaryFile(
+        mode="wb", dir=target.parent, prefix=f".{target.name}.", suffix=".tmp", delete=False
+    )
+    temporary = Path(stream.name)
+    try:
+        with stream:
+            pickle.dump(payload, stream)
+        os.replace(temporary, target)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def is_final_train_step(step: int, max_step: Optional[int]) -> bool:

@@ -1,0 +1,864 @@
+{
+  "coverage": {
+    "targets": 32,
+    "mixed_targets": 31,
+    "mixed_all": 48,
+    "original_episodes": 560,
+    "added_episodes": 96,
+    "outcomes": {
+      "success": 110,
+      "collided": 503,
+      "timeout": 43
+    },
+    "by_policy": {
+      "reactive": {
+        "success": 30,
+        "collided": 2
+      },
+      "anticipatory_left": {
+        "success": 28,
+        "collided": 4
+      },
+      "anticipatory_right": {
+        "success": 29,
+        "collided": 3
+      }
+    }
+  },
+  "comparison": {
+    "crowdnav_ds_v1": {
+      "cand_0": {
+        "keep": true,
+        "skip_rl": false,
+        "mode": "gate",
+        "composite": 0.8685723011487938,
+        "reasons": [],
+        "metrics": {
+          "offline_rank": 0.9462369224795758,
+          "separation": 0.9897160554659293,
+          "anti_hack": 0.6876056496020813,
+          "intra_scenario": 0.9025069912681103,
+          "composite": 0.8685723011487938,
+          "progress_auc": 0.99489919844547,
+          "tpe_v1_rate": 0.30434782608695654,
+          "success/collided": 1.0,
+          "success/timeout": 0.9362992922143579,
+          "timeout/collided": 0.8517088786366632,
+          "return_std": 42.879263118606964,
+          "sep_scale": 15.007742091512437,
+          "mean_success": 128.6956720158374,
+          "mean_collided": -9.50813614948115,
+          "mean_timeout": 44.18537681117085,
+          "sep_success_collided": 0.9998998592953345,
+          "gap_success_collided": 138.20380816531855,
+          "sep_success_timeout": 0.9964282207357753,
+          "gap_success_timeout": 84.51029520466656,
+          "sep_timeout_collided": 0.9728200863666784,
+          "gap_timeout_collided": 53.693512960652,
+          "intra_spearman_raw": 0.8050139825362205,
+          "intra_n_scenarios": 80.0,
+          "success_mean": 9.212200065565112,
+          "progress_mean": 6.758628608894348,
+          "flee_mean": -0.026000000000000006,
+          "orbit_mean": 1.7487836822532223,
+          "success_sum": 110.54640078678133,
+          "progress_sum": 81.10354330673218,
+          "flee_sum": -0.5200000000000001,
+          "orbit_sum": 34.97567364506445,
+          "probe_margin": 0.05
+        },
+        "report": {
+          "n_episodes": 560,
+          "mean_return": 0.2909864310730687,
+          "outcome_counts": {
+            "success": 23,
+            "collided": 494,
+            "timeout": 43
+          },
+          "progress_auc": 0.99489919844547,
+          "tpe_v1_rate": 0.30434782608695654,
+          "pair_accuracies": [
+            {
+              "pair": "success/collided",
+              "n_pairs": 11362,
+              "accuracy": 1.0
+            },
+            {
+              "pair": "success/timeout",
+              "n_pairs": 989,
+              "accuracy": 0.9362992922143579
+            },
+            {
+              "pair": "timeout/collided",
+              "n_pairs": 21242,
+              "accuracy": 0.8517088786366632
+            }
+          ],
+          "extras": {
+            "threshold": 0.8,
+            "tpe_v1_pass": false,
+            "mean_progress": 0.21536696366017258,
+            "outcome_return_auc": 0.99489919844547,
+            "progress_auc_meaning": "outcome_return_auc(success vs fail cumulative returns)",
+            "episode_return": "sum"
+          }
+        },
+        "fingerprint": {
+          "scoring_version": "3",
+          "reward": "738e7cb2f466ddf7f44130521b8942309a6a2ce6a04073961f84a0ef198610f1",
+          "dataset": "7d44ce9f3e009fe048003842aa16e6105384b55c13815fc18b835d96f5688c9b",
+          "settings": "f9dc87a2d3d0e56a55b5f54986a9cd7a9dfe90a90ae9e3ab65db539799d2e940"
+        }
+      },
+      "cand_1": {
+        "keep": true,
+        "skip_rl": false,
+        "mode": "gate",
+        "composite": 0.8649432676672981,
+        "reasons": [],
+        "metrics": {
+          "offline_rank": 0.9976344035401563,
+          "separation": 0.9967834248441392,
+          "anti_hack": 0.6646807798066924,
+          "intra_scenario": 0.8891352197267768,
+          "composite": 0.8649432676672981,
+          "progress_auc": 1.0,
+          "tpe_v1_rate": 1.0,
+          "success/collided": 1.0,
+          "success/timeout": 1.0,
+          "timeout/collided": 0.9905376141606251,
+          "return_std": 39.406142113437966,
+          "sep_scale": 13.792149739703287,
+          "mean_success": 109.61627337376825,
+          "mean_collided": -49.01570650388874,
+          "mean_timeout": 16.697185886939188,
+          "sep_success_collided": 0.9999898863435226,
+          "gap_success_collided": 158.631979877657,
+          "sep_success_timeout": 0.9988153229240859,
+          "gap_success_timeout": 92.91908748682906,
+          "sep_timeout_collided": 0.9915450652648092,
+          "gap_timeout_collided": 65.71289239082793,
+          "intra_spearman_raw": 0.7782704394535536,
+          "intra_n_scenarios": 80.0,
+          "success_mean": 6.593000000000001,
+          "progress_mean": 3.503714268684387,
+          "flee_mean": -0.06499999999999999,
+          "orbit_mean": 0.8711918411266109,
+          "success_sum": 79.11600000000001,
+          "progress_sum": 42.044571224212646,
+          "flee_sum": -1.2999999999999998,
+          "orbit_sum": 17.423836822532216,
+          "probe_margin": 0.05
+        },
+        "report": {
+          "n_episodes": 560,
+          "mean_return": -37.45465309318925,
+          "outcome_counts": {
+            "success": 23,
+            "collided": 494,
+            "timeout": 43
+          },
+          "progress_auc": 1.0,
+          "tpe_v1_rate": 1.0,
+          "pair_accuracies": [
+            {
+              "pair": "success/collided",
+              "n_pairs": 11362,
+              "accuracy": 1.0
+            },
+            {
+              "pair": "success/timeout",
+              "n_pairs": 989,
+              "accuracy": 1.0
+            },
+            {
+              "pair": "timeout/collided",
+              "n_pairs": 21242,
+              "accuracy": 0.9905376141606251
+            }
+          ],
+          "extras": {
+            "threshold": 0.8,
+            "tpe_v1_pass": true,
+            "mean_progress": 0.21536696366017258,
+            "outcome_return_auc": 1.0,
+            "progress_auc_meaning": "outcome_return_auc(success vs fail cumulative returns)",
+            "episode_return": "sum"
+          }
+        },
+        "fingerprint": {
+          "scoring_version": "3",
+          "reward": "070558369a687cc3513aaa07b35e13a6423bb62e31bc00fd8b6180407b05b62c",
+          "dataset": "7d44ce9f3e009fe048003842aa16e6105384b55c13815fc18b835d96f5688c9b",
+          "settings": "f9dc87a2d3d0e56a55b5f54986a9cd7a9dfe90a90ae9e3ab65db539799d2e940"
+        }
+      },
+      "cand_2": {
+        "keep": true,
+        "skip_rl": false,
+        "mode": "gate",
+        "composite": 0.8648619676421727,
+        "reasons": [],
+        "metrics": {
+          "offline_rank": 0.9483387913693013,
+          "separation": 0.9907432227977737,
+          "anti_hack": 0.6870865373593497,
+          "intra_scenario": 0.8889305348603518,
+          "composite": 0.8648619676421727,
+          "progress_auc": 0.9956278843818315,
+          "tpe_v1_rate": 0.21739130434782608,
+          "success/collided": 1.0,
+          "success/timeout": 0.9453993933265925,
+          "timeout/collided": 0.850579041521514,
+          "return_std": 37.473043922853414,
+          "sep_scale": 13.115565372998693,
+          "mean_success": 119.44383456464651,
+          "mean_collided": -4.860916041775753,
+          "mean_timeout": 43.36326581852249,
+          "sep_success_collided": 0.9999234623276849,
+          "gap_success_collided": 124.30475060642226,
+          "sep_success_timeout": 0.9969839436519317,
+          "gap_success_timeout": 76.08056874612402,
+          "sep_timeout_collided": 0.9753222624137045,
+          "gap_timeout_collided": 48.224181860298245,
+          "intra_spearman_raw": 0.7778610697207036,
+          "intra_n_scenarios": 80.0,
+          "success_mean": 8.1122,
+          "progress_mean": 5.880057114473979,
+          "flee_mean": -0.026000000000000006,
+          "orbit_mean": 1.4570530685443515,
+          "success_sum": 97.3464,
+          "progress_sum": 70.56068537368775,
+          "flee_sum": -0.5200000000000001,
+          "orbit_sum": 29.14106137088703,
+          "probe_margin": 0.05
+        },
+        "report": {
+          "n_episodes": 560,
+          "mean_return": 3.9473858938323483,
+          "outcome_counts": {
+            "success": 23,
+            "collided": 494,
+            "timeout": 43
+          },
+          "progress_auc": 0.9956278843818315,
+          "tpe_v1_rate": 0.21739130434782608,
+          "pair_accuracies": [
+            {
+              "pair": "success/collided",
+              "n_pairs": 11362,
+              "accuracy": 1.0
+            },
+            {
+              "pair": "success/timeout",
+              "n_pairs": 989,
+              "accuracy": 0.9453993933265925
+            },
+            {
+              "pair": "timeout/collided",
+              "n_pairs": 21242,
+              "accuracy": 0.850579041521514
+            }
+          ],
+          "extras": {
+            "threshold": 0.8,
+            "tpe_v1_pass": false,
+            "mean_progress": 0.21536696366017258,
+            "outcome_return_auc": 0.9956278843818315,
+            "progress_auc_meaning": "outcome_return_auc(success vs fail cumulative returns)",
+            "episode_return": "sum"
+          }
+        },
+        "fingerprint": {
+          "scoring_version": "3",
+          "reward": "cbe22970bdffa4b2311e53f7c396a7d3e5138be9614dd0c9df6b03ddba545d63",
+          "dataset": "7d44ce9f3e009fe048003842aa16e6105384b55c13815fc18b835d96f5688c9b",
+          "settings": "f9dc87a2d3d0e56a55b5f54986a9cd7a9dfe90a90ae9e3ab65db539799d2e940"
+        }
+      },
+      "cand_3": {
+        "keep": true,
+        "skip_rl": false,
+        "mode": "gate",
+        "composite": 0.8656735252690841,
+        "reasons": [],
+        "metrics": {
+          "offline_rank": 0.9503979111643499,
+          "separation": 0.991592953414196,
+          "anti_hack": 0.6868077628304129,
+          "intra_scenario": 0.8903783975975552,
+          "composite": 0.8656735252690841,
+          "progress_auc": 0.9953040239656707,
+          "tpe_v1_rate": 0.21739130434782608,
+          "success/collided": 1.0,
+          "success/timeout": 0.9413549039433772,
+          "timeout/collided": 0.8630543263346201,
+          "return_std": 37.70527111302039,
+          "sep_scale": 13.196844889557134,
+          "mean_success": 118.9978115623973,
+          "mean_collided": -5.781633670200622,
+          "mean_timeout": 44.533637751212844,
+          "sep_success_collided": 0.999921728466391,
+          "gap_success_collided": 124.77944523259792,
+          "sep_success_timeout": 0.9964687786185685,
+          "gap_success_timeout": 74.46417381118445,
+          "sep_timeout_collided": 0.9783883531576281,
+          "gap_timeout_collided": 50.31527142141346,
+          "intra_spearman_raw": 0.7807567951951104,
+          "intra_n_scenarios": 80.0,
+          "success_mean": 8.118599999999999,
+          "progress_mean": 5.886457114473978,
+          "flee_mean": -0.013000000000000003,
+          "orbit_mean": 1.4578530685443518,
+          "success_sum": 97.4232,
+          "progress_sum": 70.63748537368774,
+          "flee_sum": -0.26000000000000006,
+          "orbit_sum": 29.157061370887035,
+          "probe_margin": 0.05
+        },
+        "report": {
+          "n_episodes": 560,
+          "mean_return": 3.2067304574253286,
+          "outcome_counts": {
+            "success": 23,
+            "collided": 494,
+            "timeout": 43
+          },
+          "progress_auc": 0.9953040239656707,
+          "tpe_v1_rate": 0.21739130434782608,
+          "pair_accuracies": [
+            {
+              "pair": "success/collided",
+              "n_pairs": 11362,
+              "accuracy": 1.0
+            },
+            {
+              "pair": "success/timeout",
+              "n_pairs": 989,
+              "accuracy": 0.9413549039433772
+            },
+            {
+              "pair": "timeout/collided",
+              "n_pairs": 21242,
+              "accuracy": 0.8630543263346201
+            }
+          ],
+          "extras": {
+            "threshold": 0.8,
+            "tpe_v1_pass": false,
+            "mean_progress": 0.21536696366017258,
+            "outcome_return_auc": 0.9953040239656707,
+            "progress_auc_meaning": "outcome_return_auc(success vs fail cumulative returns)",
+            "episode_return": "sum"
+          }
+        },
+        "fingerprint": {
+          "scoring_version": "3",
+          "reward": "4113b506733f4bc29620ca63d44b9ceb9417ec6418cc210342ae189e59d6dd9b",
+          "dataset": "7d44ce9f3e009fe048003842aa16e6105384b55c13815fc18b835d96f5688c9b",
+          "settings": "f9dc87a2d3d0e56a55b5f54986a9cd7a9dfe90a90ae9e3ab65db539799d2e940"
+        }
+      },
+      "cand_4": {
+        "keep": true,
+        "skip_rl": false,
+        "mode": "gate",
+        "composite": 0.8660718091066817,
+        "reasons": [],
+        "metrics": {
+          "offline_rank": 0.9712362301101591,
+          "separation": 0.9876472834900377,
+          "anti_hack": 0.6652963623437768,
+          "intra_scenario": 0.9102169744850713,
+          "composite": 0.8660718091066817,
+          "progress_auc": 1.0,
+          "tpe_v1_rate": 1.0,
+          "success/collided": 1.0,
+          "success/timeout": 1.0,
+          "timeout/collided": 0.8849449204406364,
+          "return_std": 44.515222854046236,
+          "sep_scale": 15.580327998916182,
+          "mean_success": 162.17101881964956,
+          "mean_collided": -12.124911209131382,
+          "mean_timeout": 38.79374264772026,
+          "sep_success_collided": 0.9999861460044439,
+          "gap_success_collided": 174.29593002878093,
+          "sep_success_timeout": 0.9996362884045371,
+          "gap_success_timeout": 123.37727617192931,
+          "sep_timeout_collided": 0.9633194160611324,
+          "gap_timeout_collided": 50.91865385685164,
+          "intra_spearman_raw": 0.8204339489701427,
+          "intra_n_scenarios": 80.0,
+          "success_mean": 9.84166671037674,
+          "progress_mean": 5.492857162157694,
+          "flee_mean": 0.0,
+          "orbit_mean": 1.4586530685443515,
+          "success_sum": 118.10000052452088,
+          "progress_sum": 65.91428594589233,
+          "flee_sum": 0.0,
+          "orbit_sum": 29.17306137088703,
+          "probe_margin": 0.05
+        },
+        "report": {
+          "n_episodes": 560,
+          "mean_return": -1.056503161798199,
+          "outcome_counts": {
+            "success": 23,
+            "collided": 494,
+            "timeout": 43
+          },
+          "progress_auc": 1.0,
+          "tpe_v1_rate": 1.0,
+          "pair_accuracies": [
+            {
+              "pair": "success/collided",
+              "n_pairs": 11362,
+              "accuracy": 1.0
+            },
+            {
+              "pair": "success/timeout",
+              "n_pairs": 989,
+              "accuracy": 1.0
+            },
+            {
+              "pair": "timeout/collided",
+              "n_pairs": 21242,
+              "accuracy": 0.8849449204406364
+            }
+          ],
+          "extras": {
+            "threshold": 0.8,
+            "tpe_v1_pass": true,
+            "mean_progress": 0.21536696366017258,
+            "outcome_return_auc": 1.0,
+            "progress_auc_meaning": "outcome_return_auc(success vs fail cumulative returns)",
+            "episode_return": "sum"
+          }
+        },
+        "fingerprint": {
+          "scoring_version": "3",
+          "reward": "89cb6dce1353d708146a3d704e353f3de88a7c01f128f86d13b1aa0ea598e515",
+          "dataset": "7d44ce9f3e009fe048003842aa16e6105384b55c13815fc18b835d96f5688c9b",
+          "settings": "f9dc87a2d3d0e56a55b5f54986a9cd7a9dfe90a90ae9e3ab65db539799d2e940"
+        }
+      }
+    },
+    "crowdnav_ds_v2_coverage": {
+      "cand_0": {
+        "keep": true,
+        "skip_rl": false,
+        "mode": "gate",
+        "composite": 0.8659050652575272,
+        "reasons": [],
+        "metrics": {
+          "offline_rank": 0.9373824661168043,
+          "separation": 0.9707842666792277,
+          "anti_hack": 0.6876056496020813,
+          "intra_scenario": 0.915499479204847,
+          "composite": 0.8659050652575272,
+          "progress_auc": 0.9927072927072927,
+          "tpe_v1_rate": 0.20909090909090908,
+          "success/collided": 0.999945779866257,
+          "success/timeout": 0.9080338266384778,
+          "timeout/collided": 0.8459475703916038,
+          "return_std": 57.00887355363527,
+          "sep_scale": 19.953105743772344,
+          "mean_success": 121.3453608648904,
+          "mean_collided": -8.788137048377804,
+          "mean_timeout": 44.18537681117085,
+          "sep_success_collided": 0.998531386804635,
+          "gap_success_collided": 130.1334979132682,
+          "sep_success_timeout": 0.9795090140975485,
+          "gap_success_timeout": 77.15998405371954,
+          "sep_timeout_collided": 0.9343123991354995,
+          "gap_timeout_collided": 52.97351385954865,
+          "intra_spearman_raw": 0.830998958409694,
+          "intra_n_scenarios": 80.0,
+          "success_mean": 9.212200065565112,
+          "progress_mean": 6.758628608894348,
+          "flee_mean": -0.026000000000000006,
+          "orbit_mean": 1.7487836822532223,
+          "success_sum": 110.54640078678133,
+          "progress_sum": 81.10354330673218,
+          "flee_sum": -0.5200000000000001,
+          "orbit_sum": 34.97567364506445,
+          "probe_margin": 0.05
+        },
+        "report": {
+          "n_episodes": 656,
+          "mean_return": 16.50537799189673,
+          "outcome_counts": {
+            "success": 110,
+            "collided": 503,
+            "timeout": 43
+          },
+          "progress_auc": 0.9927072927072927,
+          "tpe_v1_rate": 0.20909090909090908,
+          "pair_accuracies": [
+            {
+              "pair": "success/collided",
+              "n_pairs": 55330,
+              "accuracy": 0.999945779866257
+            },
+            {
+              "pair": "success/timeout",
+              "n_pairs": 4730,
+              "accuracy": 0.9080338266384778
+            },
+            {
+              "pair": "timeout/collided",
+              "n_pairs": 21629,
+              "accuracy": 0.8459475703916038
+            }
+          ],
+          "extras": {
+            "threshold": 0.8,
+            "tpe_v1_pass": false,
+            "mean_progress": 0.3223577230920493,
+            "outcome_return_auc": 0.9927072927072927,
+            "progress_auc_meaning": "outcome_return_auc(success vs fail cumulative returns)",
+            "episode_return": "sum"
+          }
+        },
+        "fingerprint": {
+          "scoring_version": "3",
+          "reward": "738e7cb2f466ddf7f44130521b8942309a6a2ce6a04073961f84a0ef198610f1",
+          "dataset": "e29212794d52b7df6e5839028b0e6d85a97fc0aef7c4c38475b469aa91ae7077",
+          "settings": "f9dc87a2d3d0e56a55b5f54986a9cd7a9dfe90a90ae9e3ab65db539799d2e940"
+        }
+      },
+      "cand_1": {
+        "keep": true,
+        "skip_rl": false,
+        "mode": "gate",
+        "composite": 0.8675924647918407,
+        "reasons": [],
+        "metrics": {
+          "offline_rank": 0.9971681538674927,
+          "separation": 0.9800692884925573,
+          "anti_hack": 0.6646807798066924,
+          "intra_scenario": 0.914835429717722,
+          "composite": 0.8675924647918407,
+          "progress_auc": 1.0,
+          "tpe_v1_rate": 1.0,
+          "success/collided": 1.0,
+          "success/timeout": 1.0,
+          "timeout/collided": 0.9886726154699709,
+          "return_std": 60.80959561882435,
+          "sep_scale": 21.283358466588524,
+          "mean_success": 106.57534649225387,
+          "mean_collided": -48.491765409412444,
+          "mean_timeout": 16.697185886939188,
+          "sep_success_collided": 0.9993152956437471,
+          "gap_success_collided": 155.06711190166632,
+          "sep_success_timeout": 0.9855560633895295,
+          "gap_success_timeout": 89.87816060531469,
+          "sep_timeout_collided": 0.9553365064443955,
+          "gap_timeout_collided": 65.18895129635163,
+          "intra_spearman_raw": 0.829670859435444,
+          "intra_n_scenarios": 80.0,
+          "success_mean": 6.593000000000001,
+          "progress_mean": 3.503714268684387,
+          "flee_mean": -0.06499999999999999,
+          "orbit_mean": 0.8711918411266109,
+          "success_sum": 79.11600000000001,
+          "progress_sum": 42.044571224212646,
+          "flee_sum": -1.2999999999999998,
+          "orbit_sum": 17.423836822532216,
+          "probe_margin": 0.05
+        },
+        "report": {
+          "n_episodes": 656,
+          "mean_return": -18.216601972024613,
+          "outcome_counts": {
+            "success": 110,
+            "collided": 503,
+            "timeout": 43
+          },
+          "progress_auc": 1.0,
+          "tpe_v1_rate": 1.0,
+          "pair_accuracies": [
+            {
+              "pair": "success/collided",
+              "n_pairs": 55330,
+              "accuracy": 1.0
+            },
+            {
+              "pair": "success/timeout",
+              "n_pairs": 4730,
+              "accuracy": 1.0
+            },
+            {
+              "pair": "timeout/collided",
+              "n_pairs": 21629,
+              "accuracy": 0.9886726154699709
+            }
+          ],
+          "extras": {
+            "threshold": 0.8,
+            "tpe_v1_pass": true,
+            "mean_progress": 0.3223577230920493,
+            "outcome_return_auc": 1.0,
+            "progress_auc_meaning": "outcome_return_auc(success vs fail cumulative returns)",
+            "episode_return": "sum"
+          }
+        },
+        "fingerprint": {
+          "scoring_version": "3",
+          "reward": "070558369a687cc3513aaa07b35e13a6423bb62e31bc00fd8b6180407b05b62c",
+          "dataset": "e29212794d52b7df6e5839028b0e6d85a97fc0aef7c4c38475b469aa91ae7077",
+          "settings": "f9dc87a2d3d0e56a55b5f54986a9cd7a9dfe90a90ae9e3ab65db539799d2e940"
+        }
+      },
+      "cand_2": {
+        "keep": true,
+        "skip_rl": false,
+        "mode": "gate",
+        "composite": 0.8635860059509756,
+        "reasons": [],
+        "metrics": {
+          "offline_rank": 0.9465017486327995,
+          "separation": 0.9707761701431874,
+          "anti_hack": 0.6870865373593497,
+          "intra_scenario": 0.9052567294564484,
+          "composite": 0.8635860059509756,
+          "progress_auc": 0.9956210456210456,
+          "tpe_v1_rate": 0.3,
+          "success/collided": 1.0,
+          "success/timeout": 0.9443974630021141,
+          "timeout/collided": 0.8442369041564566,
+          "return_std": 52.86382749571548,
+          "sep_scale": 18.50233962350042,
+          "mean_success": 120.59298423197713,
+          "mean_collided": -4.120636267460263,
+          "mean_timeout": 43.36326581852249,
+          "sep_success_collided": 0.9988192504089806,
+          "gap_success_collided": 124.71362049943738,
+          "sep_success_timeout": 0.9848434736554997,
+          "gap_success_timeout": 77.22971841345463,
+          "sep_timeout_collided": 0.9286657863650821,
+          "gap_timeout_collided": 47.483902085982756,
+          "intra_spearman_raw": 0.810513458912897,
+          "intra_n_scenarios": 80.0,
+          "success_mean": 8.1122,
+          "progress_mean": 5.880057114473979,
+          "flee_mean": -0.026000000000000006,
+          "orbit_mean": 1.4570530685443515,
+          "success_sum": 97.3464,
+          "progress_sum": 70.56068537368775,
+          "flee_sum": -0.5200000000000001,
+          "orbit_sum": 29.14106137088703,
+          "probe_margin": 0.05
+        },
+        "report": {
+          "n_episodes": 656,
+          "mean_return": 19.904220507898536,
+          "outcome_counts": {
+            "success": 110,
+            "collided": 503,
+            "timeout": 43
+          },
+          "progress_auc": 0.9956210456210456,
+          "tpe_v1_rate": 0.3,
+          "pair_accuracies": [
+            {
+              "pair": "success/collided",
+              "n_pairs": 55330,
+              "accuracy": 1.0
+            },
+            {
+              "pair": "success/timeout",
+              "n_pairs": 4730,
+              "accuracy": 0.9443974630021141
+            },
+            {
+              "pair": "timeout/collided",
+              "n_pairs": 21629,
+              "accuracy": 0.8442369041564566
+            }
+          ],
+          "extras": {
+            "threshold": 0.8,
+            "tpe_v1_pass": false,
+            "mean_progress": 0.3223577230920493,
+            "outcome_return_auc": 0.9956210456210456,
+            "progress_auc_meaning": "outcome_return_auc(success vs fail cumulative returns)",
+            "episode_return": "sum"
+          }
+        },
+        "fingerprint": {
+          "scoring_version": "3",
+          "reward": "cbe22970bdffa4b2311e53f7c396a7d3e5138be9614dd0c9df6b03ddba545d63",
+          "dataset": "e29212794d52b7df6e5839028b0e6d85a97fc0aef7c4c38475b469aa91ae7077",
+          "settings": "f9dc87a2d3d0e56a55b5f54986a9cd7a9dfe90a90ae9e3ab65db539799d2e940"
+        }
+      },
+      "cand_3": {
+        "keep": true,
+        "skip_rl": false,
+        "mode": "gate",
+        "composite": 0.8645844631682251,
+        "reasons": [],
+        "metrics": {
+          "offline_rank": 0.9484048229037596,
+          "separation": 0.9725861122107503,
+          "anti_hack": 0.6868077628304129,
+          "intra_scenario": 0.9064193945516672,
+          "composite": 0.8645844631682251,
+          "progress_auc": 0.9952547452547452,
+          "tpe_v1_rate": 0.2818181818181818,
+          "success/collided": 1.0,
+          "success/timeout": 0.9397463002114165,
+          "timeout/collided": 0.8567201442507745,
+          "return_std": 52.71430321731416,
+          "sep_scale": 18.450006126059954,
+          "mean_success": 119.03307207143736,
+          "mean_collided": -5.050954021139195,
+          "mean_timeout": 44.533637751212844,
+          "sep_success_collided": 0.9988014209313901,
+          "gap_success_collided": 124.08402609257655,
+          "sep_success_timeout": 0.9826712622874709,
+          "gap_success_timeout": 74.49943432022451,
+          "sep_timeout_collided": 0.93628565341339,
+          "gap_timeout_collided": 49.58459177235204,
+          "intra_spearman_raw": 0.8128387891033343,
+          "intra_n_scenarios": 80.0,
+          "success_mean": 8.118599999999999,
+          "progress_mean": 5.886457114473978,
+          "flee_mean": -0.013000000000000003,
+          "orbit_mean": 1.4578530685443518,
+          "success_sum": 97.4232,
+          "progress_sum": 70.63748537368774,
+          "flee_sum": -0.26000000000000006,
+          "orbit_sum": 29.157061370887035,
+          "probe_margin": 0.05
+        },
+        "report": {
+          "n_episodes": 656,
+          "mean_return": 19.006028168486658,
+          "outcome_counts": {
+            "success": 110,
+            "collided": 503,
+            "timeout": 43
+          },
+          "progress_auc": 0.9952547452547452,
+          "tpe_v1_rate": 0.2818181818181818,
+          "pair_accuracies": [
+            {
+              "pair": "success/collided",
+              "n_pairs": 55330,
+              "accuracy": 1.0
+            },
+            {
+              "pair": "success/timeout",
+              "n_pairs": 4730,
+              "accuracy": 0.9397463002114165
+            },
+            {
+              "pair": "timeout/collided",
+              "n_pairs": 21629,
+              "accuracy": 0.8567201442507745
+            }
+          ],
+          "extras": {
+            "threshold": 0.8,
+            "tpe_v1_pass": false,
+            "mean_progress": 0.3223577230920493,
+            "outcome_return_auc": 0.9952547452547452,
+            "progress_auc_meaning": "outcome_return_auc(success vs fail cumulative returns)",
+            "episode_return": "sum"
+          }
+        },
+        "fingerprint": {
+          "scoring_version": "3",
+          "reward": "4113b506733f4bc29620ca63d44b9ceb9417ec6418cc210342ae189e59d6dd9b",
+          "dataset": "e29212794d52b7df6e5839028b0e6d85a97fc0aef7c4c38475b469aa91ae7077",
+          "settings": "f9dc87a2d3d0e56a55b5f54986a9cd7a9dfe90a90ae9e3ab65db539799d2e940"
+        }
+      },
+      "cand_4": {
+        "keep": true,
+        "skip_rl": false,
+        "mode": "gate",
+        "composite": 0.8621736736885217,
+        "reasons": [],
+        "metrics": {
+          "offline_rank": 0.9699939895510657,
+          "separation": 0.9625353177049963,
+          "anti_hack": 0.6652963623437768,
+          "intra_scenario": 0.9227492357292775,
+          "composite": 0.8621736736885217,
+          "progress_auc": 1.0,
+          "tpe_v1_rate": 1.0,
+          "success/collided": 1.0,
+          "success/timeout": 1.0,
+          "timeout/collided": 0.8799759582042628,
+          "return_std": 67.02261336324516,
+          "sep_scale": 23.457914677135804,
+          "mean_success": 155.80316455388265,
+          "mean_collided": -11.517457005183218,
+          "mean_timeout": 38.79374264772026,
+          "sep_success_collided": 0.9992021568167218,
+          "gap_success_collided": 167.32062155906587,
+          "sep_success_timeout": 0.9932272835744199,
+          "gap_success_timeout": 117.0094219061624,
+          "sep_timeout_collided": 0.8951765127238471,
+          "gap_timeout_collided": 50.311199652903476,
+          "intra_spearman_raw": 0.845498471458555,
+          "intra_n_scenarios": 80.0,
+          "success_mean": 9.84166671037674,
+          "progress_mean": 5.492857162157694,
+          "flee_mean": 0.0,
+          "orbit_mean": 1.4586530685443515,
+          "success_sum": 118.10000052452088,
+          "progress_sum": 65.91428594589233,
+          "flee_sum": 0.0,
+          "orbit_sum": 29.17306137088703,
+          "probe_margin": 0.05
+        },
+        "report": {
+          "n_episodes": 656,
+          "mean_return": 19.837192318859614,
+          "outcome_counts": {
+            "success": 110,
+            "collided": 503,
+            "timeout": 43
+          },
+          "progress_auc": 1.0,
+          "tpe_v1_rate": 1.0,
+          "pair_accuracies": [
+            {
+              "pair": "success/collided",
+              "n_pairs": 55330,
+              "accuracy": 1.0
+            },
+            {
+              "pair": "success/timeout",
+              "n_pairs": 4730,
+              "accuracy": 1.0
+            },
+            {
+              "pair": "timeout/collided",
+              "n_pairs": 21629,
+              "accuracy": 0.8799759582042628
+            }
+          ],
+          "extras": {
+            "threshold": 0.8,
+            "tpe_v1_pass": true,
+            "mean_progress": 0.3223577230920493,
+            "outcome_return_auc": 1.0,
+            "progress_auc_meaning": "outcome_return_auc(success vs fail cumulative returns)",
+            "episode_return": "sum"
+          }
+        },
+        "fingerprint": {
+          "scoring_version": "3",
+          "reward": "89cb6dce1353d708146a3d704e353f3de88a7c01f128f86d13b1aa0ea598e515",
+          "dataset": "e29212794d52b7df6e5839028b0e6d85a97fc0aef7c4c38475b469aa91ae7077",
+          "settings": "f9dc87a2d3d0e56a55b5f54986a9cd7a9dfe90a90ae9e3ab65db539799d2e940"
+        }
+      }
+    }
+  }
+}

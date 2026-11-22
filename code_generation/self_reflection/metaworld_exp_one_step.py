@@ -136,7 +136,7 @@ def env_is_valid(reward_code_str, args):
             external_reward_func = ContinuousTaskWrapper.compute_dense_reward
             result = external_reward_func(action=action, obs=obs, goal_position=np.zeros(3))
             assert isinstance(result, tuple), "external_reward_func return type is not tuple"
-    except Exception as e:
+    except Exception:
         return False, traceback.format_exc()
     else:
         return True, ""

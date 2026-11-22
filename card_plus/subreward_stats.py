@@ -10,9 +10,7 @@ import numpy as np
 from card_plus.config import CardPlusConfig
 from card_plus.progress import compute_progress_values, traj_success_flag
 from card_plus.reward_utils import (
-    extract_component_arrays,
     load_totals_and_components_from_stored,
-    recompute_reward_on_traj,
 )
 from card_plus.tpe_v2 import spearman_rho
 

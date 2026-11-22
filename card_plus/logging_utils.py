@@ -3,8 +3,20 @@
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
 from typing import Any, Dict, Optional
+
+COST_EVENTS_FILE = "crowdnav_cost_events.jsonl"
+
+
+def record_cost_event(run_dir, event: str, **details: Any) -> None:
+    if run_dir is None:
+        return
+    try:
+        append_card_plus_log(run_dir, {"event": event, **details}, filename=COST_EVENTS_FILE)
+    except OSError as exc:
+        logging.getLogger(__name__).warning("Could not record CrowdNav cost event %s: %s", event, exc)
 
 
 def append_card_plus_log(

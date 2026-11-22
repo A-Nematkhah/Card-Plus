@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Dict, Optional
+from typing import Dict
 
 import numpy as np
 
@@ -51,8 +51,8 @@ def test_each_flag_fires_and_control_clean():
     # make fail actually failed
     fail["infos"] = [{"success": False}] * t
     # higher bad component on failures
-    fail[f"sub_reward/bad"] = bad * 5.0
-    succ[f"sub_reward/bad"] = bad * 0.1
+    fail["sub_reward/bad"] = bad * 5.0
+    succ["sub_reward/bad"] = bad * 0.1
 
     trajs = [succ, fail] * 5
     cfg = CardPlusConfig(
