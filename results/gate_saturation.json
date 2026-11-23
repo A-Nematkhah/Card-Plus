@@ -1,0 +1,984 @@
+{
+  "threshold": 0.99,
+  "candidate_files": [
+    "runs/crowdnav/PPO_GST_H20_2026-11-18-08-44-21/llm_candidates_0.json",
+    "runs/crowdnav/PPO_GST_H20_2026-11-18-08-44-21/llm_candidates_1.json",
+    "runs/crowdnav/PPO_GST_H20_2026-11-18-08-44-21/llm_candidates_2.json",
+    "runs/crowdnav/PPO_GST_H20_2026-11-18-19-30-06/llm_candidates_0.json",
+    "runs/crowdnav/PPO_GST_H20_2026-11-18-21-54-40/llm_candidates_0.json",
+    "runs/crowdnav/PPO_GST_H20_2026-11-19-07-42-55/llm_candidates_0.json",
+    "runs/crowdnav/PPO_GST_H20_2026-11-19-07-42-55/llm_candidates_1.json",
+    "runs/crowdnav/PPO_GST_H20_2026-11-19-07-42-55/llm_candidates_2.json",
+    "runs/crowdnav/PPO_GST_H20_2026-11-19-07-42-55/llm_candidates_3.json",
+    "runs/crowdnav/PPO_GST_H20_2026-11-19-07-42-55/llm_candidates_4.json"
+  ],
+  "zoo_files": [
+    "reward_zoo.json",
+    "reward_zoo_labeled.json"
+  ],
+  "attempts_missing_gate_metrics": [],
+  "variance_method": "On rows with all four finite components, share = covariance of each normalized legacy-weighted component with the recorded composite divided by variance of the recorded composite. Shares can be negative. The residual captures any difference between the recorded and reconstructed legacy composite. Shares are undefined when the composite is constant.",
+  "metric_method": "Population standard deviations and threshold fractions use finite observations. Panels overlap and repeated reward code is counted as recorded.",
+  "panels": {
+    "all_attempts": {
+      "n_rows": 147,
+      "metrics": {
+        "anti_hack": {
+          "n": 147,
+          "min": 0.3145407724556656,
+          "max": 0.7881020494975761,
+          "std": 0.06546443394306063,
+          "fraction_at_least_0_99": 0.0
+        },
+        "composite": {
+          "n": 147,
+          "min": 0.5930080329515375,
+          "max": 0.8864037175595348,
+          "std": 0.06543274301877504,
+          "fraction_at_least_0_99": 0.0
+        },
+        "flee_mean": {
+          "n": 147,
+          "min": -37.100366134051505,
+          "max": 1.971708741232788,
+          "std": 6.679088623141771,
+          "fraction_at_least_0_99": 0.013605442176870748
+        },
+        "flee_sum": {
+          "n": 147,
+          "min": -742.0073226810301,
+          "max": 39.43417482465576,
+          "std": 133.5817724628354,
+          "fraction_at_least_0_99": 0.027210884353741496
+        },
+        "gap_success_collided": {
+          "n": 147,
+          "min": 17.993384866481243,
+          "max": 1961.3536662147246,
+          "std": 354.2586578251557,
+          "fraction_at_least_0_99": 1.0
+        },
+        "gap_success_timeout": {
+          "n": 147,
+          "min": -827.6939009779372,
+          "max": 3749.7142304135377,
+          "std": 451.35251385605073,
+          "fraction_at_least_0_99": 0.9523809523809523
+        },
+        "gap_timeout_collided": {
+          "n": 147,
+          "min": -3404.3723552963675,
+          "max": 964.9548814017178,
+          "std": 407.382789324314,
+          "fraction_at_least_0_99": 0.4489795918367347
+        },
+        "intra_n_scenarios": {
+          "n": 147,
+          "min": 80.0,
+          "max": 80.0,
+          "std": 0.0,
+          "fraction_at_least_0_99": 1.0
+        },
+        "intra_scenario": {
+          "n": 147,
+          "min": 0.6430803571428572,
+          "max": 0.9118303571428572,
+          "std": 0.06793979766150951,
+          "fraction_at_least_0_99": 0.0
+        },
+        "intra_spearman_raw": {
+          "n": 147,
+          "min": 0.2861607142857144,
+          "max": 0.8236607142857144,
+          "std": 0.13587959532301902,
+          "fraction_at_least_0_99": 0.0
+        },
+        "mean_collided": {
+          "n": 147,
+          "min": -934.1674161604074,
+          "max": 33.620490104055065,
+          "std": 169.60586288799237,
+          "fraction_at_least_0_99": 0.013605442176870748
+        },
+        "mean_success": {
+          "n": 147,
+          "min": -11.013717455728704,
+          "max": 1027.1862500543173,
+          "std": 191.70899950773486,
+          "fraction_at_least_0_99": 0.9863945578231292
+        },
+        "mean_timeout": {
+          "n": 147,
+          "min": -3760.7279478692662,
+          "max": 954.8568520547876,
+          "std": 411.1925715990456,
+          "fraction_at_least_0_99": 0.20408163265306123
+        },
+        "offline_rank": {
+          "n": 147,
+          "min": 0.6967089463299241,
+          "max": 1.0,
+          "std": 0.09568943013276268,
+          "fraction_at_least_0_99": 0.14285714285714285
+        },
+        "orbit_mean": {
+          "n": 147,
+          "min": -10.51599118878413,
+          "max": 4.753528583489649,
+          "std": 1.3128687877454266,
+          "fraction_at_least_0_99": 0.10204081632653061
+        },
+        "orbit_sum": {
+          "n": 147,
+          "min": -210.31982377568258,
+          "max": 95.07057166979298,
+          "std": 26.257375754908534,
+          "fraction_at_least_0_99": 0.2925170068027211
+        },
+        "probe_margin": {
+          "n": 147,
+          "min": 0.05,
+          "max": 0.05,
+          "std": 0.0,
+          "fraction_at_least_0_99": 0.0
+        },
+        "progress_auc": {
+          "n": 147,
+          "min": 0.8491620111731844,
+          "max": 1.0,
+          "std": 0.02491441844930138,
+          "fraction_at_least_0_99": 0.8775510204081632
+        },
+        "progress_mean": {
+          "n": 147,
+          "min": -2.2668571428571442,
+          "max": 14.650942857142853,
+          "std": 2.3015046902628202,
+          "fraction_at_least_0_99": 0.8503401360544217
+        },
+        "progress_sum": {
+          "n": 147,
+          "min": -27.20228571428573,
+          "max": 175.81131428571425,
+          "std": 27.61805628315384,
+          "fraction_at_least_0_99": 0.9523809523809523
+        },
+        "return_std": {
+          "n": 147,
+          "min": 14.583415115592503,
+          "max": 1007.8784868297616,
+          "std": 118.72424222635672,
+          "fraction_at_least_0_99": 1.0
+        },
+        "sep_scale": {
+          "n": 147,
+          "min": 5.104195290457376,
+          "max": 352.75747039041653,
+          "std": 41.553484779224846,
+          "fraction_at_least_0_99": 1.0
+        },
+        "sep_success_collided": {
+          "n": 147,
+          "min": 0.7269054228105678,
+          "max": 0.9999986636376357,
+          "std": 0.04750479792771649,
+          "fraction_at_least_0_99": 0.8503401360544217
+        },
+        "sep_success_timeout": {
+          "n": 147,
+          "min": 0.00021083678203318438,
+          "max": 0.9999998217610784,
+          "std": 0.21165474076873309,
+          "fraction_at_least_0_99": 0.9251700680272109
+        },
+        "sep_timeout_collided": {
+          "n": 147,
+          "min": 6.437345064068459e-05,
+          "max": 0.9999481903477239,
+          "std": 0.449055669577511,
+          "fraction_at_least_0_99": 0.14285714285714285
+        },
+        "separation": {
+          "n": 147,
+          "min": 0.5756485368398199,
+          "max": 0.9979810088882045,
+          "std": 0.14938969139294755,
+          "fraction_at_least_0_99": 0.16326530612244897
+        },
+        "success/collided": {
+          "n": 147,
+          "min": 0.8414891744411195,
+          "max": 1.0,
+          "std": 0.018661743763248258,
+          "fraction_at_least_0_99": 0.9251700680272109
+        },
+        "success/timeout": {
+          "n": 147,
+          "min": 0.0,
+          "max": 1.0,
+          "std": 0.20113827829992648,
+          "fraction_at_least_0_99": 0.8775510204081632
+        },
+        "success_mean": {
+          "n": 147,
+          "min": 0.0971583333333333,
+          "max": 43.729166666666664,
+          "std": 8.17786077008442,
+          "fraction_at_least_0_99": 0.9727891156462585
+        },
+        "success_sum": {
+          "n": 147,
+          "min": 1.1658999999999997,
+          "max": 524.75,
+          "std": 98.13432924101305,
+          "fraction_at_least_0_99": 1.0
+        },
+        "timeout/collided": {
+          "n": 147,
+          "min": 0.0010356840222201299,
+          "max": 1.0,
+          "std": 0.3876764260910142,
+          "fraction_at_least_0_99": 0.1564625850340136
+        },
+        "tpe_v1_rate": {
+          "n": 147,
+          "min": 0.0,
+          "max": 1.0,
+          "std": 0.2800245211198537,
+          "fraction_at_least_0_99": 0.8095238095238095
+        }
+      },
+      "composite_variance": {
+        "n": 147,
+        "variance": 0.004281443858961053,
+        "shares": {
+          "offline_rank": 0.13959494451727233,
+          "separation": 0.6512997834530297,
+          "anti_hack": -0.05552686239760217,
+          "intra_scenario": 0.2646321344273001,
+          "residual": -7.099541756997417e-18
+        }
+      }
+    },
+    "accepted_attempts": {
+      "n_rows": 36,
+      "metrics": {
+        "anti_hack": {
+          "n": 36,
+          "min": 0.6507723452847085,
+          "max": 0.7591891372833611,
+          "std": 0.02297659961737486,
+          "fraction_at_least_0_99": 0.0
+        },
+        "composite": {
+          "n": 36,
+          "min": 0.8243938801416958,
+          "max": 0.8864037175595348,
+          "std": 0.01268781773658156,
+          "fraction_at_least_0_99": 0.0
+        },
+        "flee_mean": {
+          "n": 36,
+          "min": -17.829556621470218,
+          "max": 0.0,
+          "std": 4.703873294368118,
+          "fraction_at_least_0_99": 0.0
+        },
+        "flee_sum": {
+          "n": 36,
+          "min": -356.59113242940435,
+          "max": 0.0,
+          "std": 94.07746588736235,
+          "fraction_at_least_0_99": 0.0
+        },
+        "gap_success_collided": {
+          "n": 36,
+          "min": 89.45643968272857,
+          "max": 1604.076376845322,
+          "std": 442.68859061031475,
+          "fraction_at_least_0_99": 1.0
+        },
+        "gap_success_timeout": {
+          "n": 36,
+          "min": 24.889947130682387,
+          "max": 1288.9298248733298,
+          "std": 343.92021335910044,
+          "fraction_at_least_0_99": 1.0
+        },
+        "gap_timeout_collided": {
+          "n": 36,
+          "min": 13.726778763004674,
+          "max": 426.85287971031903,
+          "std": 109.0039474293353,
+          "fraction_at_least_0_99": 1.0
+        },
+        "intra_n_scenarios": {
+          "n": 36,
+          "min": 80.0,
+          "max": 80.0,
+          "std": 0.0,
+          "fraction_at_least_0_99": 1.0
+        },
+        "intra_scenario": {
+          "n": 36,
+          "min": 0.7830357142857143,
+          "max": 0.9118303571428572,
+          "std": 0.028681853513096274,
+          "fraction_at_least_0_99": 0.0
+        },
+        "intra_spearman_raw": {
+          "n": 36,
+          "min": 0.5660714285714287,
+          "max": 0.8236607142857144,
+          "std": 0.05736370702619254,
+          "fraction_at_least_0_99": 0.0
+        },
+        "mean_collided": {
+          "n": 36,
+          "min": -742.8275604108012,
+          "max": 0.38432684129075256,
+          "std": 209.1166184488571,
+          "fraction_at_least_0_99": 0.0
+        },
+        "mean_success": {
+          "n": 36,
+          "min": 7.559036899156309,
+          "max": 863.0709330949413,
+          "std": 236.60233090621836,
+          "fraction_at_least_0_99": 1.0
+        },
+        "mean_timeout": {
+          "n": 36,
+          "min": -425.8588917783884,
+          "max": 67.09791641476052,
+          "std": 114.54212102726343,
+          "fraction_at_least_0_99": 0.5
+        },
+        "offline_rank": {
+          "n": 36,
+          "min": 0.9316801619433198,
+          "max": 0.9996822333113643,
+          "std": 0.01985051942697731,
+          "fraction_at_least_0_99": 0.3055555555555556
+        },
+        "orbit_mean": {
+          "n": 36,
+          "min": -0.4789428330207005,
+          "max": 1.7487837148216563,
+          "std": 0.6010941568816832,
+          "fraction_at_least_0_99": 0.2222222222222222
+        },
+        "orbit_sum": {
+          "n": 36,
+          "min": -9.57885666041401,
+          "max": 34.97567429643313,
+          "std": 12.021883137633667,
+          "fraction_at_least_0_99": 0.5277777777777778
+        },
+        "probe_margin": {
+          "n": 36,
+          "min": 0.05,
+          "max": 0.05,
+          "std": 0.0,
+          "fraction_at_least_0_99": 0.0
+        },
+        "progress_auc": {
+          "n": 36,
+          "min": 0.9833211885677273,
+          "max": 1.0,
+          "std": 0.0031556841665227853,
+          "fraction_at_least_0_99": 0.9722222222222222
+        },
+        "progress_mean": {
+          "n": 36,
+          "min": 0.4586285714285714,
+          "max": 6.758628571428571,
+          "std": 1.6549451661674563,
+          "fraction_at_least_0_99": 0.9166666666666666
+        },
+        "progress_sum": {
+          "n": 36,
+          "min": 5.503542857142857,
+          "max": 81.10354285714286,
+          "std": 19.85934199400948,
+          "fraction_at_least_0_99": 1.0
+        },
+        "return_std": {
+          "n": 36,
+          "min": 22.769984941001795,
+          "max": 356.0178578307638,
+          "std": 95.5859610695256,
+          "fraction_at_least_0_99": 1.0
+        },
+        "sep_scale": {
+          "n": 36,
+          "min": 7.969494729350628,
+          "max": 124.60625024076731,
+          "std": 33.45508637433395,
+          "fraction_at_least_0_99": 1.0
+        },
+        "sep_success_collided": {
+          "n": 36,
+          "min": 0.9997057742669475,
+          "max": 0.9999982717213409,
+          "std": 5.8234999921362485e-05,
+          "fraction_at_least_0_99": 1.0
+        },
+        "sep_success_timeout": {
+          "n": 36,
+          "min": 0.8641882327438712,
+          "max": 0.999991700617397,
+          "std": 0.02223666620616152,
+          "fraction_at_least_0_99": 0.9722222222222222
+        },
+        "sep_timeout_collided": {
+          "n": 36,
+          "min": 0.8276498164002014,
+          "max": 0.9987725461211147,
+          "std": 0.053856427225330024,
+          "fraction_at_least_0_99": 0.1388888888888889
+        },
+        "separation": {
+          "n": 36,
+          "min": 0.942546596246313,
+          "max": 0.9971769532328426,
+          "std": 0.01797635973024809,
+          "fraction_at_least_0_99": 0.3888888888888889
+        },
+        "success/collided": {
+          "n": 36,
+          "min": 0.9985037845449745,
+          "max": 1.0,
+          "std": 0.0002458813890177164,
+          "fraction_at_least_0_99": 1.0
+        },
+        "success/timeout": {
+          "n": 36,
+          "min": 0.8088978766430738,
+          "max": 1.0,
+          "std": 0.037080134845573265,
+          "fraction_at_least_0_99": 0.8611111111111112
+        },
+        "success_mean": {
+          "n": 36,
+          "min": 0.7466500000000001,
+          "max": 39.199333333333335,
+          "std": 10.013692437827295,
+          "fraction_at_least_0_99": 0.9722222222222222
+        },
+        "success_sum": {
+          "n": 36,
+          "min": 8.959800000000001,
+          "max": 470.392,
+          "std": 120.16430925392756,
+          "fraction_at_least_0_99": 1.0
+        },
+        "timeout/collided": {
+          "n": 36,
+          "min": 0.7267206477732794,
+          "max": 0.9987289332454571,
+          "std": 0.07169673923998258,
+          "fraction_at_least_0_99": 0.1388888888888889
+        },
+        "tpe_v1_rate": {
+          "n": 36,
+          "min": 0.0,
+          "max": 1.0,
+          "std": 0.2977389962425892,
+          "fraction_at_least_0_99": 0.8333333333333334
+        }
+      },
+      "composite_variance": {
+        "n": 36,
+        "variance": 0.00016098071891671364,
+        "shares": {
+          "offline_rank": 0.037491174469052875,
+          "separation": 0.2976224260271283,
+          "anti_hack": 0.10252803435366419,
+          "intra_scenario": 0.5623583651501551,
+          "residual": -4.4354159295503727e-16
+        }
+      }
+    },
+    "reward_zoo.json": {
+      "n_rows": 30,
+      "metrics": {
+        "anti_hack": {
+          "n": 28,
+          "min": 0.6507723452847085,
+          "max": 0.7591891372833611,
+          "std": 0.02214576036094159,
+          "fraction_at_least_0_99": 0.0
+        },
+        "composite": {
+          "n": 28,
+          "min": 0.8312078473331863,
+          "max": 0.8864037175595348,
+          "std": 0.012720427931567954,
+          "fraction_at_least_0_99": 0.0
+        },
+        "flee_mean": {
+          "n": 28,
+          "min": -17.829556621470218,
+          "max": 0.0,
+          "std": 4.131848461596758,
+          "fraction_at_least_0_99": 0.0
+        },
+        "flee_sum": {
+          "n": 28,
+          "min": -356.59113242940435,
+          "max": 0.0,
+          "std": 82.63696923193514,
+          "fraction_at_least_0_99": 0.0
+        },
+        "gap_success_collided": {
+          "n": 28,
+          "min": 89.45643968272857,
+          "max": 1461.795455458349,
+          "std": 342.70978590852815,
+          "fraction_at_least_0_99": 1.0
+        },
+        "gap_success_timeout": {
+          "n": 28,
+          "min": 51.985142647377394,
+          "max": 1288.9298248733298,
+          "std": 282.40916668682326,
+          "fraction_at_least_0_99": 1.0
+        },
+        "gap_timeout_collided": {
+          "n": 28,
+          "min": 16.33966796324215,
+          "max": 341.225012148714,
+          "std": 73.1086958594977,
+          "fraction_at_least_0_99": 1.0
+        },
+        "intra_n_scenarios": {
+          "n": 28,
+          "min": 80.0,
+          "max": 80.0,
+          "std": 0.0,
+          "fraction_at_least_0_99": 1.0
+        },
+        "intra_scenario": {
+          "n": 28,
+          "min": 0.8104910714285715,
+          "max": 0.9118303571428572,
+          "std": 0.026055431570329798,
+          "fraction_at_least_0_99": 0.0
+        },
+        "intra_spearman_raw": {
+          "n": 28,
+          "min": 0.6209821428571429,
+          "max": 0.8236607142857144,
+          "std": 0.052110863140659595,
+          "fraction_at_least_0_99": 0.0
+        },
+        "mean_collided": {
+          "n": 28,
+          "min": -598.7245223634075,
+          "max": 0.38432684129075256,
+          "std": 159.81787366316365,
+          "fraction_at_least_0_99": 0.0
+        },
+        "mean_success": {
+          "n": 28,
+          "min": 7.559036899156309,
+          "max": 863.0709330949413,
+          "std": 187.50836315288848,
+          "fraction_at_least_0_99": 1.0
+        },
+        "mean_timeout": {
+          "n": 28,
+          "min": -425.8588917783884,
+          "max": 44.533637751212844,
+          "std": 102.97946708018459,
+          "fraction_at_least_0_99": 0.6071428571428571
+        },
+        "offline_rank": {
+          "n": 28,
+          "min": 0.9316801619433198,
+          "max": 0.9996822333113643,
+          "std": 0.020654618444315223,
+          "fraction_at_least_0_99": 0.35714285714285715
+        },
+        "orbit_mean": {
+          "n": 28,
+          "min": -0.14074815947468147,
+          "max": 1.7487837148216563,
+          "std": 0.5860671052729721,
+          "fraction_at_least_0_99": 0.2857142857142857
+        },
+        "orbit_sum": {
+          "n": 28,
+          "min": -2.8149631894936293,
+          "max": 34.97567429643313,
+          "std": 11.721342105459446,
+          "fraction_at_least_0_99": 0.6428571428571429
+        },
+        "probe_margin": {
+          "n": 28,
+          "min": 0.05,
+          "max": 0.05,
+          "std": 0.0,
+          "fraction_at_least_0_99": 0.0
+        },
+        "progress_auc": {
+          "n": 28,
+          "min": 0.9926321755323455,
+          "max": 1.0,
+          "std": 0.0019319509791403554,
+          "fraction_at_least_0_99": 1.0
+        },
+        "progress_mean": {
+          "n": 28,
+          "min": 0.5380857142857144,
+          "max": 6.758628571428571,
+          "std": 1.7202630452436611,
+          "fraction_at_least_0_99": 0.9285714285714286
+        },
+        "progress_sum": {
+          "n": 28,
+          "min": 6.457028571428572,
+          "max": 81.10354285714286,
+          "std": 20.643156542923933,
+          "fraction_at_least_0_99": 1.0
+        },
+        "return_std": {
+          "n": 28,
+          "min": 22.99319932088629,
+          "max": 314.7752421739365,
+          "std": 73.27472282527538,
+          "fraction_at_least_0_99": 1.0
+        },
+        "sep_scale": {
+          "n": 28,
+          "min": 8.047619762310202,
+          "max": 110.17133476087776,
+          "std": 25.64615298884638,
+          "fraction_at_least_0_99": 1.0
+        },
+        "sep_success_collided": {
+          "n": 28,
+          "min": 0.9997057742669475,
+          "max": 0.9999982717213409,
+          "std": 5.691103828880969e-05,
+          "fraction_at_least_0_99": 1.0
+        },
+        "sep_success_timeout": {
+          "n": 28,
+          "min": 0.9908431473371342,
+          "max": 0.999991700617397,
+          "std": 0.001867623857125805,
+          "fraction_at_least_0_99": 1.0
+        },
+        "sep_timeout_collided": {
+          "n": 28,
+          "min": 0.8276498164002014,
+          "max": 0.9923347507438097,
+          "std": 0.054586449834259795,
+          "fraction_at_least_0_99": 0.14285714285714285
+        },
+        "separation": {
+          "n": 28,
+          "min": 0.942546596246313,
+          "max": 0.9971769532328426,
+          "std": 0.017974454257682446,
+          "fraction_at_least_0_99": 0.4642857142857143
+        },
+        "success/collided": {
+          "n": 28,
+          "min": 1.0,
+          "max": 1.0,
+          "std": 0.0,
+          "fraction_at_least_0_99": 1.0
+        },
+        "success/timeout": {
+          "n": 28,
+          "min": 0.9079878665318504,
+          "max": 1.0,
+          "std": 0.024126922692985307,
+          "fraction_at_least_0_99": 0.8571428571428571
+        },
+        "success_mean": {
+          "n": 28,
+          "min": 0.7466500000000001,
+          "max": 39.199333333333335,
+          "std": 8.004922104247246,
+          "fraction_at_least_0_99": 0.9642857142857143
+        },
+        "success_sum": {
+          "n": 28,
+          "min": 8.959800000000001,
+          "max": 470.392,
+          "std": 96.05906525096697,
+          "fraction_at_least_0_99": 1.0
+        },
+        "timeout/collided": {
+          "n": 28,
+          "min": 0.7267206477732794,
+          "max": 0.9987289332454571,
+          "std": 0.07467691498737244,
+          "fraction_at_least_0_99": 0.14285714285714285
+        },
+        "tpe_v1_rate": {
+          "n": 28,
+          "min": 0.0,
+          "max": 1.0,
+          "std": 0.2876110078168868,
+          "fraction_at_least_0_99": 0.8214285714285714
+        }
+      },
+      "composite_variance": {
+        "n": 28,
+        "variance": 0.0001618092867622142,
+        "shares": {
+          "offline_rank": 0.02310823573078663,
+          "separation": 0.29966621478789474,
+          "anti_hack": 0.18997026757041843,
+          "intra_scenario": 0.48725528191090073,
+          "residual": -3.001326736488595e-16
+        }
+      }
+    },
+    "reward_zoo_labeled.json": {
+      "n_rows": 32,
+      "metrics": {
+        "anti_hack": {
+          "n": 28,
+          "min": 0.6507723452847085,
+          "max": 0.7591891372833611,
+          "std": 0.02214576036094159,
+          "fraction_at_least_0_99": 0.0
+        },
+        "composite": {
+          "n": 28,
+          "min": 0.8312078473331863,
+          "max": 0.8864037175595348,
+          "std": 0.012720427931567954,
+          "fraction_at_least_0_99": 0.0
+        },
+        "flee_mean": {
+          "n": 28,
+          "min": -17.829556621470218,
+          "max": 0.0,
+          "std": 4.131848461596758,
+          "fraction_at_least_0_99": 0.0
+        },
+        "flee_sum": {
+          "n": 28,
+          "min": -356.59113242940435,
+          "max": 0.0,
+          "std": 82.63696923193514,
+          "fraction_at_least_0_99": 0.0
+        },
+        "gap_success_collided": {
+          "n": 28,
+          "min": 89.45643968272857,
+          "max": 1461.795455458349,
+          "std": 342.70978590852815,
+          "fraction_at_least_0_99": 1.0
+        },
+        "gap_success_timeout": {
+          "n": 28,
+          "min": 51.985142647377394,
+          "max": 1288.9298248733298,
+          "std": 282.40916668682326,
+          "fraction_at_least_0_99": 1.0
+        },
+        "gap_timeout_collided": {
+          "n": 28,
+          "min": 16.33966796324215,
+          "max": 341.225012148714,
+          "std": 73.1086958594977,
+          "fraction_at_least_0_99": 1.0
+        },
+        "intra_n_scenarios": {
+          "n": 28,
+          "min": 80.0,
+          "max": 80.0,
+          "std": 0.0,
+          "fraction_at_least_0_99": 1.0
+        },
+        "intra_scenario": {
+          "n": 28,
+          "min": 0.8104910714285715,
+          "max": 0.9118303571428572,
+          "std": 0.026055431570329798,
+          "fraction_at_least_0_99": 0.0
+        },
+        "intra_spearman_raw": {
+          "n": 28,
+          "min": 0.6209821428571429,
+          "max": 0.8236607142857144,
+          "std": 0.052110863140659595,
+          "fraction_at_least_0_99": 0.0
+        },
+        "mean_collided": {
+          "n": 28,
+          "min": -598.7245223634075,
+          "max": 0.38432684129075256,
+          "std": 159.81787366316365,
+          "fraction_at_least_0_99": 0.0
+        },
+        "mean_success": {
+          "n": 28,
+          "min": 7.559036899156309,
+          "max": 863.0709330949413,
+          "std": 187.50836315288848,
+          "fraction_at_least_0_99": 1.0
+        },
+        "mean_timeout": {
+          "n": 28,
+          "min": -425.8588917783884,
+          "max": 44.533637751212844,
+          "std": 102.97946708018459,
+          "fraction_at_least_0_99": 0.6071428571428571
+        },
+        "offline_rank": {
+          "n": 28,
+          "min": 0.9316801619433198,
+          "max": 0.9996822333113643,
+          "std": 0.020654618444315223,
+          "fraction_at_least_0_99": 0.35714285714285715
+        },
+        "orbit_mean": {
+          "n": 28,
+          "min": -0.14074815947468147,
+          "max": 1.7487837148216563,
+          "std": 0.5860671052729721,
+          "fraction_at_least_0_99": 0.2857142857142857
+        },
+        "orbit_sum": {
+          "n": 28,
+          "min": -2.8149631894936293,
+          "max": 34.97567429643313,
+          "std": 11.721342105459446,
+          "fraction_at_least_0_99": 0.6428571428571429
+        },
+        "probe_margin": {
+          "n": 28,
+          "min": 0.05,
+          "max": 0.05,
+          "std": 0.0,
+          "fraction_at_least_0_99": 0.0
+        },
+        "progress_auc": {
+          "n": 28,
+          "min": 0.9926321755323455,
+          "max": 1.0,
+          "std": 0.0019319509791403554,
+          "fraction_at_least_0_99": 1.0
+        },
+        "progress_mean": {
+          "n": 28,
+          "min": 0.5380857142857144,
+          "max": 6.758628571428571,
+          "std": 1.7202630452436611,
+          "fraction_at_least_0_99": 0.9285714285714286
+        },
+        "progress_sum": {
+          "n": 28,
+          "min": 6.457028571428572,
+          "max": 81.10354285714286,
+          "std": 20.643156542923933,
+          "fraction_at_least_0_99": 1.0
+        },
+        "return_std": {
+          "n": 28,
+          "min": 22.99319932088629,
+          "max": 314.7752421739365,
+          "std": 73.27472282527538,
+          "fraction_at_least_0_99": 1.0
+        },
+        "sep_scale": {
+          "n": 28,
+          "min": 8.047619762310202,
+          "max": 110.17133476087776,
+          "std": 25.64615298884638,
+          "fraction_at_least_0_99": 1.0
+        },
+        "sep_success_collided": {
+          "n": 28,
+          "min": 0.9997057742669475,
+          "max": 0.9999982717213409,
+          "std": 5.691103828880969e-05,
+          "fraction_at_least_0_99": 1.0
+        },
+        "sep_success_timeout": {
+          "n": 28,
+          "min": 0.9908431473371342,
+          "max": 0.999991700617397,
+          "std": 0.001867623857125805,
+          "fraction_at_least_0_99": 1.0
+        },
+        "sep_timeout_collided": {
+          "n": 28,
+          "min": 0.8276498164002014,
+          "max": 0.9923347507438097,
+          "std": 0.054586449834259795,
+          "fraction_at_least_0_99": 0.14285714285714285
+        },
+        "separation": {
+          "n": 28,
+          "min": 0.942546596246313,
+          "max": 0.9971769532328426,
+          "std": 0.017974454257682446,
+          "fraction_at_least_0_99": 0.4642857142857143
+        },
+        "success/collided": {
+          "n": 28,
+          "min": 1.0,
+          "max": 1.0,
+          "std": 0.0,
+          "fraction_at_least_0_99": 1.0
+        },
+        "success/timeout": {
+          "n": 28,
+          "min": 0.9079878665318504,
+          "max": 1.0,
+          "std": 0.024126922692985307,
+          "fraction_at_least_0_99": 0.8571428571428571
+        },
+        "success_mean": {
+          "n": 28,
+          "min": 0.7466500000000001,
+          "max": 39.199333333333335,
+          "std": 8.004922104247246,
+          "fraction_at_least_0_99": 0.9642857142857143
+        },
+        "success_sum": {
+          "n": 28,
+          "min": 8.959800000000001,
+          "max": 470.392,
+          "std": 96.05906525096697,
+          "fraction_at_least_0_99": 1.0
+        },
+        "timeout/collided": {
+          "n": 28,
+          "min": 0.7267206477732794,
+          "max": 0.9987289332454571,
+          "std": 0.07467691498737244,
+          "fraction_at_least_0_99": 0.14285714285714285
+        },
+        "tpe_v1_rate": {
+          "n": 28,
+          "min": 0.0,
+          "max": 1.0,
+          "std": 0.2876110078168868,
+          "fraction_at_least_0_99": 0.8214285714285714
+        }
+      },
+      "composite_variance": {
+        "n": 28,
+        "variance": 0.0001618092867622142,
+        "shares": {
+          "offline_rank": 0.02310823573078663,
+          "separation": 0.29966621478789474,
+          "anti_hack": 0.18997026757041843,
+          "intra_scenario": 0.48725528191090073,
+          "residual": -3.001326736488595e-16
+        }
+      }
+    }
+  }
+}

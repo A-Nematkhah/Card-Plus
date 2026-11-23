@@ -143,6 +143,15 @@ def test_calibration_nogo_uncorrelated():
     assert report.go is False
 
 
+def test_calibration_accepts_spearman_at_threshold():
+    entries = [
+        ZooEntryScore(str(score), float(score), {}, online_success=float(target))
+        for score, target in enumerate([2, 4, 1, 3, 5], start=1)
+    ]
+    report = calibrate_reward_zoo(entries, spearman_threshold=0.5, min_n=5)
+    assert report.go is True
+
+
 def test_mutate_and_zoo_roundtrip(tmp_path):
     code = '''
 def compute_dense_reward(self, action, obs):

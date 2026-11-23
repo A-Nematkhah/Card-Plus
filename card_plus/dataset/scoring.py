@@ -24,6 +24,12 @@ from card_plus.dataset.rescore import RescoreReport
 from card_plus.dataset.schema import Episode
 from card_plus.stats_utils import average_ranks
 
+DEFAULT_GATE_WEIGHT_PROFILE = "legacy_effective"
+GATE_WEIGHT_PROFILES = {
+    DEFAULT_GATE_WEIGHT_PROFILE: dict(w_rank=0.10, w_sep=0.30, w_hack=0.30, w_intra=0.30),
+    "v2": dict(w_rank=0.05, w_sep=0.15, w_hack=0.65, w_intra=0.15),
+}
+
 _OUTCOME_RANK = {
     "success": 3.0,
     "timeout": 2.0,
@@ -250,10 +256,11 @@ def calibrated_composite(
     separation: float,
     anti_hack: float,
     intra_scenario: float = 0.0,
-    w_rank: float = 0.05,
-    w_sep: float = 0.15,
-    w_hack: float = 0.65,
-    w_intra: float = 0.15,
+    weight_profile: str = "v2",
+    w_rank: Optional[float] = None,
+    w_sep: Optional[float] = None,
+    w_hack: Optional[float] = None,
+    w_intra: Optional[float] = None,
 ) -> float:
     """Mix signals so pairwise-only rewards cannot sit at ~1.0 forever.
 
@@ -263,12 +270,13 @@ def calibrated_composite(
     NaN components are treated as 0.0 **without dropping their weight** so thin
     datasets (undefined intra) cannot inflate the composite by renormalizing.
     """
-    parts = [
-        (float(offline_rank), float(w_rank)),
-        (float(separation), float(w_sep)),
-        (float(anti_hack), float(w_hack)),
-        (float(intra_scenario), float(w_intra)),
-    ]
+    profile = GATE_WEIGHT_PROFILES[weight_profile]
+    parts = (
+        (float(offline_rank), profile["w_rank"] if w_rank is None else float(w_rank)),
+        (float(separation), profile["w_sep"] if w_sep is None else float(w_sep)),
+        (float(anti_hack), profile["w_hack"] if w_hack is None else float(w_hack)),
+        (float(intra_scenario), profile["w_intra"] if w_intra is None else float(w_intra)),
+    )
     vals: List[tuple] = []
     for v, w in parts:
         if w <= 0:
@@ -287,10 +295,11 @@ def build_calibrated_metrics(
     *,
     offline_rank: Optional[float] = None,
     scenario_reference: Optional[ScenarioReference] = None,
-    w_rank: float = 0.10,
-    w_sep: float = 0.30,
-    w_hack: float = 0.30,
-    w_intra: float = 0.30,
+    weight_profile: str = DEFAULT_GATE_WEIGHT_PROFILE,
+    w_rank: Optional[float] = None,
+    w_sep: Optional[float] = None,
+    w_hack: Optional[float] = None,
+    w_intra: Optional[float] = None,
     learned_judge: Optional[Any] = None,
 ) -> Tuple[float, Dict[str, float]]:
     """Return composite (or optional learned judge score) and diagnostics."""
@@ -320,6 +329,7 @@ def build_calibrated_metrics(
         separation=sep,
         anti_hack=hack,
         intra_scenario=intra,
+        weight_profile=weight_profile,
         w_rank=w_rank,
         w_sep=w_sep,
         w_hack=w_hack,

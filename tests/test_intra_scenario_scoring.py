@@ -1,5 +1,6 @@
 """Intra-scenario ranking should discriminate rewards that only pass pair floors."""
 
+from argparse import ArgumentParser
 from pathlib import Path
 
 import numpy as np
@@ -99,6 +100,33 @@ def test_intra_ties_get_average_rank_independent_of_episode_order():
     assert intra_scenario_score(episodes, [2, 2, 0])["intra_spearman_raw"] == pytest.approx(expected)
     assert intra_scenario_score(episodes[::-1], [0, 2, 2])["intra_spearman_raw"] == pytest.approx(expected)
     assert intra_scenario_score(episodes, [0, 0, 0])["intra_scenario"] == 0.5
+
+
+def test_gate_weight_profile_preserves_default_score_and_invalidates_cache(tmp_path, monkeypatch):
+    episodes = [
+        _ep("s1", "success", 12, 1.0, "goal"),
+        _ep("s1", "timeout", 8, 0.4, "wait"),
+        _ep("s1", "collided", 4, 0.1, "random"),
+    ]
+    monkeypatch.setattr(gate, "load_dataset_episodes", lambda path: episodes)
+    (tmp_path / "index.json").write_text("[]", encoding="utf-8")
+    parser = ArgumentParser()
+    gate.add_dataset_gate_arguments(parser)
+    args = ["--use_dataset_rescore", "--dataset_path", str(tmp_path)]
+    legacy = gate.dataset_gate_from_args(parser.parse_args(args))
+    code = "def compute_dense_reward(action, obs):\n    return 1.0\n"
+    result = gate.run_dataset_gate(legacy, reward_code=code, run_dir=tmp_path)
+    assert result.composite == 0.8396012217028981
+    assert result.fingerprint["scoring_version"] == "4"
+    assert result.fingerprint["weight_profile"] == "legacy_effective"
+
+    v2 = gate.dataset_gate_from_args(parser.parse_args(args + ["--dataset_weight_profile", "v2"]))
+    assert gate.load_dataset_gate_result_json(
+        tmp_path / "dataset_gate.json", cfg=v2, reward_code=code
+    ) is None
+    result = gate.run_dataset_gate(v2, reward_code=code)
+    assert result.composite == pytest.approx(0.6623990363430152)
+    assert result.fingerprint["weight_profile"] == "v2"
 
 
 def test_gate_prepares_reference_once_per_dataset_version(tmp_path, monkeypatch):

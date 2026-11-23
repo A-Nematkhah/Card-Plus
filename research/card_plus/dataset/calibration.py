@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -15,7 +16,12 @@ from card_plus.dataset.rescore import (
     load_reward_fn_from_code,
     rescore_episodes_detailed,
 )
-from card_plus.dataset.scoring import build_calibrated_metrics, calibrated_composite
+from card_plus.dataset.scoring import (
+    DEFAULT_GATE_WEIGHT_PROFILE,
+    GATE_WEIGHT_PROFILES,
+    build_calibrated_metrics,
+    calibrated_composite,
+)
 from card_plus.dataset.schema import Episode
 from card_plus.dataset.split import difficulty_bucket
 from card_plus.tpe_v2 import spearman_rho
@@ -119,18 +125,22 @@ def score_reward_on_episodes(
     *,
     use_suicide_probe: bool = False,
     learned_judge=None,
+    weight_profile: str = DEFAULT_GATE_WEIGHT_PROFILE,
 ) -> Tuple[float, Dict[str, float], RescoreReport]:
     fn = load_reward_fn_from_code(reward_code)
     report, labeled, returns = rescore_episodes_detailed(episodes, fn, reward_code=reward_code)
     probe = run_anti_hack_probes(fn, use_suicide_probe=use_suicide_probe)
     composite, metrics = build_calibrated_metrics(
-        report, labeled, returns, probe.metrics, learned_judge=learned_judge
+        report, labeled, returns, probe.metrics,
+        learned_judge=learned_judge, weight_profile=weight_profile,
     )
     return float(composite), metrics, report
 
 
 def composite_component_ablation(
     entries: Sequence[ZooEntryScore],
+    *,
+    weight_profile: str = "v2",
 ) -> Dict[str, float]:
     """Spearman(composite_without_component, online) for each dropped weight.
 
@@ -142,14 +152,15 @@ def composite_component_ablation(
         return {}
     online = [float(e.online_success) for e in labeled]  # type: ignore[arg-type]
     out: Dict[str, float] = {}
-    weight_sets = {
-        "full": dict(w_rank=0.05, w_sep=0.15, w_hack=0.65, w_intra=0.15),
-        "drop_rank": dict(w_rank=0.0, w_sep=0.15, w_hack=0.65, w_intra=0.15),
-        "drop_sep": dict(w_rank=0.05, w_sep=0.0, w_hack=0.65, w_intra=0.15),
-        "drop_anti_hack": dict(w_rank=0.05, w_sep=0.15, w_hack=0.0, w_intra=0.15),
-        "drop_intra": dict(w_rank=0.05, w_sep=0.15, w_hack=0.65, w_intra=0.0),
+    drops = {
+        "full": {},
+        "drop_rank": {"w_rank": 0.0},
+        "drop_sep": {"w_sep": 0.0},
+        "drop_anti_hack": {"w_hack": 0.0},
+        "drop_intra": {"w_intra": 0.0},
     }
-    for name, weights in weight_sets.items():
+    for name, override in drops.items():
+        weights = {**GATE_WEIGHT_PROFILES[weight_profile], **override}
         comps = []
         for e in labeled:
             m = e.metrics
@@ -217,6 +228,7 @@ def calibrate_reward_zoo(
     spearman_threshold: float = 0.5,
     min_n: int = 20,
     use_proxy: bool = True,
+    weight_profile: str = "v2",
 ) -> CalibrationReport:
     """Go if Spearman(composite, online target) >= threshold with N >= min_n.
 
@@ -270,10 +282,13 @@ def calibrate_reward_zoo(
         )
     sp = float(spearman_rho(comps, online))
     kd = float(kendall_tau(comps, online))
-    go = bool(sp >= float(spearman_threshold) and len(labeled) >= int(min_n))
-    if sp < float(spearman_threshold):
+    threshold = float(spearman_threshold)
+    meets_threshold = sp >= threshold or math.isclose(sp, threshold, rel_tol=0.0, abs_tol=1e-12)
+    has_enough_labels = len(labeled) >= int(min_n)
+    go = meets_threshold and has_enough_labels
+    if has_enough_labels and not meets_threshold:
         notes.append(
-            f"Spearman={sp:.3f} < {spearman_threshold:.2f} → No-Go: redesign scoring "
+            f"Spearman={sp:.3f} < {spearman_threshold:.2f}. No-Go: redesign scoring "
             "weights from data or learned judge (G2) before Phase 3."
         )
     elif go:
@@ -292,7 +307,7 @@ def calibrate_reward_zoo(
                 source=e.source,
             )
         )
-    ablation = composite_component_ablation(abl_entries)
+    ablation = composite_component_ablation(abl_entries, weight_profile=weight_profile)
     return CalibrationReport(
         n=len(labeled),
         spearman=sp,

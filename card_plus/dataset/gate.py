@@ -1,6 +1,6 @@
 """Offline dataset gate: keep only rewards that separate outcomes well.
 
-Composite (calibrated redesign v2)::
+Default composite (legacy_effective)::
   composite = 0.10*offline_rank + 0.30*separation + 0.30*anti_hack
               + 0.30*intra_scenario
 
@@ -49,6 +49,8 @@ from card_plus.io_utils import atomic_write_text, json_safe
 from card_plus.logging_utils import record_cost_event
 from card_plus.dataset.learned_judge import LearnedJudge
 from card_plus.dataset.scoring import (
+    DEFAULT_GATE_WEIGHT_PROFILE,
+    GATE_WEIGHT_PROFILES,
     build_calibrated_metrics,
     offline_rank_score,
     prepare_scenario_reference,
@@ -111,6 +113,7 @@ class DatasetGateConfig:
     max_diff_lines: int = 60
     # G2 learned judge (default off). Path to results/learned_judge_g2.json.
     dataset_learned_judge: str = ""
+    dataset_weight_profile: str = DEFAULT_GATE_WEIGHT_PROFILE
 
     @property
     def enabled(self) -> bool:
@@ -123,6 +126,7 @@ def add_dataset_gate_arguments(parser: Any) -> None:
         'use_dataset_rescore': {'help': 'Rescore reward on a fixed CrowdNav dataset before/around RL'},
         'dataset_path': {'help': 'Dataset directory with index.json (e.g. results/datasets/crowdnav_ds_v1)'},
         'dataset_mode': {'choices': ('warn', 'gate'), 'help': 'warn=feedback only; gate=skip RL when metrics fail'},
+        'dataset_weight_profile': {'choices': tuple(GATE_WEIGHT_PROFILES), 'help': 'Calibrated composite weights'},
     })
     add_dataclass_arguments(group, DatasetGateThresholds, {
         'min_success_collided': {},
@@ -184,6 +188,7 @@ def dataset_gate_from_args(args: Any) -> DatasetGateConfig:
             or 60
         ),
         dataset_learned_judge=str(getattr(args, "dataset_learned_judge", "") or ""),
+        dataset_weight_profile=str(getattr(args, "dataset_weight_profile", DEFAULT_GATE_WEIGHT_PROFILE)),
     )
 
 
@@ -347,6 +352,7 @@ def _gate_fingerprint(
     optional = {
         key: value for key, value in asdict(cfg).items()
         if key not in {"thresholds", "tpe_v1_threshold", "dataset_path", "dataset_mode", "use_dataset_rescore"}
+        and key != "dataset_weight_profile"
         and value != getattr(DatasetGateConfig(), key)
     }
     if cfg.dataset_learned_judge:
@@ -356,7 +362,8 @@ def _gate_fingerprint(
     if optional:
         settings.update(optional)
     return {
-        "scoring_version": "3",
+        "scoring_version": "4",
+        "weight_profile": cfg.dataset_weight_profile,
         "reward": hashlib.sha256(code.replace("\r\n", "\n").encode("utf-8")).hexdigest(),
         "dataset": _dataset_digest(
             cfg.dataset_path, include_split=str(cfg.dataset_split).lower() in ("train", "val"),
@@ -497,6 +504,7 @@ def run_dataset_gate(
         report, labeled, returns, probe.metrics, offline_rank=rank,
         scenario_reference=scenario_reference,
         learned_judge=judge,
+        weight_profile=cfg.dataset_weight_profile,
     )
     if judge is not None:
         metrics["g2_judge"] = 1.0

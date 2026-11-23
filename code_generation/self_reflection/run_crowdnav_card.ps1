@@ -42,7 +42,9 @@ param(
     [switch]$AllowMissingDataset,
     # G2 learned judge (Phase-2 No-Go redesign). Empty = off; set path or -UseG2Judge.
     [string]$LearnedJudge = "",
-    [switch]$UseG2Judge
+    [switch]$UseG2Judge,
+    [ValidateSet("legacy_effective","v2")]
+    [string]$DatasetWeightProfile = "legacy_effective"
 )
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -170,6 +172,9 @@ if (-not $NoDatasetRescore) {
             "--llm_candidates", "$LlmCandidates",
             "--llm_candidate_retries", "4"
         )
+        if ($DatasetWeightProfile -ne "legacy_effective") {
+            $common += @("--dataset_weight_profile", "$DatasetWeightProfile")
+        }
         if ($UseG2Judge -and $LearnedJudge -eq "") {
             $LearnedJudge = Join-Path $repo "results\learned_judge_g2.json"
         }
@@ -336,7 +341,11 @@ Invoke-Card @(
 Write-Host "DONE $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
 Write-Host "log: $runLogPath"
 Write-Host "Resume:"
-Write-Host ("  .\run_crowdnav_card.ps1 -Algo $Algo -ResumeLogPath LOG_PATH -StartStep N")
+$resumeCommand = "  .\run_crowdnav_card.ps1 -Algo $Algo -ResumeLogPath LOG_PATH -StartStep N"
+if ($DatasetWeightProfile -ne "legacy_effective") {
+    $resumeCommand += " -DatasetWeightProfile $DatasetWeightProfile"
+}
+Write-Host $resumeCommand
 $resultsHint = Join-Path $repo "results\crowdnav"
 if (Test-Path -LiteralPath $resultsHint) {
     $latestResult = Get-ChildItem -LiteralPath $resultsHint -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1

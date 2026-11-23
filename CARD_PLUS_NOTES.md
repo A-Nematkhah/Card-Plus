@@ -108,7 +108,7 @@ Full V2 obs frame-stacks previous curr-obs and appends goal (`_get_pos_goal()`).
 - **Reward zoo / calibration (B2):** `research.card_plus.dataset.reward_zoo` + `research.card_plus.dataset.calibration`. Entry point:
   `python research/scripts/run_phase2_calibration.py --dataset DIR --split val --harvest-runs RUN ... --out results/phase2_calibration.json`
   Reports Spearman/Kendall(composite, online_success), composite component ablation, difficulty-bucket pair metrics.
-- **Go/No-Go:** Spearman ≥ ~0.5 with N ≥ 20 labeled online successes → continue. Else redesign weights / G2 before Phase 3.
+- **Go/No-Go:** The calibration CLI requires at least 30 labels and Spearman ≥ 0.5. Use a single online target with matching crowd size.
 - **Note:** Filling `online_success` in the zoo JSON still requires short SAC H10 runs (2 seeds) per reward; the tooling scores offline composite immediately and decides Go once labels exist.
 
 ## Phase 3 — structure vs coefficients
@@ -122,11 +122,15 @@ Full V2 obs frame-stacks previous curr-obs and appends goal (`_get_pos_goal()`).
 ## Phase 2 close-out (tooling + current evidence)
 
 - Zoo build/label: `research/scripts/label_reward_zoo_online.py` (`--from-archives` / `--import-archives` / continuous proxies; optional `--train`).
-- Calibration artifact: `results/phase2_calibration.json` — continuous `online_proxy` (`mean_progress`), **N=7**, Spearman≈**-0.92** → **No-Go** (decision: `results/phase2_decision.json`).
-- Diagnosis: `intra_scenario` strongly anti-correlated (ρ≈−0.96); `anti_hack` only positive core signal (ρ≈+0.52). Positive-only weight grid still negative (best≈−0.63).
-- Score redesign v2 defaults: `w_rank=0.05, w_sep=0.15, w_hack=0.65, w_intra=0.15` in `calibrated_composite`.
-- **G2:** `card_plus.dataset.learned_judge` + `research/scripts/fit_learned_judge.py` → `results/learned_judge_g2.json` (signed weights; report train + LOO Spearman). Gate flag: `--dataset_learned_judge PATH` (default off; composite = `gate_score` ∈(0,1); absolute `min_composite` skipped under G2 — pair/anti_hack floors + max-composite selection remain). Phase 3 stays locked until honest Go.
-- A Phase-2 Go needs Spearman at least 0.5 on credible leave-one-out or held-out validation. Phase 3 remains locked pending that result.
+- The archived linear calibration recorded Spearman **−0.0541** and Kendall **−0.0976** at **N=7**. The `val` split of `crowdnav_ds_h15` was scored against PPO/GST H20 runs, and the online target mixed five `mean_progress` and two `version_score` labels. This calibration is invalid for estimating predictive performance at a matched crowd size. [Archived calibration](results/phase2_calibration.json)
+- The archived G2 judge is unreliable as a performance estimate with seven samples and six fitted features. It requires explicit opt-in with `--dataset_learned_judge PATH`. Phase 3 of the original calibration remains locked. [Archived judge](results/learned_judge_g2.json)
+
+## Gate 1 improvement, Phase 0 (2026-11-23)
+
+- **Measurement exit criteria met. Predictive result preliminary.** The default Gate 1 scoring profile is `legacy_effective` (rank/separation/anti-hack/intra-scenario weights 0.10/0.30/0.30/0.30). The `v2` profile (0.05/0.15/0.65/0.15) is opt-in with `--dataset_weight_profile v2` or `-DatasetWeightProfile v2` in the CrowdNav runner. Fingerprints record the profile and invalidate scoring version 3 reports.
+- **Matched calibration.** The `all` split of `crowdnav_ds_v1` contains 560 H20 episodes. The PPO/GST H20 `mean_progress` proxy gives Spearman **0.50** and Kendall **0.40** at **N=5**. All five labels are from one run. Confidence intervals were not estimated from this single run. The current numeric executor scored 19 of 32 zoo entries and rejected 13. [Matched calibration](results/gate1_phase0_calibration.json)
+- **Saturation.** Across ten logs, 147 attempts had gate metrics and 36 were accepted. Composite standard deviation fell from **0.0654** across all attempts to **0.0127** among accepted attempts. Among accepted attempts, **100%** reached 0.99 for success/collision accuracy, **86.1%** for success/timeout accuracy, **97.2%** for progress AUC and **83.3%** for TPE v1 rate. Intra-scenario, separation, anti-hack and rank accounted for about **56.2%, 29.8%, 10.3% and 3.7%** of accepted composite variance, respectively. [Saturation report](results/gate_saturation.json)
+- **Phase 1 input audit.** The ten candidate summaries point to 36 saved rewards with 35 distinct source texts, of which 19 compile under the current executor. Across the CrowdNav run reward files, both archives, and both zoo files, 20 of 39 distinct source texts compile. The seven archived versions include two that fail compilation today. The available pool falls short of 30 distinct rewards even with the requested controls.
 
 ## PPO finalist evaluation seeds
 

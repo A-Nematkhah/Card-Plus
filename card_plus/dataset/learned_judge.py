@@ -16,6 +16,7 @@ from typing import Any, Dict, List, Mapping, Sequence, Tuple
 
 import numpy as np
 
+from card_plus.dataset.scoring import GATE_WEIGHT_PROFILES
 from card_plus.tpe_v2 import spearman_rho
 
 # Core gate metrics + a few scale-aware diagnostics (kept small for N≈7–20).
@@ -238,9 +239,5 @@ def load_judge(path: str | Path) -> LearnedJudge:
 
 
 def redesigned_composite_weights() -> Dict[str, float]:
-    """Hand redesign from Phase-2 ablation (drop/downweight anti-correlated intra).
-
-    Ablation: drop_intra → Spearman +0.31; anti_hack alone correlates +0.52.
-    Still not Go; use as safer default until learned judge validates.
-    """
-    return dict(w_rank=0.05, w_sep=0.15, w_hack=0.65, w_intra=0.15)
+    """Return a copy of the experimental v2 weights."""
+    return dict(GATE_WEIGHT_PROFILES["v2"])
