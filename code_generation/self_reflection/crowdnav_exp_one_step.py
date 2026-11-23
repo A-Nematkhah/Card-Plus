@@ -1,4 +1,4 @@
-"""Command-line entry point for a single CrowdNav CARD round."""
+"""Set up a CrowdNav CARD run or execute Gate 2 for one round."""
 
 import argparse
 import json
@@ -26,7 +26,9 @@ from code_generation.self_reflection.utils import Logger
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(
+        description="Set up a CrowdNav CARD run (step 0) or run Gate 2 (short training and feedback)."
+    )
     parser.add_argument("--exp_name", type=str, default="card")
     parser.add_argument("--task_name", type=str, default="circle-crossing-v0")
     parser.add_argument(

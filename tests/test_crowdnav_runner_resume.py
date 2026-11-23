@@ -60,13 +60,23 @@ def test_resume_requires_saved_llm_response(tmp_path, start_step, response_state
         "    (run / 'training_ran').touch()\n",
         encoding="utf-8",
     )
+    run_finalists = response_state == "complete"
+    if run_finalists:
+        (scripts / "crowdnav_finalists.py").write_text(
+            "from pathlib import Path\n"
+            "import sys\n"
+            "run = Path(sys.argv[sys.argv.index('--log_path') + 1])\n"
+            "assert (run / 'training_ran').is_file()\n",
+            encoding="utf-8",
+        )
 
     result = subprocess.run(
         [
             powershell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(runner),
             "-ResumeLogPath", "run" if response_state == "relative_resume" else str(run),
             "-StartStep", str(start_step), "-TrainRounds", "1",
-            "-NoCardPlus", "-NoDatasetRescore", "-NoFinalists",
+            "-NoDatasetRescore",
+            *([] if run_finalists else ["-NoCardPlus", "-NoFinalists"]),
             "-TrainNum", "2", "-EvalNum", "2", "-VecEnv", "subproc",
         ],
         env={**os.environ, "CARD_PYTHON": sys.executable},
@@ -77,6 +87,12 @@ def test_resume_requires_saved_llm_response(tmp_path, start_step, response_state
     )
 
     assert result.returncode == 0, result.stdout + result.stderr
+    gate_banners = [
+        line for line in result.stdout.splitlines() if line.startswith("======== Gate ")
+    ]
+    assert [line.split()[2] for line in gate_banners] == (
+        ["1", "2", "3"] if run_finalists else ["1", "2"]
+    ), result.stdout
     assert (run / "training_ran").is_file(), result.stdout + result.stderr
     assert (run / "cost_report.json").is_file()
     assert (run / "query_ran").is_file() == (response_state != "complete")

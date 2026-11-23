@@ -5,7 +5,8 @@
 #   -Algo ppo  : CrowdNav++ selfAttn SRNN (+ optional CARD_GST=1)
 #                default budget 5x250k short + 2x1.2M finalists, H=20 unless CARD_HUMAN_NUM set
 #
-# Dataset gate + CARD+ / SH finalists ON by default.
+# Gate 1 generates and screens rewards, Gate 2 runs short training and feedback,
+# and Gate 3 continues training finalists and evaluates the winner.
 param(
     [ValidateSet("sac","ppo")]
     [string]$Algo = "ppo",
@@ -147,7 +148,7 @@ if ($CardPlus) {
     Write-Host "CARD+ enabled: TPE v2 ($TpeV2Mode) + sub-reward stats + archive/rollback + SH finalists"
 }
 
-# Optimal dataset gate: keep only rewards that separate success/collision/timeout.
+# Gate 1 offline screening scores rewards on success, collision, and timeout trajectories.
 # Two permanent configs: H=10 -> crowdnav_ds_h10, H=20 -> crowdnav_ds_h20 (legacy alias: crowdnav_ds_v1).
 if (-not $NoDatasetRescore) {
     if ($DatasetPath -eq "") {
@@ -179,7 +180,7 @@ if (-not $NoDatasetRescore) {
             $common += @("--dataset_learned_judge", "$LearnedJudge")
             Write-Host "G2 learned judge ON: $LearnedJudge"
         }
-        Write-Host "Dataset gate ON ($DatasetMode): $DatasetPath (LLM $LlmCandidates candidates -> best composite out)"
+        Write-Host "Gate 1 offline screening ($DatasetMode) uses $DatasetPath for $LlmCandidates LLM candidates"
     } else {
         $msg = "Dataset not found at $DatasetPath. Collect first: python -m card_plus.dataset.collect --out results/datasets/crowdnav_ds_h$humanNum --human-num $humanNum --pool 1000 --n-cases 80 --min-near-path 0 --min-clearance 0.35 --selection balanced --randomization with_random --policies go_to_goal,noisy_go_to_goal,flee,stationary,random --random-seeds 0,1,2 --noise-std 0.3"
         if ($AllowMissingDataset) {
@@ -241,22 +242,21 @@ if ($ResumeLogPath -eq "" -or (
     -not (Test-Path -LiteralPath (Join-Path $runLogPath "code_0")) -and
     -not (Test-Path -LiteralPath (Join-Path $runLogPath "checkpoint_1.pkl"))
 )) {
-    Invoke-Card (@("crowdnav_exp_one_step.py") + $common + @("--step", "0", "--log_path", $runLogPath)) "step0"
+    Invoke-Card (@("crowdnav_exp_one_step.py") + $common + @("--step", "0", "--log_path", $runLogPath)) "Setup (step 0)"
 }
 Write-Host "LOG_PATH=$runLogPath"
 Set-Content -LiteralPath (Join-Path $here "last_crowdnav_logpath.txt") -Value $runLogPath
 Set-Content -LiteralPath (Join-Path $runsRoot "LAST_LOGPATH.txt") -Value $runLogPath
 
-# For train round k=1..TrainRounds:
-#   query(k-1) generates code_(k-1), then step k trains it (short budget).
-# The query script validates the saved response and repairs reward files before training.
+# In round k, Gate 1 generates or recovers code_(k-1).
+# Gate 2 uses that reward for short training and prepares feedback for the next round.
 for ($k = 1; $k -le $TrainRounds; $k++) {
     $queryStep = $k - 1
     if ($StartStep -le $k) {
         $respPath = Join-Path $runLogPath "llm_response_code_$queryStep.pkl"
         $qPath = Join-Path $runLogPath "rl_query_code_$queryStep.pkl"
-        Invoke-Card @("query_llm_crowdnav.py", "--resume-step", "$queryStep", "--rl_question_file_path", $qPath) "query$queryStep"
-        if (-not (Test-Path -LiteralPath $respPath -PathType Leaf)) { throw "Missing $respPath after query$queryStep" }
+        Invoke-Card @("query_llm_crowdnav.py", "--resume-step", "$queryStep", "--rl_question_file_path", $qPath) "Gate 1 - Reward generation and screening (round $k)"
+        if (-not (Test-Path -LiteralPath $respPath -PathType Leaf)) { throw "Missing $respPath after Gate 1 (round $k)" }
         $stepArgs = @("crowdnav_exp_one_step.py") + $common + @("--step", "$k", "--log_path", $runLogPath)
         # If train already finished and checkpoint exists, skip re-training.
         $ckpt = Join-Path $runLogPath "checkpoint_$k.pkl"
@@ -279,18 +279,18 @@ for ($k = 1; $k -le $TrainRounds; $k++) {
             # Mid-train interrupt: do NOT --load_model; Python resumes/heals.
             Write-Host "Found incomplete $modelPath (no eval yet) -> resume/retrain in Python"
         }
-        Invoke-Card $stepArgs "step$k"
+        Invoke-Card $stepArgs "Gate 2 - Short training and feedback (round $k)"
     }
 }
 
-# Across-step SH: top-K short-trained versions get a long final train.
+# Gate 3 continues training the top candidates from Gate 2 across rounds.
 if (-not $NoFinalists) {
     if (-not $CardPlus) {
-        Write-Host "WARNING: finalists need CARD+ archive; skipping finalist phase (remove -NoCardPlus)"
+        Write-Host "WARNING: Skipping Gate 3 because it needs the CARD+ archive (remove -NoCardPlus)"
     } else {
         $finReport = Join-Path $runLogPath "finalists\report.json"
         if (Test-Path -LiteralPath $finReport) {
-            Write-Host "Found $finReport -> skip finalists"
+            Write-Host "Skipping Gate 3 because $finReport already exists"
         } else {
             $finArgs = @(
                 "crowdnav_finalists.py",
@@ -311,7 +311,7 @@ if (-not $NoFinalists) {
                 "--exp_name", "card",
                 "--seed", "1"
             )
-            Invoke-Card $finArgs "finalists_${FinalistTopK}x${FinalistSteps}"
+            Invoke-Card $finArgs "Gate 3 - Finalist training and held-out evaluation (${FinalistTopK} x ${FinalistSteps} steps)"
         }
     }
 }

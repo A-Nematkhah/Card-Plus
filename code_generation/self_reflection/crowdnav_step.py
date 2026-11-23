@@ -1,4 +1,4 @@
-"""Run one CrowdNav experiment step independently of the CLI."""
+"""Set up a CrowdNav CARD run or run Gate 2 independently of the CLI."""
 
 import os
 from pathlib import Path

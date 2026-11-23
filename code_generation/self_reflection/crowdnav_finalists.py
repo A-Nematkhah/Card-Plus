@@ -1,6 +1,6 @@
-"""Across-step successive-halving finalists for CrowdNav CARD.
+"""Gate 3 finalist training and held-out evaluation for CrowdNav CARD.
 
-After each CARD step trains the single gate-best reward for a short budget
+After Gate 2 trains the selected reward in each round for a short budget
 (e.g. 200k), this script picks the top-K versions from the archive and
 *continues* each from the short-train checkpoint up to a long budget
 (e.g. 400k total). Then runs a held-out deterministic eval on the winner.
@@ -242,7 +242,9 @@ def held_out_eval(
 def main() -> None:
     from code_generation.self_reflection.crowdnav_exp_one_step import train_and_eval
 
-    parser = argparse.ArgumentParser(description="Train top CARD versions as SH finalists")
+    parser = argparse.ArgumentParser(
+        description="Gate 3 - Continue training the top candidates and evaluate the winner on held-out scenarios."
+    )
     parser.add_argument("--log_path", type=str, required=True)
     parser.add_argument("--top_k", type=int, default=2)
     parser.add_argument(

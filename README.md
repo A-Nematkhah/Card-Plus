@@ -21,7 +21,7 @@ CARD can automatically design the reward functions throughout the entire process
 | `scripts/` | Thesis ablation and reporting commands |
 | `research/` | Standalone calibration, reward zoo, and coefficient experiments with their tests |
 
-In CrowdNav, the PowerShell runner first writes a query file. The LLM step generates reward code, optionally screens it against the fixed dataset, and saves its response. The training step reads the selected reward, runs PPO, and saves the checkpoint and feedback for the next query. Finalists continue from their short checkpoints. PPO finalist evaluation defaults to test seed 0 and checks that the effective scenario seeds are separate from training. [Evaluation protocol](CARD_PLUS_NOTES.md#ppo-finalist-evaluation-seeds)
+The CrowdNav PowerShell runner first writes a query file. In each round, **Gate 1** generates reward code with the LLM and optionally screens it against a fixed dataset. **Gate 2** trains the policy on the selected reward for a short budget and saves the checkpoint and feedback for the next query. After the rounds finish, **Gate 3** continues training the top candidates from their short checkpoints and evaluates the winner on held-out scenarios. PPO finalist evaluation defaults to test seed 0 and checks that the effective scenario seeds are separate from training. [Evaluation protocol](CARD_PLUS_NOTES.md#ppo-finalist-evaluation-seeds)
 
 ### Self-reflection module map
 

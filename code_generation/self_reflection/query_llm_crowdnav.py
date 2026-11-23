@@ -63,7 +63,9 @@ def reuse_saved_response(run_dir: Path, step: int) -> bool:
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(
+        description="Gate 1 - Generate reward code with an LLM and optionally screen it offline."
+    )
     parser.add_argument("--rl_question_file_path", type=str, required=True)
     parser.add_argument("--resume-step", type=int)
     args = parser.parse_args()
