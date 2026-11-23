@@ -61,16 +61,21 @@ def evaluate(model, seed, episodes, phase):
     random_state = np.random.get_state()
     env = None
     counts = Counter()
+    arrival_times = []
     try:
         env = SACEnvironment(phase, seed)
         for _ in range(episodes):
             obs, _ = env.reset()
+            steps = 0
             while True:
                 action, _ = model.predict(obs, deterministic=True)
                 obs, _, terminated, truncated, info = env.step(action)
+                steps += 1
                 if terminated or truncated:
                     outcome = next((key for key in ("success", "collided", "timeout") if info[key]), "other")
                     counts[outcome] += 1
+                    if outcome == "success":
+                        arrival_times.append(steps * float(env.env.config.env.time_step))
                     break
     finally:
         if env is not None:
@@ -80,6 +85,9 @@ def evaluate(model, seed, episodes, phase):
         "outcomes": dict(counts),
         "success_rate": counts["success"] / episodes,
         "collision_rate": counts["collided"] / episodes,
+        "mean_success_time_seconds": float(np.mean(arrival_times)) if arrival_times else None,
+        "median_success_time_seconds": float(np.median(arrival_times)) if arrival_times else None,
+        "success_within_20s_rate": sum(seconds <= 20 for seconds in arrival_times) / episodes,
     }
 
 
