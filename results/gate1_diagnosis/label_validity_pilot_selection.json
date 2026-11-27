@@ -1,0 +1,17 @@
+{
+  "status": "EXPLORATORY",
+  "selection_hash": "b409bb7623c2d1e6bed8b64f5143e7c18ded4402c1469d24050c096d4637c8df",
+  "rewards": [
+    {
+      "name": "progress_baseline",
+      "code_hash": "0550d1fcf8cca99f0995c8b39797fc1c10f8e00bc6f9ade83079ed753afa52d8",
+      "role": "anchor",
+      "composite": 0.833608003856998,
+      "composite_rank": null,
+      "progress_50k": -0.21296686006573282,
+      "progress_rank": null,
+      "mean_collided": -204.1634867780249,
+      "reason": "Progress baseline anchor."
+    }
+  ]
+}

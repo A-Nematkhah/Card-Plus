@@ -37,6 +37,7 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 from research.card_plus.dataset.reward_zoo import ZooReward, load_zoo_json, save_zoo_json
+from research.card_plus.dataset.archived_ports import import_executor_candidates
 
 PROGRESS_BASELINE_CODE = '''
 def compute_dense_reward(self, action, obs):
@@ -172,6 +173,7 @@ def harvest_archive_entries(roots: List[Path]) -> List[Dict[str, Any]]:
                         "source": str(path),
                         "primary": float(primary),
                         "primary_name": primary_name,
+                        "rl_ran": bool(v.get("rl_ran", True)),
                         "signals": {k: signals[k] for k in signals if signals[k] is not None},
                     }
                 )
@@ -425,6 +427,10 @@ def main() -> int:
     p.add_argument("--out", required=True)
     p.add_argument("--from-archives", nargs="*", default=[])
     p.add_argument(
+        "--port-archived-candidates", nargs="+", type=Path, default=[],
+        help="Import executor-compatible candidate copies from these run directories",
+    )
+    p.add_argument(
         "--import-archives",
         action="store_true",
         help="Add archive versions as zoo entries (keeps continuous non-zero labels)",
@@ -450,6 +456,10 @@ def main() -> int:
     args = p.parse_args()
 
     rewards = load_zoo_json(args.zoo)
+    if args.port_archived_candidates:
+        candidates = import_executor_candidates(args.port_archived_candidates)
+        seen_codes = {reward.code.strip() for reward in rewards}
+        rewards.extend(candidate for candidate in candidates if candidate.code.strip() not in seen_codes)
     if args.add_progress_baseline:
         rewards = ensure_progress_baseline(rewards)
     rewards = rewards[: int(args.max_rewards)]

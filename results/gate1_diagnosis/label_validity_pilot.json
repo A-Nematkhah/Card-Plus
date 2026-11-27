@@ -1,0 +1,23 @@
+{
+  "status": "EXPLORATORY",
+  "prereg_hash": "03cb854b17e90f9b77ac8196b678a6c7e9719dcf933ab2b7115b7bd8075cc050",
+  "seed": 3,
+  "budgets": [
+    {
+      "steps": 200000,
+      "mean_progress": -0.2248683203886123,
+      "success_rate": 0.0,
+      "collision_rate": 0.24,
+      "timeout_rate": 0.76,
+      "mean_episode_length": 157.68
+    },
+    {
+      "steps": 500000,
+      "mean_progress": -0.052360604297741906,
+      "success_rate": 0.02,
+      "collision_rate": 0.08,
+      "timeout_rate": 0.9,
+      "mean_episode_length": 186.2
+    }
+  ]
+}

@@ -1,10 +1,12 @@
 """Set up a CrowdNav CARD run or run Gate 2 independently of the CLI."""
 
+import json
 import os
 from pathlib import Path
 
 from code_generation.self_reflection.crowdnav_exp import mapping_dicts
 from card_plus.dataset.numeric_reward import compile_numeric_reward
+from card_plus.dataset.rescore import load_dataset_episodes
 from card_plus.archive import RewardArchive
 from card_plus.config import card_plus_from_args
 from card_plus.dataset.gate import (
@@ -13,6 +15,7 @@ from card_plus.dataset.gate import (
     should_skip_rl_for_dataset_gate,
 )
 from card_plus.hooks import run_optional_tpe_v2
+from card_plus.labels_registry import append_label, reward_code_hash, summarize_eval, training_protocol
 from card_plus.loop_control import write_run_pickle
 from card_plus.logging_utils import record_cost_event
 from card_plus.tpe_v2 import should_skip_rl_for_tpe_v2
@@ -24,11 +27,60 @@ from code_generation.self_reflection.utils import (
 )
 
 from code_generation.self_reflection.crowdnav_feedback import build_step_feedback
+from code_generation.self_reflection.crowdnav_env_utils import build_config
 from code_generation.self_reflection.crowdnav_run_state import (
     ARTIFACT_READ_ERRORS, CHECKPOINT, LLM_RESPONSE, RL_QUERY, StepCheckpoint,
     load_llm_response, read_reward_source,
 )
-from code_generation.self_reflection.crowdnav_training import train_and_eval
+from code_generation.self_reflection.crowdnav_training import resolve_crowdnav_algo, train_and_eval
+
+
+def _register_gate2_trials(args, gate_config, gate_result, code, evaluations):
+    if not evaluations or not gate_config.enabled:
+        return
+    step = args.step - 1
+    if gate_result is None:
+        gate_result = load_or_run_dataset_gate(
+            gate_config, reward_code=code, run_dir=args.log_path, reward_step=step,
+        )
+    if not gate_result.scored:
+        return
+    algo = resolve_crowdnav_algo(args)
+    stack = "crowdnav_pp" if algo == "ppo" else "flat"
+    human_num = build_config(args.task_name, stack=stack).sim.human_num
+    episodes = load_dataset_episodes(gate_config.dataset_path)
+    if {episode.scenario.human_num for episode in episodes} != {human_num}:
+        print("Gate 2 label skipped because offline and online human counts differ.")
+        return
+    summary_path = Path(args.log_path) / f"llm_candidates_{step}.json"
+    winner = {}
+    if summary_path.is_file():
+        winner = json.loads(summary_path.read_text(encoding="utf-8")).get("winner") or {}
+    gst = algo == "ppo" and os.environ.get("CARD_GST", "").strip().lower() in ("1", "true", "yes", "on")
+    protocol = training_protocol(
+        gst=gst, eval_freq=args.eval_freq, mid_episodes=args.n_eval_episodes,
+        final_episodes=args.final_eval_episodes, max_episode_steps=args.max_episode_steps,
+    )
+    for seed, evaluation in evaluations:
+        if evaluation is None or (algo == "ppo" and seed == 0):
+            continue
+        timesteps = evaluation.get("timesteps", [])
+        summary = summarize_eval(evaluation)
+        if not len(timesteps) or summary["success_at_1"] is None:
+            continue
+        budget = int(timesteps[-1])
+        if algo == "ppo" and budget != max(1, args.train_max_steps // 30) * 30:
+            print("Gate 2 label skipped because the evaluation records only a partial PPO session.")
+            continue
+        append_label({
+            "code_hash": reward_code_hash(code), "run_dir": Path(args.log_path).as_posix(),
+            "step": step, "slot": winner.get("slot"), "attempt": winner.get("attempt"),
+            "algo": algo, "human_num": human_num, "training_protocol": protocol, "seed": seed,
+            "dataset_digest": gate_result.fingerprint["dataset"], "budget_steps": budget,
+            "scoring_version": gate_result.fingerprint["scoring_version"],
+            "weight_profile": gate_result.fingerprint["weight_profile"],
+            **summary, "offline_metrics": gate_result.metrics, "source": "gate2",
+        })
 
 
 def run_step(args):
@@ -72,11 +124,13 @@ def run_step(args):
     check_feedback = ""
     tpe_v2_result = None
     dataset_gate_result = None
+    extra_evaluations = []
     dataset_gate_rejected = False
     rl_ran = True
     reward_function = None
     archive = RewardArchive(run_dir=args.log_path, cfg=card_plus_cfg) if card_plus_cfg.any_enabled else None
-    if state is not None:
+    restored_step = state is not None
+    if restored_step:
         record_cost_event(args.log_path, "step_checkpoint_reused", step=args.step)
         print("=" * 20 + f"{args.exp_name} load checkpoint successfully!" + "=" * 20)
         print(f"checkpoint path is: {checkpoint_file}" + "=" * 20)
@@ -178,10 +232,22 @@ def run_step(args):
                     load_model=args.load_model,
                 )
                 learning_result_list.append(learning_result_more)
+                if getattr(args, "label_registry_autoappend", False):
+                    extra_evaluations.append((seed, learning_result_more))
             get_learning_result_mean(
                 learning_result_list=learning_result_list,
                 save_path=os.path.join(os.path.dirname(specific_code_path), "evaluations_mean.npz"),
             )
+
+    if (getattr(args, "label_registry_autoappend", False) and state.rl_ran
+            and not restored_step and not args.load_model):
+        try:
+            _register_gate2_trials(
+                args, dataset_gate_cfg, dataset_gate_result, specific_code,
+                [(args.seed, state.train_info[0]), *extra_evaluations],
+            )
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"Gate 2 label could not be registered: {exc}")
 
     def _train_final(code: str):
         print(

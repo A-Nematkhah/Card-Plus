@@ -1,0 +1,50 @@
+{
+  "go": null,
+  "controls_pass": true,
+  "eligible_rewards": 39,
+  "status": "preliminary",
+  "selected_rewards": 12,
+  "completed_trials": 24,
+  "required_trials": 24,
+  "stability": {
+    "success_at_1": {
+      "n": 12,
+      "spearman_between_seeds": {
+        "1/2": null
+      },
+      "ci95": {
+        "1/2": null
+      }
+    },
+    "success_at_3": {
+      "n": 12,
+      "spearman_between_seeds": {
+        "1/2": null
+      },
+      "ci95": {
+        "1/2": null
+      }
+    },
+    "curve_slope_3": {
+      "n": 12,
+      "spearman_between_seeds": {
+        "1/2": null
+      },
+      "ci95": {
+        "1/2": null
+      }
+    },
+    "mean_progress": {
+      "n": 12,
+      "spearman_between_seeds": {
+        "1/2": -0.5000000000000001
+      },
+      "ci95": {
+        "1/2": [
+          -0.8043478260869565,
+          0.13389787286350538
+        ]
+      }
+    }
+  }
+}

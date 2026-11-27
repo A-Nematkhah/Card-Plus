@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import glob
+import json
 import os
 import shutil
 from pathlib import Path
 from typing import Any, Optional, Tuple
+from zipfile import ZipFile
 
 import numpy as np
 import torch
@@ -42,6 +44,14 @@ try:
     from wandb.integration.sb3 import WandbCallback
 except ImportError:  # optional
     WandbCallback = None  # type: ignore[misc, assignment]
+
+
+SAC_VALIDATION_SEED_OFFSET = 2_000_000
+SAC_ISOLATED_FINAL_EVAL_SEED = 3_000_000
+
+
+def sac_disjoint_eval_enabled() -> bool:
+    return os.environ.get("CARD_SAC_DISJOINT_EVAL") == "1"
 
 
 def train_and_eval_sac(
@@ -113,11 +123,12 @@ def train_and_eval_sac(
     )
 
     reward_code = None if use_ground_truth_reward else specific_code
+    eval_seed = seed + SAC_VALIDATION_SEED_OFFSET if sac_disjoint_eval_enabled() else seed
     eval_env = EvalVecCls(
         [
             make_env(
                 args,
-                seed=seed,
+                seed=eval_seed,
                 record_dir="logs/videos",
                 is_eval=True,
                 use_ground_truth_reward=use_ground_truth_reward,
@@ -127,18 +138,18 @@ def train_and_eval_sac(
         ]
     )
     eval_env = VecMonitor(eval_env)
-    eval_env.seed(seed)
+    eval_env.seed(eval_seed)
     eval_env.reset()
 
     extra_eval_env = make_env(
         args,
-        seed=seed,
+        seed=eval_seed,
         record_dir="logs/videos",
         is_eval=True,
         use_ground_truth_reward=use_ground_truth_reward,
         reward_code=reward_code,
     )()
-    extra_eval_env.seed(seed)
+    extra_eval_env.seed(eval_seed)
     extra_eval_env.reset()
 
     env = TrainVecCls(
@@ -232,13 +243,24 @@ def train_and_eval_sac(
             return
         stats = os.path.join(train_log_path, "vecnormalize.pkl")
         if os.path.isfile(stats) and isinstance(env, VecNormalize):
-            env = VecNormalize.load(stats, env)
+            env = VecNormalize.load(stats, env.venv)
             env.training = True
             env.norm_reward = True
             if isinstance(eval_env, VecNormalize):
-                eval_env = VecNormalize.load(stats, eval_env)
+                eval_env = VecNormalize.load(stats, eval_env.venv)
                 eval_env.training = False
                 eval_env.norm_reward = False
+                eval_callback.eval_env = eval_env
+
+    latest_model = os.path.join(train_log_path, "latest_model.zip")
+    if sac_disjoint_eval_enabled() and not resume_model_path and os.path.isfile(latest_model):
+        with ZipFile(latest_model) as model_file:
+            completed_steps = int(json.loads(model_file.read("data"))["num_timesteps"])
+        if completed_steps < steps_budget:
+            resume_model_path = latest_model
+            steps_budget -= completed_steps
+        else:
+            load_model = True
 
     if load_model and not resume_model_path:
         resume_path = os.path.join(train_log_path, "latest_model.zip")
@@ -259,7 +281,10 @@ def train_and_eval_sac(
                 reset_num_timesteps=False,
             )
         finally:
-            _save_policy()
+            try:
+                _save_policy()
+            finally:
+                model.logger.close()
     else:
         policy_kwargs = dict(net_arch=[256, 256])
         model = SAC(
@@ -279,34 +304,37 @@ def train_and_eval_sac(
         try:
             model.learn(steps_budget, callback=callback_list)
         finally:
-            _save_policy()
+            try:
+                _save_policy()
+            finally:
+                model.logger.close()
 
-    learning_result = np.load(os.path.join(eval_log_path, "evaluations.npz"))
-    learning_result = {key: learning_result[key] for key in learning_result.files}
+    with np.load(os.path.join(eval_log_path, "evaluations.npz")) as eval_data:
+        learning_result = {key: eval_data[key] for key in eval_data.files}
     extra_info_path = os.path.join(eval_log_path, log_file_name)
     if os.path.isfile(extra_info_path):
-        extra_info = np.load(extra_info_path)
-        learning_result.update({key: extra_info[key] for key in extra_info.files})
+        with np.load(extra_info_path) as extra_info:
+            learning_result.update({key: extra_info[key] for key in extra_info.files})
 
     check_traj_env = make_env(
         args,
-        seed=seed,
+        seed=eval_seed,
         record_dir="logs/videos",
         is_eval=True,
         use_ground_truth_reward=use_ground_truth_reward,
         reward_code=reward_code,
     )()
-    check_traj_env.seed(seed)
+    check_traj_env.seed(eval_seed)
     check_traj_env.reset()
     diff_len_env = make_env(
         args,
-        seed=seed,
+        seed=eval_seed,
         record_dir="logs/videos",
         is_eval=True,
         use_ground_truth_reward=use_ground_truth_reward,
         reward_code=reward_code,
     )()
-    diff_len_env.seed(seed)
+    diff_len_env.seed(eval_seed)
     diff_len_env.reset()
     trajectories_for_check = collect_trajectories(
         model=model,

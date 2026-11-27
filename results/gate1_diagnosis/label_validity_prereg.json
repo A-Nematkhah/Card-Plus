@@ -1,0 +1,138 @@
+{
+  "status": "EXPLORATORY",
+  "mode": "full",
+  "selection": "corners",
+  "selection_hash": "0b2a359a56ffc85512fd280c3cc8f6e6ded0af4163d663ea6abfddf3db467fa1",
+  "steps": [
+    200000
+  ],
+  "seeds": [
+    3,
+    4
+  ],
+  "evaluation": {
+    "phase": "val",
+    "case_seed_start": 0,
+    "episodes": 50,
+    "deterministic": true,
+    "danger_zone": "circle"
+  },
+  "validation_case_hash": "0282f284a47393160fdf59c9fa30bf3c9ada73ddf503527a706182df09108fb3",
+  "primary_outcome": "success_rate",
+  "secondary_outcomes": [
+    "collision_free_rate",
+    "collision_rate",
+    "timeout_rate",
+    "mean_progress",
+    "mean_episode_length"
+  ],
+  "hypotheses": [
+    {
+      "predictor": "composite",
+      "outcome": "success_rate",
+      "statistics": [
+        "Spearman",
+        "Kendall tau-b"
+      ],
+      "interval": "paired reward bootstrap 95% CI",
+      "anchor_included": true
+    },
+    {
+      "predictor": "mean_collided",
+      "outcome": "success_rate",
+      "statistics": [
+        "Spearman",
+        "Kendall tau-b"
+      ],
+      "interval": "paired reward bootstrap 95% CI",
+      "anchor_included": true
+    },
+    {
+      "predictor": "progress_50k",
+      "outcome": "success_rate",
+      "statistics": [
+        "Spearman",
+        "Kendall tau-b"
+      ],
+      "interval": "paired reward bootstrap 95% CI",
+      "anchor_included": true
+    },
+    {
+      "predictor": "collision_free_rate_50k",
+      "outcome": "success_rate",
+      "statistics": [
+        "Spearman",
+        "Kendall tau-b"
+      ],
+      "interval": "paired reward bootstrap 95% CI",
+      "anchor_included": true
+    }
+  ],
+  "partial_analysis": {
+    "predictors": [
+      "composite",
+      "offline_rank",
+      "separation",
+      "anti_hack",
+      "intra_scenario"
+    ],
+    "outcomes": [
+      "mean_progress",
+      "progress_noncollided",
+      "safe_progress",
+      "success_rate",
+      "collision_free_rate",
+      "penalized_progress_0.5",
+      "penalized_progress_1",
+      "penalized_progress_2"
+    ],
+    "controls": [
+      [
+        "mean_collided"
+      ],
+      [
+        "return_std"
+      ],
+      [
+        "mean_collided",
+        "return_std"
+      ],
+      [
+        "penalty_ratio"
+      ]
+    ],
+    "target": "candidate-only; anchor has no archive group",
+    "minimum_complete_candidates": 6,
+    "statistics": [
+      "partial Spearman",
+      "iid and archive-bootstrap 95% CI",
+      "within-archive nuisance-residual permutation p",
+      "BH q"
+    ],
+    "permutations": 4999
+  },
+  "supplemental": {
+    "50k_predictors": [
+      "mean_progress",
+      "progress_noncollided",
+      "safe_progress",
+      "success_rate",
+      "collision_free_rate",
+      "penalized_progress_0.5",
+      "penalized_progress_1",
+      "penalized_progress_2"
+    ],
+    "long_targets": [
+      "mean_progress",
+      "success_rate",
+      "same predictor label"
+    ],
+    "anchor_excluded": true
+  },
+  "outcome_summary": "equal-weight seed mean per reward; percentile bootstrap across selected rewards",
+  "bootstrap_draws": 2000,
+  "random_seed": 41,
+  "git_commit": "51f49efef8d625852789ded7aab0f2af206c70a8",
+  "script_sha256": "97283ce9835a6b25c11e4842fcc48afa7b46e3a6d91bc1c114c076b4e2f782e0",
+  "prereg_hash": "2ef822071680220ca53d8b74b2b814568ad2013552c0758ff1dcc18471e994fb"
+}

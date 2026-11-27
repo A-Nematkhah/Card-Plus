@@ -1,0 +1,46 @@
+{
+  "status": "EXPLORATORY",
+  "mode": "pilot",
+  "selection": "anchor_only",
+  "selection_hash": "b409bb7623c2d1e6bed8b64f5143e7c18ded4402c1469d24050c096d4637c8df",
+  "steps": [
+    200000,
+    500000
+  ],
+  "seeds": [
+    3
+  ],
+  "evaluation": {
+    "phase": "val",
+    "case_seed_start": 0,
+    "episodes": 50,
+    "deterministic": true,
+    "danger_zone": "circle"
+  },
+  "validation_case_hash": "0282f284a47393160fdf59c9fa30bf3c9ada73ddf503527a706182df09108fb3",
+  "primary_outcome": "success_rate",
+  "secondary_outcomes": [
+    "collision_free_rate",
+    "collision_rate",
+    "timeout_rate",
+    "mean_progress",
+    "mean_episode_length"
+  ],
+  "hypotheses": [],
+  "partial_analysis": null,
+  "supplemental": {
+    "50k_predictors": [],
+    "long_targets": [
+      "mean_progress",
+      "success_rate",
+      "same predictor label"
+    ],
+    "anchor_excluded": true
+  },
+  "outcome_summary": "equal-weight seed mean per reward; percentile bootstrap across selected rewards",
+  "bootstrap_draws": 2000,
+  "random_seed": 41,
+  "git_commit": "51f49efef8d625852789ded7aab0f2af206c70a8",
+  "script_sha256": "97283ce9835a6b25c11e4842fcc48afa7b46e3a6d91bc1c114c076b4e2f782e0",
+  "prereg_hash": "03cb854b17e90f9b77ac8196b678a6c7e9719dcf933ab2b7115b7bd8075cc050"
+}

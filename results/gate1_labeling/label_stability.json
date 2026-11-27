@@ -1,0 +1,37 @@
+{
+  "go": false,
+  "controls_pass": true,
+  "eligible_rewards": 39,
+  "selected_rewards": 30,
+  "completed_trials": 3,
+  "required_trials": 60,
+  "stability": {
+    "success_at_1": {
+      "n": 0,
+      "spearman_between_seeds": {
+        "1/2": null
+      },
+      "ci95": {
+        "1/2": null
+      }
+    },
+    "success_at_3": {
+      "n": 0,
+      "spearman_between_seeds": {
+        "1/2": null
+      },
+      "ci95": {
+        "1/2": null
+      }
+    },
+    "curve_slope_3": {
+      "n": 0,
+      "spearman_between_seeds": {
+        "1/2": null
+      },
+      "ci95": {
+        "1/2": null
+      }
+    }
+  }
+}

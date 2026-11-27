@@ -1,0 +1,52 @@
+{
+  "dataset_format_version": 2,
+  "n_cases": 80,
+  "pool": 2500,
+  "case_offset": 0,
+  "this_seed": 1000000,
+  "policies": [
+    "go_to_goal",
+    "slow_go_to_goal",
+    "cautious",
+    "noisy_go_to_goal",
+    "flee",
+    "stationary",
+    "random",
+    "sac"
+  ],
+  "policy_runs": [
+    "cautious",
+    "flee",
+    "go_to_goal",
+    "noisy_goto_n0.3_s0",
+    "random_s0",
+    "random_s1",
+    "sac",
+    "slow_goto_s0.35",
+    "stationary"
+  ],
+  "random_seeds": [
+    0,
+    1
+  ],
+  "noise_seeds": [
+    0
+  ],
+  "noise_std": 0.3,
+  "randomization": "with_random",
+  "human_num": 10,
+  "min_near_path": 0.0,
+  "min_clearance": 0.35,
+  "max_clearance": null,
+  "selection": "balanced_dense",
+  "n_episodes": 240,
+  "seconds": 255.93,
+  "source_pool": "logs/crowdnav_h10_optimized_pool_seed1000000",
+  "source_pool_digest": "acf32a5865ccf66d50ad89d56fec82263e0de4090e05e94f51965e59c84eae6d",
+  "balance_method": "equal outcomes with matched scenarios",
+  "outcome_counts": {
+    "timeout": 80,
+    "success": 80,
+    "collided": 80
+  }
+}

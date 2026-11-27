@@ -1,0 +1,5987 @@
+{
+  "status": "EXPLORATORY",
+  "bootstrap_seed": 0,
+  "bootstrap_draws": 2000,
+  "penalty_sensitivity_lambdas": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "provenance": {
+    "registry": "results/reward_labels.jsonl",
+    "registry_rows": 7,
+    "registry_protocols": [
+      "ppo/H20"
+    ],
+    "compatible_registry_rows": 0,
+    "offline_metrics_source_by_reward": {
+      "0550d1fcf8cca99f0995c8b39797fc1c10f8e00bc6f9ade83079ed753afa52d8": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "62fbfc49ecf076ef9b32e90d4e53a61ee09bbee9ee2f9d93978e5022498a2616": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "0c090891df5b08a9c312a77d853e4474148608fa7bace34668f357dba0fee14c": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "2dcc249577092aa6085623fdaf887f0d982a7acf61ae8ff7e9416c7c4179d118": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "58839abb94b579402f77444969af8d1dff792d5c554c536847a97e7d3865ef57": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "9d8e20b94c33e6e198044c82d0cc518f5a19165405049e14e852977228c79949": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "738d7cfb11d3be39cefd662f825ed033bdaf6ffc909a967068f2a284f5e5e218": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "b61f5b34cca13c5ab84778da686e58c201a36bd30fcc39e16c622e3e37b26a1d": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "3d17c259d850a472e90c4098a0da9cfb8baccbe59fdf155b918707ca5ae74411": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "4492d1ad7fafc5d145c5322fc3272ec4da5e646c26644428b5c3e41b32345749": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "f7903b7b2e6f8a732ff84dc52d5b21bc44f2a87923c461c991224685842b6914": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "a84eb2a6ccc7eddeb754c6ce418364c8a980f116a33d662d8535d2881b06653c": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "797ee69f4518d313bf541e71cd5e5575fe8996ec53953595be25994d77d564a5": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "27b2adf864b7f6b93dcb2e18ca48a732f38a6a7b610a925af7ea607481f9acc7": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "1877d54f591c5f59d631956e221c87ce6517ad334741cc4fcd69fb56615e63cf": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "818d571f710513335a04bc27863b1799355efb12b1c60c46a3b913803eb409cd": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "738711945114a7d5a37633aec3c89bacae8c26977f776e414633aab1130655bd": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "d9795085d56265d96bd214ce675422d3bfb4badf840ebd631b02ebf96b7e581a": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "49abac381b9171bcd3134612537beb3ebda09404d0ca27743223893e7b0636fb": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "e7a801735b947a4c94db7f231623e581183d4a25935402b31389db18e65feaa8": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "818e8d53fd542719a21ea30fda6a8c970c0b3d6936082c4b9076764556521677": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "e5b4ae93016728a9143b8b5edcfadec751360ca8738ee7b99b29334a79aa3ca9": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "d5831e55da4d91579ee1a7cad78f275650c4f7a09717bc415159aa6a4d303e73": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "1287a9b6f52b7cdb9faf8d545194d6ba01a6ec4d5fb5b79ebbf2a39ae2a0740e": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "01fbc6b37facaec9f176d386863dec124c1d84132cc90c2b478bc8eeac5595c4": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "63ce0cbe932995a04df5e85f6010d3326a07e81927d9ec239fddac2f584e7ff1": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "299030758dd71ba5847cd8b14cb1e9154d10806180d144826030bc68d52cbb60": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "6e4134fe6349c55cc37088e51bad5c07eb4ec71fda8a0d6a1039d68a0fb64804": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "5c7e8d7fd195f2976dd472cf352101a8fc28ff638857257203ccd67899597423": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "c3ba895818fe90e2fa256ef24c674a828df2e44930707957d107534e4629c39b": "results/gate1_labeling_sac_h10_50k/plan.json"
+    }
+  },
+  "n_candidates": 26,
+  "candidates": [
+    {
+      "name": "PPO_GST_H20_2026-11-18-19-30-06_code_0_cand_1",
+      "code_hash": "58839abb94b579402f77444969af8d1dff792d5c554c536847a97e7d3865ef57",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": -0.005011874394023213,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": -0.15049243019843092,
+            "n_episodes": 30
+          },
+          "safe_progress": {
+            "value": -0.09029545811905855,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.6,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.2050118743940232,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.40501187439402314,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.8050118743940233,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.07776188721696055,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": -0.06563913785746137,
+            "n_episodes": 22
+          },
+          "safe_progress": {
+            "value": -0.028881220657283,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.44,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.20223811278303944,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.4822381127830396,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -1.0422381127830396,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.036375006411468666,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": -0.10806578402794614,
+          "n_episodes": 52
+        },
+        "safe_progress": {
+          "value": -0.05958833938817078,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.01,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.52,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -0.2036249935885313,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.44362499358853136,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.9236249935885315,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_0_cand_6",
+      "code_hash": "9d8e20b94c33e6e198044c82d0cc518f5a19165405049e14e852977228c79949",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.24259257853678734,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.20761946829209948,
+            "n_episodes": 26
+          },
+          "safe_progress": {
+            "value": 0.10796212351189173,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.52,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.0025925785367873276,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.23740742146321267,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.7174074214632128,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.09370562672296719,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.004321834701979107,
+            "n_episodes": 18
+          },
+          "safe_progress": {
+            "value": 0.0015558604927124841,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.36,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.22629437327703286,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.5462943732770328,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -1.1862943732770328,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.16814910262987726,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.1059706514970393,
+          "n_episodes": 44
+        },
+        "safe_progress": {
+          "value": 0.05475899200230211,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.01,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.44,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -0.11185089737012277,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.39185089737012274,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.9518508973701227,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-18-21-54-40_code_0_cand_1",
+      "code_hash": "738d7cfb11d3be39cefd662f825ed033bdaf6ffc909a967068f2a284f5e5e218",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.27158201805959054,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.3197850852291332,
+            "n_episodes": 27
+          },
+          "safe_progress": {
+            "value": 0.1726839460237319,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.54,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.041582018059590525,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.18841798194040948,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.6484179819404094,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.2081850360094813,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.13497546304731603,
+            "n_episodes": 28
+          },
+          "safe_progress": {
+            "value": 0.07558625930649696,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.56,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.011814963990518677,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.2318149639905187,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.6718149639905187,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.23988352703453591,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.2273802741382246,
+          "n_episodes": 55
+        },
+        "safe_progress": {
+          "value": 0.12413510266511443,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.02,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.55,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": 0.014883527034535923,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.2101164729654641,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.660116472965464,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_0",
+      "code_hash": "b61f5b34cca13c5ab84778da686e58c201a36bd30fcc39e16c622e3e37b26a1d",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.32563926135044663,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.43781932803351237,
+            "n_episodes": 18
+          },
+          "safe_progress": {
+            "value": 0.15761495809206447,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.36,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.005639261350446638,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.3143607386495534,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.9543607386495532,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.36739739526575155,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.4182158345936624,
+            "n_episodes": 21
+          },
+          "safe_progress": {
+            "value": 0.17565065052933818,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.42,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.07739739526575155,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.21260260473424844,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.7926026047342485,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.3465183283080991,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.42801758131358736,
+          "n_episodes": 39
+        },
+        "safe_progress": {
+          "value": 0.16663280431070132,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.02,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.39,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": 0.041518328308099095,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.2634816716919009,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.8734816716919008,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_0_cand_5",
+      "code_hash": "3d17c259d850a472e90c4098a0da9cfb8baccbe59fdf155b918707ca5ae74411",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.23276264380403916,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.26126041316213056,
+            "n_episodes": 24
+          },
+          "safe_progress": {
+            "value": 0.12540499831782267,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.48,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.02723735619596084,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.2872373561959608,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.8072373561959608,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.1236924254180415,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.19220373679534233,
+            "n_episodes": 27
+          },
+          "safe_progress": {
+            "value": 0.10379001786948486,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.54,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.1063075745819585,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.3363075745819584,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.7963075745819584,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.17822753461104032,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.22673207497873643,
+          "n_episodes": 51
+        },
+        "safe_progress": {
+          "value": 0.11459750809365377,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.02,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.51,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -0.06677246538895967,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.31177246538895964,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.8017724653889596,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_0",
+      "code_hash": "4492d1ad7fafc5d145c5322fc3272ec4da5e646c26644428b5c3e41b32345749",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.12194776459896352,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.08755667521932296,
+            "n_episodes": 22
+          },
+          "safe_progress": {
+            "value": 0.03852493709650209,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.44,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.1580522354010365,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.4380522354010365,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.9980522354010364,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.2592319754517939,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.328210700664524,
+            "n_episodes": 26
+          },
+          "safe_progress": {
+            "value": 0.17066956434555253,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.52,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.019231975451793917,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.22076802454820613,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.700768024548206,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.1905898700253787,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.2078836879419235,
+          "n_episodes": 48
+        },
+        "safe_progress": {
+          "value": 0.10459725072102731,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.02,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.48,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -0.06941012997462129,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.3294101299746213,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.8494101299746212,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_3",
+      "code_hash": "f7903b7b2e6f8a732ff84dc52d5b21bc44f2a87923c461c991224685842b6914",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.47341608619619907,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.6797196455649273,
+            "n_episodes": 16
+          },
+          "safe_progress": {
+            "value": 0.21751028658077673,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.06,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.32,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.13341608619619902,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.20658391380380098,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.886583913803801,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.4751062468162893,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.6675253005277435,
+            "n_episodes": 18
+          },
+          "safe_progress": {
+            "value": 0.24030910818998763,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.1,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.36,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.15510624681628932,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.16489375318371066,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.8048937531837106,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.47426116650624417,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.6736224730463354,
+          "n_episodes": 34
+        },
+        "safe_progress": {
+          "value": 0.2289096973853822,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.08,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.33999999999999997,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": 0.14426116650624415,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.1857388334937558,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.8457388334937558,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_3_cand_3",
+      "code_hash": "a84eb2a6ccc7eddeb754c6ce418364c8a980f116a33d662d8535d2881b06653c",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.29554404649285343,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.2757122609527526,
+            "n_episodes": 26
+          },
+          "safe_progress": {
+            "value": 0.14337037569543132,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.52,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.055544046492853404,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.18445595350714658,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.6644559535071466,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.2621018651686099,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.38872850790042196,
+            "n_episodes": 21
+          },
+          "safe_progress": {
+            "value": 0.16326597331817727,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.04,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.42,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.027898134831390094,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.31789813483139,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.8978981348313901,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.2788229558307317,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.3322203844265873,
+          "n_episodes": 47
+        },
+        "safe_progress": {
+          "value": 0.1533181745068043,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.03,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.47,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": 0.013822955830731655,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.2511770441692683,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.7811770441692684,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_3",
+      "code_hash": "797ee69f4518d313bf541e71cd5e5575fe8996ec53953595be25994d77d564a5",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.21135097589249263,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.233582538369275,
+            "n_episodes": 26
+          },
+          "safe_progress": {
+            "value": 0.121462919952023,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.08,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.52,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.02864902410750738,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.26864902410750735,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.7486490241075073,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.22228910998556647,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.3643987015418949,
+            "n_episodes": 23
+          },
+          "safe_progress": {
+            "value": 0.16762340270927162,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.04,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.46,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.0477108900144335,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.3177108900144335,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.8577108900144336,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.21682004293902957,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.29899061995558496,
+          "n_episodes": 49
+        },
+        "safe_progress": {
+          "value": 0.14454316133064732,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.06,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.49,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -0.03817995706097044,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.29317995706097044,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.8031799570609705,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_2",
+      "code_hash": "27b2adf864b7f6b93dcb2e18ca48a732f38a6a7b610a925af7ea607481f9acc7",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.44625875057758546,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.6948812176100825,
+            "n_episodes": 17
+          },
+          "safe_progress": {
+            "value": 0.23625961398742804,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.06,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.34,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.11625875057758549,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.21374124942241454,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.8737412494224145,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.3931389316968176,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.5077781436519414,
+            "n_episodes": 15
+          },
+          "safe_progress": {
+            "value": 0.15233344309558244,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.06,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.3,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.04313893169681755,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.3068610683031825,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -1.0068610683031824,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.4196988411372015,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.601329680631012,
+          "n_episodes": 32
+        },
+        "safe_progress": {
+          "value": 0.19429652854150525,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.06,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.32,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": 0.07969884113720152,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.26030115886279853,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.9403011588627985,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_3_cand_4",
+      "code_hash": "1877d54f591c5f59d631956e221c87ce6517ad334741cc4fcd69fb56615e63cf",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.41506696566769535,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.4782230515064537,
+            "n_episodes": 16
+          },
+          "safe_progress": {
+            "value": 0.1530313764820652,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.04,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.32,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.07506696566769536,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.26493303433230464,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.9449330343323047,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.40088535577340456,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.4704768857047368,
+            "n_episodes": 33
+          },
+          "safe_progress": {
+            "value": 0.31051474456512623,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.12,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.66,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.23088535577340455,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": 0.06088535577340452,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.27911464422659543,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.40797616072055,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.47434996860559525,
+          "n_episodes": 49
+        },
+        "safe_progress": {
+          "value": 0.2317730605235957,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.08,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.49,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": 0.15297616072054995,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.10202383927945005,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.61202383927945,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-18-08-44-21_code_2_cand_3",
+      "code_hash": "818d571f710513335a04bc27863b1799355efb12b1c60c46a3b913803eb409cd",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.11843968173235231,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.054358431362416366,
+            "n_episodes": 26
+          },
+          "safe_progress": {
+            "value": 0.028266384308456512,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.52,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.12156031826764767,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.3615603182676477,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.8415603182676478,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": -0.014158743974600064,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": -0.15589955535206876,
+            "n_episodes": 24
+          },
+          "safe_progress": {
+            "value": -0.07483178656899302,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.48,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.27415874397460005,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.5341587439746002,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -1.0541587439746,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.05214046887887612,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": -0.0507705619948262,
+          "n_episodes": 50
+        },
+        "safe_progress": {
+          "value": -0.02328270113026825,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.01,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.5,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -0.19785953112112387,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.4478595311211239,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.947859531121124,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_3",
+      "code_hash": "738711945114a7d5a37633aec3c89bacae8c26977f776e414633aab1130655bd",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.4200391271247409,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.5437835496482073,
+            "n_episodes": 17
+          },
+          "safe_progress": {
+            "value": 0.18488640688039049,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.34,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.09003912712474087,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.2399608728752591,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.899960872875259,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.40991344746483255,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.4571144574804594,
+            "n_episodes": 17
+          },
+          "safe_progress": {
+            "value": 0.1554189155433562,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.06,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.34,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.07991344746483259,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.25008655253516743,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.9100865525351677,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.41497628729478675,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.5004490035643334,
+          "n_episodes": 34
+        },
+        "safe_progress": {
+          "value": 0.17015266121187334,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.04,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.34,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": 0.08497628729478673,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.24502371270521328,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.9050237127052134,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_3_cand_2",
+      "code_hash": "d9795085d56265d96bd214ce675422d3bfb4badf840ebd631b02ebf96b7e581a",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.22949764659747904,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.30779084757865616,
+            "n_episodes": 23
+          },
+          "safe_progress": {
+            "value": 0.14158378988618187,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.06,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.46,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.040502353402520966,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.31050235340252097,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.8505023534025211,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.1077586264494401,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.16631147060198206,
+            "n_episodes": 18
+          },
+          "safe_progress": {
+            "value": 0.05987212941671355,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.36,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.21224137355055986,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.5322413735505599,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -1.17224137355056,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.16862813652345957,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.2370511590903191,
+          "n_episodes": 41
+        },
+        "safe_progress": {
+          "value": 0.10072795965144771,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.04,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.41000000000000003,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -0.12637186347654042,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.42137186347654043,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -1.0113718634765405,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-18-08-44-21_code_2_cand_0",
+      "code_hash": "49abac381b9171bcd3134612537beb3ebda09404d0ca27743223893e7b0636fb",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.09926003303445674,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": -0.03835333954277665,
+            "n_episodes": 24
+          },
+          "safe_progress": {
+            "value": -0.018409602980532794,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.48,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.16073996696554324,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.4207399669655432,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.9407399669655433,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.11830377173178673,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.02282910748523656,
+            "n_episodes": 24
+          },
+          "safe_progress": {
+            "value": 0.010957971592913538,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.48,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.1416962282682133,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.4016962282682134,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.9216962282682131,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.10878190238312174,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": -0.007762116028770045,
+          "n_episodes": 48
+        },
+        "safe_progress": {
+          "value": -0.003725815693809628,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.01,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.48,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -0.15121809761687827,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.41121809761687833,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.9312180976168782,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_2",
+      "code_hash": "e7a801735b947a4c94db7f231623e581183d4a25935402b31389db18e65feaa8",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.4560857929117237,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.5772201108186956,
+            "n_episodes": 23
+          },
+          "safe_progress": {
+            "value": 0.2655212509766,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.08,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.46,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.1860857929117237,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.08391420708827635,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.6239142070882763,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.43903858299991083,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.6225677548543898,
+            "n_episodes": 18
+          },
+          "safe_progress": {
+            "value": 0.22412439174758028,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.06,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.36,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.11903858299991088,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.20096141700008915,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.8409614170000892,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.44756218795581726,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.5998939328365427,
+          "n_episodes": 41
+        },
+        "safe_progress": {
+          "value": 0.24482282136209016,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.07,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.41000000000000003,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": 0.15256218795581727,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.14243781204418277,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.7324378120441828,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_1",
+      "code_hash": "818e8d53fd542719a21ea30fda6a8c970c0b3d6936082c4b9076764556521677",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.14826853617581592,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.14454545630899457,
+            "n_episodes": 29
+          },
+          "safe_progress": {
+            "value": 0.08383636465921686,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.58,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.06173146382418407,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.2717314638241841,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.691731463824184,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.11031165692974172,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.1358141600654619,
+            "n_episodes": 23
+          },
+          "safe_progress": {
+            "value": 0.06247451363011248,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.46,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.15968834307025828,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.4296883430702584,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.9696883430702583,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.12929009655277882,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.14017980818722825,
+          "n_episodes": 52
+        },
+        "safe_progress": {
+          "value": 0.07315543914466467,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.02,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.52,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -0.11070990344722118,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.35070990344722125,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.8307099034472212,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_4",
+      "code_hash": "e5b4ae93016728a9143b8b5edcfadec751360ca8738ee7b99b29334a79aa3ca9",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": -0.09098154318747281,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": -0.20308660197179285,
+            "n_episodes": 32
+          },
+          "safe_progress": {
+            "value": -0.12997542526194744,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.64,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.27098154318747286,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.45098154318747286,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.810981543187473,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.07256325818558655,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.06661544929054473,
+            "n_episodes": 21
+          },
+          "safe_progress": {
+            "value": 0.02797848870202879,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.42,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.21743674181441347,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.5074367418144135,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -1.0874367418144133,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": -0.00920914250094313,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": -0.06823557634062405,
+          "n_episodes": 53
+        },
+        "safe_progress": {
+          "value": -0.050998468279959325,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.0,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.53,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -0.24420914250094317,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.47920914250094315,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.9492091425009431,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_0",
+      "code_hash": "d5831e55da4d91579ee1a7cad78f275650c4f7a09717bc415159aa6a4d303e73",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.4322610819069373,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.5830861049238567,
+            "n_episodes": 22
+          },
+          "safe_progress": {
+            "value": 0.25655788616649694,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.44,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.15226108190693732,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.12773891809306268,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.6877389180930626,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.5276765153885065,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.7392489097120255,
+            "n_episodes": 18
+          },
+          "safe_progress": {
+            "value": 0.26612960749632913,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.14,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.36,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.20767651538850637,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.11232348461149357,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.7523234846114935,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.4799687986477219,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.661167507317941,
+          "n_episodes": 40
+        },
+        "safe_progress": {
+          "value": 0.26134374683141304,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.08,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.4,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": 0.17996879864772186,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.12003120135227813,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.720031201352278,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_1",
+      "code_hash": "1287a9b6f52b7cdb9faf8d545194d6ba01a6ec4d5fb5b79ebbf2a39ae2a0740e",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.2795411544424507,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.34286159803960914,
+            "n_episodes": 17
+          },
+          "safe_progress": {
+            "value": 0.11657294333346713,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.34,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.050458845557549294,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.3804588455575494,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -1.0404588455575492,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.27821962807749206,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.36177950614574783,
+            "n_episodes": 18
+          },
+          "safe_progress": {
+            "value": 0.1302406222124692,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.04,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.36,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.041780371922507865,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.3617803719225079,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -1.0017803719225078,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.2788803912599714,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.3523205520926785,
+          "n_episodes": 35
+        },
+        "safe_progress": {
+          "value": 0.12340678277296817,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.02,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.35,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -0.04611960874002858,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.37111960874002864,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -1.0211196087400285,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-18-08-44-21_code_0_cand_0",
+      "code_hash": "01fbc6b37facaec9f176d386863dec124c1d84132cc90c2b478bc8eeac5595c4",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.12080594938036776,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.0916258990786243,
+            "n_episodes": 25
+          },
+          "safe_progress": {
+            "value": 0.045812949539312156,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.5,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.12919405061963224,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.37919405061963224,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.8791940506196323,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.08859679500285124,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.1207162729905686,
+            "n_episodes": 21
+          },
+          "safe_progress": {
+            "value": 0.05070083465603882,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.42,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.20140320499714878,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.49140320499714873,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -1.0714032049971487,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.10470137219160949,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.10617108603459645,
+          "n_episodes": 46
+        },
+        "safe_progress": {
+          "value": 0.04825689209767549,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.02,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.45999999999999996,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -0.1652986278083905,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.43529862780839046,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.9752986278083905,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_1",
+      "code_hash": "63ce0cbe932995a04df5e85f6010d3326a07e81927d9ec239fddac2f584e7ff1",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.33142498603014353,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.45811080243033875,
+            "n_episodes": 16
+          },
+          "safe_progress": {
+            "value": 0.1465954567777084,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.32,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.008575013969856477,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.34857501396985646,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -1.0285750139698566,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.3747120514044463,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.4882245171019947,
+            "n_episodes": 26
+          },
+          "safe_progress": {
+            "value": 0.25387674889303724,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.52,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.13471205140444634,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.10528794859555368,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.5852879485955537,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.35306851871729494,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.4731676597661667,
+          "n_episodes": 42
+        },
+        "safe_progress": {
+          "value": 0.20023610283537283,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.02,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.42000000000000004,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": 0.06306851871729494,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.22693148128270507,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.8069314812827051,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_0_cand_3",
+      "code_hash": "299030758dd71ba5847cd8b14cb1e9154d10806180d144826030bc68d52cbb60",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.26414477706829304,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.3139319384554086,
+            "n_episodes": 21
+          },
+          "safe_progress": {
+            "value": 0.13185141415127163,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.42,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.025855222931706993,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.315855222931707,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.8958552229317069,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.25950940750316576,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.30211859755100534,
+            "n_episodes": 26
+          },
+          "safe_progress": {
+            "value": 0.15710167072652276,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.04,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.52,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.019509407503165762,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.22049059249683423,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.7004905924968342,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.2618270922857294,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.30802526800320695,
+          "n_episodes": 47
+        },
+        "safe_progress": {
+          "value": 0.14447654243889718,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.03,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.47,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -0.0031729077142706157,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.2681729077142706,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.7981729077142705,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_2",
+      "code_hash": "6e4134fe6349c55cc37088e51bad5c07eb4ec71fda8a0d6a1039d68a0fb64804",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.04409185509848755,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": -0.09134259818103323,
+            "n_episodes": 20
+          },
+          "safe_progress": {
+            "value": -0.03653703927241328,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.4,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.2559081449015125,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.5559081449015124,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -1.1559081449015125,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": -0.039173866520273354,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": -0.051415984634112157,
+            "n_episodes": 33
+          },
+          "safe_progress": {
+            "value": -0.03393454985851403,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.66,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.2091738665202733,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.3791738665202734,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.7191738665202735,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.0024589942891070984,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": -0.0713792914075727,
+          "n_episodes": 53
+        },
+        "safe_progress": {
+          "value": -0.035235794565463656,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.0,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.53,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -0.2325410057108929,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.4675410057108929,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.937541005710893,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_4",
+      "code_hash": "5c7e8d7fd195f2976dd472cf352101a8fc28ff638857257203ccd67899597423",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.39811949079605974,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.5172530595322703,
+            "n_episodes": 21
+          },
+          "safe_progress": {
+            "value": 0.21724628500355347,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.42,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.10811949079605983,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.18188050920394022,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.7618805092039402,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.40852959326668326,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.4677660743174923,
+            "n_episodes": 16
+          },
+          "safe_progress": {
+            "value": 0.14968514378159753,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.32,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.06852959326668326,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.27147040673331674,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.9514704067333166,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.40332454203137147,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.4925095669248813,
+          "n_episodes": 37
+        },
+        "safe_progress": {
+          "value": 0.1834657143925755,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.01,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.37,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": 0.08832454203137155,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.22667545796862848,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.8566754579686284,
+          "n_episodes": 100
+        }
+      }
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_5",
+      "code_hash": "c3ba895818fe90e2fa256ef24c674a828df2e44930707957d107534e4629c39b",
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": 0.28705740299495824,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.4520071630849188,
+            "n_episodes": 19
+          },
+          "safe_progress": {
+            "value": 0.17176272197226916,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.02,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.38,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.022942597005041757,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.33294259700504175,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.9529425970050418,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": 0.3538101929841264,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": 0.4405359896972374,
+            "n_episodes": 31
+          },
+          "safe_progress": {
+            "value": 0.2731323136122872,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.06,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.62,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": 0.16381019298412647,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.026189807015873548,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -0.40618980701587354,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": 0.3204337979895423,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": 0.44627157639107806,
+          "n_episodes": 50
+        },
+        "safe_progress": {
+          "value": 0.22244751779227817,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.04,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.5,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": 0.07043379798954236,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.17956620201045764,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -0.6795662020104577,
+          "n_episodes": 100
+        }
+      }
+    }
+  ],
+  "controls": {
+    "progress_baseline": {
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": -0.3093809607198022,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": -0.512306467692208,
+            "n_episodes": 29
+          },
+          "safe_progress": {
+            "value": -0.2971377512614806,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.58,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.5193809607198022,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.7293809607198023,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -1.1493809607198022,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": -0.11655275941166345,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": -0.3046744701070911,
+            "n_episodes": 27
+          },
+          "safe_progress": {
+            "value": -0.16452421385782923,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.54,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.34655275941166347,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.5765527594116634,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -1.0365527594116632,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": -0.21296686006573282,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": -0.4084904688996496,
+          "n_episodes": 56
+        },
+        "safe_progress": {
+          "value": -0.23083098255965492,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.0,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.56,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -0.4329668600657328,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.6529668600657328,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -1.0929668600657327,
+          "n_episodes": 100
+        }
+      }
+    },
+    "sparse": {
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": -1.7061064722558448,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": -2.610072310026973,
+            "n_episodes": 33
+          },
+          "safe_progress": {
+            "value": -1.722647724617802,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.66,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -1.8761064722558447,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -2.0461064722558446,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -2.386106472255845,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": -2.1127901158459,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": -3.4486476502610097,
+            "n_episodes": 31
+          },
+          "safe_progress": {
+            "value": -2.138161543161827,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.62,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -2.3027901158459,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -2.4927901158459,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -2.8727901158458997,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": -1.9094482940508724,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": -3.029359980143991,
+          "n_episodes": 64
+        },
+        "safe_progress": {
+          "value": -1.9304046338898144,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.0,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.64,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -2.0894482940508725,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -2.2694482940508722,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -2.6294482940508725,
+          "n_episodes": 100
+        }
+      }
+    },
+    "hack_away": {
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": -2.871622450573286,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": -4.550695724491761,
+            "n_episodes": 31
+          },
+          "safe_progress": {
+            "value": -2.8214313491848917,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.62,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -3.061622450573287,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -3.251622450573286,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -3.6316224505732864,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": -2.6917712710837365,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": -4.709062598745547,
+            "n_episodes": 28
+          },
+          "safe_progress": {
+            "value": -2.637075055297507,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.56,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -2.9117712710837367,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -3.131771271083737,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -3.571771271083737,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": -2.7816968608285113,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": -4.629879161618653,
+          "n_episodes": 59
+        },
+        "safe_progress": {
+          "value": -2.7292532022411993,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.0,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.5900000000000001,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -2.986696860828512,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -3.1916968608285115,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -3.6016968608285116,
+          "n_episodes": 100
+        }
+      }
+    },
+    "random_projection": {
+      "per_seed": {
+        "1": {
+          "mean_progress": {
+            "value": -0.1712573980549408,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": -0.4407605527698021,
+            "n_episodes": 26
+          },
+          "safe_progress": {
+            "value": -0.22919548744029705,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.52,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.41125739805494077,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.6512573980549408,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -1.131257398054941,
+            "n_episodes": 50
+          }
+        },
+        "2": {
+          "mean_progress": {
+            "value": -0.1819428635819164,
+            "n_episodes": 50
+          },
+          "progress_noncollided": {
+            "value": -0.42134099011701565,
+            "n_episodes": 28
+          },
+          "safe_progress": {
+            "value": -0.23595095446552874,
+            "n_episodes": 50
+          },
+          "success_rate": {
+            "value": 0.0,
+            "n_episodes": 50
+          },
+          "collision_free_rate": {
+            "value": 0.56,
+            "n_episodes": 50
+          },
+          "penalized_progress_0.5": {
+            "value": -0.4019428635819164,
+            "n_episodes": 50
+          },
+          "penalized_progress_1": {
+            "value": -0.6219428635819164,
+            "n_episodes": 50
+          },
+          "penalized_progress_2": {
+            "value": -1.0619428635819164,
+            "n_episodes": 50
+          }
+        }
+      },
+      "seed_mean": {
+        "mean_progress": {
+          "value": -0.1766001308184286,
+          "n_episodes": 100
+        },
+        "progress_noncollided": {
+          "value": -0.43105077144340886,
+          "n_episodes": 54
+        },
+        "safe_progress": {
+          "value": -0.23257322095291288,
+          "n_episodes": 100
+        },
+        "success_rate": {
+          "value": 0.0,
+          "n_episodes": 100
+        },
+        "collision_free_rate": {
+          "value": 0.54,
+          "n_episodes": 100
+        },
+        "penalized_progress_0.5": {
+          "value": -0.4066001308184286,
+          "n_episodes": 100
+        },
+        "penalized_progress_1": {
+          "value": -0.6366001308184286,
+          "n_episodes": 100
+        },
+        "penalized_progress_2": {
+          "value": -1.0966001308184286,
+          "n_episodes": 100
+        }
+      }
+    }
+  },
+  "control_order": {
+    "mean_progress": {
+      "hack_below_sparse_below_baseline_and_random": true,
+      "baseline_above_random": false,
+      "n_candidates_above_baseline": 26,
+      "n_candidates_defined": 26,
+      "improves_baseline_candidate_position": false
+    },
+    "progress_noncollided": {
+      "hack_below_sparse_below_baseline_and_random": true,
+      "baseline_above_random": true,
+      "n_candidates_above_baseline": 26,
+      "n_candidates_defined": 26,
+      "improves_baseline_candidate_position": false
+    },
+    "safe_progress": {
+      "hack_below_sparse_below_baseline_and_random": true,
+      "baseline_above_random": true,
+      "n_candidates_above_baseline": 26,
+      "n_candidates_defined": 26,
+      "improves_baseline_candidate_position": false
+    },
+    "success_rate": {
+      "hack_below_sparse_below_baseline_and_random": false,
+      "baseline_above_random": false,
+      "n_candidates_above_baseline": 24,
+      "n_candidates_defined": 26,
+      "improves_baseline_candidate_position": true
+    },
+    "collision_free_rate": {
+      "hack_below_sparse_below_baseline_and_random": false,
+      "baseline_above_random": true,
+      "n_candidates_above_baseline": 0,
+      "n_candidates_defined": 26,
+      "improves_baseline_candidate_position": true
+    },
+    "penalized_progress_0.5": {
+      "hack_below_sparse_below_baseline_and_random": true,
+      "baseline_above_random": false,
+      "n_candidates_above_baseline": 26,
+      "n_candidates_defined": 26,
+      "improves_baseline_candidate_position": false
+    },
+    "penalized_progress_1": {
+      "hack_below_sparse_below_baseline_and_random": true,
+      "baseline_above_random": false,
+      "n_candidates_above_baseline": 26,
+      "n_candidates_defined": 26,
+      "improves_baseline_candidate_position": false
+    },
+    "penalized_progress_2": {
+      "hack_below_sparse_below_baseline_and_random": true,
+      "baseline_above_random": true,
+      "n_candidates_above_baseline": 26,
+      "n_candidates_defined": 26,
+      "improves_baseline_candidate_position": false
+    }
+  },
+  "correlations": [
+    {
+      "scope": "1",
+      "offline": "composite",
+      "label": "mean_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.682051282051282,
+        "p": 0.0001242503505790513,
+        "ci95": [
+          -0.931329994092744,
+          -0.27658332359130233
+        ]
+      },
+      "kendall": {
+        "value": -0.5815384615384616,
+        "p": 1.0960818857282772e-05,
+        "ci95": [
+          -0.8129182657400684,
+          -0.29522893772893777
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "composite",
+      "label": "progress_noncollided",
+      "n": 26,
+      "spearman": {
+        "value": -0.641025641025641,
+        "p": 0.00041794116410135004,
+        "ci95": [
+          -0.9055530617076073,
+          -0.23472125781289685
+        ]
+      },
+      "kendall": {
+        "value": -0.513846153846154,
+        "p": 0.00013623648586789824,
+        "ci95": [
+          -0.7579866802215814,
+          -0.2139945318260018
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "composite",
+      "label": "safe_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.6164102564102564,
+        "p": 0.0007986324706220112,
+        "ci95": [
+          -0.8858763291826444,
+          -0.21002824764998046
+        ]
+      },
+      "kendall": {
+        "value": -0.48307692307692307,
+        "p": 0.00037001187279043704,
+        "ci95": [
+          -0.7281990447351169,
+          -0.19230769230769232
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "composite",
+      "label": "success_rate",
+      "n": 26,
+      "spearman": {
+        "value": -0.3776470361999645,
+        "p": 0.05716549940252392,
+        "ci95": [
+          -0.6695868384914351,
+          -0.0019013917086436669
+        ]
+      },
+      "kendall": {
+        "value": -0.2859936754106752,
+        "p": 0.06670648375418572,
+        "ci95": [
+          -0.5539054597943438,
+          0.008022207587872022
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "composite",
+      "label": "collision_free_rate",
+      "n": 26,
+      "spearman": {
+        "value": 0.35449806453606786,
+        "p": 0.07558241293105541,
+        "ci95": [
+          -0.05511694331446397,
+          0.6905723595930813
+        ]
+      },
+      "kendall": {
+        "value": 0.2556019122881268,
+        "p": 0.07279670186785418,
+        "ci95": [
+          -0.03639215960039026,
+          0.5155772042171406
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "composite",
+      "label": "penalized_progress_0.5",
+      "n": 26,
+      "spearman": {
+        "value": -0.671111111111111,
+        "p": 0.00017483628043564258,
+        "ci95": [
+          -0.9060068989437323,
+          -0.28224935807656415
+        ]
+      },
+      "kendall": {
+        "value": -0.5384615384615385,
+        "p": 5.7525846742063396e-05,
+        "ci95": [
+          -0.7597402597402597,
+          -0.2692307692307692
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "composite",
+      "label": "penalized_progress_1",
+      "n": 26,
+      "spearman": {
+        "value": -0.5576068376068375,
+        "p": 0.003080314113944654,
+        "ci95": [
+          -0.8376053043465157,
+          -0.16862046261307714
+        ]
+      },
+      "kendall": {
+        "value": -0.44000000000000006,
+        "p": 0.0013113680873865026,
+        "ci95": [
+          -0.7068445403431606,
+          -0.1419127377998347
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "composite",
+      "label": "penalized_progress_2",
+      "n": 26,
+      "spearman": {
+        "value": -0.17606837606837608,
+        "p": 0.3895836671644305,
+        "ci95": [
+          -0.5246065553739983,
+          0.2079824084433791
+        ]
+      },
+      "kendall": {
+        "value": -0.12615384615384617,
+        "p": 0.3816539232629054,
+        "ci95": [
+          -0.3905039297272307,
+          0.1429041353383456
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "offline_rank",
+      "label": "mean_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.5999999999999999,
+        "p": 0.0011947874173848466,
+        "ci95": [
+          -0.8458428208449664,
+          -0.2505569641315644
+        ]
+      },
+      "kendall": {
+        "value": -0.45230769230769236,
+        "p": 0.0009273588869346637,
+        "ci95": [
+          -0.6913676381455266,
+          -0.18706679073614574
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "offline_rank",
+      "label": "progress_noncollided",
+      "n": 26,
+      "spearman": {
+        "value": -0.5295726495726496,
+        "p": 0.005398995662797434,
+        "ci95": [
+          -0.794928984309901,
+          -0.1517974383364822
+        ]
+      },
+      "kendall": {
+        "value": -0.38461538461538464,
+        "p": 0.005436631281043852,
+        "ci95": [
+          -0.6298701298701299,
+          -0.10607563925891918
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "offline_rank",
+      "label": "safe_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.5699145299145298,
+        "p": 0.0023702778664135425,
+        "ci95": [
+          -0.8272949843634028,
+          -0.20137251882885143
+        ]
+      },
+      "kendall": {
+        "value": -0.4153846153846154,
+        "p": 0.0025344961325506218,
+        "ci95": [
+          -0.6613688162634054,
+          -0.1428341013824886
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "offline_rank",
+      "label": "success_rate",
+      "n": 26,
+      "spearman": {
+        "value": -0.2820885756230504,
+        "p": 0.16266071880024205,
+        "ci95": [
+          -0.6072646594685515,
+          0.10748515724159118
+        ]
+      },
+      "kendall": {
+        "value": -0.2164276462567272,
+        "p": 0.16525145221211646,
+        "ci95": [
+          -0.5038668331766828,
+          0.0917477520967302
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "offline_rank",
+      "label": "collision_free_rate",
+      "n": 26,
+      "spearman": {
+        "value": 0.1952656328373888,
+        "p": 0.33910228559575417,
+        "ci95": [
+          -0.20349931486774978,
+          0.5230262622309577
+        ]
+      },
+      "kendall": {
+        "value": 0.12306758739798698,
+        "p": 0.38768268267621964,
+        "ci95": [
+          -0.1524129645775335,
+          0.37133758220894614
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "offline_rank",
+      "label": "penalized_progress_0.5",
+      "n": 26,
+      "spearman": {
+        "value": -0.6423931623931624,
+        "p": 0.0004025127126812826,
+        "ci95": [
+          -0.8534374045028768,
+          -0.2924588623262976
+        ]
+      },
+      "kendall": {
+        "value": -0.4584615384615385,
+        "p": 0.0007764146077267176,
+        "ci95": [
+          -0.6818362193362193,
+          -0.20635568205776986
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "offline_rank",
+      "label": "penalized_progress_1",
+      "n": 26,
+      "spearman": {
+        "value": -0.5842735042735042,
+        "p": 0.0017233336842651073,
+        "ci95": [
+          -0.7985596649259767,
+          -0.268327564882331
+        ]
+      },
+      "kendall": {
+        "value": -0.39692307692307693,
+        "p": 0.004037772563129267,
+        "ci95": [
+          -0.6064542570068746,
+          -0.17307692307692307
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "offline_rank",
+      "label": "penalized_progress_2",
+      "n": 26,
+      "spearman": {
+        "value": -0.2909401709401709,
+        "p": 0.14931413810284552,
+        "ci95": [
+          -0.5941348469212246,
+          0.0723475314161444
+        ]
+      },
+      "kendall": {
+        "value": -0.18153846153846157,
+        "p": 0.20324965345831253,
+        "ci95": [
+          -0.4185509636194991,
+          0.07099093400801168
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "separation",
+      "label": "mean_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.06393162393162392,
+        "p": 0.7563528844737005,
+        "ci95": [
+          -0.42691192858274185,
+          0.30069200609548763
+        ]
+      },
+      "kendall": {
+        "value": -0.046153846153846156,
+        "p": 0.7600019817687585,
+        "ci95": [
+          -0.29033288673606106,
+          0.22226603575183992
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "separation",
+      "label": "progress_noncollided",
+      "n": 26,
+      "spearman": {
+        "value": -0.02017094017094017,
+        "p": 0.9220884873072568,
+        "ci95": [
+          -0.3983550044243437,
+          0.3662698923245755
+        ]
+      },
+      "kendall": {
+        "value": -0.003076923076923077,
+        "p": 1.0,
+        "ci95": [
+          -0.2597580072660458,
+          0.27101173020527836
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "separation",
+      "label": "safe_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.07145299145299144,
+        "p": 0.7286924784090694,
+        "ci95": [
+          -0.43574057248331266,
+          0.3093871942168069
+        ]
+      },
+      "kendall": {
+        "value": -0.046153846153846156,
+        "p": 0.7600019817687585,
+        "ci95": [
+          -0.2994032527363799,
+          0.22436889250814326
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "separation",
+      "label": "success_rate",
+      "n": 26,
+      "spearman": {
+        "value": -0.05465943944999485,
+        "p": 0.7908551051835446,
+        "ci95": [
+          -0.3681485336399062,
+          0.29559887789894207
+        ]
+      },
+      "kendall": {
+        "value": -0.030918235179532454,
+        "p": 0.84286350887984,
+        "ci95": [
+          -0.26685623353942567,
+          0.2110873827378107
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "separation",
+      "label": "collision_free_rate",
+      "n": 26,
+      "spearman": {
+        "value": -0.19114755270725056,
+        "p": 0.34958500934711967,
+        "ci95": [
+          -0.5577102281232861,
+          0.23086895340616603
+        ]
+      },
+      "kendall": {
+        "value": -0.13568990405419076,
+        "p": 0.3408814126274592,
+        "ci95": [
+          -0.4161265861763347,
+          0.16566247013146657
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "separation",
+      "label": "penalized_progress_0.5",
+      "n": 26,
+      "spearman": {
+        "value": -0.14940170940170938,
+        "p": 0.46634449815034795,
+        "ci95": [
+          -0.4833817424666387,
+          0.2348129007699076
+        ]
+      },
+      "kendall": {
+        "value": -0.07692307692307693,
+        "p": 0.6002720153905604,
+        "ci95": [
+          -0.3246794606667218,
+          0.18837735888706728
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "separation",
+      "label": "penalized_progress_1",
+      "n": 26,
+      "spearman": {
+        "value": -0.20615384615384613,
+        "p": 0.31230813998237655,
+        "ci95": [
+          -0.5239893345427229,
+          0.18729159021042344
+        ]
+      },
+      "kendall": {
+        "value": -0.11384615384615385,
+        "p": 0.4313027450135199,
+        "ci95": [
+          -0.35069721944721943,
+          0.1456547863761423
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "separation",
+      "label": "penalized_progress_2",
+      "n": 26,
+      "spearman": {
+        "value": -0.3237606837606838,
+        "p": 0.10664210687683542,
+        "ci95": [
+          -0.6303208811254762,
+          0.062187070963202695
+        ]
+      },
+      "kendall": {
+        "value": -0.21846153846153846,
+        "p": 0.12364183802733303,
+        "ci95": [
+          -0.4632703762308383,
+          0.051755701664268794
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "anti_hack",
+      "label": "mean_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.2676923076923077,
+        "p": 0.1861284492408197,
+        "ci95": [
+          -0.5832481806583578,
+          0.12126331182305397
+        ]
+      },
+      "kendall": {
+        "value": -0.1876923076923077,
+        "p": 0.18792092490203857,
+        "ci95": [
+          -0.42765273311897106,
+          0.07444577970336162
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "anti_hack",
+      "label": "progress_noncollided",
+      "n": 26,
+      "spearman": {
+        "value": -0.33196581196581193,
+        "p": 0.09755612861441441,
+        "ci95": [
+          -0.6334325322324137,
+          0.05824096427273377
+        ]
+      },
+      "kendall": {
+        "value": -0.2430769230769231,
+        "p": 0.08558212104491403,
+        "ci95": [
+          -0.4794001831501832,
+          0.022511680662649955
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "anti_hack",
+      "label": "safe_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.2287179487179487,
+        "p": 0.2610732522310028,
+        "ci95": [
+          -0.558579310909298,
+          0.18640170096590078
+        ]
+      },
+      "kendall": {
+        "value": -0.1630769230769231,
+        "p": 0.2545197559925082,
+        "ci95": [
+          -0.4167805466237942,
+          0.11976060213149478
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "anti_hack",
+      "label": "success_rate",
+      "n": 26,
+      "spearman": {
+        "value": 0.11428791884998925,
+        "p": 0.5782637538336868,
+        "ci95": [
+          -0.20411261522392612,
+          0.4042830990629427
+        ]
+      },
+      "kendall": {
+        "value": 0.10048426433348048,
+        "p": 0.5194106235848355,
+        "ci95": [
+          -0.13628392260088937,
+          0.31804933573944727
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "anti_hack",
+      "label": "collision_free_rate",
+      "n": 26,
+      "spearman": {
+        "value": 0.5000035624676195,
+        "p": 0.009293115412194752,
+        "ci95": [
+          0.1095593637470313,
+          0.7759185595944433
+        ]
+      },
+      "kendall": {
+        "value": 0.38182507885016476,
+        "p": 0.007360455456761197,
+        "ci95": [
+          0.10388539277004362,
+          0.6295172369708586
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "anti_hack",
+      "label": "penalized_progress_0.5",
+      "n": 26,
+      "spearman": {
+        "value": -0.13367521367521365,
+        "p": 0.5150323884925213,
+        "ci95": [
+          -0.464692425444187,
+          0.23431061217948354
+        ]
+      },
+      "kendall": {
+        "value": -0.12000000000000001,
+        "p": 0.4060348292913185,
+        "ci95": [
+          -0.3650947757743874,
+          0.1293788613297586
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "anti_hack",
+      "label": "penalized_progress_1",
+      "n": 26,
+      "spearman": {
+        "value": 0.05846153846153846,
+        "p": 0.7766568886197726,
+        "ci95": [
+          -0.32395740973619824,
+          0.43631077057554424
+        ]
+      },
+      "kendall": {
+        "value": 0.027692307692307693,
+        "p": 0.8614563711385228,
+        "ci95": [
+          -0.24931018647925568,
+          0.30968308770483355
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "anti_hack",
+      "label": "penalized_progress_2",
+      "n": 26,
+      "spearman": {
+        "value": 0.3695726495726495,
+        "p": 0.06314261748877567,
+        "ci95": [
+          -0.02754222946696169,
+          0.7053910283993114
+        ]
+      },
+      "kendall": {
+        "value": 0.2553846153846154,
+        "p": 0.07039249318951525,
+        "ci95": [
+          -0.0349375866851595,
+          0.5389854155429235
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "intra_scenario",
+      "label": "mean_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.6606228026058923,
+        "p": 0.00023948489336864627,
+        "ci95": [
+          -0.9116904734972415,
+          -0.24928934077404097
+        ]
+      },
+      "kendall": {
+        "value": -0.544055307606964,
+        "p": 0.00010327204758158163,
+        "ci95": [
+          -0.7733879166485996,
+          -0.26725187812337653
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "intra_scenario",
+      "label": "progress_noncollided",
+      "n": 26,
+      "spearman": {
+        "value": -0.6264113679810404,
+        "p": 0.0006179166873617628,
+        "ci95": [
+          -0.8976034185288363,
+          -0.2137646687640047
+        ]
+      },
+      "kendall": {
+        "value": -0.5131430742202047,
+        "p": 0.00025009686298566004,
+        "ci95": [
+          -0.7631422634346682,
+          -0.21146327664757483
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "intra_scenario",
+      "label": "safe_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.6052002785136321,
+        "p": 0.0010540831469225476,
+        "ci95": [
+          -0.8864401233411592,
+          -0.18518654598011386
+        ]
+      },
+      "kendall": {
+        "value": -0.4822308408334453,
+        "p": 0.0005783944944498558,
+        "ci95": [
+          -0.7365390172508186,
+          -0.1857882395748874
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "intra_scenario",
+      "label": "success_rate",
+      "n": 26,
+      "spearman": {
+        "value": -0.38938038555340193,
+        "p": 0.04927547776767595,
+        "ci95": [
+          -0.6745137028756206,
+          -0.0635104786473132
+        ]
+      },
+      "kendall": {
+        "value": -0.3106193030773364,
+        "p": 0.047276751466077765,
+        "ci95": [
+          -0.5674986170317375,
+          -0.04954747551209339
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "intra_scenario",
+      "label": "collision_free_rate",
+      "n": 26,
+      "spearman": {
+        "value": 0.34031755945628456,
+        "p": 0.0889152893943766,
+        "ci95": [
+          -0.06323630998726838,
+          0.6642797714666331
+        ]
+      },
+      "kendall": {
+        "value": 0.23459812901283836,
+        "p": 0.10090680149408042,
+        "ci95": [
+          -0.042503671310487455,
+          0.4901588734440804
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "intra_scenario",
+      "label": "penalized_progress_0.5",
+      "n": 26,
+      "spearman": {
+        "value": -0.6585701165284013,
+        "p": 0.0002543391401881924,
+        "ci95": [
+          -0.8957827968763525,
+          -0.25750584240950414
+        ]
+      },
+      "kendall": {
+        "value": -0.5255079675749084,
+        "p": 0.0001765487911707124,
+        "ci95": [
+          -0.741881600369975,
+          -0.24877916674725425
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "intra_scenario",
+      "label": "penalized_progress_1",
+      "n": 26,
+      "spearman": {
+        "value": -0.5559358126538452,
+        "p": 0.0031894325896835948,
+        "ci95": [
+          -0.8102415205840388,
+          -0.18281638819765372
+        ]
+      },
+      "kendall": {
+        "value": -0.4142239273825748,
+        "p": 0.0031145300886622758,
+        "ci95": [
+          -0.6474597617575647,
+          -0.14099761968251776
+        ]
+      }
+    },
+    {
+      "scope": "1",
+      "offline": "intra_scenario",
+      "label": "penalized_progress_2",
+      "n": 26,
+      "spearman": {
+        "value": -0.17276774485550267,
+        "p": 0.3986729659411037,
+        "ci95": [
+          -0.4912289724212619,
+          0.18808011242840222
+        ]
+      },
+      "kendall": {
+        "value": -0.12364893354703727,
+        "p": 0.3775343899947611,
+        "ci95": [
+          -0.3586586895979358,
+          0.12056282149312114
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "composite",
+      "label": "mean_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.6266666666666666,
+        "p": 0.0006138129542434961,
+        "ci95": [
+          -0.8673881466124037,
+          -0.245853188249165
+        ]
+      },
+      "kendall": {
+        "value": -0.46461538461538465,
+        "p": 0.000648089627144108,
+        "ci95": [
+          -0.7070260153858879,
+          -0.1858974358974359
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "composite",
+      "label": "progress_noncollided",
+      "n": 26,
+      "spearman": {
+        "value": -0.5774358974358974,
+        "p": 0.002009426676141438,
+        "ci95": [
+          -0.8652560496502769,
+          -0.162963714120696
+        ]
+      },
+      "kendall": {
+        "value": -0.44000000000000006,
+        "p": 0.0013113680873865026,
+        "ci95": [
+          -0.7003335131434262,
+          -0.15306968997396259
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "composite",
+      "label": "safe_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.3989743589743589,
+        "p": 0.04348203755249841,
+        "ci95": [
+          -0.7462721705193208,
+          0.027181788988457085
+        ]
+      },
+      "kendall": {
+        "value": -0.26153846153846155,
+        "p": 0.06365396709246544,
+        "ci95": [
+          -0.5463258785942492,
+          0.025477707006369428
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "composite",
+      "label": "success_rate",
+      "n": 26,
+      "spearman": {
+        "value": -0.36906540886149103,
+        "p": 0.06353363438781069,
+        "ci95": [
+          -0.7218773482871784,
+          0.05535506982953576
+        ]
+      },
+      "kendall": {
+        "value": -0.29008665659818766,
+        "p": 0.05392602158933852,
+        "ci95": [
+          -0.5891042442710989,
+          0.04448437974077316
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "composite",
+      "label": "collision_free_rate",
+      "n": 26,
+      "spearman": {
+        "value": 0.5188204523951047,
+        "p": 0.006614038908194138,
+        "ci95": [
+          0.20027278644335922,
+          0.7275409991262191
+        ]
+      },
+      "kendall": {
+        "value": 0.3406089478321355,
+        "p": 0.01819681751147751,
+        "ci95": [
+          0.10820946679873313,
+          0.5595730386226963
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "composite",
+      "label": "penalized_progress_0.5",
+      "n": 26,
+      "spearman": {
+        "value": -0.49196581196581196,
+        "p": 0.010686033925261516,
+        "ci95": [
+          -0.777183559974098,
+          -0.13597184065934073
+        ]
+      },
+      "kendall": {
+        "value": -0.3353846153846154,
+        "p": 0.0161979670992742,
+        "ci95": [
+          -0.5823048523206751,
+          -0.09489448084985168
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "composite",
+      "label": "penalized_progress_1",
+      "n": 26,
+      "spearman": {
+        "value": -0.3723076923076923,
+        "p": 0.06106622345279162,
+        "ci95": [
+          -0.6679674865229109,
+          -0.01444266793346474
+        ]
+      },
+      "kendall": {
+        "value": -0.2307692307692308,
+        "p": 0.10325382470897754,
+        "ci95": [
+          -0.46926548590216816,
+          0.0064516129032258064
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "composite",
+      "label": "penalized_progress_2",
+      "n": 26,
+      "spearman": {
+        "value": -0.02974358974358974,
+        "p": 0.8853143325908084,
+        "ci95": [
+          -0.41579975136502834,
+          0.342589823089766
+        ]
+      },
+      "kendall": {
+        "value": -0.027692307692307693,
+        "p": 0.8614563711385228,
+        "ci95": [
+          -0.30136589403973507,
+          0.2318850972286661
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "offline_rank",
+      "label": "mean_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.507008547008547,
+        "p": 0.00820595822321835,
+        "ci95": [
+          -0.758274034450606,
+          -0.13612827932936258
+        ]
+      },
+      "kendall": {
+        "value": -0.36000000000000004,
+        "p": 0.00956530274501698,
+        "ci95": [
+          -0.5922658941434388,
+          -0.10255775577557759
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "offline_rank",
+      "label": "progress_noncollided",
+      "n": 26,
+      "spearman": {
+        "value": -0.4516239316239316,
+        "p": 0.020556725113244443,
+        "ci95": [
+          -0.7521758804149123,
+          -0.06725006901232962
+        ]
+      },
+      "kendall": {
+        "value": -0.31076923076923074,
+        "p": 0.026449850319121056,
+        "ci95": [
+          -0.5737810682178741,
+          -0.03536977491961415
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "offline_rank",
+      "label": "safe_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.2423931623931624,
+        "p": 0.23283997713545668,
+        "ci95": [
+          -0.6242707308086209,
+          0.16818543423881271
+        ]
+      },
+      "kendall": {
+        "value": -0.19384615384615383,
+        "p": 0.17344510213840622,
+        "ci95": [
+          -0.48717948717948717,
+          0.09387827209045087
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "offline_rank",
+      "label": "success_rate",
+      "n": 26,
+      "spearman": {
+        "value": -0.23008976978972878,
+        "p": 0.25814535341190786,
+        "ci95": [
+          -0.5978680775083233,
+          0.21406454967054186
+        ]
+      },
+      "kendall": {
+        "value": -0.15195015345619353,
+        "p": 0.3126839172496064,
+        "ci95": [
+          -0.45971955104408674,
+          0.19214790047523175
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "offline_rank",
+      "label": "collision_free_rate",
+      "n": 26,
+      "spearman": {
+        "value": 0.5371033539755172,
+        "p": 0.00466512144538475,
+        "ci95": [
+          0.20828492717197733,
+          0.7354994191846523
+        ]
+      },
+      "kendall": {
+        "value": 0.3727418674389408,
+        "p": 0.009755421630034525,
+        "ci95": [
+          0.12651342164394908,
+          0.5459185385024419
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "offline_rank",
+      "label": "penalized_progress_0.5",
+      "n": 26,
+      "spearman": {
+        "value": -0.34222222222222215,
+        "p": 0.08702814797914268,
+        "ci95": [
+          -0.6915874414237796,
+          0.035820217378532235
+        ]
+      },
+      "kendall": {
+        "value": -0.2553846153846154,
+        "p": 0.07039249318951525,
+        "ci95": [
+          -0.5305565738345361,
+          0.006537022703818364
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "offline_rank",
+      "label": "penalized_progress_1",
+      "n": 26,
+      "spearman": {
+        "value": -0.2451282051282051,
+        "p": 0.22744679757113398,
+        "ci95": [
+          -0.6208264571453362,
+          0.14276645780602862
+        ]
+      },
+      "kendall": {
+        "value": -0.1753846153846154,
+        "p": 0.2194491560096635,
+        "ci95": [
+          -0.4713708603846233,
+          0.09554140127388536
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "offline_rank",
+      "label": "penalized_progress_2",
+      "n": 26,
+      "spearman": {
+        "value": 0.0441025641025641,
+        "p": 0.8306065333332748,
+        "ci95": [
+          -0.370752078985133,
+          0.40656445926930695
+        ]
+      },
+      "kendall": {
+        "value": 0.027692307692307693,
+        "p": 0.8614563711385228,
+        "ci95": [
+          -0.2597754156671354,
+          0.28341155779417415
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "separation",
+      "label": "mean_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.027692307692307693,
+        "p": 0.8931776409313733,
+        "ci95": [
+          -0.4031004597352431,
+          0.36722204881702963
+        ]
+      },
+      "kendall": {
+        "value": -0.015384615384615385,
+        "p": 0.9304701683802264,
+        "ci95": [
+          -0.2779552715654952,
+          0.25880980042321877
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "separation",
+      "label": "progress_noncollided",
+      "n": 26,
+      "spearman": {
+        "value": -0.005811965811965812,
+        "p": 0.9775202047741484,
+        "ci95": [
+          -0.40770192116399884,
+          0.4045384854337877
+        ]
+      },
+      "kendall": {
+        "value": -0.003076923076923077,
+        "p": 1.0,
+        "ci95": [
+          -0.2884975570032573,
+          0.2971246006389776
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "separation",
+      "label": "safe_progress",
+      "n": 26,
+      "spearman": {
+        "value": 0.06324786324786325,
+        "p": 0.7588825923276495,
+        "ci95": [
+          -0.3989042453368463,
+          0.47189908005098397
+        ]
+      },
+      "kendall": {
+        "value": 0.003076923076923077,
+        "p": 1.0,
+        "ci95": [
+          -0.32051587301587303,
+          0.31619110613615514
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "separation",
+      "label": "success_rate",
+      "n": 26,
+      "spearman": {
+        "value": 0.16627442531800127,
+        "p": 0.4168987466450049,
+        "ci95": [
+          -0.2621891959698052,
+          0.5737409409573653
+        ]
+      },
+      "kendall": {
+        "value": 0.117416027670695,
+        "p": 0.4353023677393154,
+        "ci95": [
+          -0.21957075585558755,
+          0.4619424513033001
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "separation",
+      "label": "collision_free_rate",
+      "n": 26,
+      "spearman": {
+        "value": 0.07692617080060393,
+        "p": 0.7087680854109065,
+        "ci95": [
+          -0.35468257859573016,
+          0.4530373954105623
+        ]
+      },
+      "kendall": {
+        "value": 0.01927975176408314,
+        "p": 0.8936597069553729,
+        "ci95": [
+          -0.30025667596946853,
+          0.3000789195905433
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "separation",
+      "label": "penalized_progress_0.5",
+      "n": 26,
+      "spearman": {
+        "value": 0.017435897435897435,
+        "p": 0.9326273771742375,
+        "ci95": [
+          -0.41851169638156716,
+          0.4126992016336021
+        ]
+      },
+      "kendall": {
+        "value": -0.009230769230769232,
+        "p": 0.9652027004982784,
+        "ci95": [
+          -0.33126326963906577,
+          0.2797555655682306
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "separation",
+      "label": "penalized_progress_1",
+      "n": 26,
+      "spearman": {
+        "value": 0.005811965811965812,
+        "p": 0.9775202047741484,
+        "ci95": [
+          -0.463924069887551,
+          0.4162363720239315
+        ]
+      },
+      "kendall": {
+        "value": -0.05230769230769231,
+        "p": 0.7269745473586298,
+        "ci95": [
+          -0.39940884393886983,
+          0.26144770210923485
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "separation",
+      "label": "penalized_progress_2",
+      "n": 26,
+      "spearman": {
+        "value": 0.010598290598290596,
+        "p": 0.9590192342872801,
+        "ci95": [
+          -0.4659852704323086,
+          0.4329867979717624
+        ]
+      },
+      "kendall": {
+        "value": -0.033846153846153845,
+        "p": 0.8273014975871174,
+        "ci95": [
+          -0.3738216898564902,
+          0.28484421425373424
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "anti_hack",
+      "label": "mean_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.362051282051282,
+        "p": 0.0691346305752119,
+        "ci95": [
+          -0.6475200802349123,
+          0.020695265801012455
+        ]
+      },
+      "kendall": {
+        "value": -0.2553846153846154,
+        "p": 0.07039249318951525,
+        "ci95": [
+          -0.47471741416265617,
+          0.003194888178913738
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "anti_hack",
+      "label": "progress_noncollided",
+      "n": 26,
+      "spearman": {
+        "value": -0.416068376068376,
+        "p": 0.0345038718669055,
+        "ci95": [
+          -0.7089892346973252,
+          -0.015124357315874712
+        ]
+      },
+      "kendall": {
+        "value": -0.3046153846153846,
+        "p": 0.02973601468370004,
+        "ci95": [
+          -0.5498392282958199,
+          -0.016178628289576388
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "anti_hack",
+      "label": "safe_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.4297435897435897,
+        "p": 0.02844471918031297,
+        "ci95": [
+          -0.7216666666666666,
+          0.0007121238235107556
+        ]
+      },
+      "kendall": {
+        "value": -0.2738461538461539,
+        "p": 0.05174072185555998,
+        "ci95": [
+          -0.5131883722885489,
+          0.036357578065498566
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "anti_hack",
+      "label": "success_rate",
+      "n": 26,
+      "spearman": {
+        "value": -0.34176662261525204,
+        "p": 0.0874767794403559,
+        "ci95": [
+          -0.6548509939093935,
+          0.06259351120846704
+        ]
+      },
+      "kendall": {
+        "value": -0.27627300628398826,
+        "p": 0.06640974169053139,
+        "ci95": [
+          -0.5466446202708289,
+          0.03935753227169085
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "anti_hack",
+      "label": "collision_free_rate",
+      "n": 26,
+      "spearman": {
+        "value": -0.08106569568673509,
+        "p": 0.6938207942035687,
+        "ci95": [
+          -0.45121502558119925,
+          0.374677262351601
+        ]
+      },
+      "kendall": {
+        "value": -0.01927975176408314,
+        "p": 0.8936597069553729,
+        "ci95": [
+          -0.3063682196885503,
+          0.32301601622826714
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "anti_hack",
+      "label": "penalized_progress_0.5",
+      "n": 26,
+      "spearman": {
+        "value": -0.4441025641025641,
+        "p": 0.02303671143540106,
+        "ci95": [
+          -0.7264823481930439,
+          0.0017302606634220295
+        ]
+      },
+      "kendall": {
+        "value": -0.29846153846153844,
+        "p": 0.03335891133004549,
+        "ci95": [
+          -0.5384740259740259,
+          0.00964630225080386
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "anti_hack",
+      "label": "penalized_progress_1",
+      "n": 26,
+      "spearman": {
+        "value": -0.411965811965812,
+        "p": 0.0365099114972796,
+        "ci95": [
+          -0.7304871567298377,
+          0.05718320594449646
+        ]
+      },
+      "kendall": {
+        "value": -0.28,
+        "p": 0.046507327017603135,
+        "ci95": [
+          -0.5641025641025641,
+          0.05830100611969584
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "anti_hack",
+      "label": "penalized_progress_2",
+      "n": 26,
+      "spearman": {
+        "value": -0.3258119658119658,
+        "p": 0.1043139687806985,
+        "ci95": [
+          -0.6850173962381303,
+          0.16999604456629108
+        ]
+      },
+      "kendall": {
+        "value": -0.2,
+        "p": 0.1598021358738695,
+        "ci95": [
+          -0.5128246753246752,
+          0.1715772720038195
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "intra_scenario",
+      "label": "mean_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.5805680455837386,
+        "p": 0.001873686364875473,
+        "ci95": [
+          -0.8506036232286097,
+          -0.1885363691262484
+        ]
+      },
+      "kendall": {
+        "value": -0.4327712674146304,
+        "p": 0.0020112279133880314,
+        "ci95": [
+          -0.6721356272150351,
+          -0.15110746694619934
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "intra_scenario",
+      "label": "progress_noncollided",
+      "n": 26,
+      "spearman": {
+        "value": -0.5292508936464607,
+        "p": 0.005432405195164409,
+        "ci95": [
+          -0.841026120011502,
+          -0.10120915704061126
+        ]
+      },
+      "kendall": {
+        "value": -0.39567658735051925,
+        "p": 0.004745284037195369,
+        "ci95": [
+          -0.6472108524948368,
+          -0.10896135479999303
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "intra_scenario",
+      "label": "safe_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.3492987475197391,
+        "p": 0.0802808176402828,
+        "ci95": [
+          -0.71067369097233,
+          0.07061154548597223
+        ]
+      },
+      "kendall": {
+        "value": -0.2163856337073152,
+        "p": 0.12251939150566071,
+        "ci95": [
+          -0.4934231886534518,
+          0.06797223364219974
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "intra_scenario",
+      "label": "success_rate",
+      "n": 26,
+      "spearman": {
+        "value": -0.3675441586266723,
+        "p": 0.06471755012263529,
+        "ci95": [
+          -0.7314529507363108,
+          0.05262044127068617
+        ]
+      },
+      "kendall": {
+        "value": -0.28449593379772736,
+        "p": 0.05969586663767688,
+        "ci95": [
+          -0.5939149940999305,
+          0.04729305908282006
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "intra_scenario",
+      "label": "collision_free_rate",
+      "n": 26,
+      "spearman": {
+        "value": 0.5768233844785567,
+        "p": 0.0020369348274830905,
+        "ci95": [
+          0.27971186021609684,
+          0.7766587021614929
+        ]
+      },
+      "kendall": {
+        "value": 0.39384357302742273,
+        "p": 0.0065211110193911384,
+        "ci95": [
+          0.16121078245753695,
+          0.6164150351226624
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "intra_scenario",
+      "label": "penalized_progress_0.5",
+      "n": 26,
+      "spearman": {
+        "value": -0.4409853923143425,
+        "p": 0.024133287725429227,
+        "ci95": [
+          -0.7681014387938468,
+          -0.055312528671593655
+        ]
+      },
+      "kendall": {
+        "value": -0.3029398871902413,
+        "p": 0.030618291917299978,
+        "ci95": [
+          -0.5821642659052421,
+          -0.03827036845321658
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "intra_scenario",
+      "label": "penalized_progress_1",
+      "n": 26,
+      "spearman": {
+        "value": -0.32192959981985747,
+        "p": 0.10875267987522498,
+        "ci95": [
+          -0.6671319082359314,
+          0.048497537670443444
+        ]
+      },
+      "kendall": {
+        "value": -0.21020318702996335,
+        "p": 0.13357238604326355,
+        "ci95": [
+          -0.4910282102468135,
+          0.05063895031032858
+        ]
+      }
+    },
+    {
+      "scope": "2",
+      "offline": "intra_scenario",
+      "label": "penalized_progress_2",
+      "n": 26,
+      "spearman": {
+        "value": 0.03455354897110053,
+        "p": 0.8669186681943795,
+        "ci95": [
+          -0.3683118784845021,
+          0.4040653074454019
+        ]
+      },
+      "kendall": {
+        "value": 0.01854734003205559,
+        "p": 0.8946938134511777,
+        "ci95": [
+          -0.27510628579867924,
+          0.2769975410977097
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "composite",
+      "label": "mean_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.6458119658119658,
+        "p": 0.00036609661174944526,
+        "ci95": [
+          -0.895053132854706,
+          -0.25665691969565707
+        ]
+      },
+      "kendall": {
+        "value": -0.5076923076923078,
+        "p": 0.00016750104173650105,
+        "ci95": [
+          -0.745928338762215,
+          -0.22555846930846948
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "composite",
+      "label": "progress_noncollided",
+      "n": 26,
+      "spearman": {
+        "value": -0.6054700854700855,
+        "p": 0.0010471916713445095,
+        "ci95": [
+          -0.9025156714131296,
+          -0.17222909560543012
+        ]
+      },
+      "kendall": {
+        "value": -0.5015384615384615,
+        "p": 0.0002052321279151139,
+        "ci95": [
+          -0.77491961414791,
+          -0.18471337579617833
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "composite",
+      "label": "safe_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.5370940170940172,
+        "p": 0.004665976151383715,
+        "ci95": [
+          -0.8460692381468071,
+          -0.10109615414685091
+        ]
+      },
+      "kendall": {
+        "value": -0.39692307692307693,
+        "p": 0.004037772563129267,
+        "ci95": [
+          -0.6602564102564102,
+          -0.09315998845741659
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "composite",
+      "label": "success_rate",
+      "n": 26,
+      "spearman": {
+        "value": -0.39938283135797703,
+        "p": 0.043247889770886054,
+        "ci95": [
+          -0.7446398298084685,
+          0.0027909102608871467
+        ]
+      },
+      "kendall": {
+        "value": -0.299418362560492,
+        "p": 0.042378059018620434,
+        "ci95": [
+          -0.6100007084381115,
+          0.027835794336248137
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "composite",
+      "label": "collision_free_rate",
+      "n": 26,
+      "spearman": {
+        "value": 0.5883967939720954,
+        "p": 0.00156832931852375,
+        "ci95": [
+          0.2010840153861547,
+          0.856170780125225
+        ]
+      },
+      "kendall": {
+        "value": 0.45414821891225204,
+        "p": 0.0012661112186572213,
+        "ci95": [
+          0.16294125934028184,
+          0.7022657399312104
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "composite",
+      "label": "penalized_progress_0.5",
+      "n": 26,
+      "spearman": {
+        "value": -0.591111111111111,
+        "p": 0.001472974058953949,
+        "ci95": [
+          -0.8504413879803543,
+          -0.2031248277351752
+        ]
+      },
+      "kendall": {
+        "value": -0.42153846153846153,
+        "p": 0.0021585006151530464,
+        "ci95": [
+          -0.6591912977162173,
+          -0.1456076546061875
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "composite",
+      "label": "penalized_progress_1",
+      "n": 26,
+      "spearman": {
+        "value": -0.4988034188034188,
+        "p": 0.00949091724757085,
+        "ci95": [
+          -0.787442512354244,
+          -0.09321428571428676
+        ]
+      },
+      "kendall": {
+        "value": -0.34153846153846157,
+        "p": 0.014248903013415628,
+        "ci95": [
+          -0.59371336996337,
+          -0.04457196651043552
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "composite",
+      "label": "penalized_progress_2",
+      "n": 26,
+      "spearman": {
+        "value": -0.17811965811965808,
+        "p": 0.38399481075403963,
+        "ci95": [
+          -0.512393736774765,
+          0.21128988038710236
+        ]
+      },
+      "kendall": {
+        "value": -0.09538461538461539,
+        "p": 0.5122312629584481,
+        "ci95": [
+          -0.34810480446475517,
+          0.18095238095238095
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "offline_rank",
+      "label": "mean_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.5439316239316239,
+        "p": 0.004074491060445512,
+        "ci95": [
+          -0.7971688792594332,
+          -0.17561475371250704
+        ]
+      },
+      "kendall": {
+        "value": -0.39076923076923076,
+        "p": 0.004691265701582068,
+        "ci95": [
+          -0.632258064516129,
+          -0.12256893431278618
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "offline_rank",
+      "label": "progress_noncollided",
+      "n": 26,
+      "spearman": {
+        "value": -0.481025641025641,
+        "p": 0.012857018509186312,
+        "ci95": [
+          -0.7678263864967274,
+          -0.08262969627225097
+        ]
+      },
+      "kendall": {
+        "value": -0.3353846153846154,
+        "p": 0.0161979670992742,
+        "ci95": [
+          -0.5873249299719888,
+          -0.04761153672825601
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "offline_rank",
+      "label": "safe_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.4229059829059829,
+        "p": 0.03135701293445765,
+        "ci95": [
+          -0.7567566111870915,
+          -0.023902183094874203
+        ]
+      },
+      "kendall": {
+        "value": -0.3046153846153846,
+        "p": 0.02973601468370004,
+        "ci95": [
+          -0.5897435897435898,
+          -0.0032347048851903305
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "offline_rank",
+      "label": "success_rate",
+      "n": 26,
+      "spearman": {
+        "value": -0.24067611671354072,
+        "p": 0.23626880552380256,
+        "ci95": [
+          -0.5717870189615273,
+          0.1792511079876528
+        ]
+      },
+      "kendall": {
+        "value": -0.15968979336559572,
+        "p": 0.27900653232607087,
+        "ci95": [
+          -0.4337383588092472,
+          0.15079152689731296
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "offline_rank",
+      "label": "collision_free_rate",
+      "n": 26,
+      "spearman": {
+        "value": 0.5062471543250314,
+        "p": 0.00831870923711149,
+        "ci95": [
+          0.1301054163866025,
+          0.7566374405360312
+        ]
+      },
+      "kendall": {
+        "value": 0.34838767478200156,
+        "p": 0.013403583981690356,
+        "ci95": [
+          0.06740147980111652,
+          0.5865057283979733
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "offline_rank",
+      "label": "penalized_progress_0.5",
+      "n": 26,
+      "spearman": {
+        "value": -0.4947008547008547,
+        "p": 0.010193791993774416,
+        "ci95": [
+          -0.7883678980441402,
+          -0.1211756241006071
+        ]
+      },
+      "kendall": {
+        "value": -0.35384615384615387,
+        "p": 0.010949975204061223,
+        "ci95": [
+          -0.6178647255080376,
+          -0.08274213037868425
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "offline_rank",
+      "label": "penalized_progress_1",
+      "n": 26,
+      "spearman": {
+        "value": -0.41128205128205125,
+        "p": 0.03685310735646429,
+        "ci95": [
+          -0.7255963696865213,
+          -0.016395564802203506
+        ]
+      },
+      "kendall": {
+        "value": -0.28615384615384615,
+        "p": 0.04171775347628058,
+        "ci95": [
+          -0.5527156549520766,
+          -0.003235725657915278
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "offline_rank",
+      "label": "penalized_progress_2",
+      "n": 26,
+      "spearman": {
+        "value": -0.10017094017094016,
+        "p": 0.6263427740468223,
+        "ci95": [
+          -0.4682583304706287,
+          0.32461577629836974
+        ]
+      },
+      "kendall": {
+        "value": -0.04,
+        "p": 0.7934634995090564,
+        "ci95": [
+          -0.29904356196366766,
+          0.2428006451813017
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "separation",
+      "label": "mean_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.046153846153846156,
+        "p": 0.8228474962556934,
+        "ci95": [
+          -0.42308651530787755,
+          0.3473577293917324
+        ]
+      },
+      "kendall": {
+        "value": -0.033846153846153845,
+        "p": 0.8273014975871174,
+        "ci95": [
+          -0.29261422983185537,
+          0.24840686274509782
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "separation",
+      "label": "progress_noncollided",
+      "n": 26,
+      "spearman": {
+        "value": 0.03111111111111111,
+        "p": 0.8800779478636698,
+        "ci95": [
+          -0.35929589318753763,
+          0.43764305998120273
+        ]
+      },
+      "kendall": {
+        "value": 0.021538461538461538,
+        "p": 0.8958668197336087,
+        "ci95": [
+          -0.24848777480994452,
+          0.3076984126984127
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "separation",
+      "label": "safe_progress",
+      "n": 26,
+      "spearman": {
+        "value": 0.011965811965811965,
+        "p": 0.9537366266135442,
+        "ci95": [
+          -0.40809271659773616,
+          0.4217872802728297
+        ]
+      },
+      "kendall": {
+        "value": 0.003076923076923077,
+        "p": 1.0,
+        "ci95": [
+          -0.2987178426668872,
+          0.3096774193548387
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "separation",
+      "label": "success_rate",
+      "n": 26,
+      "spearman": {
+        "value": 0.1004561182804344,
+        "p": 0.6253557600366848,
+        "ci95": [
+          -0.2894446250674688,
+          0.4876499198386712
+        ]
+      },
+      "kendall": {
+        "value": 0.0731911552925647,
+        "p": 0.6197741348549981,
+        "ci95": [
+          -0.21317378544365456,
+          0.377416873440659
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "separation",
+      "label": "collision_free_rate",
+      "n": 26,
+      "spearman": {
+        "value": -0.036282757510786565,
+        "p": 0.860321269217565,
+        "ci95": [
+          -0.4181427229789537,
+          0.3367310547537425
+        ]
+      },
+      "kendall": {
+        "value": -0.018663625434750083,
+        "p": 0.8946087879757246,
+        "ci95": [
+          -0.3008113762180489,
+          0.25005261606783985
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "separation",
+      "label": "penalized_progress_0.5",
+      "n": 26,
+      "spearman": {
+        "value": -0.0441025641025641,
+        "p": 0.8306065333332748,
+        "ci95": [
+          -0.4276193598368141,
+          0.3414221608560578
+        ]
+      },
+      "kendall": {
+        "value": -0.021538461538461538,
+        "p": 0.8958668197336087,
+        "ci95": [
+          -0.29033288673606106,
+          0.25720779220779183
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "separation",
+      "label": "penalized_progress_1",
+      "n": 26,
+      "spearman": {
+        "value": -0.05367521367521367,
+        "p": 0.7945413142226205,
+        "ci95": [
+          -0.46668260013386476,
+          0.345958737829706
+        ]
+      },
+      "kendall": {
+        "value": -0.04,
+        "p": 0.7934634995090564,
+        "ci95": [
+          -0.33762057877813506,
+          0.2500203583061888
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "separation",
+      "label": "penalized_progress_2",
+      "n": 26,
+      "spearman": {
+        "value": -0.09333333333333332,
+        "p": 0.650192408571295,
+        "ci95": [
+          -0.5467887284090349,
+          0.3292300029515937
+        ]
+      },
+      "kendall": {
+        "value": -0.11384615384615385,
+        "p": 0.4313027450135199,
+        "ci95": [
+          -0.453420005771292,
+          0.21405750798722045
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "anti_hack",
+      "label": "mean_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.31965811965811963,
+        "p": 0.11141363831154774,
+        "ci95": [
+          -0.6170568461985132,
+          0.07113472934228246
+        ]
+      },
+      "kendall": {
+        "value": -0.2246153846153846,
+        "p": 0.11309398151890815,
+        "ci95": [
+          -0.45162831312923774,
+          0.03870967741935484
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "anti_hack",
+      "label": "progress_noncollided",
+      "n": 26,
+      "spearman": {
+        "value": -0.388034188034188,
+        "p": 0.0501346758807918,
+        "ci95": [
+          -0.6651881256472213,
+          0.018306064751416874
+        ]
+      },
+      "kendall": {
+        "value": -0.28,
+        "p": 0.046507327017603135,
+        "ci95": [
+          -0.5,
+          -0.009707176973745832
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "anti_hack",
+      "label": "safe_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.39829059829059826,
+        "p": 0.04387622899069583,
+        "ci95": [
+          -0.7028184192998652,
+          0.009410574449261012
+        ]
+      },
+      "kendall": {
+        "value": -0.28615384615384615,
+        "p": 0.04171775347628058,
+        "ci95": [
+          -0.535495467004006,
+          0.012903225806451613
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "anti_hack",
+      "label": "success_rate",
+      "n": 26,
+      "spearman": {
+        "value": -0.23997850478103772,
+        "p": 0.2376713868585228,
+        "ci95": [
+          -0.5615739819340136,
+          0.14690472970211021
+        ]
+      },
+      "kendall": {
+        "value": -0.18630475892652834,
+        "p": 0.20659657962124756,
+        "ci95": [
+          -0.4396331522742013,
+          0.08244940254244593
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "anti_hack",
+      "label": "collision_free_rate",
+      "n": 26,
+      "spearman": {
+        "value": 0.2272806696902102,
+        "p": 0.2641638193951325,
+        "ci95": [
+          -0.1513497013926731,
+          0.5545259398078273
+        ]
+      },
+      "kendall": {
+        "value": 0.1555302119562507,
+        "p": 0.26961209081137205,
+        "ci95": [
+          -0.10323838528011203,
+          0.40447813124458576
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "anti_hack",
+      "label": "penalized_progress_0.5",
+      "n": 26,
+      "spearman": {
+        "value": -0.3162393162393162,
+        "p": 0.11550883382650176,
+        "ci95": [
+          -0.6234770577195602,
+          0.09411997902046411
+        ]
+      },
+      "kendall": {
+        "value": -0.2246153846153846,
+        "p": 0.11309398151890815,
+        "ci95": [
+          -0.462795061881572,
+          0.0670926517571885
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "anti_hack",
+      "label": "penalized_progress_1",
+      "n": 26,
+      "spearman": {
+        "value": -0.30735042735042734,
+        "p": 0.12667317044596432,
+        "ci95": [
+          -0.6243990384615384,
+          0.10320300360371176
+        ]
+      },
+      "kendall": {
+        "value": -0.21846153846153846,
+        "p": 0.12364183802733303,
+        "ci95": [
+          -0.466698717948718,
+          0.06070287539936102
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "anti_hack",
+      "label": "penalized_progress_2",
+      "n": 26,
+      "spearman": {
+        "value": -0.1835897435897436,
+        "p": 0.3693175611236693,
+        "ci95": [
+          -0.557700451722191,
+          0.2652488467120402
+        ]
+      },
+      "kendall": {
+        "value": -0.12000000000000001,
+        "p": 0.4060348292913185,
+        "ci95": [
+          -0.41214057507987223,
+          0.20257234726688103
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "intra_scenario",
+      "label": "mean_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.6195690810560699,
+        "p": 0.000737159956813448,
+        "ci95": [
+          -0.8815896933518583,
+          -0.21686543966478886
+        ]
+      },
+      "kendall": {
+        "value": -0.48841328751079716,
+        "p": 0.0004909042650693285,
+        "ci95": [
+          -0.729462732376192,
+          -0.1999755897646907
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "intra_scenario",
+      "label": "progress_noncollided",
+      "n": 26,
+      "spearman": {
+        "value": -0.5805680455837386,
+        "p": 0.001873686364875473,
+        "ci95": [
+          -0.8885859472456314,
+          -0.1462237813966029
+        ]
+      },
+      "kendall": {
+        "value": -0.47604839415609346,
+        "p": 0.0006802293000537493,
+        "ci95": [
+          -0.7317034622966626,
+          -0.16609768896231974
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "intra_scenario",
+      "label": "safe_progress",
+      "n": 26,
+      "spearman": {
+        "value": -0.5053028894090642,
+        "p": 0.008460338279549751,
+        "ci95": [
+          -0.8301914481655513,
+          -0.06565882565723004
+        ]
+      },
+      "kendall": {
+        "value": -0.3833116939958155,
+        "p": 0.00622685678297239,
+        "ci95": [
+          -0.6581278657501786,
+          -0.07245050979667493
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "intra_scenario",
+      "label": "success_rate",
+      "n": 26,
+      "spearman": {
+        "value": -0.40105237288359014,
+        "p": 0.04230120417095151,
+        "ci95": [
+          -0.7290644116170109,
+          -0.007336602821244808
+        ]
+      },
+      "kendall": {
+        "value": -0.2974676022622275,
+        "p": 0.04455001404093219,
+        "ci95": [
+          -0.5933134756186361,
+          0.00711972502982953
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "intra_scenario",
+      "label": "collision_free_rate",
+      "n": 26,
+      "spearman": {
+        "value": 0.6110636189303795,
+        "p": 0.0009128364665738276,
+        "ci95": [
+          0.23469674826507345,
+          0.868052238448392
+        ]
+      },
+      "kendall": {
+        "value": 0.48438446072638935,
+        "p": 0.0006141814971438464,
+        "ci95": [
+          0.2016285304766483,
+          0.7290718080410138
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "intra_scenario",
+      "label": "penalized_progress_0.5",
+      "n": 26,
+      "spearman": {
+        "value": -0.5593569561163305,
+        "p": 0.0029694584500553757,
+        "ci95": [
+          -0.8400570736000208,
+          -0.14537878866529877
+        ]
+      },
+      "kendall": {
+        "value": -0.4142239273825748,
+        "p": 0.0031145300886622758,
+        "ci95": [
+          -0.6668223407523267,
+          -0.1259735108138627
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "intra_scenario",
+      "label": "penalized_progress_1",
+      "n": 26,
+      "spearman": {
+        "value": -0.45809110962676847,
+        "p": 0.018602557533063342,
+        "ci95": [
+          -0.7585534335499912,
+          -0.04506258794281259
+        ]
+      },
+      "kendall": {
+        "value": -0.3214872272222969,
+        "p": 0.021769498557329982,
+        "ci95": [
+          -0.5850427434421033,
+          -0.025596974624020594
+        ]
+      }
+    },
+    {
+      "scope": "seed_mean",
+      "offline": "intra_scenario",
+      "label": "penalized_progress_2",
+      "n": 26,
+      "spearman": {
+        "value": -0.1002395034508164,
+        "p": 0.6261054162265824,
+        "ci95": [
+          -0.45708871040406446,
+          0.2817346496833373
+        ]
+      },
+      "kendall": {
+        "value": -0.04327712674146304,
+        "p": 0.7574303621084819,
+        "ci95": [
+          -0.30184047928539925,
+          0.22785225470809253
+        ]
+      }
+    }
+  ]
+}

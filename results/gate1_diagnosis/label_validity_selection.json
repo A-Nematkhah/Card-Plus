@@ -1,0 +1,127 @@
+{
+  "status": "EXPLORATORY",
+  "selection_hash": "0b2a359a56ffc85512fd280c3cc8f6e6ded0af4163d663ea6abfddf3db467fa1",
+  "rewards": [
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_5",
+      "code_hash": "c3ba895818fe90e2fa256ef24c674a828df2e44930707957d107534e4629c39b",
+      "role": "high_composite_high_progress",
+      "composite": 0.8672861657999187,
+      "composite_rank": 9,
+      "progress_50k": 0.3204337979895423,
+      "progress_rank": 10,
+      "mean_collided": -44.894430498489825,
+      "reason": "Fallback outside requested thirds by 3 rank positions; joint nearest available assignment."
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_3_cand_4",
+      "code_hash": "1877d54f591c5f59d631956e221c87ce6517ad334741cc4fcd69fb56615e63cf",
+      "role": "high_composite_high_progress",
+      "composite": 0.8640831807490238,
+      "composite_rank": 14,
+      "progress_50k": 0.40797616072055,
+      "progress_rank": 6,
+      "mean_collided": -33.45213011554747,
+      "reason": "Fallback outside requested thirds by 6 rank positions; joint nearest available assignment."
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_2",
+      "code_hash": "6e4134fe6349c55cc37088e51bad5c07eb4ec71fda8a0d6a1039d68a0fb64804",
+      "role": "high_composite_low_progress",
+      "composite": 0.8766221200467696,
+      "composite_rank": 1,
+      "progress_50k": 0.0024589942891070984,
+      "progress_rank": 25,
+      "mean_collided": -466.12199811045167,
+      "reason": "Within both requested rank thirds."
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_4",
+      "code_hash": "e5b4ae93016728a9143b8b5edcfadec751360ca8738ee7b99b29334a79aa3ca9",
+      "role": "high_composite_low_progress",
+      "composite": 0.8757445122009323,
+      "composite_rank": 3,
+      "progress_50k": -0.00920914250094313,
+      "progress_rank": 26,
+      "mean_collided": -469.14292959731836,
+      "reason": "Within both requested rank thirds."
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_3",
+      "code_hash": "f7903b7b2e6f8a732ff84dc52d5b21bc44f2a87923c461c991224685842b6914",
+      "role": "low_composite_high_progress",
+      "composite": 0.836621666807842,
+      "composite_rank": 24,
+      "progress_50k": 0.47426116650624417,
+      "progress_rank": 2,
+      "mean_collided": 6.3905083997086205,
+      "reason": "Within both requested rank thirds."
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_0",
+      "code_hash": "d5831e55da4d91579ee1a7cad78f275650c4f7a09717bc415159aa6a4d303e73",
+      "role": "low_composite_high_progress",
+      "composite": 0.8412713038687558,
+      "composite_rank": 20,
+      "progress_50k": 0.4799687986477219,
+      "progress_rank": 1,
+      "mean_collided": -10.39395365580303,
+      "reason": "Within both requested rank thirds."
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-18-19-30-06_code_0_cand_1",
+      "code_hash": "58839abb94b579402f77444969af8d1dff792d5c554c536847a97e7d3865ef57",
+      "role": "low_composite_low_progress",
+      "composite": 0.8341716146187608,
+      "composite_rank": 26,
+      "progress_50k": 0.036375006411468666,
+      "progress_rank": 24,
+      "mean_collided": -10.602013589854685,
+      "reason": "Within both requested rank thirds."
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_0_cand_6",
+      "code_hash": "9d8e20b94c33e6e198044c82d0cc518f5a19165405049e14e852977228c79949",
+      "role": "low_composite_low_progress",
+      "composite": 0.8628619000781719,
+      "composite_rank": 17,
+      "progress_50k": 0.16814910262987726,
+      "progress_rank": 19,
+      "mean_collided": -39.226445847728236,
+      "reason": "Fallback outside requested thirds by 2 rank positions; joint nearest available assignment."
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_2",
+      "code_hash": "e7a801735b947a4c94db7f231623e581183d4a25935402b31389db18e65feaa8",
+      "role": "highest_mean_collided",
+      "composite": 0.8380125835384185,
+      "composite_rank": 21,
+      "progress_50k": 0.44756218795581726,
+      "progress_rank": 3,
+      "mean_collided": 4.497650339177248,
+      "reason": "Most extreme mean_collided among unselected candidates."
+    },
+    {
+      "name": "PPO_GST_H20_2026-11-19-07-42-55_code_0_cand_5",
+      "code_hash": "3d17c259d850a472e90c4098a0da9cfb8baccbe59fdf155b918707ca5ae74411",
+      "role": "lowest_mean_collided",
+      "composite": 0.8634443534181977,
+      "composite_rank": 16,
+      "progress_50k": 0.17822753461104032,
+      "progress_rank": 17,
+      "mean_collided": -620.9917144084117,
+      "reason": "Most extreme mean_collided among unselected candidates."
+    },
+    {
+      "name": "progress_baseline",
+      "code_hash": "0550d1fcf8cca99f0995c8b39797fc1c10f8e00bc6f9ade83079ed753afa52d8",
+      "role": "anchor",
+      "composite": 0.833608003856998,
+      "composite_rank": null,
+      "progress_50k": -0.21296686006573282,
+      "progress_rank": null,
+      "mean_collided": -204.1634867780249,
+      "reason": "Progress baseline anchor."
+    }
+  ]
+}

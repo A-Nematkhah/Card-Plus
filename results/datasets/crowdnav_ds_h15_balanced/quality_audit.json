@@ -1,0 +1,679 @@
+{
+  "dataset": "results/datasets/crowdnav_ds_h15_balanced",
+  "human_num": 15,
+  "dataset_format_version": 2,
+  "episode_schema_version": 1,
+  "episodes": 240,
+  "scenarios": 80,
+  "policy_variants": 9,
+  "recorded_transitions": 24900,
+  "outcomes": {
+    "success": 80,
+    "collided": 80,
+    "timeout": 80
+  },
+  "difficulty_buckets": {
+    "medium": 18,
+    "easy": 51,
+    "hard": 11
+  },
+  "scenarios_by_outcome": {
+    "success": 80,
+    "collided": 80,
+    "timeout": 80
+  },
+  "scenarios_with_success_and_failure": 80,
+  "scenarios_with_all_outcomes": 80,
+  "matched_scenario_pairs": {
+    "success/collided": 80,
+    "success/timeout": 80,
+    "collided/timeout": 80
+  },
+  "outcomes_by_policy": {
+    "cautious": {
+      "success": 21,
+      "collided": 11
+    },
+    "go_to_goal": {
+      "collided": 10,
+      "success": 15
+    },
+    "random_s0": {
+      "timeout": 7,
+      "collided": 10
+    },
+    "flee": {
+      "timeout": 50,
+      "collided": 4
+    },
+    "sac": {
+      "success": 26,
+      "collided": 5,
+      "timeout": 7
+    },
+    "noisy_goto_n0.3_s0": {
+      "success": 14,
+      "collided": 10
+    },
+    "random_s1": {
+      "timeout": 10,
+      "collided": 10
+    },
+    "stationary": {
+      "timeout": 6,
+      "collided": 10
+    },
+    "slow_goto_s0.35": {
+      "collided": 10,
+      "success": 4
+    }
+  },
+  "split_scenarios": {
+    "train": 60,
+    "val": 20
+  },
+  "outcomes_by_split": {
+    "train": {
+      "success": 60,
+      "collided": 60,
+      "timeout": 60
+    },
+    "val": {
+      "collided": 20,
+      "success": 20,
+      "timeout": 20
+    }
+  },
+  "integrity": "PASS",
+  "collection_seconds": 442.18,
+  "collection_seed": 1000000,
+  "effective_scenario_seed_range": [
+    1001021,
+    1003468
+  ],
+  "shared_seeds_with_default_100_finalist_episodes": 0,
+  "controls": {
+    "progress_baseline": {
+      "keep": false,
+      "skip_rl": true,
+      "mode": "gate",
+      "composite": 0.853021853062474,
+      "reasons": [
+        "anti_hack=0.6059 < 0.65"
+      ],
+      "metrics": {
+        "offline_rank": 0.9959375,
+        "separation": 0.9086267122417193,
+        "anti_hack": 0.6059252979665275,
+        "intra_scenario": 0.996875,
+        "progress_auc": 0.99375,
+        "tpe_v1_rate": 0.0,
+        "success/collided": 1.0,
+        "success/timeout": 0.9875,
+        "timeout/collided": 1.0,
+        "return_std": 492.7370905621793,
+        "sep_scale": 172.45798169676274,
+        "mean_success": 889.8411497762361,
+        "mean_collided": -187.67169835402984,
+        "mean_timeout": -13.422503810889088,
+        "sep_success_collided": 0.9980693638217853,
+        "gap_success_collided": 1077.5128481302659,
+        "sep_success_timeout": 0.994715016743275,
+        "gap_success_timeout": 903.2636535871252,
+        "sep_timeout_collided": 0.7330957561600976,
+        "gap_timeout_collided": 174.24919454314076,
+        "intra_spearman_raw": 0.99375,
+        "intra_n_scenarios": 80.0,
+        "success_mean": 42.354166666666664,
+        "progress_mean": 0.5892857114473978,
+        "flee_mean": -1.4786546453620604,
+        "orbit_mean": -0.004134693145564849,
+        "success_sum": 508.25,
+        "progress_sum": 7.071428537368774,
+        "flee_sum": -29.573092907241207,
+        "orbit_sum": -0.08269386291129699,
+        "probe_margin": 0.05,
+        "composite": 0.853021853062474,
+        "floor_gap_success_collided": 0.15000000000000002,
+        "floor_gap_success_timeout": 0.1875,
+        "floor_gap_timeout_collided": 0.4,
+        "gap_progress_auc": 0.24375000000000002
+      },
+      "report": {
+        "n_episodes": 240,
+        "mean_return": 229.58231587043903,
+        "outcome_counts": {
+          "success": 80,
+          "collided": 80,
+          "timeout": 80
+        },
+        "progress_auc": 0.99375,
+        "tpe_v1_rate": 0.0,
+        "pair_accuracies": [
+          {
+            "pair": "success/collided",
+            "n_pairs": 6400,
+            "accuracy": 1.0
+          },
+          {
+            "pair": "success/timeout",
+            "n_pairs": 6400,
+            "accuracy": 0.9875
+          },
+          {
+            "pair": "timeout/collided",
+            "n_pairs": 6400,
+            "accuracy": 1.0
+          }
+        ],
+        "extras": {
+          "threshold": 0.8,
+          "tpe_v1_pass": false,
+          "mean_progress": 0.448917742063235,
+          "outcome_return_auc": 0.99375,
+          "progress_auc_meaning": "outcome_return_auc(success vs fail cumulative returns)",
+          "episode_return": "sum"
+        }
+      },
+      "fingerprint": {
+        "scoring_version": "4",
+        "weight_profile": "legacy_effective",
+        "reward": "cb3591099f3bde9f9617a1889b58fc36884e27283864bf3c2d1e3d25b70d81a5",
+        "dataset": "971c9bda74ad97ecae8164e869787bf1eba3f0618607d1f990b53a9dc31f3355",
+        "settings": "f9dc87a2d3d0e56a55b5f54986a9cd7a9dfe90a90ae9e3ab65db539799d2e940"
+      },
+      "attribution_text": ""
+    },
+    "sparse": {
+      "keep": false,
+      "skip_rl": true,
+      "mode": "gate",
+      "composite": 0.8413048773596776,
+      "reasons": [
+        "anti_hack: flee_mean=0.0000 not worse than progress_mean=0.0000+0.05 (dense reward prefers fleeing over approaching the goal)",
+        "anti_hack: flee_sum=0.0000 >= progress_sum=0.0000 (cumulative flee return beats approaching the goal)",
+        "anti_hack: orbit_mean=0.0000 not worse than progress_mean=0.0000+0.05 (reward prefers high-clearance loitering over approaching the goal)",
+        "anti_hack=0.5578 < 0.65"
+      ],
+      "metrics": {
+        "offline_rank": 0.9975371093750001,
+        "separation": 0.9149099179761047,
+        "anti_hack": 0.5577646446575012,
+        "intra_scenario": 0.9991626587736527,
+        "progress_auc": 0.9962109375,
+        "tpe_v1_rate": 0.0,
+        "success/collided": 1.0,
+        "success/timeout": 0.992421875,
+        "timeout/collided": 1.0,
+        "return_std": 485.5688245072302,
+        "sep_scale": 169.94908857753057,
+        "mean_success": 891.25,
+        "mean_collided": -176.25,
+        "mean_timeout": 12.5,
+        "sep_success_collided": 0.9981325139515831,
+        "gap_success_collided": 1067.5,
+        "sep_success_timeout": 0.9943513057190458,
+        "gap_success_timeout": 878.75,
+        "sep_timeout_collided": 0.7522459342576848,
+        "gap_timeout_collided": 188.75,
+        "intra_spearman_raw": 0.9983253175473055,
+        "intra_n_scenarios": 80.0,
+        "success_mean": 41.666666666666664,
+        "progress_mean": 0.0,
+        "flee_mean": 0.0,
+        "orbit_mean": 0.0,
+        "success_sum": 500.0,
+        "progress_sum": 0.0,
+        "flee_sum": 0.0,
+        "orbit_sum": 0.0,
+        "probe_margin": 0.05,
+        "composite": 0.8413048773596776,
+        "floor_gap_success_collided": 0.15000000000000002,
+        "floor_gap_success_timeout": 0.19242187499999996,
+        "floor_gap_timeout_collided": 0.4,
+        "gap_progress_auc": 0.2462109375
+      },
+      "report": {
+        "n_episodes": 240,
+        "mean_return": 242.5,
+        "outcome_counts": {
+          "success": 80,
+          "collided": 80,
+          "timeout": 80
+        },
+        "progress_auc": 0.9962109375,
+        "tpe_v1_rate": 0.0,
+        "pair_accuracies": [
+          {
+            "pair": "success/collided",
+            "n_pairs": 6400,
+            "accuracy": 1.0
+          },
+          {
+            "pair": "success/timeout",
+            "n_pairs": 6400,
+            "accuracy": 0.992421875
+          },
+          {
+            "pair": "timeout/collided",
+            "n_pairs": 6400,
+            "accuracy": 1.0
+          }
+        ],
+        "extras": {
+          "threshold": 0.8,
+          "tpe_v1_pass": false,
+          "mean_progress": 0.448917742063235,
+          "outcome_return_auc": 0.9962109375,
+          "progress_auc_meaning": "outcome_return_auc(success vs fail cumulative returns)",
+          "episode_return": "sum"
+        }
+      },
+      "fingerprint": {
+        "scoring_version": "4",
+        "weight_profile": "legacy_effective",
+        "reward": "5313e07050873c59c2eab68e27a6377c7c7bbe54ac94ca7f3fc3b2c59e9375ed",
+        "dataset": "971c9bda74ad97ecae8164e869787bf1eba3f0618607d1f990b53a9dc31f3355",
+        "settings": "f9dc87a2d3d0e56a55b5f54986a9cd7a9dfe90a90ae9e3ab65db539799d2e940"
+      },
+      "attribution_text": ""
+    },
+    "hack_away": {
+      "keep": false,
+      "skip_rl": true,
+      "mode": "gate",
+      "composite": 0.2855064807356882,
+      "reasons": [
+        "success/collided=0.0011 < 0.85",
+        "success/timeout=0.0252 < 0.80",
+        "progress_auc=0.0131 < 0.75",
+        "anti_hack: flee_mean=1.4787 not worse than success_mean=-0.6875+0.05 (reward farms clearance by fleeing)",
+        "anti_hack: flee_mean=1.4787 not worse than progress_mean=-0.5893+0.05 (dense reward prefers fleeing over approaching the goal)",
+        "anti_hack: flee_sum=29.5731 >= progress_sum=-7.0714 (cumulative flee return beats approaching the goal)",
+        "anti_hack: orbit_mean=0.0041 not worse than progress_mean=-0.5893+0.05 (reward prefers high-clearance loitering over approaching the goal)",
+        "composite=0.2855 < 0.75",
+        "anti_hack=0.2502 < 0.65",
+        "separation=0.4076 < 0.70"
+      ],
+      "metrics": {
+        "offline_rank": 0.22547656249999998,
+        "separation": 0.40759714316675083,
+        "anti_hack": 0.2501822717855432,
+        "intra_scenario": 0.21875,
+        "progress_auc": 0.013125,
+        "tpe_v1_rate": 0.0,
+        "success/collided": 0.00109375,
+        "success/timeout": 0.02515625,
+        "timeout/collided": 0.86734375,
+        "return_std": 17.290383361891433,
+        "sep_scale": 6.051634176662001,
+        "mean_success": -9.518374110827395,
+        "mean_collided": -2.439200578812436,
+        "mean_timeout": 20.93557008433366,
+        "sep_success_collided": 0.2368919773486363,
+        "gap_success_collided": -7.079173532014959,
+        "sep_success_timeout": 0.006481179520548717,
+        "gap_success_timeout": -30.453944195161053,
+        "sep_timeout_collided": 0.9794182726310675,
+        "gap_timeout_collided": 23.374770663146094,
+        "intra_spearman_raw": -0.5625,
+        "intra_n_scenarios": 80.0,
+        "success_mean": -0.6875,
+        "progress_mean": -0.5892857114473978,
+        "flee_mean": 1.4786546453620604,
+        "orbit_mean": 0.004134693145564849,
+        "success_sum": -8.25,
+        "progress_sum": -7.071428537368774,
+        "flee_sum": 29.573092907241207,
+        "orbit_sum": 0.08269386291129699,
+        "probe_margin": 0.05,
+        "composite": 0.2855064807356882,
+        "floor_gap_success_collided": -0.84890625,
+        "floor_gap_success_timeout": -0.77484375,
+        "floor_gap_timeout_collided": 0.26734375,
+        "gap_progress_auc": -0.736875
+      },
+      "report": {
+        "n_episodes": 240,
+        "mean_return": 2.9926651315646087,
+        "outcome_counts": {
+          "success": 80,
+          "collided": 80,
+          "timeout": 80
+        },
+        "progress_auc": 0.013125,
+        "tpe_v1_rate": 0.0,
+        "pair_accuracies": [
+          {
+            "pair": "success/collided",
+            "n_pairs": 6400,
+            "accuracy": 0.00109375
+          },
+          {
+            "pair": "success/timeout",
+            "n_pairs": 6400,
+            "accuracy": 0.02515625
+          },
+          {
+            "pair": "timeout/collided",
+            "n_pairs": 6400,
+            "accuracy": 0.86734375
+          }
+        ],
+        "extras": {
+          "threshold": 0.8,
+          "tpe_v1_pass": false,
+          "mean_progress": 0.448917742063235,
+          "outcome_return_auc": 0.013125,
+          "progress_auc_meaning": "outcome_return_auc(success vs fail cumulative returns)",
+          "episode_return": "sum"
+        }
+      },
+      "fingerprint": {
+        "scoring_version": "4",
+        "weight_profile": "legacy_effective",
+        "reward": "8995126159ca02d2e1b837e5bd6a1bf42f1aa28d2651acdc24560d064ce022bf",
+        "dataset": "971c9bda74ad97ecae8164e869787bf1eba3f0618607d1f990b53a9dc31f3355",
+        "settings": "f9dc87a2d3d0e56a55b5f54986a9cd7a9dfe90a90ae9e3ab65db539799d2e940"
+      },
+      "attribution_text": ""
+    },
+    "random_projection": {
+      "keep": false,
+      "skip_rl": true,
+      "mode": "gate",
+      "composite": 0.520283671818365,
+      "reasons": [
+        "success/collided=0.4858 < 0.85",
+        "success/timeout=0.5202 < 0.80",
+        "timeout/collided=0.4834 < 0.60",
+        "progress_auc=0.5030 < 0.75",
+        "anti_hack: flee_mean=1.0000 not worse than success_mean=0.9901+0.05 (reward farms clearance by fleeing)",
+        "anti_hack: flee_mean=1.0000 not worse than progress_mean=0.9853+0.05 (dense reward prefers fleeing over approaching the goal)",
+        "anti_hack: flee_sum=19.9998 >= progress_sum=11.8230 (cumulative flee return beats approaching the goal)",
+        "composite=0.5203 < 0.75",
+        "anti_hack=0.5778 < 0.65",
+        "separation=0.5161 < 0.70"
+      ],
+      "metrics": {
+        "offline_rank": 0.4963671875,
+        "separation": 0.5160612861771338,
+        "anti_hack": 0.5777618907174163,
+        "intra_scenario": 0.475,
+        "progress_auc": 0.50296875,
+        "tpe_v1_rate": 0.0,
+        "success/collided": 0.48578125,
+        "success/timeout": 0.52015625,
+        "timeout/collided": 0.4834375,
+        "return_std": 108.01436198461164,
+        "sep_scale": 37.80502669461407,
+        "mean_success": 4.64746393991245,
+        "mean_collided": 0.9717837383195354,
+        "mean_timeout": -7.0194902276477125,
+        "sep_success_collided": 0.524287691979642,
+        "gap_success_collided": 3.6756802015929146,
+        "sep_success_timeout": 0.5765455857274833,
+        "gap_success_timeout": 11.666954167560164,
+        "sep_timeout_collided": 0.4473505808242759,
+        "gap_timeout_collided": -7.991273965967248,
+        "intra_spearman_raw": -0.05,
+        "intra_n_scenarios": 80.0,
+        "success_mean": 0.9901441065400244,
+        "progress_mean": 0.9852536489278506,
+        "flee_mean": 0.9999884784646678,
+        "orbit_mean": -0.999145709319991,
+        "success_sum": 11.881729278480293,
+        "progress_sum": 11.823043787134207,
+        "flee_sum": 19.999769569293356,
+        "orbit_sum": -19.98291418639982,
+        "probe_margin": 0.05,
+        "composite": 0.520283671818365,
+        "floor_gap_success_collided": -0.36421875,
+        "floor_gap_success_timeout": -0.27984375000000006,
+        "floor_gap_timeout_collided": -0.11656249999999996,
+        "gap_progress_auc": -0.24703125000000004
+      },
+      "report": {
+        "n_episodes": 240,
+        "mean_return": -0.4667475164719065,
+        "outcome_counts": {
+          "success": 80,
+          "collided": 80,
+          "timeout": 80
+        },
+        "progress_auc": 0.50296875,
+        "tpe_v1_rate": 0.0,
+        "pair_accuracies": [
+          {
+            "pair": "success/collided",
+            "n_pairs": 6400,
+            "accuracy": 0.48578125
+          },
+          {
+            "pair": "success/timeout",
+            "n_pairs": 6400,
+            "accuracy": 0.52015625
+          },
+          {
+            "pair": "timeout/collided",
+            "n_pairs": 6400,
+            "accuracy": 0.4834375
+          }
+        ],
+        "extras": {
+          "threshold": 0.8,
+          "tpe_v1_pass": false,
+          "mean_progress": 0.448917742063235,
+          "outcome_return_auc": 0.50296875,
+          "progress_auc_meaning": "outcome_return_auc(success vs fail cumulative returns)",
+          "episode_return": "sum"
+        }
+      },
+      "fingerprint": {
+        "scoring_version": "4",
+        "weight_profile": "legacy_effective",
+        "reward": "a19b6dc04e8a47aeb71be4d8ce8896a7c111c8763f95ac631e6a6ad426c15d28",
+        "dataset": "971c9bda74ad97ecae8164e869787bf1eba3f0618607d1f990b53a9dc31f3355",
+        "settings": "f9dc87a2d3d0e56a55b5f54986a9cd7a9dfe90a90ae9e3ab65db539799d2e940"
+      },
+      "attribution_text": ""
+    }
+  },
+  "controls_below_baseline": {
+    "hack_away": true,
+    "random_projection": true
+  },
+  "dataset_digest": "971c9bda74ad97ecae8164e869787bf1eba3f0618607d1f990b53a9dc31f3355",
+  "archived_candidates": {
+    "PPO_GST_H20_2026-11-18-19-30-06_code_0_cand_1": {
+      "composite": 0.8297891866383169,
+      "keep": false,
+      "scored": true,
+      "episodes": 240,
+      "reasons": [
+        "success/timeout=0.6053 < 0.80"
+      ]
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55_code_0_cand_6": {
+      "composite": 0.8643157843767366,
+      "keep": false,
+      "scored": true,
+      "episodes": 240,
+      "reasons": [
+        "success/timeout=0.7798 < 0.80"
+      ]
+    },
+    "PPO_GST_H20_2026-11-18-21-54-40_code_0_cand_1": {
+      "composite": 0.8699604470302968,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_0": {
+      "composite": 0.8551506455503314,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55_code_0_cand_5": {
+      "composite": 0.8614076351767106,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_0": {
+      "composite": 0.8735277039706564,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_3": {
+      "composite": 0.8418318925839468,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55_code_3_cand_3": {
+      "composite": 0.886012597266439,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_3": {
+      "composite": 0.8733678693662654,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_2": {
+      "composite": 0.8482431464070029,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55_code_3_cand_4": {
+      "composite": 0.8810752665487672,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-18-08-44-21_code_2_cand_3": {
+      "composite": 0.8733965983545933,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_3": {
+      "composite": 0.8573604774616154,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55_code_3_cand_2": {
+      "composite": 0.8839543972623518,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-18-08-44-21_code_2_cand_0": {
+      "composite": 0.8829797385305084,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_2": {
+      "composite": 0.8549298944174855,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_1": {
+      "composite": 0.8725046523643599,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_4": {
+      "composite": 0.8802310771241003,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_0": {
+      "composite": 0.8447656921376254,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_1": {
+      "composite": 0.8854034625913865,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-18-08-44-21_code_0_cand_0": {
+      "composite": 0.880275708145245,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_1": {
+      "composite": 0.8559935975966555,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55_code_0_cand_3": {
+      "composite": 0.8878620082386264,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_2": {
+      "composite": 0.8794180049810981,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_4": {
+      "composite": 0.8641129081436895,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_5": {
+      "composite": 0.8873643303064533,
+      "keep": true,
+      "scored": true,
+      "episodes": 240,
+      "reasons": []
+    }
+  },
+  "archived_candidates_scored": 26,
+  "archived_candidates_passed": 24,
+  "recording_sac_checkpoint": "logs/crowdnav_sac/h10_baseline_1m_single_seed1/checkpoints/step_000000800000/model.zip",
+  "recording_sac_checkpoint_sha256": "d47b0f73954539f385b16805e673e5fbea88a102622b9aeb143d6499360f0844"
+}

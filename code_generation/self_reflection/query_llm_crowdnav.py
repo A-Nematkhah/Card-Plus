@@ -10,7 +10,7 @@ sys.path.append(_REPO)
 # crowd_sim.envs.utils.info.* event objects inside trajectory infos.
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
-from code_generation.self_reflection.crowdnav_env_utils import _ensure_crowdnav_path
+from code_generation.self_reflection.crowdnav_env_utils import _ensure_crowdnav_path, build_config
 
 _ensure_crowdnav_path()
 
@@ -68,7 +68,11 @@ def main():
     )
     parser.add_argument("--rl_question_file_path", type=str, required=True)
     parser.add_argument("--resume-step", type=int)
+    parser.add_argument("--candidate-count", type=int)
+    parser.add_argument("--reward-example", help="Gate 1 example for the first round only")
     args = parser.parse_args()
+    if args.candidate_count is not None and args.candidate_count < 1:
+        parser.error("--candidate-count must be positive")
 
     question_path = Path(args.rl_question_file_path)
     run_dir = question_path.parent
@@ -96,11 +100,28 @@ def main():
     )
 
     sac_h10 = getattr(rl_args, "sac_h10", False)
-    system_prompt = build_crowdnav_system_prompt(rl_args.task_name, sac_h10=True) if sac_h10 else build_crowdnav_system_prompt(rl_args.task_name)
+    sac_humans = 10 if sac_h10 else None
+    if not sac_h10 and getattr(rl_args, "algo", None) == "sac":
+        sac_humans = build_config(rl_args.task_name).sim.human_num
+    system_prompt = build_crowdnav_system_prompt(rl_args.task_name, sac_h10=sac_h10, sac_humans=sac_humans)
     if step == 0:
         instruction = instruction_mapping[rl_args.task_name]
-        if sac_h10:
-            instruction = instruction.replace("20 pedestrians", "10 pedestrians")
+        if sac_humans is not None:
+            instruction = instruction.replace("20 pedestrians", f"{sac_humans} pedestrians").replace(
+                "CrowdNav++ / EvoNav setting", "flat SAC setting"
+            )
+        if args.reward_example is not None:
+            example = Path(args.reward_example).read_text(encoding="utf-8")
+            validate_reward_source(example)
+            instruction += (
+                "\n\nThis reference reward passed the offline gate on the current dataset. "
+                "For your initial candidate, make a conservative adaptation and preserve its terminal ordering. "
+                "The previous batch failed because cumulative timeout returns were often below collision returns. "
+                "A collision must yield a clearly worse total return than a timeout. Keep the per-step clearance "
+                "and action penalties bounded so they do not reverse that ordering over long timeouts. "
+                "Use the same supported numeric operations as the example and return the total and component dict.\n"
+                f"```python\n{example.strip()}\n```"
+            )
         code_generator.seed_first_generation(
             system_prompt=system_prompt,
             first_generation_prompt=crowdnav_first_generation_prompt,
@@ -118,7 +139,7 @@ def main():
         )
 
     gate_cfg = dataset_gate_from_args(rl_args)
-    n_candidates = int(getattr(rl_args, "llm_candidates", 5))
+    n_candidates = args.candidate_count or int(getattr(rl_args, "llm_candidates", 5))
     max_retries = int(getattr(rl_args, "llm_candidate_retries", 5))
 
     def persist_reward(general_code, specific_code):

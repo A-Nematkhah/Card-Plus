@@ -25,6 +25,9 @@ param(
     [int]$NEvalEpisodes = 5,
     [int]$FinalEvalEpisodes = 100,
     [int]$LlmCandidates = 5,
+    [int]$LlmCandidateBudgetTotal = 0,
+    [string]$Gate1RewardExample = "",
+    [switch]$SacDisjointEval,
     [ValidateSet("auto","dummy","subproc")]
     [string]$VecEnv = "dummy",
     [switch]$Smoke,
@@ -44,7 +47,8 @@ param(
     [string]$LearnedJudge = "",
     [switch]$UseG2Judge,
     [ValidateSet("legacy_effective","v2")]
-    [string]$DatasetWeightProfile = "legacy_effective"
+    [string]$DatasetWeightProfile = "legacy_effective",
+    [switch]$LabelRegistryAutoappend
 )
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -53,13 +57,21 @@ $repo = (Resolve-Path (Join-Path $here "..\..")).Path
 if ($ResumeLogPath -ne "") {
     $ResumeLogPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ResumeLogPath)
 }
+if ($Gate1RewardExample -ne "") {
+    $Gate1RewardExample = (Resolve-Path -LiteralPath $Gate1RewardExample).Path
+}
 Set-Location $here
 
 if ($TrainRounds -lt 1) { throw "TrainRounds must be >= 1" }
+if ($LlmCandidateBudgetTotal -ne 0 -and $LlmCandidateBudgetTotal -lt $TrainRounds) {
+    throw "LlmCandidateBudgetTotal must allow at least one candidate per round"
+}
+if ($SacDisjointEval -and $Algo -ne "sac") { throw "SacDisjointEval requires -Algo sac" }
+if ($SacDisjointEval) { $env:CARD_SAC_DISJOINT_EVAL = "1" }
 
 $CardPlus = -not $NoCardPlus
 
-$env:PYTHONPATH = $repo
+$env:PYTHONPATH = if ($env:PYTHONPATH) { "$repo$([IO.Path]::PathSeparator)$env:PYTHONPATH" } else { $repo }
 $env:PYTHONUNBUFFERED = "1"
 $env:PYTHONIOENCODING = "utf-8"
 if (-not $env:XAI_KEYS_PATH) {
@@ -120,6 +132,8 @@ Write-Host "Device: CARD_DEVICE=$($env:CARD_DEVICE) torch_threads=4"
 Write-Host "Features: CardPlus/SH=$CardPlus DatasetGate=$(-not $NoDatasetRescore) Finalists=$(-not $NoFinalists)"
 Write-Host "Budget: short=$TrainMaxSteps x$TrainRounds finalists=$FinalistTopK x$FinalistSteps"
 Write-Host "Eval: freq=$EvalFreq n_mid=$NEvalEpisodes held_out/final=$FinalEvalEpisodes"
+if ($SacDisjointEval) { Write-Host "SAC uses separate validation and final evaluation scenario seeds" }
+if ($LlmCandidateBudgetTotal -gt 0) { Write-Host "Gate 1 base candidate slots across all rounds: $LlmCandidateBudgetTotal (retries separate)" }
 
 $common = @(
     "--exp_name", "card",
@@ -140,6 +154,7 @@ $common = @(
     "--threshold", "0.8",
     "--card_plus_max_step", "$TrainRounds"
 )
+if ($SacDisjointEval) { $common += @("--train_num", "$TrainNum", "--eval_num", "$EvalNum", "--vec_env", "$VecEnv") }
 if ($CardPlus) {
     $common += @(
         "--use_tpe_v2",
@@ -260,9 +275,21 @@ for ($k = 1; $k -le $TrainRounds; $k++) {
     if ($StartStep -le $k) {
         $respPath = Join-Path $runLogPath "llm_response_code_$queryStep.pkl"
         $qPath = Join-Path $runLogPath "rl_query_code_$queryStep.pkl"
-        Invoke-Card @("query_llm_crowdnav.py", "--resume-step", "$queryStep", "--rl_question_file_path", $qPath) "Gate 1 - Reward generation and screening (round $k)"
+        $queryArgs = @("query_llm_crowdnav.py", "--resume-step", "$queryStep", "--rl_question_file_path", $qPath)
+        if ($LlmCandidateBudgetTotal -gt 0) {
+            $roundCandidates = [int][Math]::Floor($LlmCandidateBudgetTotal / $TrainRounds)
+            if ($k -le ($LlmCandidateBudgetTotal % $TrainRounds)) { $roundCandidates++ }
+            $queryArgs += @("--candidate-count", "$roundCandidates")
+        }
+        if ($queryStep -eq 0 -and $Gate1RewardExample -ne "") {
+            $queryArgs += @("--reward-example", $Gate1RewardExample)
+        }
+        Invoke-Card $queryArgs "Gate 1 - Reward generation and screening (round $k)"
         if (-not (Test-Path -LiteralPath $respPath -PathType Leaf)) { throw "Missing $respPath after Gate 1 (round $k)" }
         $stepArgs = @("crowdnav_exp_one_step.py") + $common + @("--step", "$k", "--log_path", $runLogPath)
+        if ($LabelRegistryAutoappend) {
+            $stepArgs += "--label_registry_autoappend"
+        }
         # If train already finished and checkpoint exists, skip re-training.
         $ckpt = Join-Path $runLogPath "checkpoint_$k.pkl"
         $tb = Join-Path $runLogPath "code_$($k - 1)\seed_1\tensorboard_log"
@@ -316,6 +343,7 @@ if (-not $NoFinalists) {
                 "--exp_name", "card",
                 "--seed", "1"
             )
+            if ($SacDisjointEval) { $finArgs += @("--train_num", "$TrainNum", "--eval_num", "$EvalNum", "--vec_env", "$VecEnv") }
             Invoke-Card $finArgs "Gate 3 - Finalist training and held-out evaluation (${FinalistTopK} x ${FinalistSteps} steps)"
         }
     }
@@ -344,6 +372,9 @@ Write-Host "Resume:"
 $resumeCommand = "  .\run_crowdnav_card.ps1 -Algo $Algo -ResumeLogPath LOG_PATH -StartStep N"
 if ($DatasetWeightProfile -ne "legacy_effective") {
     $resumeCommand += " -DatasetWeightProfile $DatasetWeightProfile"
+}
+if ($LabelRegistryAutoappend) {
+    $resumeCommand += " -LabelRegistryAutoappend"
 }
 Write-Host $resumeCommand
 $resultsHint = Join-Path $repo "results\crowdnav"

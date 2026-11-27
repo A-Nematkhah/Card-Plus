@@ -1,4 +1,4 @@
-"""Train and evaluate a plain SAC baseline on CrowdNav with ten pedestrians."""
+"""Train and evaluate a plain SAC baseline on flat CrowdNav."""
 
 import argparse
 import gzip
@@ -17,12 +17,15 @@ from stable_baselines3 import SAC
 from card_plus.dataset.recorder import step_circle_gt
 from card_plus.dataset.numeric_reward import compile_numeric_reward
 from card_plus.dataset.rescore import _scalar_reward
-from code_generation.self_reflection.crowdnav_env_utils import make_crowdnav_env
+from code_generation.self_reflection.crowdnav_env_utils import MAX_HUMANS_PAD, make_crowdnav_env
+
+DEFAULT_HUMAN_NUM = 10
 
 
 class SACEnvironment(gym.Env):
-    def __init__(self, phase, seed, reward_fn=None):
-        self.env = make_crowdnav_env("circle-crossing-v0", {"human_num": 10})
+    def __init__(self, phase, seed, reward_fn=None, *, human_num=DEFAULT_HUMAN_NUM):
+        self.human_num = human_num
+        self.env = make_crowdnav_env("circle-crossing-v0", {"human_num": human_num})
         self.env.sim.phase = phase
         self.env.seed(seed)
         self.reward_fn = reward_fn
@@ -36,8 +39,8 @@ class SACEnvironment(gym.Env):
         if seed is not None:
             self.env.seed(seed)
         obs = self.env.reset()
-        if len(self.env.sim.humans) != 10:
-            raise RuntimeError("Expected exactly ten pedestrians")
+        if len(self.env.sim.humans) != self.human_num:
+            raise RuntimeError(f"Expected exactly {self.human_num} pedestrians")
         self.previous_obs = obs
         return obs, {}
 
@@ -56,14 +59,14 @@ class SACEnvironment(gym.Env):
         self.env.close()
 
 
-def evaluate(model, seed, episodes, phase):
+def evaluate(model, seed, episodes, phase, *, human_num=DEFAULT_HUMAN_NUM):
     # CrowdNav resets NumPy's global RNG when it generates a scenario.
     random_state = np.random.get_state()
     env = None
     counts = Counter()
     arrival_times = []
     try:
-        env = SACEnvironment(phase, seed)
+        env = SACEnvironment(phase, seed, human_num=human_num)
         for _ in range(episodes):
             obs, _ = env.reset()
             steps = 0
@@ -112,6 +115,7 @@ def checkpoint(model, directory, report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--human-num", type=int, default=DEFAULT_HUMAN_NUM, help="Number of pedestrians")
     parser.add_argument("--steps", type=int, default=3000, help="Total target steps, including resumed steps")
     parser.add_argument("--eval-every", type=int, default=50_000)
     parser.add_argument("--eval-episodes", type=int, default=20)
@@ -125,12 +129,14 @@ def main():
     args = parser.parse_args()
     if min(args.steps, args.eval_every, args.eval_episodes, args.torch_threads) < 1:
         parser.error("step counts, evaluation counts and threads must be positive")
+    if not 1 <= args.human_num <= MAX_HUMANS_PAD:
+        parser.error(f"--human-num must be between 1 and {MAX_HUMANS_PAD}")
     if args.device == "cuda" and not torch.cuda.is_available():
         parser.error("CUDA was requested but PyTorch cannot use it")
 
     settings = {
         "train_seed": args.seed, "eval_seed": args.eval_seed,
-        "eval_episodes": args.eval_episodes, "eval_phase": args.eval_phase,
+        "eval_episodes": args.eval_episodes, "eval_phase": args.eval_phase, "human_num": args.human_num,
     }
     reward_fn = None
     if args.reward_file is not None:
@@ -164,7 +170,7 @@ def main():
         best = None
 
     torch.set_num_threads(args.torch_threads)
-    train_env = SACEnvironment("train", args.seed, reward_fn)
+    train_env = SACEnvironment("train", args.seed, reward_fn, human_num=args.human_num)
     try:
         if previous is None:
             model = SAC("MlpPolicy", train_env, device=args.device, seed=args.seed, verbose=1)
@@ -180,7 +186,7 @@ def main():
             started = perf_counter()
             model.learn(total_timesteps=target - before, reset_num_timesteps=False, log_interval=5)
             trained = perf_counter()
-            metrics = evaluate(model, args.eval_seed, args.eval_episodes, args.eval_phase)
+            metrics = evaluate(model, args.eval_seed, args.eval_episodes, args.eval_phase, human_num=args.human_num)
             current = {
                 "steps": model.num_timesteps, **metrics,
                 "train_seconds": trained - started,
@@ -195,7 +201,7 @@ def main():
                 best = current
             history.append(current)
             report = {
-                "algorithm": "SAC/MlpPolicy", "human_num": 10, "predictor": "none",
+                "algorithm": "SAC/MlpPolicy", "predictor": "none",
                 "reward": "generated" if reward_fn is not None else "simulator", **settings, **metrics,
                 "training_steps": model.num_timesteps, "history": history, "best": best,
                 "next_train_case": train_env.env.sim.case_counter["train"],

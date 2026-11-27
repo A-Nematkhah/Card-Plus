@@ -1,0 +1,413 @@
+{
+  "name": "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_2",
+  "code_hash": "e7a801735b947a4c94db7f231623e581183d4a25935402b31389db18e65feaa8",
+  "seed": 2,
+  "budget_steps": 50000,
+  "seconds": 926.0468531999504,
+  "checkpoint": "logs/sac_h10_rank_50k/e7a801735b947a4c/seed_2/tensorboard_log/latest_model.zip",
+  "success_rate": 0.06,
+  "mean_progress": 0.43903858299991083,
+  "collision_rate": 0.64,
+  "episodes": [
+    {
+      "case": 0,
+      "initial_state_hash": "9b7b8f4d9c699a9817a02ca6452a743e631f6588afa1afeeb151c1e07f1a9322",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.32813770042956986
+    },
+    {
+      "case": 1,
+      "initial_state_hash": "59ca165f936d919666e47081080690e071fb11526c291d62a9c48e7b56585946",
+      "success": 1,
+      "collision": 0,
+      "timeout": 0,
+      "progress": 0.9868295256794478
+    },
+    {
+      "case": 2,
+      "initial_state_hash": "f4a023e89ed1e7e831507d9083fa81fd71c85e89a3b20068542d3025c93d82f9",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.6668997682067642
+    },
+    {
+      "case": 3,
+      "initial_state_hash": "dd40fe2527e67473ffd093fb05c69c2d89f169ae6f94cc93e200c8ec9bf0fba4",
+      "success": 0,
+      "collision": 0,
+      "timeout": 1,
+      "progress": 0.8206520738202535
+    },
+    {
+      "case": 4,
+      "initial_state_hash": "57d4160de353261f8c89f817bb6cb9bec2dcf28b2fda1c6f2ea2cbee9fa65b90",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.42619461120537244
+    },
+    {
+      "case": 5,
+      "initial_state_hash": "1b78d9bf6c33e001a26a3bffd32ce588ef75512905b0b8012310d6a942235018",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.2648346383991801
+    },
+    {
+      "case": 6,
+      "initial_state_hash": "08370d6f7c5314760dd0631f3848976e2e3b165636f60fc3edc62f3dc1fa1649",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": -0.5187518110742588
+    },
+    {
+      "case": 7,
+      "initial_state_hash": "72874bcfc1b7c2f3fd7ae65f6322d7fd0326dfad170b66e5a36246e649bbc0f2",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.5850049418533999
+    },
+    {
+      "case": 8,
+      "initial_state_hash": "4be13d334108d85dcc928061267b68cab2a7e976615eec6f9dbec1e5b1cb9d18",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.6221246391089008
+    },
+    {
+      "case": 9,
+      "initial_state_hash": "d267f686a32dfbbb78d3f5f8ddee3f151786cc6e770e0d2c7714c3f07c354dfe",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.4409464173045559
+    },
+    {
+      "case": 10,
+      "initial_state_hash": "c024f0b215bac47af311b0f3bb24a8a40647c0bf42f6b89bf3873160266633b7",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.39960011206258
+    },
+    {
+      "case": 11,
+      "initial_state_hash": "7e2770b99dbe1ef3380d58fb9d37e181eebb1f98936b0b78388a0e6b9375e5e3",
+      "success": 0,
+      "collision": 0,
+      "timeout": 1,
+      "progress": 0.5989910870916738
+    },
+    {
+      "case": 12,
+      "initial_state_hash": "f94b944bd5bd91cee1017fd4e68dd3dddfcbd97876909a1258d398a9063fa0a0",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.39726736249083133
+    },
+    {
+      "case": 13,
+      "initial_state_hash": "8dcfea4458c403307fc063c3124ff78477042987fa5be85381d65fcfaf732150",
+      "success": 0,
+      "collision": 0,
+      "timeout": 1,
+      "progress": 0.268928085212978
+    },
+    {
+      "case": 14,
+      "initial_state_hash": "7920a1da80b9a08c800a789f57f58091a5439f9494758887e961667f6ce48b89",
+      "success": 0,
+      "collision": 0,
+      "timeout": 1,
+      "progress": 0.8299032670997792
+    },
+    {
+      "case": 15,
+      "initial_state_hash": "19e3c35eda9a2e84f455121979c8903893c38f84a0211944131bca8c9d1939a1",
+      "success": 0,
+      "collision": 0,
+      "timeout": 1,
+      "progress": 0.2759831733841614
+    },
+    {
+      "case": 16,
+      "initial_state_hash": "ca97b92c232ca7bb5cd1a940f36708832e7163f477f947d03cd6a789eeedc1da",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.3947408962029065
+    },
+    {
+      "case": 17,
+      "initial_state_hash": "90431191f12f614afb63a8548aa8a3d0b93e72dfcf519e4d84ce93f07bc62ae3",
+      "success": 0,
+      "collision": 0,
+      "timeout": 1,
+      "progress": 0.7107756124397937
+    },
+    {
+      "case": 18,
+      "initial_state_hash": "954ccf5a3d34420d81889fb72ba61376c5bcf347fed2211773afba1b872125fd",
+      "success": 0,
+      "collision": 0,
+      "timeout": 1,
+      "progress": 0.23120019643991407
+    },
+    {
+      "case": 19,
+      "initial_state_hash": "5512b0462cbceb367b913084964ae1dc6ee5904e9a3fc1a58a68b971f43d7fac",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.018382380708010543
+    },
+    {
+      "case": 20,
+      "initial_state_hash": "f87febbef1368e34e2aa3cc2eddfe68dd27b916cae686a6926e2245eacba7339",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.5569435925584448
+    },
+    {
+      "case": 21,
+      "initial_state_hash": "f8298fb7d3292f09a4f4143754ba00897089cce78d52ceeb7ed04aa69463107a",
+      "success": 1,
+      "collision": 0,
+      "timeout": 0,
+      "progress": 0.9929429014615027
+    },
+    {
+      "case": 22,
+      "initial_state_hash": "cd1744c0d73b5500968b3d5721a8d6aca6d8cdaa3f5d722dd56057f8f8d73670",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.021092272129957512
+    },
+    {
+      "case": 23,
+      "initial_state_hash": "f1acc8d19ee1e441f1704620c655833abe8afb729eb3569ab8ef3dbebb4661ad",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.5407312071989553
+    },
+    {
+      "case": 24,
+      "initial_state_hash": "3ca9ac2038143976a71dd9cf6ff58ebd4c98f9207ad9cb70e7492257e4ffb273",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.5328251182028976
+    },
+    {
+      "case": 25,
+      "initial_state_hash": "c93e06fadbb96473788183dfc4afcf7caa7fbe2088644709f3298be8f4f26221",
+      "success": 0,
+      "collision": 0,
+      "timeout": 1,
+      "progress": 0.34607755934991824
+    },
+    {
+      "case": 26,
+      "initial_state_hash": "20d832521a2842ac8d5622437a2e22b2b7901554b06b3141ea3902916c300c5b",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.09223223584300537
+    },
+    {
+      "case": 27,
+      "initial_state_hash": "49dc16b7eb9400d413e9d9526cb1da65146fc19e1d9922abc8706c96fb0b64d9",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.19297887860175644
+    },
+    {
+      "case": 28,
+      "initial_state_hash": "d852096799ac7fe1b8859b0944e890c7a66285b4ae5f29ca3ab0299ac0200a53",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.6430077090933561
+    },
+    {
+      "case": 29,
+      "initial_state_hash": "117834769cfc9192c03d9d13bb237c1ddb202a3927353b3d0264950a3960aeaa",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.5541005595010937
+    },
+    {
+      "case": 30,
+      "initial_state_hash": "35532d45d30b355c3dd516c5281d42586cf6d423b7dbb9186b74d4060e5aa845",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.3517357821854689
+    },
+    {
+      "case": 31,
+      "initial_state_hash": "6913ef72d23646dab5ca701c37bc95a6e00b5023509860ebcc5b6ad78f5eb592",
+      "success": 1,
+      "collision": 0,
+      "timeout": 0,
+      "progress": 0.9728032657262414
+    },
+    {
+      "case": 32,
+      "initial_state_hash": "c184e059ca0f96698b3a2553f1a5771f44308dad7c366b179dccb8887656e6a2",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": -0.04419850369354516
+    },
+    {
+      "case": 33,
+      "initial_state_hash": "7bf162fc2b4b857ccaf95928ec29ea0521568c10c4351f2198a3a088c5482c40",
+      "success": 0,
+      "collision": 0,
+      "timeout": 1,
+      "progress": 0.7190193400695102
+    },
+    {
+      "case": 34,
+      "initial_state_hash": "3d7536967994a537008c334df365334cf4f70849225ceca1b084453ea3443eaa",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.6585412317590237
+    },
+    {
+      "case": 35,
+      "initial_state_hash": "8b95eb7d5b3772a58bb57da788c66594063a8ff3c73a0465c2d8e40b5222d4f5",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": -0.17373274768541566
+    },
+    {
+      "case": 36,
+      "initial_state_hash": "d7fd85005aa7c438c1d7a106f80b1dae80718df9b4f7249efc60b798d6da2db0",
+      "success": 0,
+      "collision": 0,
+      "timeout": 1,
+      "progress": 0.3787799642727
+    },
+    {
+      "case": 37,
+      "initial_state_hash": "0a686596c4452f703b06db4b330feed8b9698e6b078455070934aff4c87efb2f",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.24165928297465633
+    },
+    {
+      "case": 38,
+      "initial_state_hash": "c24e67cc42ecaf806c7ef9d6f64fea592d496038aa1277e45545fc289e333d81",
+      "success": 0,
+      "collision": 0,
+      "timeout": 1,
+      "progress": 0.5424528151009325
+    },
+    {
+      "case": 39,
+      "initial_state_hash": "0f7f71e1ba614606119b67a47d6d31be124ecd14491cafcaf660728bc9873b85",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.47888121346120854
+    },
+    {
+      "case": 40,
+      "initial_state_hash": "3d20296b40a0c598ef2b1831a8b26b36af045b11973b15726c0ba7d8d5191d89",
+      "success": 0,
+      "collision": 0,
+      "timeout": 1,
+      "progress": 0.7733911084794457
+    },
+    {
+      "case": 41,
+      "initial_state_hash": "9f9077d6f70252e782c2b67bf952d472166a93c124c200ca9837cbb3fd97c840",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.8217380077767911
+    },
+    {
+      "case": 42,
+      "initial_state_hash": "b5cc82e54a788c8f51f70374f73e34b799fa39dee98aed4c1b00ddb90bcdad4b",
+      "success": 0,
+      "collision": 0,
+      "timeout": 1,
+      "progress": 0.7520951487242703
+    },
+    {
+      "case": 43,
+      "initial_state_hash": "bdcc7fa4d782276b63b7957e14326c3edb9a97bd43f1de925e2697f20a611c29",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.2608479288625981
+    },
+    {
+      "case": 44,
+      "initial_state_hash": "95fb6f06bb00ccb5b8ae9ec56af33820aae3b72482cc4b0c7430d8d7cff8b3e0",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.030693691968146586
+    },
+    {
+      "case": 45,
+      "initial_state_hash": "cdff1b5b550d5f212d69f6731d098e44a230195cab2e4b701dc5292f271f9e37",
+      "success": 0,
+      "collision": 0,
+      "timeout": 1,
+      "progress": 0.5317658193595436
+    },
+    {
+      "case": 46,
+      "initial_state_hash": "4580df4c3d144100fc1f712ebfb7fc9a177086daef0cc68835b579c78b3df858",
+      "success": 0,
+      "collision": 0,
+      "timeout": 1,
+      "progress": 0.4736286436669486
+    },
+    {
+      "case": 47,
+      "initial_state_hash": "6a0c141385cea7dac4ffbe754a52f95d2a4176c42a19f7c515060ab8890e645b",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.46048717865168654
+    },
+    {
+      "case": 48,
+      "initial_state_hash": "ebd9f3544f2065762d46436491db13579a9a1a686c738773c86844b16996a5d2",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.40711895756612443
+    },
+    {
+      "case": 49,
+      "initial_state_hash": "3c5091b7efc7d3cefb42b2f961788c4f5ecf8db3b6db06a6a10e1cdd19dfb838",
+      "success": 0,
+      "collision": 1,
+      "timeout": 0,
+      "progress": 0.09264430876250544
+    }
+  ]
+}

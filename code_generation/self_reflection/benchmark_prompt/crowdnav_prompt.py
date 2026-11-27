@@ -73,10 +73,11 @@ Return exactly one complete function inside a ```python fence. Use comments insi
 Use only the listed input attributes and their exact names (e.g. self.robot.goal_distance).
 """.strip()
 
-def build_crowdnav_system_prompt(task_name: str, *, sac_h10: bool = False) -> str:
-    if sac_h10:
+def build_crowdnav_system_prompt(task_name: str, *, sac_h10: bool = False, sac_humans: int | None = None) -> str:
+    if sac_h10 or sac_humans is not None:
+        human_num = 10 if sac_humans is None else sac_humans
         setup = (
-            "Train a plain SAC policy in CrowdNav circle-crossing with 10 ORCA pedestrians "
+            f"Train a plain SAC policy in CrowdNav circle-crossing with {human_num} ORCA pedestrians "
             "in a roughly 12 by 12 meter workspace. Pedestrians react to one another and "
             "ignore the robot. Both SAC and the reward use flat observations without GST "
             "or predicted trajectories. Action is a two-element command in [-1, 1], scaled "

@@ -1,0 +1,828 @@
+{
+  "scope": "exploratory SAC H10 50k redesign; archive-held-out evaluation within an existing study",
+  "target": "mean normalized goal progress across seeds 1 and 2",
+  "n_candidates": 26,
+  "fixed_pairwise_ridge_penalty": 0.1,
+  "interval": "paired bootstrap of candidates within each held-out run, conditional on seeds and evaluation scenarios",
+  "macro": {
+    "legacy": {
+      "rho": -0.6837535014005602,
+      "pair_accuracy": 0.2791666666666667
+    },
+    "learned_direction": {
+      "rho": 0.6837535014005602,
+      "pair_accuracy": 0.7208333333333333
+    },
+    "signed_ridge": {
+      "rho": 0.1046918767507003,
+      "pair_accuracy": 0.5595238095238095
+    },
+    "nonnegative_ridge": {
+      "pair_accuracy": 0.32916666666666666
+    }
+  },
+  "folds": [
+    {
+      "held_out_archive": "PPO_GST_H20_2026-11-18-08-44-21",
+      "n_test": 8,
+      "n_train": 18,
+      "train_archives": [
+        "PPO_GST_H20_2026-11-18-19-30-06",
+        "PPO_GST_H20_2026-11-18-21-54-40",
+        "PPO_GST_H20_2026-11-19-07-42-55"
+      ],
+      "fit": {
+        "learned_direction": {
+          "pair_training_groups": 1,
+          "feature_names": [
+            "legacy_composite"
+          ],
+          "center": [
+            0.8525009341819528
+          ],
+          "scale": [
+            0.013575534553279206
+          ],
+          "standardized_weight": [
+            -0.45010821573779974
+          ]
+        },
+        "signed_ridge": {
+          "pair_training_groups": 1,
+          "feature_names": [
+            "offline_rank",
+            "separation",
+            "anti_hack",
+            "intra_scenario"
+          ],
+          "center": [
+            0.9342478833003764,
+            0.9547994437765155,
+            0.680912243349791,
+            0.894542132380077
+          ],
+          "scale": [
+            0.05227048072553667,
+            0.016478444746953078,
+            0.027390282246680053,
+            0.028900344992399126
+          ],
+          "standardized_weight": [
+            -0.11475036431031373,
+            -0.08650093664821937,
+            -0.44856762389076366,
+            -0.3994268048281764
+          ]
+        },
+        "nonnegative_ridge": {
+          "pair_training_groups": 1,
+          "feature_names": [
+            "offline_rank",
+            "separation",
+            "anti_hack",
+            "intra_scenario"
+          ],
+          "center": [
+            0.9342478833003764,
+            0.9547994437765155,
+            0.680912243349791,
+            0.894542132380077
+          ],
+          "scale": [
+            0.05227048072553667,
+            0.016478444746953078,
+            0.027390282246680053,
+            0.028900344992399126
+          ],
+          "standardized_weight": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "metrics": {
+        "legacy": {
+          "rho": -0.7380952380952381,
+          "ci95": [
+            -0.9459459459459462,
+            -0.2
+          ],
+          "delta_vs_legacy_ci95": [
+            0.0,
+            0.0
+          ],
+          "pair_accuracy": 0.25,
+          "rho_by_seed": [
+            -0.7380952380952381,
+            -0.6666666666666669
+          ]
+        },
+        "learned_direction": {
+          "rho": 0.7380952380952381,
+          "ci95": [
+            0.2,
+            0.9459459459459462
+          ],
+          "delta_vs_legacy_ci95": [
+            0.4,
+            1.8918918918918923
+          ],
+          "pair_accuracy": 0.75,
+          "rho_by_seed": [
+            0.7380952380952381,
+            0.6666666666666669
+          ]
+        },
+        "signed_ridge": {
+          "rho": 0.04761904761904763,
+          "ci95": [
+            -0.6842105263157896,
+            0.8422064777327922
+          ],
+          "delta_vs_legacy_ci95": [
+            -0.30143055314721695,
+            1.5949367088607596
+          ],
+          "pair_accuracy": 0.5357142857142857,
+          "rho_by_seed": [
+            0.0,
+            0.1666666666666667
+          ]
+        },
+        "nonnegative_ridge": {
+          "rho": null,
+          "ci95": null,
+          "delta_vs_legacy_ci95": null,
+          "pair_accuracy": 0.5,
+          "rho_by_seed": [
+            null,
+            null
+          ]
+        }
+      },
+      "predictions": [
+        {
+          "reward_id": "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_0",
+          "online_mean_progress": 0.1905898700253787,
+          "scores": {
+            "legacy": 0.8730493957168903,
+            "learned_direction": -0.6813014486721188,
+            "signed_ridge": -0.9251427079054675,
+            "nonnegative_ridge": 0.0
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_3",
+          "online_mean_progress": 0.21682004293902957,
+          "scores": {
+            "legacy": 0.8732904076871253,
+            "learned_direction": -0.6892924023592947,
+            "signed_ridge": -0.8361424106020697,
+            "nonnegative_ridge": 0.0
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-18-08-44-21_code_2_cand_3",
+          "online_mean_progress": 0.05214046887887612,
+          "scores": {
+            "legacy": 0.8742099532452243,
+            "learned_direction": -0.7197807053296995,
+            "signed_ridge": -0.9696423116647266,
+            "nonnegative_ridge": 0.0
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-18-08-44-21_code_2_cand_0",
+          "online_mean_progress": 0.10878190238312174,
+          "scores": {
+            "legacy": 0.8754733860806994,
+            "learned_direction": -0.7616708789393162,
+            "signed_ridge": -0.7392890062618688,
+            "nonnegative_ridge": 0.0
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_1",
+          "online_mean_progress": 0.12929009655277882,
+          "scores": {
+            "legacy": 0.8668818075882178,
+            "learned_direction": -0.47680989976792654,
+            "signed_ridge": -0.5960454689171747,
+            "nonnegative_ridge": 0.0
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_4",
+          "online_mean_progress": -0.00920914250094313,
+          "scores": {
+            "legacy": 0.8757445122009323,
+            "learned_direction": -0.7706602924860914,
+            "signed_ridge": -0.7610536305608144,
+            "nonnegative_ridge": 0.0
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-18-08-44-21_code_0_cand_0",
+          "online_mean_progress": 0.10470137219160949,
+          "scores": {
+            "legacy": 0.876128044254409,
+            "learned_direction": -0.7833766188739146,
+            "signed_ridge": -0.7929142156841086,
+            "nonnegative_ridge": 0.0
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-18-08-44-21_code_1_cand_2",
+          "online_mean_progress": 0.0024589942891070984,
+          "scores": {
+            "legacy": 0.8766221200467696,
+            "learned_direction": -0.7997581154894533,
+            "signed_ridge": -0.8592336102997749,
+            "nonnegative_ridge": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "held_out_archive": "PPO_GST_H20_2026-11-18-19-30-06",
+      "n_test": 1,
+      "n_train": 25,
+      "train_archives": [
+        "PPO_GST_H20_2026-11-18-08-44-21",
+        "PPO_GST_H20_2026-11-18-21-54-40",
+        "PPO_GST_H20_2026-11-19-07-42-55"
+      ],
+      "fit": {
+        "learned_direction": {
+          "pair_training_groups": 2,
+          "feature_names": [
+            "legacy_composite"
+          ],
+          "center": [
+            0.8600897930990662
+          ],
+          "scale": [
+            0.01453572283175799
+          ],
+          "standardized_weight": [
+            -0.5035789765761042
+          ]
+        },
+        "signed_ridge": {
+          "pair_training_groups": 2,
+          "feature_names": [
+            "offline_rank",
+            "separation",
+            "anti_hack",
+            "intra_scenario"
+          ],
+          "center": [
+            0.953680227732058,
+            0.9585331866460465,
+            0.6788783634332147,
+            0.9116610176736074
+          ],
+          "scale": [
+            0.05004949918365023,
+            0.01072434142792341,
+            0.021113000212767827,
+            0.030007427026731214
+          ],
+          "standardized_weight": [
+            0.061112787279814874,
+            -0.20120624522919683,
+            -0.259274405157128,
+            -0.5045669513923485
+          ]
+        },
+        "nonnegative_ridge": {
+          "pair_training_groups": 2,
+          "feature_names": [
+            "offline_rank",
+            "separation",
+            "anti_hack",
+            "intra_scenario"
+          ],
+          "center": [
+            0.953680227732058,
+            0.9585331866460465,
+            0.6788783634332147,
+            0.9116610176736074
+          ],
+          "scale": [
+            0.05004949918365023,
+            0.01072434142792341,
+            0.021113000212767827,
+            0.030007427026731214
+          ],
+          "standardized_weight": [
+            0.0,
+            0.0,
+            0.005356505191330136,
+            0.0
+          ]
+        }
+      },
+      "metrics": {
+        "legacy": {
+          "rho": null,
+          "ci95": null,
+          "delta_vs_legacy_ci95": null,
+          "pair_accuracy": null,
+          "rho_by_seed": [
+            null,
+            null
+          ]
+        },
+        "learned_direction": {
+          "rho": null,
+          "ci95": null,
+          "delta_vs_legacy_ci95": null,
+          "pair_accuracy": null,
+          "rho_by_seed": [
+            null,
+            null
+          ]
+        },
+        "signed_ridge": {
+          "rho": null,
+          "ci95": null,
+          "delta_vs_legacy_ci95": null,
+          "pair_accuracy": null,
+          "rho_by_seed": [
+            null,
+            null
+          ]
+        },
+        "nonnegative_ridge": {
+          "rho": null,
+          "ci95": null,
+          "delta_vs_legacy_ci95": null,
+          "pair_accuracy": null,
+          "rho_by_seed": [
+            null,
+            null
+          ]
+        }
+      },
+      "predictions": [
+        {
+          "reward_id": "PPO_GST_H20_2026-11-18-19-30-06_code_0_cand_1",
+          "online_mean_progress": 0.036375006411468666,
+          "scores": {
+            "legacy": 0.8341716146187608,
+            "learned_direction": 0.8979154284170183,
+            "signed_ridge": 1.4005548662427114,
+            "nonnegative_ridge": 0.01572358178815612
+          }
+        }
+      ]
+    },
+    {
+      "held_out_archive": "PPO_GST_H20_2026-11-18-21-54-40",
+      "n_test": 1,
+      "n_train": 25,
+      "train_archives": [
+        "PPO_GST_H20_2026-11-18-08-44-21",
+        "PPO_GST_H20_2026-11-18-19-30-06",
+        "PPO_GST_H20_2026-11-19-07-42-55"
+      ],
+      "fit": {
+        "learned_direction": {
+          "pair_training_groups": 2,
+          "feature_names": [
+            "legacy_composite"
+          ],
+          "center": [
+            0.8586355840826978
+          ],
+          "scale": [
+            0.01522121268046788
+          ],
+          "standardized_weight": [
+            -0.5222069705193573
+          ]
+        },
+        "signed_ridge": {
+          "pair_training_groups": 2,
+          "feature_names": [
+            "offline_rank",
+            "separation",
+            "anti_hack",
+            "intra_scenario"
+          ],
+          "center": [
+            0.9504111618682701,
+            0.9568252875375575,
+            0.680499234618328,
+            0.9079903708303511
+          ],
+          "scale": [
+            0.05143461667113341,
+            0.014868933656960402,
+            0.024049106267096707,
+            0.03304200682554748
+          ],
+          "standardized_weight": [
+            0.04031479672104918,
+            -0.2627417621448889,
+            -0.28142588986023304,
+            -0.5222400519916439
+          ]
+        },
+        "nonnegative_ridge": {
+          "pair_training_groups": 2,
+          "feature_names": [
+            "offline_rank",
+            "separation",
+            "anti_hack",
+            "intra_scenario"
+          ],
+          "center": [
+            0.9504111618682701,
+            0.9568252875375575,
+            0.680499234618328,
+            0.9079903708303511
+          ],
+          "scale": [
+            0.05143461667113341,
+            0.014868933656960402,
+            0.024049106267096707,
+            0.03304200682554748
+          ],
+          "standardized_weight": [
+            0.0,
+            0.0,
+            0.006006966492313041,
+            0.0
+          ]
+        }
+      },
+      "metrics": {
+        "legacy": {
+          "rho": null,
+          "ci95": null,
+          "delta_vs_legacy_ci95": null,
+          "pair_accuracy": null,
+          "rho_by_seed": [
+            null,
+            null
+          ]
+        },
+        "learned_direction": {
+          "rho": null,
+          "ci95": null,
+          "delta_vs_legacy_ci95": null,
+          "pair_accuracy": null,
+          "rho_by_seed": [
+            null,
+            null
+          ]
+        },
+        "signed_ridge": {
+          "rho": null,
+          "ci95": null,
+          "delta_vs_legacy_ci95": null,
+          "pair_accuracy": null,
+          "rho_by_seed": [
+            null,
+            null
+          ]
+        },
+        "nonnegative_ridge": {
+          "rho": null,
+          "ci95": null,
+          "delta_vs_legacy_ci95": null,
+          "pair_accuracy": null,
+          "rho_by_seed": [
+            null,
+            null
+          ]
+        }
+      },
+      "predictions": [
+        {
+          "reward_id": "PPO_GST_H20_2026-11-18-21-54-40_code_0_cand_1",
+          "online_mean_progress": 0.23988352703453591,
+          "scores": {
+            "legacy": 0.8705268400279706,
+            "learned_direction": -0.4079633386122789,
+            "signed_ridge": -0.401510674626944,
+            "nonnegative_ridge": 0.004953828428237939
+          }
+        }
+      ]
+    },
+    {
+      "held_out_archive": "PPO_GST_H20_2026-11-19-07-42-55",
+      "n_test": 16,
+      "n_train": 10,
+      "train_archives": [
+        "PPO_GST_H20_2026-11-18-08-44-21",
+        "PPO_GST_H20_2026-11-18-19-30-06",
+        "PPO_GST_H20_2026-11-18-21-54-40"
+      ],
+      "fit": {
+        "learned_direction": {
+          "pair_training_groups": 1,
+          "feature_names": [
+            "legacy_composite"
+          ],
+          "center": [
+            0.8696098081467
+          ],
+          "scale": [
+            0.012142336948710832
+          ],
+          "standardized_weight": [
+            -0.7277761030580638
+          ]
+        },
+        "signed_ridge": {
+          "pair_training_groups": 1,
+          "feature_names": [
+            "offline_rank",
+            "separation",
+            "anti_hack",
+            "intra_scenario"
+          ],
+          "center": [
+            0.9776318660162444,
+            0.9535467097455879,
+            0.6897578459165129,
+            0.9295175161548176
+          ],
+          "scale": [
+            0.030685394638826177,
+            0.018088698528854856,
+            0.021269611478153306,
+            0.0319750237427565
+          ],
+          "standardized_weight": [
+            0.2711126243093467,
+            -0.3338437611459539,
+            0.14724739780533178,
+            -0.4416007405279364
+          ]
+        },
+        "nonnegative_ridge": {
+          "pair_training_groups": 1,
+          "feature_names": [
+            "offline_rank",
+            "separation",
+            "anti_hack",
+            "intra_scenario"
+          ],
+          "center": [
+            0.9776318660162444,
+            0.9535467097455879,
+            0.6897578459165129,
+            0.9295175161548176
+          ],
+          "scale": [
+            0.030685394638826177,
+            0.018088698528854856,
+            0.021269611478153306,
+            0.0319750237427565
+          ],
+          "standardized_weight": [
+            0.14624278329979676,
+            0.0,
+            0.47503506946555457,
+            0.0
+          ]
+        }
+      },
+      "metrics": {
+        "legacy": {
+          "rho": -0.6294117647058822,
+          "ci95": [
+            -0.8214352048397368,
+            -0.24209740769835042
+          ],
+          "delta_vs_legacy_ci95": [
+            0.0,
+            0.0
+          ],
+          "pair_accuracy": 0.30833333333333335,
+          "rho_by_seed": [
+            -0.6911764705882353,
+            -0.5970588235294118
+          ]
+        },
+        "learned_direction": {
+          "rho": 0.6294117647058822,
+          "ci95": [
+            0.2420974076983503,
+            0.8214352048397366
+          ],
+          "delta_vs_legacy_ci95": [
+            0.4841948153967006,
+            1.6428704096794733
+          ],
+          "pair_accuracy": 0.6916666666666667,
+          "rho_by_seed": [
+            0.6911764705882353,
+            0.5970588235294118
+          ]
+        },
+        "signed_ridge": {
+          "rho": 0.16176470588235295,
+          "ci95": [
+            -0.43587455101175737,
+            0.7406951910794124
+          ],
+          "delta_vs_legacy_ci95": [
+            -0.04776297882783392,
+            1.434628850988039
+          ],
+          "pair_accuracy": 0.5833333333333334,
+          "rho_by_seed": [
+            0.15,
+            0.12352941176470587
+          ]
+        },
+        "nonnegative_ridge": {
+          "rho": -0.8176470588235294,
+          "ci95": [
+            -0.9791666666666666,
+            -0.45044476125456817
+          ],
+          "delta_vs_legacy_ci95": [
+            -0.6176923006386714,
+            0.25000931445603564
+          ],
+          "pair_accuracy": 0.15833333333333333,
+          "rho_by_seed": [
+            -0.7676470588235293,
+            -0.823529411764706
+          ]
+        }
+      },
+      "predictions": [
+        {
+          "reward_id": "PPO_GST_H20_2026-11-19-07-42-55_code_0_cand_6",
+          "online_mean_progress": 0.16814910262987726,
+          "scores": {
+            "legacy": 0.8628619000781719,
+            "learned_direction": 0.40444984014620416,
+            "signed_ridge": 0.7226085060528242,
+            "nonnegative_ridge": 1.1759155863967534
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_0",
+          "online_mean_progress": 0.3465183283080991,
+          "scores": {
+            "legacy": 0.8364183904529792,
+            "learned_direction": 1.9893963350006738,
+            "signed_ridge": -0.1755992218333643,
+            "nonnegative_ridge": -0.6394265567981675
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-19-07-42-55_code_0_cand_5",
+          "online_mean_progress": 0.17822753461104032,
+          "scores": {
+            "legacy": 0.8634443534181977,
+            "learned_direction": 0.369539293370268,
+            "signed_ridge": 0.002921305850064934,
+            "nonnegative_ridge": -0.37368671262719644
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_3",
+          "online_mean_progress": 0.47426116650624417,
+          "scores": {
+            "legacy": 0.836621666807842,
+            "learned_direction": 1.9772125458330023,
+            "signed_ridge": 0.12226420510769986,
+            "nonnegative_ridge": -0.7338519602846948
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-19-07-42-55_code_3_cand_3",
+          "online_mean_progress": 0.2788229558307317,
+          "scores": {
+            "legacy": 0.8635016989438429,
+            "learned_direction": 0.36610217056943056,
+            "signed_ridge": -0.3145105566898434,
+            "nonnegative_ridge": -0.4613951625964211
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_2",
+          "online_mean_progress": 0.4196988411372015,
+          "scores": {
+            "legacy": 0.8367469618046823,
+            "learned_direction": 1.9697027308016535,
+            "signed_ridge": -0.08563770350879696,
+            "nonnegative_ridge": -0.7057118705259513
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-19-07-42-55_code_3_cand_4",
+          "online_mean_progress": 0.40797616072055,
+          "scores": {
+            "legacy": 0.8640831807490238,
+            "learned_direction": 0.331249854745773,
+            "signed_ridge": -0.27015779906287607,
+            "nonnegative_ridge": -0.5468694657994142
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_3",
+          "online_mean_progress": 0.41497628729478675,
+          "scores": {
+            "legacy": 0.8379744477550481,
+            "learned_direction": 1.8961308191268913,
+            "signed_ridge": -0.2536713768769111,
+            "nonnegative_ridge": -0.6504373865295732
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-19-07-42-55_code_3_cand_2",
+          "online_mean_progress": 0.16862813652345957,
+          "scores": {
+            "legacy": 0.8646924993932644,
+            "learned_direction": 0.294729080343021,
+            "signed_ridge": -0.20593093998316547,
+            "nonnegative_ridge": -0.43558108190164974
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_2",
+          "online_mean_progress": 0.44756218795581726,
+          "scores": {
+            "legacy": 0.8380125835384185,
+            "learned_direction": 1.893845071998843,
+            "signed_ridge": -0.2745757544443862,
+            "nonnegative_ridge": -0.6528823619445311
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_0",
+          "online_mean_progress": 0.4799687986477219,
+          "scores": {
+            "legacy": 0.8412713038687558,
+            "learned_direction": 1.6985269225366173,
+            "signed_ridge": 0.26009192194458663,
+            "nonnegative_ridge": -0.79644787443271
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_1",
+          "online_mean_progress": 0.2788803912599714,
+          "scores": {
+            "legacy": 0.8669971221817525,
+            "learned_direction": 0.1565967423005699,
+            "signed_ridge": -0.3116391070768959,
+            "nonnegative_ridge": -0.49805378858997396
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_1",
+          "online_mean_progress": 0.35306851871729494,
+          "scores": {
+            "legacy": 0.8445472772352012,
+            "learned_direction": 1.5021746766366428,
+            "signed_ridge": 0.16796584502591377,
+            "nonnegative_ridge": -0.9452433585028353
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-19-07-42-55_code_0_cand_3",
+          "online_mean_progress": 0.2618270922857294,
+          "scores": {
+            "legacy": 0.8671094156564074,
+            "learned_direction": 0.14986620041819546,
+            "signed_ridge": -0.3173730336356448,
+            "nonnegative_ridge": -0.5654470387396386
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-19-07-42-55_code_4_cand_4",
+          "online_mean_progress": 0.40332454203137147,
+          "scores": {
+            "legacy": 0.8487493929449117,
+            "learned_direction": 1.2503121720191208,
+            "signed_ridge": -0.2735342840681836,
+            "nonnegative_ridge": -0.7903884839059178
+          }
+        },
+        {
+          "reward_id": "PPO_GST_H20_2026-11-19-07-42-55_code_2_cand_5",
+          "online_mean_progress": 0.3204337979895423,
+          "scores": {
+            "legacy": 0.8672861657999187,
+            "learned_direction": 0.13927231464456463,
+            "signed_ridge": -0.36892744732489524,
+            "nonnegative_ridge": -0.5867870209956385
+          }
+        }
+      ]
+    }
+  ]
+}

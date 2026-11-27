@@ -296,6 +296,13 @@ def main() -> None:
 
     if args.final_eval_seed is None:
         args.final_eval_seed = PPO_FINAL_EVAL_SEED if algo == "ppo" else SAC_FINAL_EVAL_SEED
+        if algo == "sac":
+            from code_generation.self_reflection.crowdnav_sac_train import (
+                SAC_ISOLATED_FINAL_EVAL_SEED, sac_disjoint_eval_enabled,
+            )
+
+            if sac_disjoint_eval_enabled():
+                args.final_eval_seed = SAC_ISOLATED_FINAL_EVAL_SEED
     if algo == "ppo":
         _check_ppo_scenario_seeds(args.task_name, args.seed, args.final_eval_seed)
     elif args.final_eval_seed == args.seed:
@@ -375,6 +382,9 @@ def main() -> None:
             eval_dir.mkdir(parents=True, exist_ok=True)
             dest_model = tb / "latest_model.zip"
             shutil.copy2(ckpt, dest_model)
+            short_stats = ckpt.with_name("vecnormalize.pkl")
+            if short_stats.is_file():
+                shutil.copy2(short_stats, tb / short_stats.name)
             short_eval = (
                 log_path
                 / f"code_{int(v.iteration) - 1}"

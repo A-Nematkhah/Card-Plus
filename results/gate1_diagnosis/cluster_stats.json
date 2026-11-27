@@ -1,0 +1,5053 @@
+{
+  "status": "EXPLORATORY",
+  "n_candidates": 26,
+  "scope": "seed_mean",
+  "group_source": "results/gate1_labeling_sac_h10_50k/gate1_grouped_redesign.json",
+  "iid_diagnosis_source": "results/gate1_diagnosis/components.json",
+  "group_sizes": {
+    "PPO_GST_H20_2026-11-18-08-44-21": 8,
+    "PPO_GST_H20_2026-11-18-19-30-06": 1,
+    "PPO_GST_H20_2026-11-18-21-54-40": 1,
+    "PPO_GST_H20_2026-11-19-07-42-55": 16
+  },
+  "provenance": {
+    "registry": "results/reward_labels.jsonl",
+    "registry_rows": 7,
+    "registry_protocols": [
+      "ppo/H20"
+    ],
+    "compatible_registry_rows": 0,
+    "offline_metrics_source_by_reward": {
+      "0550d1fcf8cca99f0995c8b39797fc1c10f8e00bc6f9ade83079ed753afa52d8": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "62fbfc49ecf076ef9b32e90d4e53a61ee09bbee9ee2f9d93978e5022498a2616": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "0c090891df5b08a9c312a77d853e4474148608fa7bace34668f357dba0fee14c": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "2dcc249577092aa6085623fdaf887f0d982a7acf61ae8ff7e9416c7c4179d118": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "58839abb94b579402f77444969af8d1dff792d5c554c536847a97e7d3865ef57": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "9d8e20b94c33e6e198044c82d0cc518f5a19165405049e14e852977228c79949": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "738d7cfb11d3be39cefd662f825ed033bdaf6ffc909a967068f2a284f5e5e218": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "b61f5b34cca13c5ab84778da686e58c201a36bd30fcc39e16c622e3e37b26a1d": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "3d17c259d850a472e90c4098a0da9cfb8baccbe59fdf155b918707ca5ae74411": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "4492d1ad7fafc5d145c5322fc3272ec4da5e646c26644428b5c3e41b32345749": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "f7903b7b2e6f8a732ff84dc52d5b21bc44f2a87923c461c991224685842b6914": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "a84eb2a6ccc7eddeb754c6ce418364c8a980f116a33d662d8535d2881b06653c": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "797ee69f4518d313bf541e71cd5e5575fe8996ec53953595be25994d77d564a5": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "27b2adf864b7f6b93dcb2e18ca48a732f38a6a7b610a925af7ea607481f9acc7": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "1877d54f591c5f59d631956e221c87ce6517ad334741cc4fcd69fb56615e63cf": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "818d571f710513335a04bc27863b1799355efb12b1c60c46a3b913803eb409cd": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "738711945114a7d5a37633aec3c89bacae8c26977f776e414633aab1130655bd": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "d9795085d56265d96bd214ce675422d3bfb4badf840ebd631b02ebf96b7e581a": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "49abac381b9171bcd3134612537beb3ebda09404d0ca27743223893e7b0636fb": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "e7a801735b947a4c94db7f231623e581183d4a25935402b31389db18e65feaa8": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "818e8d53fd542719a21ea30fda6a8c970c0b3d6936082c4b9076764556521677": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "e5b4ae93016728a9143b8b5edcfadec751360ca8738ee7b99b29334a79aa3ca9": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "d5831e55da4d91579ee1a7cad78f275650c4f7a09717bc415159aa6a4d303e73": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "1287a9b6f52b7cdb9faf8d545194d6ba01a6ec4d5fb5b79ebbf2a39ae2a0740e": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "01fbc6b37facaec9f176d386863dec124c1d84132cc90c2b478bc8eeac5595c4": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "63ce0cbe932995a04df5e85f6010d3326a07e81927d9ec239fddac2f584e7ff1": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "299030758dd71ba5847cd8b14cb1e9154d10806180d144826030bc68d52cbb60": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "6e4134fe6349c55cc37088e51bad5c07eb4ec71fda8a0d6a1039d68a0fb64804": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "5c7e8d7fd195f2976dd472cf352101a8fc28ff638857257203ccd67899597423": "results/gate1_labeling_sac_h10_50k/plan.json",
+      "c3ba895818fe90e2fa256ef24c674a828df2e44930707957d107534e4629c39b": "results/gate1_labeling_sac_h10_50k/plan.json"
+    }
+  },
+  "n_boot": 2000,
+  "iid_bootstrap_seed": 0,
+  "n_perm": 9999,
+  "random_seed": 19,
+  "top_metrics_source": [
+    "gap_timeout_collided",
+    "mean_collided",
+    "flee_mean"
+  ],
+  "prespecified_collision_diagnostics": [
+    "timeout/collided"
+  ],
+  "merged_metrics": {
+    "flee_mean": [
+      "flee_sum"
+    ],
+    "orbit_mean": [
+      "orbit_sum"
+    ],
+    "progress_mean": [
+      "progress_sum"
+    ],
+    "return_std": [
+      "sep_scale"
+    ],
+    "success_mean": [
+      "success_sum"
+    ]
+  },
+  "fdr_tests": 72,
+  "comparisons": [
+    {
+      "offline": "composite",
+      "label": "mean_progress",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.6458119658119658,
+          "p": 0.00036609661174944526,
+          "ci95": [
+            -0.895053132854706,
+            -0.25665691969565707
+          ]
+        },
+        "kendall": {
+          "value": -0.5076923076923078,
+          "p": 0.00016750104173650105,
+          "ci95": [
+            -0.745928338762215,
+            -0.22555846930846948
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.6458119658119658,
+          "ci95": [
+            -0.8504016064257027,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.5076923076923078,
+          "ci95": [
+            -0.6615384615384616,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.0054,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.7380952380952381
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.6294117647058822
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.6656395891690009
+      },
+      "q_bh": 0.032400000000000005
+    },
+    {
+      "offline": "composite",
+      "label": "progress_noncollided",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.6054700854700855,
+          "p": 0.0010471916713445095,
+          "ci95": [
+            -0.9025156714131296,
+            -0.17222909560543012
+          ]
+        },
+        "kendall": {
+          "value": -0.5015384615384615,
+          "p": 0.0002052321279151139,
+          "ci95": [
+            -0.77491961414791,
+            -0.18471337579617833
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.6054700854700855,
+          "ci95": [
+            -0.8406961178045514,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.5015384615384615,
+          "ci95": [
+            -0.6615384615384616,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.0081,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.7380952380952381
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.6058823529411764
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.649953314659197
+      },
+      "q_bh": 0.03557647058823529
+    },
+    {
+      "offline": "composite",
+      "label": "safe_progress",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.5370940170940172,
+          "p": 0.004665976151383715,
+          "ci95": [
+            -0.8460692381468071,
+            -0.10109615414685091
+          ]
+        },
+        "kendall": {
+          "value": -0.39692307692307693,
+          "p": 0.004037772563129267,
+          "ci95": [
+            -0.6602564102564102,
+            -0.09315998845741659
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.5370940170940172,
+          "ci95": [
+            -0.8025435073627845,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.39692307692307693,
+          "ci95": [
+            -0.576923076923077,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.0397,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.6904761904761906
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.35000000000000003
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.46349206349206357
+      },
+      "q_bh": 0.08407058823529412
+    },
+    {
+      "offline": "composite",
+      "label": "success_rate",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.39938283135797703,
+          "p": 0.043247889770886054,
+          "ci95": [
+            -0.7446398298084685,
+            0.0027909102608871467
+          ]
+        },
+        "kendall": {
+          "value": -0.299418362560492,
+          "p": 0.042378059018620434,
+          "ci95": [
+            -0.6100007084381115,
+            0.027835794336248137
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.39938283135797703,
+          "ci95": [
+            -0.628673932623509,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.299418362560492,
+          "ci95": [
+            -0.5039526306789696,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.1565,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.6300619191619361
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.18061713379302596
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.33043206224932936
+      },
+      "q_bh": 0.24495652173913046
+    },
+    {
+      "offline": "composite",
+      "label": "collision_free_rate",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.5883967939720954,
+          "p": 0.00156832931852375,
+          "ci95": [
+            0.2010840153861547,
+            0.856170780125225
+          ]
+        },
+        "kendall": {
+          "value": 0.45414821891225204,
+          "p": 0.0012661112186572213,
+          "ci95": [
+            0.16294125934028184,
+            0.7022657399312104
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.5883967939720954,
+          "ci95": [
+            -0.2896620610108288,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": 0.45414821891225204,
+          "ci95": [
+            -0.2096093818408441,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.0119,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.132539740495767
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.653903507392902
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.480115585093857
+      },
+      "q_bh": 0.03894545454545455
+    },
+    {
+      "offline": "composite",
+      "label": "penalized_progress_0.5",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.591111111111111,
+          "p": 0.001472974058953949,
+          "ci95": [
+            -0.8504413879803543,
+            -0.2031248277351752
+          ]
+        },
+        "kendall": {
+          "value": -0.42153846153846153,
+          "p": 0.0021585006151530464,
+          "ci95": [
+            -0.6591912977162173,
+            -0.1456076546061875
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.591111111111111,
+          "ci95": [
+            -0.821619812583668,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.42153846153846153,
+          "ci95": [
+            -0.6153846153846154,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.0139,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.7380952380952381
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.4382352941176471
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.538188608776844
+      },
+      "q_bh": 0.04264615384615385
+    },
+    {
+      "offline": "composite",
+      "label": "penalized_progress_1",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.4988034188034188,
+          "p": 0.00949091724757085,
+          "ci95": [
+            -0.787442512354244,
+            -0.09321428571428676
+          ]
+        },
+        "kendall": {
+          "value": -0.34153846153846157,
+          "p": 0.014248903013415628,
+          "ci95": [
+            -0.59371336996337,
+            -0.04457196651043552
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.4988034188034188,
+          "ci95": [
+            -0.787037037037037,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.34153846153846157,
+          "ci95": [
+            -0.5952380952380952,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.0678,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.7380952380952381
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.22058823529411767
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.3930905695611578
+      },
+      "q_bh": 0.12846315789473683
+    },
+    {
+      "offline": "composite",
+      "label": "penalized_progress_2",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.17811965811965808,
+          "p": 0.38399481075403963,
+          "ci95": [
+            -0.512393736774765,
+            0.21128988038710236
+          ]
+        },
+        "kendall": {
+          "value": -0.09538461538461539,
+          "p": 0.5122312629584481,
+          "ci95": [
+            -0.34810480446475517,
+            0.18095238095238095
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.17811965811965808,
+          "ci95": [
+            -0.7833333333333334,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.09538461538461539,
+          "ci95": [
+            -0.611111111111111,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.4064,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.7380952380952381
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.18235294117647058
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.12446311858076566
+      },
+      "q_bh": 0.5213052631578947
+    },
+    {
+      "offline": "offline_rank",
+      "label": "mean_progress",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.5439316239316239,
+          "p": 0.004074491060445512,
+          "ci95": [
+            -0.7971688792594332,
+            -0.17561475371250704
+          ]
+        },
+        "kendall": {
+          "value": -0.39076923076923076,
+          "p": 0.004691265701582068,
+          "ci95": [
+            -0.632258064516129,
+            -0.12256893431278618
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.5439316239316239,
+          "ci95": [
+            -0.6556224899598393,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.39076923076923076,
+          "ci95": [
+            -0.48076923076923084,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.0206,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4285714285714286
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.5147058823529412
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.4859943977591037
+      },
+      "q_bh": 0.05297142857142857
+    },
+    {
+      "offline": "offline_rank",
+      "label": "progress_noncollided",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.481025641025641,
+          "p": 0.012857018509186312,
+          "ci95": [
+            -0.7678263864967274,
+            -0.08262969627225097
+          ]
+        },
+        "kendall": {
+          "value": -0.3353846153846154,
+          "p": 0.0161979670992742,
+          "ci95": [
+            -0.5873249299719888,
+            -0.04761153672825601
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.481025641025641,
+          "ci95": [
+            -0.6130434782608696,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.3353846153846154,
+          "ci95": [
+            -0.4346153846153846,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.0478,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4285714285714286
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.4911764705882353
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.47030812324929977
+      },
+      "q_bh": 0.09833142857142858
+    },
+    {
+      "offline": "offline_rank",
+      "label": "safe_progress",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.4229059829059829,
+          "p": 0.03135701293445765,
+          "ci95": [
+            -0.7567566111870915,
+            -0.023902183094874203
+          ]
+        },
+        "kendall": {
+          "value": -0.3046153846153846,
+          "p": 0.02973601468370004,
+          "ci95": [
+            -0.5897435897435898,
+            -0.0032347048851903305
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.4229059829059829,
+          "ci95": [
+            -0.6046292811441477,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.3046153846153846,
+          "ci95": [
+            -0.4444444444444444,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.1106,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4761904761904762
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.25588235294117645
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.3293183940242764
+      },
+      "q_bh": 0.18960000000000002
+    },
+    {
+      "offline": "offline_rank",
+      "label": "success_rate",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.24067611671354072,
+          "p": 0.23626880552380256,
+          "ci95": [
+            -0.5717870189615273,
+            0.1792511079876528
+          ]
+        },
+        "kendall": {
+          "value": -0.15968979336559572,
+          "p": 0.27900653232607087,
+          "ci95": [
+            -0.4337383588092472,
+            0.15079152689731296
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.24067611671354072,
+          "ci95": [
+            -0.4567734398020993,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.15968979336559572,
+          "ci95": [
+            -0.314970394174356,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.3887,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.42004127944129077
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.08508410434878082
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.19673649604628415
+      },
+      "q_bh": 0.5088436363636364
+    },
+    {
+      "offline": "offline_rank",
+      "label": "collision_free_rate",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.5062471543250314,
+          "p": 0.00831870923711149,
+          "ci95": [
+            0.1301054163866025,
+            0.7566374405360312
+          ]
+        },
+        "kendall": {
+          "value": 0.34838767478200156,
+          "p": 0.013403583981690356,
+          "ci95": [
+            0.06740147980111652,
+            0.5865057283979733
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.5062471543250314,
+          "ci95": [
+            -0.4184007547934193,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": 0.34838767478200156,
+          "ci95": [
+            -0.2858309752375147,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.0147,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.012049067317796997
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.5905750145598058
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.39773303214580286
+      },
+      "q_bh": 0.04264615384615385
+    },
+    {
+      "offline": "offline_rank",
+      "label": "penalized_progress_0.5",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.4947008547008547,
+          "p": 0.010193791993774416,
+          "ci95": [
+            -0.7883678980441402,
+            -0.1211756241006071
+          ]
+        },
+        "kendall": {
+          "value": -0.35384615384615387,
+          "p": 0.010949975204061223,
+          "ci95": [
+            -0.6178647255080376,
+            -0.08274213037868425
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.4947008547008547,
+          "ci95": [
+            -0.6244979919678715,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.35384615384615387,
+          "ci95": [
+            -0.45,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.0569,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4285714285714286
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.36176470588235293
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.3840336134453781
+      },
+      "q_bh": 0.11364324324324324
+    },
+    {
+      "offline": "offline_rank",
+      "label": "penalized_progress_1",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.41128205128205125,
+          "p": 0.03685310735646429,
+          "ci95": [
+            -0.7255963696865213,
+            -0.016395564802203506
+          ]
+        },
+        "kendall": {
+          "value": -0.28615384615384615,
+          "p": 0.04171775347628058,
+          "ci95": [
+            -0.5527156549520766,
+            -0.003235725657915278
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.41128205128205125,
+          "ci95": [
+            -0.6000000000000001,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.28615384615384615,
+          "ci95": [
+            -0.4444444444444444,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.1685,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4285714285714286
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.16176470588235295
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.2507002801120448
+      },
+      "q_bh": 0.2581276595744681
+    },
+    {
+      "offline": "offline_rank",
+      "label": "penalized_progress_2",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.10017094017094016,
+          "p": 0.6263427740468223,
+          "ci95": [
+            -0.4682583304706287,
+            0.32461577629836974
+          ]
+        },
+        "kendall": {
+          "value": -0.04,
+          "p": 0.7934634995090564,
+          "ci95": [
+            -0.29904356196366766,
+            0.2428006451813017
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.10017094017094016,
+          "ci95": [
+            -0.6164383561643836,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.04,
+          "ci95": [
+            -0.4074074074074074,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.6782,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4047619047619048
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.22647058823529412
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.016059757236227806
+      },
+      "q_bh": 0.7512369230769231
+    },
+    {
+      "offline": "separation",
+      "label": "mean_progress",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.046153846153846156,
+          "p": 0.8228474962556934,
+          "ci95": [
+            -0.42308651530787755,
+            0.3473577293917324
+          ]
+        },
+        "kendall": {
+          "value": -0.033846153846153845,
+          "p": 0.8273014975871174,
+          "ci95": [
+            -0.29261422983185537,
+            0.24840686274509782
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.046153846153846156,
+          "ci95": [
+            -0.6000000000000001,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.033846153846153845,
+          "ci95": [
+            -0.4444444444444444,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.7771,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4285714285714286
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.2323529411764706
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.2977591036414566
+      },
+      "q_bh": 0.8300117647058824
+    },
+    {
+      "offline": "separation",
+      "label": "progress_noncollided",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.03111111111111111,
+          "p": 0.8800779478636698,
+          "ci95": [
+            -0.35929589318753763,
+            0.43764305998120273
+          ]
+        },
+        "kendall": {
+          "value": 0.021538461538461538,
+          "p": 0.8958668197336087,
+          "ci95": [
+            -0.24848777480994452,
+            0.3076984126984127
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.03111111111111111,
+          "ci95": [
+            -0.5333333333333334,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": 0.021538461538461538,
+          "ci95": [
+            -0.3888888888888889,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.8647,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4285714285714286
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.17058823529411765
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.2565826330532213
+      },
+      "q_bh": 0.8801239436619718
+    },
+    {
+      "offline": "separation",
+      "label": "safe_progress",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.011965811965811965,
+          "p": 0.9537366266135442,
+          "ci95": [
+            -0.40809271659773616,
+            0.4217872802728297
+          ]
+        },
+        "kendall": {
+          "value": 0.003076923076923077,
+          "p": 1.0,
+          "ci95": [
+            -0.2987178426668872,
+            0.3096774193548387
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.011965811965811965,
+          "ci95": [
+            -0.5666666666666668,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": 0.003076923076923077,
+          "ci95": [
+            -0.4444444444444444,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.95,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4761904761904762
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.09705882352941177
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.22343604108309992
+      },
+      "q_bh": 0.9499999999999998
+    },
+    {
+      "offline": "separation",
+      "label": "success_rate",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.1004561182804344,
+          "p": 0.6253557600366848,
+          "ci95": [
+            -0.2894446250674688,
+            0.4876499198386712
+          ]
+        },
+        "kendall": {
+          "value": 0.0731911552925647,
+          "p": 0.6197741348549981,
+          "ci95": [
+            -0.21317378544365456,
+            0.377416873440659
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.1004561182804344,
+          "ci95": [
+            -0.4567734398020993,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": 0.0731911552925647,
+          "ci95": [
+            -0.314970394174356,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.5911,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.42004127944129077
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.08209869717864816
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.08528129502799815
+      },
+      "q_bh": 0.6976918032786885
+    },
+    {
+      "offline": "separation",
+      "label": "collision_free_rate",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.036282757510786565,
+          "p": 0.860321269217565,
+          "ci95": [
+            -0.4181427229789537,
+            0.3367310547537425
+          ]
+        },
+        "kendall": {
+          "value": -0.018663625434750083,
+          "p": 0.8946087879757246,
+          "ci95": [
+            -0.3008113762180489,
+            0.25005261606783985
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.036282757510786565,
+          "ci95": [
+            -0.4184007547934193,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.018663625434750083,
+          "ci95": [
+            -0.2858309752375147,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.8679,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.012049067317796997
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.13107525260803668
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.09139985751129011
+      },
+      "q_bh": 0.8801239436619718
+    },
+    {
+      "offline": "separation",
+      "label": "penalized_progress_0.5",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.0441025641025641,
+          "p": 0.8306065333332748,
+          "ci95": [
+            -0.4276193598368141,
+            0.3414221608560578
+          ]
+        },
+        "kendall": {
+          "value": -0.021538461538461538,
+          "p": 0.8958668197336087,
+          "ci95": [
+            -0.29033288673606106,
+            0.25720779220779183
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.0441025641025641,
+          "ci95": [
+            -0.6000000000000001,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.021538461538461538,
+          "ci95": [
+            -0.4444444444444444,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.7839,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4285714285714286
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.11470588235294117
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.21932773109243697
+      },
+      "q_bh": 0.8300117647058824
+    },
+    {
+      "offline": "separation",
+      "label": "penalized_progress_1",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.05367521367521367,
+          "p": 0.7945413142226205,
+          "ci95": [
+            -0.46668260013386476,
+            0.345958737829706
+          ]
+        },
+        "kendall": {
+          "value": -0.04,
+          "p": 0.7934634995090564,
+          "ci95": [
+            -0.33762057877813506,
+            0.2500203583061888
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.05367521367521367,
+          "ci95": [
+            -0.6000000000000001,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.04,
+          "ci95": [
+            -0.4444444444444444,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.7385,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4285714285714286
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.044117647058823525
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.17226890756302524
+      },
+      "q_bh": 0.8056363636363637
+    },
+    {
+      "offline": "separation",
+      "label": "penalized_progress_2",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.09333333333333332,
+          "p": 0.650192408571295,
+          "ci95": [
+            -0.5467887284090349,
+            0.3292300029515937
+          ]
+        },
+        "kendall": {
+          "value": -0.11384615384615385,
+          "p": 0.4313027450135199,
+          "ci95": [
+            -0.453420005771292,
+            0.21405750798722045
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.09333333333333332,
+          "ci95": [
+            -0.6164383561643836,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.11384615384615385,
+          "ci95": [
+            -0.4074074074074074,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.6373,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4047619047619048
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.06176470588235294
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.09374416433239964
+      },
+      "q_bh": 0.7283428571428571
+    },
+    {
+      "offline": "anti_hack",
+      "label": "mean_progress",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.31965811965811963,
+          "p": 0.11141363831154774,
+          "ci95": [
+            -0.6170568461985132,
+            0.07113472934228246
+          ]
+        },
+        "kendall": {
+          "value": -0.2246153846153846,
+          "p": 0.11309398151890815,
+          "ci95": [
+            -0.45162831312923774,
+            0.03870967741935484
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.31965811965811963,
+          "ci95": [
+            -1.0,
+            0.6000000000000001
+          ]
+        },
+        "kendall": {
+          "value": -0.2246153846153846,
+          "ci95": [
+            -1.0,
+            0.4444444444444444
+          ]
+        }
+      },
+      "grouped_p": 0.5108,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.4285714285714286
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.011764705882352941
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.15070028011204484
+      },
+      "q_bh": 0.62076
+    },
+    {
+      "offline": "anti_hack",
+      "label": "progress_noncollided",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.388034188034188,
+          "p": 0.0501346758807918,
+          "ci95": [
+            -0.6651881256472213,
+            0.018306064751416874
+          ]
+        },
+        "kendall": {
+          "value": -0.28,
+          "p": 0.046507327017603135,
+          "ci95": [
+            -0.5,
+            -0.009707176973745832
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.388034188034188,
+          "ci95": [
+            -1.0,
+            0.5333333333333334
+          ]
+        },
+        "kendall": {
+          "value": -0.28,
+          "ci95": [
+            -1.0,
+            0.3888888888888889
+          ]
+        }
+      },
+      "grouped_p": 0.3725,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.4285714285714286
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.011764705882352941
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.1350140056022409
+      },
+      "q_bh": 0.49666666666666665
+    },
+    {
+      "offline": "anti_hack",
+      "label": "safe_progress",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.39829059829059826,
+          "p": 0.04387622899069583,
+          "ci95": [
+            -0.7028184192998652,
+            0.009410574449261012
+          ]
+        },
+        "kendall": {
+          "value": -0.28615384615384615,
+          "p": 0.04171775347628058,
+          "ci95": [
+            -0.535495467004006,
+            0.012903225806451613
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.39829059829059826,
+          "ci95": [
+            -1.0,
+            0.5666666666666668
+          ]
+        },
+        "kendall": {
+          "value": -0.28615384615384615,
+          "ci95": [
+            -1.0,
+            0.4444444444444444
+          ]
+        }
+      },
+      "grouped_p": 0.2744,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.4761904761904762
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.25588235294117645
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.011858076563958894
+      },
+      "q_bh": 0.390635294117647
+    },
+    {
+      "offline": "anti_hack",
+      "label": "success_rate",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.23997850478103772,
+          "p": 0.2376713868585228,
+          "ci95": [
+            -0.5615739819340136,
+            0.14690472970211021
+          ]
+        },
+        "kendall": {
+          "value": -0.18630475892652834,
+          "p": 0.20659657962124756,
+          "ci95": [
+            -0.4396331522742013,
+            0.08244940254244593
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.23997850478103772,
+          "ci95": [
+            -1.0,
+            0.4567734398020993
+          ]
+        },
+        "kendall": {
+          "value": -0.18630475892652834,
+          "ci95": [
+            -1.0,
+            0.314970394174356
+          ]
+        }
+      },
+      "grouped_p": 0.5173,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.42004127944129077
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.09404032585917882
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.07732020924097771
+      },
+      "q_bh": 0.62076
+    },
+    {
+      "offline": "anti_hack",
+      "label": "collision_free_rate",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.2272806696902102,
+          "p": 0.2641638193951325,
+          "ci95": [
+            -0.1513497013926731,
+            0.5545259398078273
+          ]
+        },
+        "kendall": {
+          "value": 0.1555302119562507,
+          "p": 0.26961209081137205,
+          "ci95": [
+            -0.10323838528011203,
+            0.40447813124458576
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.2272806696902102,
+          "ci95": [
+            -1.0,
+            0.4184007547934193
+          ]
+        },
+        "kendall": {
+          "value": 0.1555302119562507,
+          "ci95": [
+            -1.0,
+            0.2858309752375147
+          ]
+        }
+      },
+      "grouped_p": 0.8389,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.012049067317796997
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.36229788923120243
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.24554828192673395
+      },
+      "q_bh": 0.8753739130434782
+    },
+    {
+      "offline": "anti_hack",
+      "label": "penalized_progress_0.5",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.3162393162393162,
+          "p": 0.11550883382650176,
+          "ci95": [
+            -0.6234770577195602,
+            0.09411997902046411
+          ]
+        },
+        "kendall": {
+          "value": -0.2246153846153846,
+          "p": 0.11309398151890815,
+          "ci95": [
+            -0.462795061881572,
+            0.0670926517571885
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.3162393162393162,
+          "ci95": [
+            -1.0,
+            0.6000000000000001
+          ]
+        },
+        "kendall": {
+          "value": -0.2246153846153846,
+          "ci95": [
+            -1.0,
+            0.4444444444444444
+          ]
+        }
+      },
+      "grouped_p": 0.4127,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.4285714285714286
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.10882352941176471
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.07030812324929973
+      },
+      "q_bh": 0.5213052631578947
+    },
+    {
+      "offline": "anti_hack",
+      "label": "penalized_progress_1",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.30735042735042734,
+          "p": 0.12667317044596432,
+          "ci95": [
+            -0.6243990384615384,
+            0.10320300360371176
+          ]
+        },
+        "kendall": {
+          "value": -0.21846153846153846,
+          "p": 0.12364183802733303,
+          "ci95": [
+            -0.466698717948718,
+            0.06070287539936102
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.30735042735042734,
+          "ci95": [
+            -1.0,
+            0.6000000000000001
+          ]
+        },
+        "kendall": {
+          "value": -0.21846153846153846,
+          "ci95": [
+            -1.0,
+            0.4444444444444444
+          ]
+        }
+      },
+      "grouped_p": 0.2767,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.4285714285714286
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.2911764705882353
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.05126050420168068
+      },
+      "q_bh": 0.390635294117647
+    },
+    {
+      "offline": "anti_hack",
+      "label": "penalized_progress_2",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.1835897435897436,
+          "p": 0.3693175611236693,
+          "ci95": [
+            -0.557700451722191,
+            0.2652488467120402
+          ]
+        },
+        "kendall": {
+          "value": -0.12000000000000001,
+          "p": 0.4060348292913185,
+          "ci95": [
+            -0.41214057507987223,
+            0.20257234726688103
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.1835897435897436,
+          "ci95": [
+            -1.0,
+            0.6164383561643836
+          ]
+        },
+        "kendall": {
+          "value": -0.12000000000000001,
+          "ci95": [
+            -1.0,
+            0.4074074074074074
+          ]
+        }
+      },
+      "grouped_p": 0.2873,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.4047619047619048
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.43529411764705883
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.1552754435107376
+      },
+      "q_bh": 0.39780000000000004
+    },
+    {
+      "offline": "intra_scenario",
+      "label": "mean_progress",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.6195690810560699,
+          "p": 0.000737159956813448,
+          "ci95": [
+            -0.8815896933518583,
+            -0.21686543966478886
+          ]
+        },
+        "kendall": {
+          "value": -0.48841328751079716,
+          "p": 0.0004909042650693285,
+          "ci95": [
+            -0.729462732376192,
+            -0.1999755897646907
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.6195690810560699,
+          "ci95": [
+            -0.8258419020526644,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.48841328751079716,
+          "ci95": [
+            -0.6381757769055107,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.0075,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.6343350474165467
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.5441176470588236
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.5741901138447313
+      },
+      "q_bh": 0.03557647058823529
+    },
+    {
+      "offline": "intra_scenario",
+      "label": "progress_noncollided",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.5805680455837386,
+          "p": 0.001873686364875473,
+          "ci95": [
+            -0.8885859472456314,
+            -0.1462237813966029
+          ]
+        },
+        "kendall": {
+          "value": -0.47604839415609346,
+          "p": 0.0006802293000537493,
+          "ci95": [
+            -0.7317034622966626,
+            -0.16609768896231974
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.5805680455837386,
+          "ci95": [
+            -0.8050364579538163,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.47604839415609346,
+          "ci95": [
+            -0.6148278826284799,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.0111,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.5855400437691199
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.55
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.5618466812563733
+      },
+      "q_bh": 0.03805714285714286
+    },
+    {
+      "offline": "intra_scenario",
+      "label": "safe_progress",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.5053028894090642,
+          "p": 0.008460338279549751,
+          "ci95": [
+            -0.8301914481655513,
+            -0.06565882565723004
+          ]
+        },
+        "kendall": {
+          "value": -0.3833116939958155,
+          "p": 0.00622685678297239,
+          "ci95": [
+            -0.6581278657501786,
+            -0.07245050979667493
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.5053028894090642,
+          "ci95": [
+            -0.771814861731462,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.3833116939958155,
+          "ci95": [
+            -0.5603494626487412,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.0584,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.6343350474165467
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.2676470588235294
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.38987638835453514
+      },
+      "q_bh": 0.11364324324324324
+    },
+    {
+      "offline": "intra_scenario",
+      "label": "success_rate",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.40105237288359014,
+          "p": 0.04230120417095151,
+          "ci95": [
+            -0.7290644116170109,
+            -0.007336602821244808
+          ]
+        },
+        "kendall": {
+          "value": -0.2974676022622275,
+          "p": 0.04455001404093219,
+          "ci95": [
+            -0.5933134756186361,
+            0.00711972502982953
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.40105237288359014,
+          "ci95": [
+            -0.5941154067495208,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.2974676022622275,
+          "ci95": [
+            -0.44739679652458036,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.1256,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.5443474098074709
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.19852957681382194
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.31380218781170494
+      },
+      "q_bh": 0.2055272727272727
+    },
+    {
+      "offline": "intra_scenario",
+      "label": "collision_free_rate",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.6110636189303795,
+          "p": 0.0009128364665738276,
+          "ci95": [
+            0.23469674826507345,
+            0.868052238448392
+          ]
+        },
+        "kendall": {
+          "value": 0.48438446072638935,
+          "p": 0.0006141814971438464,
+          "ci95": [
+            0.2016285304766483,
+            0.7290718080410138
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.6110636189303795,
+          "ci95": [
+            -0.40371338363253584,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": 0.48438446072638935,
+          "ci95": [
+            -0.2745098039215686,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.0038,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.11111957962307883
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.7216502671678423
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.4440603182375353
+      },
+      "q_bh": 0.02749090909090909
+    },
+    {
+      "offline": "intra_scenario",
+      "label": "penalized_progress_0.5",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.5593569561163305,
+          "p": 0.0029694584500553757,
+          "ci95": [
+            -0.8400570736000208,
+            -0.14537878866529877
+          ]
+        },
+        "kendall": {
+          "value": -0.4142239273825748,
+          "p": 0.0031145300886622758,
+          "ci95": [
+            -0.6668223407523267,
+            -0.1259735108138627
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.5593569561163305,
+          "ci95": [
+            -0.7865800156080639,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.4142239273825748,
+          "ci95": [
+            -0.575914725500095,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.0271,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.6343350474165467
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.37058823529411766
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.4585038393349274
+      },
+      "q_bh": 0.06504
+    },
+    {
+      "offline": "intra_scenario",
+      "label": "penalized_progress_1",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.45809110962676847,
+          "p": 0.018602557533063342,
+          "ci95": [
+            -0.7585534335499912,
+            -0.04506258794281259
+          ]
+        },
+        "kendall": {
+          "value": -0.3214872272222969,
+          "p": 0.021769498557329982,
+          "ci95": [
+            -0.5850427434421033,
+            -0.025596974624020594
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.45809110962676847,
+          "ci95": [
+            -0.7476962054560589,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.3214872272222969,
+          "ci95": [
+            -0.5509328216451906,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.1228,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.6343350474165467
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.1264705882352941
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.2957587412957116
+      },
+      "q_bh": 0.2055272727272727
+    },
+    {
+      "offline": "intra_scenario",
+      "label": "penalized_progress_2",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.1002395034508164,
+          "p": 0.6261054162265824,
+          "ci95": [
+            -0.45708871040406446,
+            0.2817346496833373
+          ]
+        },
+        "kendall": {
+          "value": -0.04327712674146304,
+          "p": 0.7574303621084819,
+          "ci95": [
+            -0.30184047928539925,
+            0.22785225470809253
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.1002395034508164,
+          "ci95": [
+            -0.7967246167544523,
+            1.0
+          ]
+        },
+        "kendall": {
+          "value": -0.04327712674146304,
+          "ci95": [
+            -0.6092717958449424,
+            1.0
+          ]
+        }
+      },
+      "grouped_p": 0.6512,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.7563225565351133
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.31176470588235294
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.04426438159013579
+      },
+      "q_bh": 0.7326
+    },
+    {
+      "offline": "gap_timeout_collided",
+      "label": "mean_progress",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.8140170940170939,
+          "p": 4.225702327012994e-07,
+          "ci95": [
+            -0.9388751990933595,
+            -0.5546009717442847
+          ]
+        },
+        "kendall": {
+          "value": -0.6615384615384615,
+          "p": 2.7603172942384765e-07,
+          "ci95": [
+            -0.8392411781680271,
+            -0.44333924570575073
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.8140170940170939,
+          "ci95": [
+            -1.0,
+            -0.5359336609336609
+          ]
+        },
+        "kendall": {
+          "value": -0.6615384615384615,
+          "ci95": [
+            -1.0,
+            -0.43617021276595747
+          ]
+        }
+      },
+      "grouped_p": 0.0042,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.6666666666666669
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.5088235294117647
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.5614379084967321
+      },
+      "q_bh": 0.02749090909090909
+    },
+    {
+      "offline": "gap_timeout_collided",
+      "label": "progress_noncollided",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.8010256410256409,
+          "p": 8.842226532855376e-07,
+          "ci95": [
+            -0.9463225652049542,
+            -0.5139410009531816
+          ]
+        },
+        "kendall": {
+          "value": -0.6553846153846153,
+          "p": 3.7845215267635986e-07,
+          "ci95": [
+            -0.8355928504513711,
+            -0.43128767434887366
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.8010256410256409,
+          "ci95": [
+            -1.0,
+            -0.5515970515970516
+          ]
+        },
+        "kendall": {
+          "value": -0.6553846153846153,
+          "ci95": [
+            -1.0,
+            -0.4444444444444444
+          ]
+        }
+      },
+      "grouped_p": 0.0081,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.7142857142857144
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.5352941176470588
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.5949579831932773
+      },
+      "q_bh": 0.03557647058823529
+    },
+    {
+      "offline": "gap_timeout_collided",
+      "label": "safe_progress",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.7969230769230767,
+          "p": 1.1041374494050405e-06,
+          "ci95": [
+            -0.9272780637870416,
+            -0.5279751357038993
+          ]
+        },
+        "kendall": {
+          "value": -0.6369230769230769,
+          "p": 9.418908364562851e-07,
+          "ci95": [
+            -0.8070894138016325,
+            -0.4212218649517685
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.7969230769230767,
+          "ci95": [
+            -1.0,
+            -0.5651105651105651
+          ]
+        },
+        "kendall": {
+          "value": -0.6369230769230769,
+          "ci95": [
+            -1.0,
+            -0.44148936170212766
+          ]
+        }
+      },
+      "grouped_p": 0.004,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.7380952380952381
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.5558823529411765
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.6166199813258637
+      },
+      "q_bh": 0.02749090909090909
+    },
+    {
+      "offline": "gap_timeout_collided",
+      "label": "success_rate",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.6358732764764996,
+          "p": 0.0004808019812767468,
+          "ci95": [
+            -0.8573414110430505,
+            -0.28102458077786163
+          ]
+        },
+        "kendall": {
+          "value": -0.5123380870479529,
+          "p": 0.0005143046524683341,
+          "ci95": [
+            -0.7387512404132308,
+            -0.22913780318634525
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.6358732764764996,
+          "ci95": [
+            -1.0,
+            -0.4099523565392457
+          ]
+        },
+        "kendall": {
+          "value": -0.5123380870479529,
+          "ci95": [
+            -1.0,
+            -0.32265759102473585
+          ]
+        }
+      },
+      "grouped_p": 0.0252,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.7412493166611013
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.38362482136204684
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.5028329864617317
+      },
+      "q_bh": 0.0625655172413793
+    },
+    {
+      "offline": "gap_timeout_collided",
+      "label": "collision_free_rate",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.652405054863766,
+          "p": 0.0003039152494030666,
+          "ci95": [
+            0.38527562853987707,
+            0.8091401469564132
+          ]
+        },
+        "kendall": {
+          "value": 0.4790330528252522,
+          "p": 0.000673401690924972,
+          "ci95": [
+            0.27279277909978966,
+            0.6579013934591527
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.652405054863766,
+          "ci95": [
+            -1.0,
+            0.6809241772059346
+          ]
+        },
+        "kendall": {
+          "value": 0.4790330528252522,
+          "ci95": [
+            -1.0,
+            0.5274081348058074
+          ]
+        }
+      },
+      "grouped_p": 0.0783,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.20483414440254896
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.21649508015035274
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.21260810156775148
+      },
+      "q_bh": 0.14094
+    },
+    {
+      "offline": "gap_timeout_collided",
+      "label": "penalized_progress_0.5",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.7743589743589743,
+          "p": 3.4460697624981923e-06,
+          "ci95": [
+            -0.9006587066758461,
+            -0.5167408795867113
+          ]
+        },
+        "kendall": {
+          "value": -0.6000000000000001,
+          "p": 5.051627829856436e-06,
+          "ci95": [
+            -0.7643499140632899,
+            -0.39206631697264943
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.7743589743589743,
+          "ci95": [
+            -1.0,
+            -0.4950980392156863
+          ]
+        },
+        "kendall": {
+          "value": -0.6000000000000001,
+          "ci95": [
+            -1.0,
+            -0.3676470588235294
+          ]
+        }
+      },
+      "grouped_p": 0.008,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.6666666666666669
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.4823529411764706
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.5437908496732027
+      },
+      "q_bh": 0.03557647058823529
+    },
+    {
+      "offline": "gap_timeout_collided",
+      "label": "penalized_progress_1",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.7135042735042735,
+          "p": 4.2759902458879404e-05,
+          "ci95": [
+            -0.8605318421436503,
+            -0.4442440871385807
+          ]
+        },
+        "kendall": {
+          "value": -0.5323076923076924,
+          "p": 7.175637338272016e-05,
+          "ci95": [
+            -0.7070296228894954,
+            -0.3226811295475626
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.7135042735042735,
+          "ci95": [
+            -1.0,
+            -0.3750000000000001
+          ]
+        },
+        "kendall": {
+          "value": -0.5323076923076924,
+          "ci95": [
+            -1.0,
+            -0.2647058823529411
+          ]
+        }
+      },
+      "grouped_p": 0.0154,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.6666666666666669
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.45294117647058824
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.5241830065359477
+      },
+      "q_bh": 0.04264615384615385
+    },
+    {
+      "offline": "gap_timeout_collided",
+      "label": "penalized_progress_2",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.31145299145299143,
+          "p": 0.12142667656933931,
+          "ci95": [
+            -0.6229437880723129,
+            0.07182650825839335
+          ]
+        },
+        "kendall": {
+          "value": -0.2123076923076923,
+          "p": 0.13492500286485662,
+          "ci95": [
+            -0.44879032258064516,
+            0.04740953203801513
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.31145299145299143,
+          "ci95": [
+            -1.0,
+            0.006145741878841088
+          ]
+        },
+        "kendall": {
+          "value": -0.2123076923076923,
+          "ci95": [
+            -1.0,
+            0.0
+          ]
+        }
+      },
+      "grouped_p": 0.2145,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.523809523809524
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.2058823529411765
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.311858076563959
+      },
+      "q_bh": 0.32175
+    },
+    {
+      "offline": "mean_collided",
+      "label": "mean_progress",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.7948717948717947,
+          "p": 1.2315263928505185e-06,
+          "ci95": [
+            0.5027377459933337,
+            0.9345972117986585
+          ]
+        },
+        "kendall": {
+          "value": 0.6307692307692307,
+          "p": 1.2623053580123721e-06,
+          "ci95": [
+            0.38060615644107104,
+            0.8110749185667753
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.7948717948717947,
+          "ci95": [
+            -1.0,
+            0.8772801998453558
+          ]
+        },
+        "kendall": {
+          "value": 0.6307692307692307,
+          "ci95": [
+            -1.0,
+            0.7171152518978605
+          ]
+        }
+      },
+      "grouped_p": 0.0001,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.6666666666666669
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.8176470588235294
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.7673202614379085
+      },
+      "q_bh": 0.0048000000000000004
+    },
+    {
+      "offline": "mean_collided",
+      "label": "progress_noncollided",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.7695726495726496,
+          "p": 4.3153832836943636e-06,
+          "ci95": [
+            0.4464324002029369,
+            0.9421726452669587
+          ]
+        },
+        "kendall": {
+          "value": 0.6246153846153847,
+          "p": 1.6827361127058797e-06,
+          "ci95": [
+            0.36772560228664763,
+            0.825270814472575
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.7695726495726496,
+          "ci95": [
+            -1.0,
+            0.8739270802355316
+          ]
+        },
+        "kendall": {
+          "value": 0.6246153846153847,
+          "ci95": [
+            -1.0,
+            0.7160493827160495
+          ]
+        }
+      },
+      "grouped_p": 0.0002,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.7142857142857144
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.8205882352941177
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.7851540616246501
+      },
+      "q_bh": 0.0048000000000000004
+    },
+    {
+      "offline": "mean_collided",
+      "label": "safe_progress",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.6991452991452991,
+          "p": 7.074682892528848e-05,
+          "ci95": [
+            0.3786071680097394,
+            0.8843044763237762
+          ]
+        },
+        "kendall": {
+          "value": 0.52,
+          "p": 0.00011041937521594675,
+          "ci95": [
+            0.26921521035598706,
+            0.730790734824281
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.6991452991452991,
+          "ci95": [
+            -1.0,
+            0.8316599732262383
+          ]
+        },
+        "kendall": {
+          "value": 0.52,
+          "ci95": [
+            -1.0,
+            0.6500000000000001
+          ]
+        }
+      },
+      "grouped_p": 0.0011,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.7380952380952381
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.5970588235294118
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.6440709617180206
+      },
+      "q_bh": 0.01584
+    },
+    {
+      "offline": "mean_collided",
+      "label": "success_rate",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.5333243223985562,
+          "p": 0.0050220672917052215,
+          "ci95": [
+            0.15946427670131139,
+            0.7887159023329517
+          ]
+        },
+        "kendall": {
+          "value": 0.4058782248042224,
+          "p": 0.005932467595051172,
+          "ci95": [
+            0.11007342632904937,
+            0.6445048205575554
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.5333243223985562,
+          "ci95": [
+            -1.0,
+            0.7202965781494642
+          ]
+        },
+        "kendall": {
+          "value": 0.4058782248042224,
+          "ci95": [
+            -1.0,
+            0.5669467095138409
+          ]
+        }
+      },
+      "grouped_p": 0.037,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.7412493166611013
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.36869778551138355
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.4928816292279561
+      },
+      "q_bh": 0.08072727272727272
+    },
+    {
+      "offline": "mean_collided",
+      "label": "collision_free_rate",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.7444811093015168,
+          "p": 1.2940177698818662e-05,
+          "ci95": [
+            -0.8883858194257669,
+            -0.48160743917324467
+          ]
+        },
+        "kendall": {
+          "value": -0.5723511799990026,
+          "p": 4.853762928422919e-05,
+          "ci95": [
+            -0.7540950528731192,
+            -0.3591142188022388
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.7444811093015168,
+          "ci95": [
+            -1.0,
+            0.01860485240619825
+          ]
+        },
+        "kendall": {
+          "value": -0.5723511799990026,
+          "ci95": [
+            -1.0,
+            0.0
+          ]
+        }
+      },
+      "grouped_p": 0.0002,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.20483414440254896
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.7187047558732798
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.5474145520497028
+      },
+      "q_bh": 0.0048000000000000004
+    },
+    {
+      "offline": "mean_collided",
+      "label": "penalized_progress_0.5",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.7305982905982905,
+          "p": 2.255223372649259e-05,
+          "ci95": [
+            0.44879890185312277,
+            0.8777052559257988
+          ]
+        },
+        "kendall": {
+          "value": 0.5446153846153846,
+          "p": 4.594304543929421e-05,
+          "ci95": [
+            0.3184640995946728,
+            0.7290540400373404
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.7305982905982905,
+          "ci95": [
+            -1.0,
+            0.8252215149482086
+          ]
+        },
+        "kendall": {
+          "value": 0.5446153846153846,
+          "ci95": [
+            -1.0,
+            0.6423076923076924
+          ]
+        }
+      },
+      "grouped_p": 0.0004,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.6666666666666669
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.6941176470588235
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.684967320261438
+      },
+      "q_bh": 0.007200000000000001
+    },
+    {
+      "offline": "mean_collided",
+      "label": "penalized_progress_1",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.615042735042735,
+          "p": 0.0008265940576886233,
+          "ci95": [
+            0.30794752200434056,
+            0.8025470532356372
+          ]
+        },
+        "kendall": {
+          "value": 0.44000000000000006,
+          "p": 0.0013113680873865026,
+          "ci95": [
+            0.21399453182600148,
+            0.641526011212249
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.615042735042735,
+          "ci95": [
+            -1.0,
+            0.7452173913043478
+          ]
+        },
+        "kendall": {
+          "value": 0.44000000000000006,
+          "ci95": [
+            -1.0,
+            0.5615384615384615
+          ]
+        }
+      },
+      "grouped_p": 0.0111,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.6666666666666669
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.5
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.5555555555555557
+      },
+      "q_bh": 0.03805714285714286
+    },
+    {
+      "offline": "mean_collided",
+      "label": "penalized_progress_2",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.16034188034188035,
+          "p": 0.4339446891481419,
+          "ci95": [
+            -0.19049995932421113,
+            0.48103289625028756
+          ]
+        },
+        "kendall": {
+          "value": 0.09538461538461539,
+          "p": 0.5122312629584481,
+          "ci95": [
+            -0.14102564102564102,
+            0.30945203320374065
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.16034188034188035,
+          "ci95": [
+            -1.0,
+            0.5373831775700935
+          ]
+        },
+        "kendall": {
+          "value": 0.09538461538461539,
+          "ci95": [
+            -1.0,
+            0.34782608695652173
+          ]
+        }
+      },
+      "grouped_p": 0.457,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.523809523809524
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.049999999999999996
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.14126984126984132
+      },
+      "q_bh": 0.5673103448275862
+    },
+    {
+      "offline": "flee_mean",
+      "label": "mean_progress",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.7883408309368667,
+          "p": 1.7296973788652634e-06,
+          "ci95": [
+            0.6024125116877953,
+            0.8808712185033644
+          ]
+        },
+        "kendall": {
+          "value": 0.5819020047323697,
+          "p": 4.2101416884885115e-05,
+          "ci95": [
+            0.41661406948716745,
+            0.7289724895597796
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.7883408309368667,
+          "ci95": [
+            -1.0,
+            0.8326557836851561
+          ]
+        },
+        "kendall": {
+          "value": 0.5819020047323697,
+          "ci95": [
+            -1.0,
+            0.6432095053456928
+          ]
+        }
+      },
+      "grouped_p": 0.0026,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.675164347192825
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.5041205706542283
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.5611351628337605
+      },
+      "q_bh": 0.02749090909090909
+    },
+    {
+      "offline": "flee_mean",
+      "label": "progress_noncollided",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.7900561068962595,
+          "p": 1.5838792210637175e-06,
+          "ci95": [
+            0.606984673025611,
+            0.8897788848366008
+          ]
+        },
+        "kendall": {
+          "value": 0.5881928372159629,
+          "p": 3.474400225147355e-05,
+          "ci95": [
+            0.41967982292434336,
+            0.748023490895095
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.7900561068962595,
+          "ci95": [
+            -1.0,
+            0.845432250384141
+          ]
+        },
+        "kendall": {
+          "value": 0.5881928372159629,
+          "ci95": [
+            -1.0,
+            0.6747780700252359
+          ]
+        }
+      },
+      "grouped_p": 0.0033,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.7733700704208722
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.5100688959716824
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.5978359541214123
+      },
+      "q_bh": 0.02749090909090909
+    },
+    {
+      "offline": "flee_mean",
+      "label": "safe_progress",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.736882552155087,
+          "p": 1.76123163957334e-05,
+          "ci95": [
+            0.5440101297440642,
+            0.8516783976137609
+          ]
+        },
+        "kendall": {
+          "value": 0.5378661773472175,
+          "p": 0.00015327997703103586,
+          "ci95": [
+            0.37432350254280344,
+            0.6962616009453026
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.736882552155087,
+          "ci95": [
+            -1.0,
+            0.8092882985383286
+          ]
+        },
+        "kendall": {
+          "value": 0.5378661773472175,
+          "ci95": [
+            -1.0,
+            0.6234791524209783
+          ]
+        }
+      },
+      "grouped_p": 0.0084,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.7365429242103546
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.417869853551145
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.5240942104375482
+      },
+      "q_bh": 0.03557647058823529
+    },
+    {
+      "offline": "flee_mean",
+      "label": "success_rate",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.5306069974259181,
+          "p": 0.005292766614604389,
+          "ci95": [
+            0.16086958441278765,
+            0.7950149598886841
+          ]
+        },
+        "kendall": {
+          "value": 0.40471040386869295,
+          "p": 0.007044567842399745,
+          "ci95": [
+            0.11620950280926927,
+            0.64592329689609
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.5306069974259181,
+          "ci95": [
+            -1.0,
+            0.7537346628814319
+          ]
+        },
+        "kendall": {
+          "value": 0.40471040386869295,
+          "ci95": [
+            -1.0,
+            0.6347454495420078
+          ]
+        }
+      },
+      "grouped_p": 0.1086,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.7898249387997421
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.14264252504829372
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.3583699962987765
+      },
+      "q_bh": 0.18960000000000002
+    },
+    {
+      "offline": "flee_mean",
+      "label": "collision_free_rate",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.7025605693224046,
+          "p": 6.292727763790234e-05,
+          "ci95": [
+            -0.8556458538780003,
+            -0.42982875446523244
+          ]
+        },
+        "kendall": {
+          "value": -0.5342143222167653,
+          "p": 0.0001950065359647898,
+          "ci95": [
+            -0.7022316993714879,
+            -0.32330840765993124
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.7025605693224046,
+          "ci95": [
+            -1.0,
+            -0.056074766355140186
+          ]
+        },
+        "kendall": {
+          "value": -0.5342143222167653,
+          "ci95": [
+            -1.0,
+            0.0
+          ]
+        }
+      },
+      "grouped_p": 0.0303,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.18636776080140988
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.414017907770718
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.3381345254476153
+      },
+      "q_bh": 0.0703741935483871
+    },
+    {
+      "offline": "flee_mean",
+      "label": "penalized_progress_0.5",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.7571228084759203,
+          "p": 7.563196775047796e-06,
+          "ci95": [
+            0.5449722577212727,
+            0.8618131085408576
+          ]
+        },
+        "kendall": {
+          "value": 0.5504478423144038,
+          "p": 0.00010695418342070928,
+          "ci95": [
+            0.3720834675838423,
+            0.6998183357382123
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.7571228084759203,
+          "ci95": [
+            -1.0,
+            0.79970594851409
+          ]
+        },
+        "kendall": {
+          "value": 0.5504478423144038,
+          "ci95": [
+            -1.0,
+            0.6076948700812066
+          ]
+        }
+      },
+      "grouped_p": 0.0037,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.675164347192825
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.5517071731938605
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.5928595645268487
+      },
+      "q_bh": 0.02749090909090909
+    },
+    {
+      "offline": "flee_mean",
+      "label": "penalized_progress_1",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.6586659684067816,
+          "p": 0.0002536279590086514,
+          "ci95": [
+            0.3875762737065465,
+            0.8235192059304492
+          ]
+        },
+        "kendall": {
+          "value": 0.4875395174784719,
+          "p": 0.0006003032720779107,
+          "ci95": [
+            0.2871432762299912,
+            0.6711244834616333
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.6586659684067816,
+          "ci95": [
+            -1.0,
+            0.7578462089345214
+          ]
+        },
+        "kendall": {
+          "value": 0.4875395174784719,
+          "ci95": [
+            -1.0,
+            0.5800723759866063
+          ]
+        }
+      },
+      "grouped_p": 0.0153,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.675164347192825
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.47884018805504863
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.5442815744343075
+      },
+      "q_bh": 0.04264615384615385
+    },
+    {
+      "offline": "flee_mean",
+      "label": "penalized_progress_2",
+      "mechanical": false,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.21715393645911082,
+          "p": 0.28660614620625624,
+          "ci95": [
+            -0.1666132108207216,
+            0.5382657992650057
+          ]
+        },
+        "kendall": {
+          "value": 0.13525289839725352,
+          "p": 0.34111816567671205,
+          "ci95": [
+            -0.13685396899739724,
+            0.39674108400223074
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.21715393645911082,
+          "ci95": [
+            -1.0,
+            0.541289038544192
+          ]
+        },
+        "kendall": {
+          "value": 0.13525289839725352,
+          "ci95": [
+            -1.0,
+            0.35355339059327373
+          ]
+        }
+      },
+      "grouped_p": 0.3393,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.527855762350754
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.06989282248008474
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.22254713577030785
+      },
+      "q_bh": 0.4609358490566038
+    },
+    {
+      "offline": "timeout/collided",
+      "label": "mean_progress",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.6452385117384202,
+          "p": 0.00037199608509421947,
+          "ci95": [
+            -0.8549828380624703,
+            -0.29476052487107185
+          ]
+        },
+        "kendall": {
+          "value": -0.4807401700618652,
+          "p": 0.0005831828811611558,
+          "ci95": [
+            -0.6987420127795527,
+            -0.21016986116651964
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.6452385117384202,
+          "ci95": [
+            -1.0,
+            -0.4444444444444445
+          ]
+        },
+        "kendall": {
+          "value": -0.4807401700618652,
+          "ci95": [
+            -1.0,
+            -0.2777777777777778
+          ]
+        }
+      },
+      "grouped_p": 0.0105,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4285714285714286
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.6916852498036807
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.6039806427262634
+      },
+      "q_bh": 0.03805714285714286
+    },
+    {
+      "offline": "timeout/collided",
+      "label": "progress_noncollided",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.6113865707410149,
+          "p": 0.0009055576564164396,
+          "ci95": [
+            -0.8422463402122226,
+            -0.2267080897079205
+          ]
+        },
+        "kendall": {
+          "value": -0.44992349249379693,
+          "p": 0.0012870650610600147,
+          "ci95": [
+            -0.6913183279742765,
+            -0.14097551776504988
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.6113865707410149,
+          "ci95": [
+            -1.0,
+            -0.4166666666666667
+          ]
+        },
+        "kendall": {
+          "value": -0.44992349249379693,
+          "ci95": [
+            -1.0,
+            -0.2777777777777778
+          ]
+        }
+      },
+      "grouped_p": 0.0197,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4285714285714286
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.6872702375708913
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.6010373012377371
+      },
+      "q_bh": 0.05253333333333333
+    },
+    {
+      "offline": "timeout/collided",
+      "label": "safe_progress",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.5440246275441581,
+          "p": 0.004066906717812591,
+          "ci95": [
+            -0.8149126825869434,
+            -0.1464812015637694
+          ]
+        },
+        "kendall": {
+          "value": -0.40678014389850137,
+          "p": 0.003612071159106867,
+          "ci95": [
+            -0.6351942429571967,
+            -0.12860776816034664
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.5440246275441581,
+          "ci95": [
+            -1.0,
+            -0.4218271792247196
+          ]
+        },
+        "kendall": {
+          "value": -0.40678014389850137,
+          "ci95": [
+            -1.0,
+            -0.287824837800531
+          ]
+        }
+      },
+      "grouped_p": 0.0706,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4761904761904762
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.4238411743477874
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.44129094162868365
+      },
+      "q_bh": 0.13033846153846154
+    },
+    {
+      "offline": "timeout/collided",
+      "label": "success_rate",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.36020373870692424,
+          "p": 0.07067124122918728,
+          "ci95": [
+            -0.6862165906948555,
+            0.06883227913323438
+          ]
+        },
+        "kendall": {
+          "value": -0.25656406155896205,
+          "p": 0.0823916546350806,
+          "ci95": [
+            -0.5415830149476074,
+            0.07058172963623247
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.36020373870692424,
+          "ci95": [
+            -1.0,
+            -0.27299919342208745
+          ]
+        },
+        "kendall": {
+          "value": -0.25656406155896205,
+          "ci95": [
+            -1.0,
+            -0.16638394098953493
+          ]
+        }
+      },
+      "grouped_p": 0.2455,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.42004127944129077
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.31444539957527384
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.3496440261972795
+      },
+      "q_bh": 0.36073469387755097
+    },
+    {
+      "offline": "timeout/collided",
+      "label": "collision_free_rate",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": 0.5768575449122495,
+          "p": 0.002035392213601376,
+          "ci95": [
+            0.1835120004772699,
+            0.8140603169167631
+          ]
+        },
+        "kendall": {
+          "value": 0.4143483138568994,
+          "p": 0.0033116440401294894,
+          "ci95": [
+            0.12592021907574424,
+            0.642040955162007
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": 0.5768575449122495,
+          "ci95": [
+            -1.0,
+            0.7151628112398923
+          ]
+        },
+        "kendall": {
+          "value": 0.4143483138568994,
+          "ci95": [
+            -1.0,
+            0.5278846884821402
+          ]
+        }
+      },
+      "grouped_p": 0.0104,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": 0.012049067317796997
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.6772293659040944
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": 0.45550259970866197
+      },
+      "q_bh": 0.03805714285714286
+    },
+    {
+      "offline": "timeout/collided",
+      "label": "penalized_progress_0.5",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.5980509576208252,
+          "p": 0.0012515500050698726,
+          "ci95": [
+            -0.8370071990492306,
+            -0.26575564165243193
+          ]
+        },
+        "kendall": {
+          "value": -0.4437601569801833,
+          "p": 0.0014996326898844895,
+          "ci95": [
+            -0.6761904761904762,
+            -0.1873883319814779
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.5980509576208252,
+          "ci95": [
+            -1.0,
+            -0.4444444444444445
+          ]
+        },
+        "kendall": {
+          "value": -0.4437601569801833,
+          "ci95": [
+            -1.0,
+            -0.2777777777777778
+          ]
+        }
+      },
+      "grouped_p": 0.0325,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4285714285714286
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.5047830652822607
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.47937918637865
+      },
+      "q_bh": 0.073125
+    },
+    {
+      "offline": "timeout/collided",
+      "label": "penalized_progress_1",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.49649513462860945,
+          "p": 0.009881233636082506,
+          "ci95": [
+            -0.7796977627151537,
+            -0.11344770064223723
+          ]
+        },
+        "kendall": {
+          "value": -0.36363679530320575,
+          "p": 0.00928075898315003,
+          "ci95": [
+            -0.608310233701358,
+            -0.09501384693930862
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.49649513462860945,
+          "ci95": [
+            -1.0,
+            -0.2636419870154498
+          ]
+        },
+        "kendall": {
+          "value": -0.36363679530320575,
+          "ci95": [
+            -1.0,
+            -0.15384615384615385
+          ]
+        }
+      },
+      "grouped_p": 0.1321,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4285714285714286
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": -0.2766740999214723
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.32730654280479105
+      },
+      "q_bh": 0.21135999999999996
+    },
+    {
+      "offline": "timeout/collided",
+      "label": "penalized_progress_2",
+      "mechanical": true,
+      "iid": {
+        "n": 26,
+        "spearman": {
+          "value": -0.12856898803054903,
+          "p": 0.5313541433097093,
+          "ci95": [
+            -0.49717507987102183,
+            0.26378712405864546
+          ]
+        },
+        "kendall": {
+          "value": -0.08012336167697753,
+          "p": 0.5664960285739783,
+          "ci95": [
+            -0.339841495944045,
+            0.20257339806233318
+          ]
+        }
+      },
+      "cluster": {
+        "n": 26,
+        "n_groups": 4,
+        "n_boot": 2000,
+        "seed": 19,
+        "skipped": 15,
+        "spearman": {
+          "value": -0.12856898803054903,
+          "ci95": [
+            -1.0,
+            0.18271002821070706
+          ]
+        },
+        "kendall": {
+          "value": -0.08012336167697753,
+          "ci95": [
+            -1.0,
+            0.11070186069251191
+          ]
+        }
+      },
+      "grouped_p": 0.6314,
+      "within_group": {
+        "groups": {
+          "PPO_GST_H20_2026-11-18-08-44-21": {
+            "n": 8,
+            "rho": -0.4047619047619048
+          },
+          "PPO_GST_H20_2026-11-18-19-30-06": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-18-21-54-40": {
+            "n": 1,
+            "rho": null
+          },
+          "PPO_GST_H20_2026-11-19-07-42-55": {
+            "n": 16,
+            "rho": 0.16188378186894656
+          }
+        },
+        "included_n": 24,
+        "size_weighted_rho": -0.02699811367467057
+      },
+      "q_bh": 0.7283428571428571
+    }
+  ]
+}

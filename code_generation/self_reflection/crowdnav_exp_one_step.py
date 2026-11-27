@@ -65,6 +65,8 @@ def main():
     parser.add_argument("--baseline_reward_path", type=str, default="")
     parser.add_argument("--trajectory_num", type=int, default=40)
     parser.add_argument("--train_seed_num", type=int, default=1)
+    parser.add_argument("--label_registry_autoappend", action="store_true",
+                        help="Register Gate 2 evaluations with matched offline scores")
     parser.add_argument("--n_eval_episodes", type=int, default=10)
     parser.add_argument(
         "--final_eval_episodes",

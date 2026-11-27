@@ -1,0 +1,136 @@
+{
+  "n_candidates": 26,
+  "online_target": "mean of per-seed progress on the 50 common validation scenarios",
+  "interval": "paired bootstrap over candidates conditional on the two seeds and scenarios; descriptive submetric comparisons",
+  "covariance_method": "covariance of each weighted component with online ranks divided by the corresponding covariance for the composite; not a decomposition of Spearman rho",
+  "composite": {
+    "rho": -0.6458119658119658,
+    "range": [
+      0.8341716146187608,
+      0.8766221200467696
+    ]
+  },
+  "components": {
+    "offline_rank": {
+      "weight": 0.1,
+      "rho": -0.5439316239316239,
+      "ci95": [
+        -0.7873972091747293,
+        -0.16758111275598322
+      ],
+      "rho_by_seed": [
+        -0.5999999999999999,
+        -0.507008547008547
+      ],
+      "composite_rho_without": -0.7135042735042735,
+      "ablation_delta_ci95": [
+        -0.1929978215513009,
+        0.0158560199549621
+      ],
+      "share_of_covariance_with_online_ranks": 0.25620948285453715,
+      "share_of_composite_variance": 0.2940239355962091
+    },
+    "separation": {
+      "weight": 0.3,
+      "rho": -0.046153846153846156,
+      "ci95": [
+        -0.4352716817763551,
+        0.3400041038345883
+      ],
+      "rho_by_seed": [
+        -0.06393162393162392,
+        -0.027692307692307693
+      ],
+      "composite_rho_without": -0.7613675213675213,
+      "ablation_delta_ci95": [
+        -0.36152920962199303,
+        0.10418478546011176
+      ],
+      "share_of_covariance_with_online_ranks": -0.012356049808960814,
+      "share_of_composite_variance": 0.15515759660019482
+    },
+    "anti_hack": {
+      "weight": 0.3,
+      "rho": -0.31965811965811963,
+      "ci95": [
+        -0.6133770121591021,
+        0.059068982892537564
+      ],
+      "rho_by_seed": [
+        -0.2676923076923077,
+        -0.362051282051282
+      ],
+      "composite_rho_without": -0.5124786324786325,
+      "ablation_delta_ci95": [
+        0.022797337452665288,
+        0.30870371399672647
+      ],
+      "share_of_covariance_with_online_ranks": 0.23441875317536082,
+      "share_of_composite_variance": -0.05185645487129933
+    },
+    "intra_scenario": {
+      "weight": 0.3,
+      "rho": -0.6195690810560699,
+      "ci95": [
+        -0.8816658920662402,
+        -0.21301681015443547
+      ],
+      "rho_by_seed": [
+        -0.6606228026058923,
+        -0.5805680455837386
+      ],
+      "composite_rho_without": -0.7476923076923077,
+      "ablation_delta_ci95": [
+        -0.38587641535736933,
+        0.14920244782296097
+      ],
+      "share_of_covariance_with_online_ranks": 0.5217278137790621,
+      "share_of_composite_variance": 0.6026749226748963
+    }
+  },
+  "diagnostic_rho": {
+    "progress_auc": -0.5108697623848495,
+    "tpe_v1_rate": -0.5174602991697832,
+    "success/collided": -0.41389276435687417,
+    "success/timeout": -0.5030485134130563,
+    "timeout/collided": -0.6452385117384202,
+    "sep_success_collided": -0.5993162393162393,
+    "sep_success_timeout": -0.28478632478632476,
+    "sep_timeout_collided": -0.02358974358974359,
+    "gap_timeout_collided": -0.8140170940170939,
+    "return_std": -0.6991452991452991,
+    "progress_mean": 0.3820763287251044,
+    "flee_mean": 0.7883408309368667,
+    "orbit_mean": 0.6370019974299416
+  },
+  "rank_intra_component_rho": 0.8487856930425786,
+  "v2_composite_rho_on_same_candidates": -0.8153846153846154,
+  "archive_group_sensitivity": {
+    "PPO_GST_H20_2026-11-18-08-44-21": {
+      "n": 8,
+      "rho_within": -0.7380952380952381,
+      "rho_excluding": -0.38493292053663575
+    },
+    "PPO_GST_H20_2026-11-18-19-30-06": {
+      "n": 1,
+      "rho_within": null,
+      "rho_excluding": -0.8146153846153847
+    },
+    "PPO_GST_H20_2026-11-18-21-54-40": {
+      "n": 1,
+      "rho_within": null,
+      "rho_excluding": -0.6453846153846153
+    },
+    "PPO_GST_H20_2026-11-19-07-42-55": {
+      "n": 16,
+      "rho_within": -0.6294117647058822,
+      "rho_excluding": -0.4787878787878787
+    }
+  },
+  "top5": {
+    "top_offline_mean_progress": 0.05177471904835427,
+    "bottom_offline_mean_progress": 0.33836592593156006,
+    "top_online_mean_progress": 0.44729345630835426,
+    "overlap_top_offline_online": 0
+  }
+}
