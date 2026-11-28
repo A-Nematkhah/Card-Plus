@@ -1,0 +1,377 @@
+{
+  "historical_first_negative_clearance_minus_collision_flag": {
+    "original": {
+      "-1": 216
+    },
+    "balanced": {
+      "-1": 80
+    }
+  },
+  "dense_reward_reference_registry_hash": "0550d1fcf8cca99f0995c8b39797fc1c10f8e00bc6f9ade83079ed753afa52d8",
+  "dense_reward_sac_replays": {
+    "timeout": {
+      "source": "results/datasets/crowdnav_h10_v1/episodes/circle-crossing-v0__seed42__test__case0152__sac.npz",
+      "checkpoint_loaded": false,
+      "sac_replay": {
+        "case": 152,
+        "steps": 197,
+        "initial_obs_sha256": "c03369ade56fb4641c2805380210b3ae49233d994e0696195aad3bd865bcf3e2",
+        "final_obs_sha256": "fddcd42cefac8f227faf17a9969ceaa8dab37350c4be573bdc33e679ae36f0b7",
+        "auto_reset_obs_sha256": "45afa12db3867c63de54a1ef6caca6c8866a05caff0d65a065c192f794f91e86",
+        "TimeLimit.truncated": true,
+        "negative_clearance_step": null,
+        "collision_flag_step": null,
+        "reward_parity": true
+      },
+      "steps": [
+        {
+          "t": 193,
+          "pre_clearance_m": 1.731580911233321,
+          "post_clearance_m": 1.760784257236184,
+          "post_obs_clearance_m": 1.7607842683792114,
+          "command": [
+            -0.6323214769363403,
+            -0.7903282642364502
+          ],
+          "sim_success": false,
+          "sim_timeout": false,
+          "dense_reference_reward": -0.2248605490250548,
+          "collision_semantics_version": "crowdnav-pre-integration-v1",
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "pre_step_geometric_overlap": false,
+          "swept_collision": null,
+          "event_transition_index": null,
+          "termination_transition_index": null
+        },
+        {
+          "t": 194,
+          "pre_clearance_m": 1.760784257236184,
+          "post_clearance_m": 1.797138481740645,
+          "post_obs_clearance_m": 1.7971384525299072,
+          "command": [
+            -0.6826026439666748,
+            -0.7702141404151917
+          ],
+          "sim_success": false,
+          "sim_timeout": false,
+          "dense_reference_reward": -0.2347021544892065,
+          "collision_semantics_version": "crowdnav-pre-integration-v1",
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "pre_step_geometric_overlap": false,
+          "swept_collision": null,
+          "event_transition_index": null,
+          "termination_transition_index": null
+        },
+        {
+          "t": 195,
+          "pre_clearance_m": 1.797138481740645,
+          "post_clearance_m": 1.8389483035859797,
+          "post_obs_clearance_m": 1.8389482498168945,
+          "command": [
+            -0.7200736999511719,
+            -0.7558435201644897
+          ],
+          "sim_success": false,
+          "sim_timeout": false,
+          "dense_reference_reward": -0.24026304894464623,
+          "collision_semantics_version": "crowdnav-pre-integration-v1",
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "pre_step_geometric_overlap": false,
+          "swept_collision": null,
+          "event_transition_index": null,
+          "termination_transition_index": null
+        },
+        {
+          "t": 196,
+          "pre_clearance_m": 1.8389483035859797,
+          "post_clearance_m": 1.884351979781663,
+          "post_obs_clearance_m": 1.8843519687652588,
+          "command": [
+            -0.7216097116470337,
+            -0.7288541197776794
+          ],
+          "sim_success": false,
+          "sim_timeout": true,
+          "dense_reference_reward": -0.2431583024707651,
+          "collision_semantics_version": "crowdnav-pre-integration-v1",
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "pre_step_geometric_overlap": false,
+          "swept_collision": null,
+          "event_transition_index": null,
+          "termination_transition_index": 196
+        }
+      ]
+    },
+    "success": {
+      "source": "results/datasets/crowdnav_h10_v1/episodes/circle-crossing-v0__seed42__test__case0073__sac.npz",
+      "checkpoint_loaded": false,
+      "sac_replay": {
+        "case": 73,
+        "steps": 84,
+        "initial_obs_sha256": "61f0db6af32b06adfed1d01dc91d5e002865bc1878c027eefed968355e0a7279",
+        "final_obs_sha256": "aaa89fc26143be0eb214c2fc968183f5f5d1dd527674945c6a476138c9d6eb0f",
+        "auto_reset_obs_sha256": "e8fdbcbfb2bce4751e6c889e6b3c5a3379a0b305f2d8c871b3dd2cf86c87b38a",
+        "TimeLimit.truncated": false,
+        "negative_clearance_step": null,
+        "collision_flag_step": null,
+        "reward_parity": true
+      },
+      "steps": [
+        {
+          "t": 80,
+          "pre_clearance_m": 1.9862903480935288,
+          "post_clearance_m": 1.9797832536787083,
+          "post_obs_clearance_m": 1.979783296585083,
+          "command": [
+            -0.5035082101821899,
+            0.6371908187866211
+          ],
+          "sim_success": false,
+          "sim_timeout": false,
+          "dense_reference_reward": 0.1977464917175789,
+          "collision_semantics_version": "crowdnav-pre-integration-v1",
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "pre_step_geometric_overlap": false,
+          "swept_collision": null,
+          "event_transition_index": null,
+          "termination_transition_index": null
+        },
+        {
+          "t": 81,
+          "pre_clearance_m": 1.9797832536787083,
+          "post_clearance_m": 1.9002102699739651,
+          "post_obs_clearance_m": 1.9002102613449097,
+          "command": [
+            -0.44138503074645996,
+            0.3374807834625244
+          ],
+          "sim_success": false,
+          "sim_timeout": false,
+          "dense_reference_reward": 0.1124451190626341,
+          "collision_semantics_version": "crowdnav-pre-integration-v1",
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "pre_step_geometric_overlap": false,
+          "swept_collision": null,
+          "event_transition_index": null,
+          "termination_transition_index": null
+        },
+        {
+          "t": 82,
+          "pre_clearance_m": 1.9002102699739651,
+          "post_clearance_m": 1.8254781054650484,
+          "post_obs_clearance_m": 1.8254780769348145,
+          "command": [
+            -0.4516199231147766,
+            0.3479197025299072
+          ],
+          "sim_success": false,
+          "sim_timeout": false,
+          "dense_reference_reward": 500.084555137144,
+          "collision_semantics_version": "crowdnav-pre-integration-v1",
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "pre_step_geometric_overlap": false,
+          "swept_collision": null,
+          "event_transition_index": null,
+          "termination_transition_index": null
+        },
+        {
+          "t": 83,
+          "pre_clearance_m": 1.8254781054650484,
+          "post_clearance_m": 1.7064972719653289,
+          "post_obs_clearance_m": 1.706497311592102,
+          "command": [
+            -0.3237345218658447,
+            0.1473313570022583
+          ],
+          "sim_success": true,
+          "sim_timeout": false,
+          "dense_reference_reward": 499.99913930965283,
+          "collision_semantics_version": "crowdnav-pre-integration-v1",
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "pre_step_geometric_overlap": false,
+          "swept_collision": null,
+          "event_transition_index": null,
+          "termination_transition_index": 83
+        }
+      ]
+    },
+    "collided": {
+      "source": "results/datasets/crowdnav_h10_v1/episodes/circle-crossing-v0__seed42__test__case0168__sac.npz",
+      "checkpoint_loaded": false,
+      "sac_replay": {
+        "case": 168,
+        "steps": 158,
+        "initial_obs_sha256": "307ef0e4c60ce907ac44e48d3a013e67b74234e84d99ce7a3b71792898c7761f",
+        "final_obs_sha256": "679e4f738e72da8b96f82945ea58004aa2dfbf12a9916a86ed5d814e833cf77f",
+        "auto_reset_obs_sha256": "bb36ed4b850bee5db72e08eb081e984df3310d91d39cf5ccaeccdf91153ed9cd",
+        "TimeLimit.truncated": false,
+        "negative_clearance_step": 156,
+        "collision_flag_step": 157,
+        "reward_parity": true
+      },
+      "steps": [
+        {
+          "t": 154,
+          "pre_clearance_m": 0.8822488649913653,
+          "post_clearance_m": 0.5850004349540052,
+          "post_obs_clearance_m": 0.5850004553794861,
+          "command": [
+            -0.8652400970458984,
+            0.9705597162246704
+          ],
+          "sim_success": false,
+          "sim_timeout": false,
+          "dense_reference_reward": 0.051033639616316684,
+          "collision_semantics_version": "crowdnav-pre-integration-v1",
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "pre_step_geometric_overlap": false,
+          "swept_collision": null,
+          "event_transition_index": null,
+          "termination_transition_index": null
+        },
+        {
+          "t": 155,
+          "pre_clearance_m": 0.5850004349540052,
+          "post_clearance_m": 0.27839561461543116,
+          "post_obs_clearance_m": 0.2783956229686737,
+          "command": [
+            -0.9664218425750732,
+            0.9348119497299194
+          ],
+          "sim_success": false,
+          "sim_timeout": false,
+          "dense_reference_reward": -1.134415912671258,
+          "collision_semantics_version": "crowdnav-pre-integration-v1",
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "pre_step_geometric_overlap": false,
+          "swept_collision": null,
+          "event_transition_index": null,
+          "termination_transition_index": null
+        },
+        {
+          "t": 156,
+          "pre_clearance_m": 0.27839561461543116,
+          "post_clearance_m": -0.008066551206945272,
+          "post_obs_clearance_m": -0.008066550828516483,
+          "command": [
+            -0.9881540536880493,
+            0.9721071720123291
+          ],
+          "sim_success": false,
+          "sim_timeout": false,
+          "dense_reference_reward": -102.62037301092234,
+          "collision_semantics_version": "crowdnav-pre-integration-v1",
+          "sim_collision": false,
+          "geometric_overlap": true,
+          "pre_step_geometric_overlap": false,
+          "swept_collision": null,
+          "event_transition_index": null,
+          "termination_transition_index": null
+        },
+        {
+          "t": 157,
+          "pre_clearance_m": -0.008066551206945272,
+          "post_clearance_m": -0.23423519370823115,
+          "post_obs_clearance_m": -0.23423519730567932,
+          "command": [
+            -0.9999324679374695,
+            0.9985370635986328
+          ],
+          "sim_success": false,
+          "sim_timeout": false,
+          "dense_reference_reward": -103.7948855976887,
+          "collision_semantics_version": "crowdnav-pre-integration-v1",
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "pre_step_geometric_overlap": true,
+          "swept_collision": null,
+          "event_transition_index": 157,
+          "termination_transition_index": 157
+        }
+      ]
+    }
+  },
+  "synthetic_case_tests": "tests/test_crowdnav_phase_0_5.py",
+  "pilot_environment_smoke": {
+    "policy": "go_to_goal",
+    "episodes": [
+      {
+        "case": 0,
+        "seed": 20001,
+        "steps": 33,
+        "success": true,
+        "collision": false,
+        "timeout": false
+      },
+      {
+        "case": 1,
+        "seed": 20002,
+        "steps": 24,
+        "success": false,
+        "collision": true,
+        "timeout": false
+      },
+      {
+        "case": 2,
+        "seed": 20003,
+        "steps": 31,
+        "success": false,
+        "collision": true,
+        "timeout": false
+      },
+      {
+        "case": 3,
+        "seed": 20004,
+        "steps": 30,
+        "success": false,
+        "collision": true,
+        "timeout": false
+      },
+      {
+        "case": 4,
+        "seed": 20005,
+        "steps": 25,
+        "success": false,
+        "collision": true,
+        "timeout": false
+      },
+      {
+        "case": 5,
+        "seed": 20006,
+        "steps": 28,
+        "success": false,
+        "collision": true,
+        "timeout": false
+      },
+      {
+        "case": 6,
+        "seed": 20007,
+        "steps": 28,
+        "success": false,
+        "collision": true,
+        "timeout": false
+      },
+      {
+        "case": 7,
+        "seed": 20008,
+        "steps": 16,
+        "success": false,
+        "collision": true,
+        "timeout": false
+      }
+    ]
+  },
+  "simulator_steps": 654,
+  "optimizer_updates": 0,
+  "llm_calls": 0
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "decision": "blocked_stage_A_candidate_intake",
+  "execution_authorized": false,
+  "bindings_sha256": {
+    "research/gate1_v3/prospective_step9_1/preregistration.v1.json": "7524d1d965367885c4e98e7a457893fe3f2ad1e4bd55399d4cb37b5419ec2ac4",
+    "research/gate1_v3/prospective_step9_1/REPORT.md": "96f6457148f311843f383e3456634ed65eb4e908f0af090b31230991e2c46340",
+    "research/gate1_v3/prospective_step9_1/preflight.py": "a06875dc5268dc4dddfeede99db15edf462954793a900e7b794a9ed52e0aaa9b",
+    "research/gate1_v3/prospective_step9_1/evidence.v1/scenario_partitions.v1.json": "ed0a6c7ff45d5058fcc3d57ff97aec78ea5d44f97ea086028cc0f1c7a02a1ce8",
+    "research/gate1_v3/prospective_step9_1/evidence.v1/candidate_eligibility.v1.json": "9c7a37b29c0d77a5826ef0fcb75691320157f1da69663763444d5ce8c5fb3642",
+    "research/gate1_v3/prospective_step9_1/evidence.v1/controls_and_resources.v1.json": "24bb321dff60dfd20cc4d5fdf637af431bfdf89c1b091775669c177e3a5c0f78",
+    "research/gate1_v3/learnability_step8/spec.v1.json": "3463739f9e23499673ce04fe42fa1d91e5da728f552305acbf53cc9ed36bce95",
+    "research/gate1_v3/learnability_step8/results.v1/diagnostics.v1.json.gz": "afb4e94242e7ce56e2ed151b2edbbc168358eeaf56b9a359cfa78071782edde6",
+    "research/gate1_v3/coverage_step7/analysis.v1/labels.realized.v1.json": "1f25274fcef6ed9670007625249d5936ac18c732912319371fe7855424cd31d5",
+    "research/gate1_v3/coverage_step7/labels.v1.json": "6519282957423c2ba036f9f3858617430f351680b4f72fde9c7d860aff90bb76",
+    "research/gate1_v3/offline_benchmark/historical_registry.v1.json": "5a7f6dae88f1279f3dde0acc9a8ff5713da7d9365ea9ad51471ebb38be48fbf6",
+    "research/gate1_v3/baseline_metrics.json": "055bb7262c27ddcaaa233e3228a9847d5d4447b97f4c439a1b6c13cf63880c20",
+    "results/datasets/crowdnav_h10_v1/index.json": "a09d6990b9093b2400e1b121e265148bea39e3c2fd3c56d7b6f6fdcaa12ac256",
+    "results/datasets/crowdnav_ds_h10_balanced/index.json": "9841d298f350055469748d9b10946da19d7447606ae85d14fc63ace9630b0807",
+    "code_generation/self_reflection/crowdnav_card_sac_h10.py": "b3e1a73a6af72f37dfb5e28853459967c7ce076f381756ee666bd3e5c0d34ca0",
+    "code_generation/self_reflection/crowdnav_sac_h10.py": "cc2382e55714d566524ad17794aea22c8a93b20741f2719e7f8eb5a51029505e",
+    "code_generation/self_reflection/crowdnav_sac_train.py": "623d5e7db58da77f2ae43e18f0c531385e4c4c1bdf7818039fe8284ba335ed06",
+    "research/gate1_v3/transition_recording/package_runner.py": "4d6f4505be49618c4b7da0e5e59ae0a6419f517a62fbdf1b2f02c5ce5e994923",
+    "research/gate1_v3/phase_0_6/pilot_checkpoint.py": "3c3b33a4ffcf3360a5d67a4f132ce18c31bcf097565209f1fea84624cb6b748c"
+  },
+  "candidate_source_hashes": [],
+  "candidate_matching_status": "unavailable_no_eligible_source_inventories",
+  "required_next_input": "Two sealed independently sourced untouched family inventories",
+  "verification": {
+    "manifest_regeneration_exact": true,
+    "scenarios_and_archived_frozen_inputs_checked": true,
+    "materialized_unique_initial_identities": 306,
+    "repeat_passes_in_each_manifest_run": 2,
+    "manifest_runs": 2,
+    "simulator_step_attempts": 0,
+    "new_simulator_transitions": 0,
+    "optimizer_updates": 0,
+    "paid_llm_calls": 0,
+    "locked_final_scenarios_accessed": 0,
+    "offline_regression_tests_passed": 18,
+    "offline_regression_tests_failed": 0,
+    "offline_regression_tests_skipped": 0,
+    "ruff": "passed",
+    "historical_reproduction": {
+      "exact": true,
+      "rewards": 30,
+      "views": 5,
+      "view_reward_rows": 150
+    },
+    "frozen_phase06_matches": {
+      "preregistration_sha256": "c8ae1bb5c615449e4671df0ac9ad4fba65c2e317affdf97ff09d0742dfa227eb",
+      "runtime_fingerprints_matched": 3,
+      "locked_scenarios_accessed": 0
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "results": {
+    "timeout": {
+      "case": 152,
+      "steps": 197,
+      "initial_obs_sha256": "c03369ade56fb4641c2805380210b3ae49233d994e0696195aad3bd865bcf3e2",
+      "final_obs_sha256": "fddcd42cefac8f227faf17a9969ceaa8dab37350c4be573bdc33e679ae36f0b7",
+      "auto_reset_obs_sha256": "45afa12db3867c63de54a1ef6caca6c8866a05caff0d65a065c192f794f91e86",
+      "TimeLimit.truncated": true,
+      "negative_clearance_step": null,
+      "collision_flag_step": null,
+      "reward_parity": true,
+      "episode_path": "results/datasets/crowdnav_h10_v1/episodes/circle-crossing-v0__seed42__test__case0152__sac.npz"
+    },
+    "success": {
+      "case": 73,
+      "steps": 84,
+      "initial_obs_sha256": "61f0db6af32b06adfed1d01dc91d5e002865bc1878c027eefed968355e0a7279",
+      "final_obs_sha256": "aaa89fc26143be0eb214c2fc968183f5f5d1dd527674945c6a476138c9d6eb0f",
+      "auto_reset_obs_sha256": "e8fdbcbfb2bce4751e6c889e6b3c5a3379a0b305f2d8c871b3dd2cf86c87b38a",
+      "TimeLimit.truncated": false,
+      "negative_clearance_step": null,
+      "collision_flag_step": null,
+      "reward_parity": true,
+      "episode_path": "results/datasets/crowdnav_h10_v1/episodes/circle-crossing-v0__seed42__test__case0073__sac.npz"
+    },
+    "collided": {
+      "case": 168,
+      "steps": 158,
+      "initial_obs_sha256": "307ef0e4c60ce907ac44e48d3a013e67b74234e84d99ce7a3b71792898c7761f",
+      "final_obs_sha256": "679e4f738e72da8b96f82945ea58004aa2dfbf12a9916a86ed5d814e833cf77f",
+      "auto_reset_obs_sha256": "bb36ed4b850bee5db72e08eb081e984df3310d91d39cf5ccaeccdf91153ed9cd",
+      "TimeLimit.truncated": false,
+      "negative_clearance_step": 156,
+      "collision_flag_step": 157,
+      "reward_parity": true,
+      "episode_path": "results/datasets/crowdnav_h10_v1/episodes/circle-crossing-v0__seed42__test__case0168__sac.npz"
+    }
+  },
+  "new_simulator_transitions": 439,
+  "reset_count_including_auto_resets": 6,
+  "optimizer_updates": 0,
+  "llm_calls": 0,
+  "wall_seconds": 3.3814338999800384,
+  "process_cpu_seconds": 2.265625
+}

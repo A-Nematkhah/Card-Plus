@@ -1,0 +1,4726 @@
+{
+  "schema_version": 1,
+  "partition": "development",
+  "status": "complete",
+  "selection_sha256": "c434b5d36312b24bd4a16d03031efed0795cc5f9ca82873fa02110b284b9a413",
+  "continuation": "cautious",
+  "requested_horizon": "20",
+  "anchors": {
+    "668bdec089f920687b6016a915421b932edf83664234451d86f4884a62619971": {
+      "source_anchor": "research/gate1_v3/branching_mvp/inputs/anchors/668bdec089f920687b6016a915421b932edf83664234451d86f4884a62619971.json.gz",
+      "source_anchor_file_sha256": "307e6fcff46cf40879899a16ee5fa29ec5e727fc282fee0f11be6930a32c7592",
+      "source_archive": "research/gate1_v3/branching_mvp/inputs/transitions",
+      "source_archive_manifest_sha256": "235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e",
+      "origin": {
+        "run_id": "anchor-smoke",
+        "first_training_step": 0,
+        "episode_id": 0,
+        "case": 0,
+        "nominal_seed": 6440000,
+        "effective_seed": 6442000,
+        "initial_state_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+        "initial_counters": {
+          "train": 1,
+          "test": 0,
+          "val": 0
+        }
+      },
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "factual_episode_key": "235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e-0"
+    },
+    "61b74032ca51e08bfaa2f4b36e44072f688e8d4f92a488d510404ba1b88df6a9": {
+      "source_anchor": "research/gate1_v3/branching_mvp/inputs/anchors/61b74032ca51e08bfaa2f4b36e44072f688e8d4f92a488d510404ba1b88df6a9.json.gz",
+      "source_anchor_file_sha256": "a809ee318f5c9c578c50463e3322f71fff74087857251561c04e95ee346ce115",
+      "source_archive": "research/gate1_v3/branching_mvp/inputs/transitions",
+      "source_archive_manifest_sha256": "235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e",
+      "origin": {
+        "run_id": "anchor-smoke",
+        "first_training_step": 0,
+        "episode_id": 0,
+        "case": 0,
+        "nominal_seed": 6440000,
+        "effective_seed": 6442000,
+        "initial_state_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+        "initial_counters": {
+          "train": 1,
+          "test": 0,
+          "val": 0
+        }
+      },
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "factual_episode_key": "235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e-0"
+    },
+    "2cc42bc74f43bf9700be4ad080e90e0fd5f8aebfc2ad7bb7d8bf1c01bec920b5": {
+      "source_anchor": "research/gate1_v3/branching_mvp/inputs/anchors/2cc42bc74f43bf9700be4ad080e90e0fd5f8aebfc2ad7bb7d8bf1c01bec920b5.json.gz",
+      "source_anchor_file_sha256": "0668394e1560775cad61d5214e4d6fd2533ba98e17e539d56f1f45962165537c",
+      "source_archive": "research/gate1_v3/branching_mvp/inputs/transitions",
+      "source_archive_manifest_sha256": "235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e",
+      "origin": {
+        "run_id": "anchor-smoke",
+        "first_training_step": 11,
+        "episode_id": 1,
+        "case": 1,
+        "nominal_seed": 6440000,
+        "effective_seed": 6442001,
+        "initial_state_sha256": "285d634fb298286e5a6e3e24bcc56b0d8ef1f1a49f0e5c6897128360df4e952d",
+        "initial_counters": {
+          "train": 2,
+          "test": 0,
+          "val": 0
+        }
+      },
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "factual_episode_key": "235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e-1"
+    },
+    "82e4b38794571be60e436293e58683fe609f3f17f3bcc5ff800253764d9e04fe": {
+      "source_anchor": "research/gate1_v3/branching_mvp/inputs/anchors/82e4b38794571be60e436293e58683fe609f3f17f3bcc5ff800253764d9e04fe.json.gz",
+      "source_anchor_file_sha256": "87edf523e9b2b7733d1ca39d24c8856ca4377c0fa61bb1b62fa6594364548364",
+      "source_archive": "research/gate1_v3/branching_mvp/inputs/transitions",
+      "source_archive_manifest_sha256": "235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e",
+      "origin": {
+        "run_id": "anchor-smoke",
+        "first_training_step": 11,
+        "episode_id": 1,
+        "case": 1,
+        "nominal_seed": 6440000,
+        "effective_seed": 6442001,
+        "initial_state_sha256": "285d634fb298286e5a6e3e24bcc56b0d8ef1f1a49f0e5c6897128360df4e952d",
+        "initial_counters": {
+          "train": 2,
+          "test": 0,
+          "val": 0
+        }
+      },
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "factual_episode_key": "235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e-1"
+    },
+    "1d6da0b4f3e4b44c3834692c49e2844e3b06e46c694c6c2aecf2260208d0a33d": {
+      "source_anchor": "research/gate1_v3/branching_mvp/inputs/anchors/1d6da0b4f3e4b44c3834692c49e2844e3b06e46c694c6c2aecf2260208d0a33d.json.gz",
+      "source_anchor_file_sha256": "2594eee4a2b0104fd5709c6935523f52f0e102b88932add5be9939430d28ef00",
+      "source_archive": "research/gate1_v3/branching_mvp/inputs/transitions",
+      "source_archive_manifest_sha256": "235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e",
+      "origin": {
+        "run_id": "anchor-smoke",
+        "first_training_step": 199,
+        "episode_id": 3,
+        "case": 3,
+        "nominal_seed": 6440000,
+        "effective_seed": 6442003,
+        "initial_state_sha256": "616b2fd5949a64e03dd79dfa832a9f2abc7d69c089f11a285f313ccdca321ed0",
+        "initial_counters": {
+          "train": 4,
+          "test": 0,
+          "val": 0
+        }
+      },
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "factual_episode_key": "235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e-3"
+    },
+    "2a2a2647332afcedf2e1e69ed6a426c26e317b79d4f145545393cae7ca0c303b": {
+      "source_anchor": "research/gate1_v3/branching_mvp/inputs/anchors/2a2a2647332afcedf2e1e69ed6a426c26e317b79d4f145545393cae7ca0c303b.json.gz",
+      "source_anchor_file_sha256": "213b2f3a9fa5dd37c1ab5a392b28a68525e421076b7def9895a0735b333fed37",
+      "source_archive": "research/gate1_v3/branching_mvp/inputs/transitions",
+      "source_archive_manifest_sha256": "235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e",
+      "origin": {
+        "run_id": "anchor-smoke",
+        "first_training_step": 199,
+        "episode_id": 3,
+        "case": 3,
+        "nominal_seed": 6440000,
+        "effective_seed": 6442003,
+        "initial_state_sha256": "616b2fd5949a64e03dd79dfa832a9f2abc7d69c089f11a285f313ccdca321ed0",
+        "initial_counters": {
+          "train": 4,
+          "test": 0,
+          "val": 0
+        }
+      },
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "factual_episode_key": "235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e-3"
+    }
+  },
+  "factual_episodes": {
+    "235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e-0": {
+      "file": "factual-235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e-0.npz",
+      "sha256": "eae126ebeb9cf2a1196267d89946ed861771a10b082a7442bea14c49f61d3c44",
+      "transitions": 11,
+      "complete": true
+    },
+    "235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e-1": {
+      "file": "factual-235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e-1.npz",
+      "sha256": "784b03fed833c2a103f0db1aaf9dc5959e8b87aa4d3b0eb2d92f4fee345890c1",
+      "transitions": 47,
+      "complete": true
+    },
+    "235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e-3": {
+      "file": "factual-235a616ee1f44155541de394a4415acd3b96763c1bf3684ff895287da754fd1e-3.npz",
+      "sha256": "60d03d9aeef15199f6a9113f8e6dc3893d0b34812c8fa9c32db23449bfdaa854",
+      "transitions": 197,
+      "complete": true
+    }
+  },
+  "branches": [
+    {
+      "anchor_id": "668bdec089f920687b6016a915421b932edf83664234451d86f4884a62619971",
+      "intervention": "factual",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442000,
+      "initial_episode_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/0",
+      "parent_episode_id": 0,
+      "branch_id": "f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442",
+      "scenario_group": "crowdnav-h10-effective-seed-6442000",
+      "partition": "development",
+      "initial_state_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "initial_observation_sha256": "fe35987a19fff9e5b254be522a9585a09ad71736981758f8264c1827f433a4d5",
+      "initial_rng_sha256": "36a902f13d4ab3010de314a730dbdf47fa5401f297acfdbadd4e6cbc8a310a53",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 0,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "f456ac1fec334816d8d578b8b71e06ceecb76a8e6c8ce31318193298aeb56211",
+      "seconds": 0.3824173999018967,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.0,
+          "normalized_goal_progress": 0.0,
+          "minimum_clearance_m": 1.8212042801424506,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.0,
+          "max_human_displacement_m": 0.24928860699300825
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.6999998092651367,
+          "normalized_goal_progress": 0.0745290726164045,
+          "minimum_clearance_m": 1.5637989138195518,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.6999996304512024,
+          "max_human_displacement_m": 1.2492456981282447
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.325000286102295,
+          "normalized_goal_progress": 0.35401322185021017,
+          "minimum_clearance_m": 0.7900260652117026,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.3249998092651367,
+          "max_human_displacement_m": 5.340173439527765
+        }
+      },
+      "file": "branch-f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442.npz",
+      "sha256": "4613220fa654dbb5acb96ea6d1621b8e2068a94ac3c59d501d21988dbbf85509"
+    },
+    {
+      "anchor_id": "668bdec089f920687b6016a915421b932edf83664234451d86f4884a62619971",
+      "intervention": "progress",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442000,
+      "initial_episode_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/0",
+      "parent_episode_id": 0,
+      "branch_id": "d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c",
+      "scenario_group": "crowdnav-h10-effective-seed-6442000",
+      "partition": "development",
+      "initial_state_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "initial_observation_sha256": "fe35987a19fff9e5b254be522a9585a09ad71736981758f8264c1827f433a4d5",
+      "initial_rng_sha256": "36a902f13d4ab3010de314a730dbdf47fa5401f297acfdbadd4e6cbc8a310a53",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 0,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "3f191087e2e0c48bdfd4483826100edd7ab9beef92b6b7e7d8ed7fe576b0ff25",
+      "seconds": 0.12605790002271533,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.16250038146972656,
+          "normalized_goal_progress": 0.017301437186768482,
+          "minimum_clearance_m": 1.9836212055473534,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.16249987483024597,
+          "max_human_displacement_m": 0.24928860699300825
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.8625001907348633,
+          "normalized_goal_progress": 0.09183050980317298,
+          "minimum_clearance_m": 1.7257743698422894,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.8624999523162842,
+          "max_human_displacement_m": 1.2492456981282447
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.4875001907348633,
+          "normalized_goal_progress": 0.3713146082680631,
+          "minimum_clearance_m": 0.9395624538237455,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.487499713897705,
+          "max_human_displacement_m": 5.340173439527765
+        }
+      },
+      "file": "branch-d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c.npz",
+      "sha256": "ad26ec37948a8c5e3f1c4234daf0e0895f7dd9596a268c357f06ecc0e3236628"
+    },
+    {
+      "anchor_id": "668bdec089f920687b6016a915421b932edf83664234451d86f4884a62619971",
+      "intervention": "cautious",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442000,
+      "initial_episode_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/0",
+      "parent_episode_id": 0,
+      "branch_id": "a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242",
+      "scenario_group": "crowdnav-h10-effective-seed-6442000",
+      "partition": "development",
+      "initial_state_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "initial_observation_sha256": "fe35987a19fff9e5b254be522a9585a09ad71736981758f8264c1827f433a4d5",
+      "initial_rng_sha256": "36a902f13d4ab3010de314a730dbdf47fa5401f297acfdbadd4e6cbc8a310a53",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 0,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "a6a92f43b41d9ecc6cabd49d82a3934bbb9cbddac237575b3d41721586518f5a",
+      "seconds": 0.12660439999308437,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.17499923706054688,
+          "normalized_goal_progress": 0.018632192000727823,
+          "minimum_clearance_m": 1.9961152423955817,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.17499978840351105,
+          "max_human_displacement_m": 0.24928860699300825
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.8750009536743164,
+          "normalized_goal_progress": 0.09316146769279444,
+          "minimum_clearance_m": 1.73823696229662,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.8749998807907104,
+          "max_human_displacement_m": 1.2492456981282447
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.5,
+          "normalized_goal_progress": 0.37264546461985354,
+          "minimum_clearance_m": 0.9511690263815915,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.499999761581421,
+          "max_human_displacement_m": 5.340173439527765
+        }
+      },
+      "file": "branch-a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242.npz",
+      "sha256": "42ae1f5083248e690012ef798207bd3937f42aafb8283009e7ec6b6924c40e77"
+    },
+    {
+      "anchor_id": "668bdec089f920687b6016a915421b932edf83664234451d86f4884a62619971",
+      "intervention": "lateral",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442000,
+      "initial_episode_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/0",
+      "parent_episode_id": 0,
+      "branch_id": "3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb",
+      "scenario_group": "crowdnav-h10-effective-seed-6442000",
+      "partition": "development",
+      "initial_state_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "initial_observation_sha256": "fe35987a19fff9e5b254be522a9585a09ad71736981758f8264c1827f433a4d5",
+      "initial_rng_sha256": "36a902f13d4ab3010de314a730dbdf47fa5401f297acfdbadd4e6cbc8a310a53",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 0,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "0fc817032b200d51832405bccaa64a0f265b434b39675691a42e30660123f7cd",
+      "seconds": 0.12107490003108978,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": -0.0010061264038085938,
+          "normalized_goal_progress": -0.00010712241177530165,
+          "minimum_clearance_m": 1.8295322440777337,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.13750004768371582,
+          "max_human_displacement_m": 0.24928860699300825
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.6989936828613281,
+          "normalized_goal_progress": 0.07442195020462919,
+          "minimum_clearance_m": 1.5567670017738466,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.8375000953674316,
+          "max_human_displacement_m": 1.2492456981282447
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.32399320602417,
+          "normalized_goal_progress": 0.3539059979006038,
+          "minimum_clearance_m": 0.7555021084095537,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.4624998569488525,
+          "max_human_displacement_m": 5.340173439527765
+        }
+      },
+      "file": "branch-3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb.npz",
+      "sha256": "a3dfabf8a5ebcf3a38a5c9fd7a288e3cb7ba334bac65e4b7ddf8cafd5a15ab0d"
+    },
+    {
+      "anchor_id": "668bdec089f920687b6016a915421b932edf83664234451d86f4884a62619971",
+      "intervention": "wait",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442000,
+      "initial_episode_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/0",
+      "parent_episode_id": 0,
+      "branch_id": "03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef",
+      "scenario_group": "crowdnav-h10-effective-seed-6442000",
+      "partition": "development",
+      "initial_state_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "initial_observation_sha256": "fe35987a19fff9e5b254be522a9585a09ad71736981758f8264c1827f433a4d5",
+      "initial_rng_sha256": "36a902f13d4ab3010de314a730dbdf47fa5401f297acfdbadd4e6cbc8a310a53",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 0,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "f456ac1fec334816d8d578b8b71e06ceecb76a8e6c8ce31318193298aeb56211",
+      "seconds": 0.12394169997423887,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.0,
+          "normalized_goal_progress": 0.0,
+          "minimum_clearance_m": 1.8212042801424506,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.0,
+          "max_human_displacement_m": 0.24928860699300825
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.6999998092651367,
+          "normalized_goal_progress": 0.0745290726164045,
+          "minimum_clearance_m": 1.5637989138195518,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.6999996304512024,
+          "max_human_displacement_m": 1.2492456981282447
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.325000286102295,
+          "normalized_goal_progress": 0.35401322185021017,
+          "minimum_clearance_m": 0.7900260652117026,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.3249998092651367,
+          "max_human_displacement_m": 5.340173439527765
+        }
+      },
+      "file": "branch-03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef.npz",
+      "sha256": "4613220fa654dbb5acb96ea6d1621b8e2068a94ac3c59d501d21988dbbf85509"
+    },
+    {
+      "anchor_id": "668bdec089f920687b6016a915421b932edf83664234451d86f4884a62619971",
+      "intervention": "fast_progress",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442000,
+      "initial_episode_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/0",
+      "parent_episode_id": 0,
+      "branch_id": "ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040",
+      "scenario_group": "crowdnav-h10-effective-seed-6442000",
+      "partition": "development",
+      "initial_state_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "initial_observation_sha256": "fe35987a19fff9e5b254be522a9585a09ad71736981758f8264c1827f433a4d5",
+      "initial_rng_sha256": "36a902f13d4ab3010de314a730dbdf47fa5401f297acfdbadd4e6cbc8a310a53",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 0,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "500bd90af618e9fd8bb6d51d66e723fee9325dc1612762819291a517ff0b8c47",
+      "seconds": 0.13266150001436472,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.25,
+          "normalized_goal_progress": 0.026617533187132395,
+          "minimum_clearance_m": 2.0624953561660577,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.2499997615814209,
+          "max_human_displacement_m": 0.24928860699300825
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.9500007629394531,
+          "normalized_goal_progress": 0.10114670734136795,
+          "minimum_clearance_m": 1.813020392506661,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.9499998688697815,
+          "max_human_displacement_m": 1.2492456981282447
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.5749998092651367,
+          "normalized_goal_progress": 0.38063070426842704,
+          "minimum_clearance_m": 1.0210769454854554,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.5749995708465576,
+          "max_human_displacement_m": 5.340173439527765
+        }
+      },
+      "file": "branch-ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040.npz",
+      "sha256": "fb84fca05a91eb523e330caf5e756cf85a7ccf94d3505f4ba69d4586b28bc5f7"
+    },
+    {
+      "anchor_id": "61b74032ca51e08bfaa2f4b36e44072f688e8d4f92a488d510404ba1b88df6a9",
+      "intervention": "factual",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442000,
+      "initial_episode_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/0",
+      "parent_episode_id": 0,
+      "branch_id": "c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878",
+      "scenario_group": "crowdnav-h10-effective-seed-6442000",
+      "partition": "development",
+      "initial_state_sha256": "9edbc056d72e18a1729c6134d115193621e3fd7ae49372723519a38bd78481d3",
+      "initial_observation_sha256": "641793ed575859bb3fd5a156ad73ff512a6fa57208490469e5a5f0fa0ed084d5",
+      "initial_rng_sha256": "36a902f13d4ab3010de314a730dbdf47fa5401f297acfdbadd4e6cbc8a310a53",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 9,
+      "actual_branch_transitions": 2,
+      "stop": "simulator_termination",
+      "trajectory_fingerprint": "8e5090f85fefdc2c0d2c5c9fba03734145ea0438fee8edbb9755d0defb83ff23",
+      "seconds": 0.13042110006790608,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.0,
+          "normalized_goal_progress": 0.0,
+          "minimum_clearance_m": -0.0794345244098828,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.0,
+          "max_human_displacement_m": 0.27356118605696783
+        },
+        "5": {
+          "steps": 2,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": 0.14033031463623047,
+          "normalized_goal_progress": 0.014940987227962381,
+          "minimum_clearance_m": -0.0794345244098828,
+          "discomfort_seconds": 0.5,
+          "elapsed_seconds": 0.5,
+          "path_length_m": 0.2499999701976776,
+          "max_human_displacement_m": 0.5526512352276015
+        },
+        "20": {
+          "steps": 2,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": 0.14033031463623047,
+          "normalized_goal_progress": 0.014940987227962381,
+          "minimum_clearance_m": -0.0794345244098828,
+          "discomfort_seconds": 0.5,
+          "elapsed_seconds": 0.5,
+          "path_length_m": 0.2499999701976776,
+          "max_human_displacement_m": 0.5526512352276015
+        }
+      },
+      "file": "branch-c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878.npz",
+      "sha256": "28a4632512bdd2c4cebba0d58c46cd5d0487c642a79b4a9b5572ec9efb18ae5c"
+    },
+    {
+      "anchor_id": "61b74032ca51e08bfaa2f4b36e44072f688e8d4f92a488d510404ba1b88df6a9",
+      "intervention": "progress",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442000,
+      "initial_episode_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/0",
+      "parent_episode_id": 0,
+      "branch_id": "21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166",
+      "scenario_group": "crowdnav-h10-effective-seed-6442000",
+      "partition": "development",
+      "initial_state_sha256": "9edbc056d72e18a1729c6134d115193621e3fd7ae49372723519a38bd78481d3",
+      "initial_observation_sha256": "641793ed575859bb3fd5a156ad73ff512a6fa57208490469e5a5f0fa0ed084d5",
+      "initial_rng_sha256": "36a902f13d4ab3010de314a730dbdf47fa5401f297acfdbadd4e6cbc8a310a53",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 9,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "47ebc6fb0d102456ed43fd313e6c7b0e97c433eda7f235ded142de56c29b2c6b",
+      "seconds": 0.14772570005152375,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.16250038146972656,
+          "normalized_goal_progress": 0.017301437186768482,
+          "minimum_clearance_m": 0.024208311376993807,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.16249987483024597,
+          "max_human_displacement_m": 0.27356118605696783
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.7382993698120117,
+          "normalized_goal_progress": 0.07860683191204063,
+          "minimum_clearance_m": 0.024208311376993807,
+          "discomfort_seconds": 0.5,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 1.025787353515625,
+          "max_human_displacement_m": 1.3965385821813152
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.148181438446045,
+          "normalized_goal_progress": 0.3351872956678072,
+          "minimum_clearance_m": 0.024208311376993807,
+          "discomfort_seconds": 0.5,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.490673065185547,
+          "max_human_displacement_m": 5.663505869230987
+        }
+      },
+      "file": "branch-21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166.npz",
+      "sha256": "03d16b0d821926507094932c800e4f7551e40d5866570fa5450c84185095ef3b"
+    },
+    {
+      "anchor_id": "61b74032ca51e08bfaa2f4b36e44072f688e8d4f92a488d510404ba1b88df6a9",
+      "intervention": "cautious",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442000,
+      "initial_episode_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/0",
+      "parent_episode_id": 0,
+      "branch_id": "87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5",
+      "scenario_group": "crowdnav-h10-effective-seed-6442000",
+      "partition": "development",
+      "initial_state_sha256": "9edbc056d72e18a1729c6134d115193621e3fd7ae49372723519a38bd78481d3",
+      "initial_observation_sha256": "641793ed575859bb3fd5a156ad73ff512a6fa57208490469e5a5f0fa0ed084d5",
+      "initial_rng_sha256": "36a902f13d4ab3010de314a730dbdf47fa5401f297acfdbadd4e6cbc8a310a53",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 9,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "4313f3ebf0971410d5a43a65911e74237b2783b87c70f26f4bcf0935ad91eaef",
+      "seconds": 0.1531815999187529,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.19887542724609375,
+          "normalized_goal_progress": 0.02117429313931214,
+          "minimum_clearance_m": 0.049792919081026066,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.24999994039535522,
+          "max_human_displacement_m": 0.27356118605696783
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.7877931594848633,
+          "normalized_goal_progress": 0.08387644226873693,
+          "minimum_clearance_m": 0.049792919081026066,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 1.0542030334472656,
+          "max_human_displacement_m": 1.3965385821813152
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.217339038848877,
+          "normalized_goal_progress": 0.3425505145632665,
+          "minimum_clearance_m": 0.049792919081026066,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.522099256515503,
+          "max_human_displacement_m": 5.663505869230987
+        }
+      },
+      "file": "branch-87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5.npz",
+      "sha256": "9b4adb01afc0046b2f959829568729a4732483940f3d54f41a51d410c024a3a0"
+    },
+    {
+      "anchor_id": "61b74032ca51e08bfaa2f4b36e44072f688e8d4f92a488d510404ba1b88df6a9",
+      "intervention": "lateral",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442000,
+      "initial_episode_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/0",
+      "parent_episode_id": 0,
+      "branch_id": "8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434",
+      "scenario_group": "crowdnav-h10-effective-seed-6442000",
+      "partition": "development",
+      "initial_state_sha256": "9edbc056d72e18a1729c6134d115193621e3fd7ae49372723519a38bd78481d3",
+      "initial_observation_sha256": "641793ed575859bb3fd5a156ad73ff512a6fa57208490469e5a5f0fa0ed084d5",
+      "initial_rng_sha256": "36a902f13d4ab3010de314a730dbdf47fa5401f297acfdbadd4e6cbc8a310a53",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 9,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "18edd79f73091bb6212a445c38ad458c0972622d29c0a1ba75fd7b7f16f271cd",
+      "seconds": 0.1518049999140203,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": -0.0010051727294921875,
+          "normalized_goal_progress": -0.00010702087394423502,
+          "minimum_clearance_m": 0.03908008130242274,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.13750004768371582,
+          "max_human_displacement_m": 0.27356118605696783
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.40974998474121094,
+          "normalized_goal_progress": 0.0436261352691047,
+          "minimum_clearance_m": 0.03908008130242274,
+          "discomfort_seconds": 0.5,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.8752058744430542,
+          "max_human_displacement_m": 1.3965385821813152
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 2.91762638092041,
+          "normalized_goal_progress": 0.310640068087208,
+          "minimum_clearance_m": 0.03908008130242274,
+          "discomfort_seconds": 0.5,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.4007835388183594,
+          "max_human_displacement_m": 5.663505869230987
+        }
+      },
+      "file": "branch-8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434.npz",
+      "sha256": "b6f8044dc22a60c606836d87470209a722448bb127b3f5aac80bd5d0bb4b3024"
+    },
+    {
+      "anchor_id": "61b74032ca51e08bfaa2f4b36e44072f688e8d4f92a488d510404ba1b88df6a9",
+      "intervention": "wait",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442000,
+      "initial_episode_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/0",
+      "parent_episode_id": 0,
+      "branch_id": "b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b",
+      "scenario_group": "crowdnav-h10-effective-seed-6442000",
+      "partition": "development",
+      "initial_state_sha256": "9edbc056d72e18a1729c6134d115193621e3fd7ae49372723519a38bd78481d3",
+      "initial_observation_sha256": "641793ed575859bb3fd5a156ad73ff512a6fa57208490469e5a5f0fa0ed084d5",
+      "initial_rng_sha256": "36a902f13d4ab3010de314a730dbdf47fa5401f297acfdbadd4e6cbc8a310a53",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 9,
+      "actual_branch_transitions": 2,
+      "stop": "simulator_termination",
+      "trajectory_fingerprint": "8e5090f85fefdc2c0d2c5c9fba03734145ea0438fee8edbb9755d0defb83ff23",
+      "seconds": 0.09817450004629791,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.0,
+          "normalized_goal_progress": 0.0,
+          "minimum_clearance_m": -0.0794345244098828,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.0,
+          "max_human_displacement_m": 0.27356118605696783
+        },
+        "5": {
+          "steps": 2,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": 0.14033031463623047,
+          "normalized_goal_progress": 0.014940987227962381,
+          "minimum_clearance_m": -0.0794345244098828,
+          "discomfort_seconds": 0.5,
+          "elapsed_seconds": 0.5,
+          "path_length_m": 0.2499999701976776,
+          "max_human_displacement_m": 0.5526512352276015
+        },
+        "20": {
+          "steps": 2,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": 0.14033031463623047,
+          "normalized_goal_progress": 0.014940987227962381,
+          "minimum_clearance_m": -0.0794345244098828,
+          "discomfort_seconds": 0.5,
+          "elapsed_seconds": 0.5,
+          "path_length_m": 0.2499999701976776,
+          "max_human_displacement_m": 0.5526512352276015
+        }
+      },
+      "file": "branch-b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b.npz",
+      "sha256": "28a4632512bdd2c4cebba0d58c46cd5d0487c642a79b4a9b5572ec9efb18ae5c"
+    },
+    {
+      "anchor_id": "61b74032ca51e08bfaa2f4b36e44072f688e8d4f92a488d510404ba1b88df6a9",
+      "intervention": "fast_progress",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442000,
+      "initial_episode_sha256": "493341b651b4e4f0aecb504ebbef72637b346e58b7387db5b41ed57b26cb7775",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/0",
+      "parent_episode_id": 0,
+      "branch_id": "14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450",
+      "scenario_group": "crowdnav-h10-effective-seed-6442000",
+      "partition": "development",
+      "initial_state_sha256": "9edbc056d72e18a1729c6134d115193621e3fd7ae49372723519a38bd78481d3",
+      "initial_observation_sha256": "641793ed575859bb3fd5a156ad73ff512a6fa57208490469e5a5f0fa0ed084d5",
+      "initial_rng_sha256": "36a902f13d4ab3010de314a730dbdf47fa5401f297acfdbadd4e6cbc8a310a53",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 9,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "43010e147fb3773534c2b0a072e1c782480dafec4056a36705f0fa4467a9449f",
+      "seconds": 0.1560310999630019,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.25,
+          "normalized_goal_progress": 0.026617533187132395,
+          "minimum_clearance_m": 0.049792919081026066,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.2499997615814209,
+          "max_human_displacement_m": 0.27356118605696783
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.9114370346069336,
+          "normalized_goal_progress": 0.09704082206652637,
+          "minimum_clearance_m": 0.049792919081026066,
+          "discomfort_seconds": 0.5,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 1.139922022819519,
+          "max_human_displacement_m": 1.3965385821813152
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.2882847785949707,
+          "normalized_goal_progress": 0.35010411689197574,
+          "minimum_clearance_m": 0.049792919081026066,
+          "discomfort_seconds": 0.5,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.5846633911132812,
+          "max_human_displacement_m": 5.663505869230987
+        }
+      },
+      "file": "branch-14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450.npz",
+      "sha256": "49311d637b11f22dba7981689755b2bdf3078b1e12306f811f969b875a192575"
+    },
+    {
+      "anchor_id": "2cc42bc74f43bf9700be4ad080e90e0fd5f8aebfc2ad7bb7d8bf1c01bec920b5",
+      "intervention": "factual",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442001,
+      "initial_episode_sha256": "285d634fb298286e5a6e3e24bcc56b0d8ef1f1a49f0e5c6897128360df4e952d",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/1",
+      "parent_episode_id": 1,
+      "branch_id": "c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07",
+      "scenario_group": "crowdnav-h10-effective-seed-6442001",
+      "partition": "development",
+      "initial_state_sha256": "4827bd59506d97183cca36980ba5602c436f83f6996b5e768a4cc0ded4b8847e",
+      "initial_observation_sha256": "648e48ac6d601fc77205d7c6d372a288565b126f28086f8699121128458501a9",
+      "initial_rng_sha256": "e73972659625e411bedacb712ba4334fdfbe5b1fff4b5529f0e71b8eff32a5a2",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 19,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "a9626e490d61eba29a428f07b5d4b38fc6cead32ae672ac2f37f5723d9011a0c",
+      "seconds": 0.21422719990368932,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.0,
+          "normalized_goal_progress": 0.0,
+          "minimum_clearance_m": 0.22119349491246998,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.0,
+          "max_human_displacement_m": 0.35583081108742015
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.3112649917602539,
+          "normalized_goal_progress": 0.03130375785123587,
+          "minimum_clearance_m": 0.22119349491246998,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.6269177198410034,
+          "max_human_displacement_m": 1.7791541497688876
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 1.1316423416137695,
+          "normalized_goal_progress": 0.11380867997955955,
+          "minimum_clearance_m": 0.14819753950089692,
+          "discomfort_seconds": 1.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 2.793811321258545,
+          "max_human_displacement_m": 8.596322903854729
+        }
+      },
+      "file": "branch-c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07.npz",
+      "sha256": "23a61165f9aa0888436786ad0d3e725a5a34afa85adcb6e2cca0208c6c122585"
+    },
+    {
+      "anchor_id": "2cc42bc74f43bf9700be4ad080e90e0fd5f8aebfc2ad7bb7d8bf1c01bec920b5",
+      "intervention": "progress",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442001,
+      "initial_episode_sha256": "285d634fb298286e5a6e3e24bcc56b0d8ef1f1a49f0e5c6897128360df4e952d",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/1",
+      "parent_episode_id": 1,
+      "branch_id": "d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883",
+      "scenario_group": "crowdnav-h10-effective-seed-6442001",
+      "partition": "development",
+      "initial_state_sha256": "4827bd59506d97183cca36980ba5602c436f83f6996b5e768a4cc0ded4b8847e",
+      "initial_observation_sha256": "648e48ac6d601fc77205d7c6d372a288565b126f28086f8699121128458501a9",
+      "initial_rng_sha256": "e73972659625e411bedacb712ba4334fdfbe5b1fff4b5529f0e71b8eff32a5a2",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 19,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "13249bf0b0b95c4127bd9724afc16634524a9c88a04ae51f41b042e912cbb417",
+      "seconds": 0.18735899997409433,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.16249942779541016,
+          "normalized_goal_progress": 0.016342482686231393,
+          "minimum_clearance_m": 0.24605617747955388,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.16249993443489075,
+          "max_human_displacement_m": 0.35583081108742015
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.5591564178466797,
+          "normalized_goal_progress": 0.05623406926121271,
+          "minimum_clearance_m": 0.24605617747955388,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.8163174986839294,
+          "max_human_displacement_m": 1.7791541497688876
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 1.1804895401000977,
+          "normalized_goal_progress": 0.11872121725039093,
+          "minimum_clearance_m": 0.12656370313650694,
+          "discomfort_seconds": 1.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 2.855830669403076,
+          "max_human_displacement_m": 8.596322903854729
+        }
+      },
+      "file": "branch-d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883.npz",
+      "sha256": "a8f214d7cd3d5b8c5f7682ff5a107f0fa7b89ba5098d0836f98f23ef9ae27b7f"
+    },
+    {
+      "anchor_id": "2cc42bc74f43bf9700be4ad080e90e0fd5f8aebfc2ad7bb7d8bf1c01bec920b5",
+      "intervention": "cautious",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442001,
+      "initial_episode_sha256": "285d634fb298286e5a6e3e24bcc56b0d8ef1f1a49f0e5c6897128360df4e952d",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/1",
+      "parent_episode_id": 1,
+      "branch_id": "ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf",
+      "scenario_group": "crowdnav-h10-effective-seed-6442001",
+      "partition": "development",
+      "initial_state_sha256": "4827bd59506d97183cca36980ba5602c436f83f6996b5e768a4cc0ded4b8847e",
+      "initial_observation_sha256": "648e48ac6d601fc77205d7c6d372a288565b126f28086f8699121128458501a9",
+      "initial_rng_sha256": "e73972659625e411bedacb712ba4334fdfbe5b1fff4b5529f0e71b8eff32a5a2",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 19,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "7e403ba9fe92c864ed30142c8bb4a50fc3640d6f7036fe0e2a49ba8bf6eec3b0",
+      "seconds": 0.18280559999402612,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.08135318756103516,
+          "normalized_goal_progress": 0.008181647635460193,
+          "minimum_clearance_m": 0.27290939010791504,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.18545998632907867,
+          "max_human_displacement_m": 0.35583081108742015
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.5174703598022461,
+          "normalized_goal_progress": 0.05204172414904343,
+          "minimum_clearance_m": 0.27290939010791504,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.7785518169403076,
+          "max_human_displacement_m": 1.7791541497688876
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 1.179234504699707,
+          "normalized_goal_progress": 0.11859499899485766,
+          "minimum_clearance_m": 0.12727013697931516,
+          "discomfort_seconds": 0.75,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 2.837510108947754,
+          "max_human_displacement_m": 8.596322903854729
+        }
+      },
+      "file": "branch-ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf.npz",
+      "sha256": "67de812940ec7b193321d232be5d0a3fd965a4b0f376f9024ad356c937d3c3de"
+    },
+    {
+      "anchor_id": "2cc42bc74f43bf9700be4ad080e90e0fd5f8aebfc2ad7bb7d8bf1c01bec920b5",
+      "intervention": "lateral",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442001,
+      "initial_episode_sha256": "285d634fb298286e5a6e3e24bcc56b0d8ef1f1a49f0e5c6897128360df4e952d",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/1",
+      "parent_episode_id": 1,
+      "branch_id": "ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b",
+      "scenario_group": "crowdnav-h10-effective-seed-6442001",
+      "partition": "development",
+      "initial_state_sha256": "4827bd59506d97183cca36980ba5602c436f83f6996b5e768a4cc0ded4b8847e",
+      "initial_observation_sha256": "648e48ac6d601fc77205d7c6d372a288565b126f28086f8699121128458501a9",
+      "initial_rng_sha256": "e73972659625e411bedacb712ba4334fdfbe5b1fff4b5529f0e71b8eff32a5a2",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 19,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "7ea3ee08681e3d5bfd00e0622e835f6c24b671e2b24d50075c522def7f94d3e2",
+      "seconds": 0.17880290001630783,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": -0.0009508132934570312,
+          "normalized_goal_progress": -9.562279693515987e-05,
+          "minimum_clearance_m": 0.27290939010791504,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.13749991357326508,
+          "max_human_displacement_m": 0.35583081108742015
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.39113330841064453,
+          "normalized_goal_progress": 0.0393360727937893,
+          "minimum_clearance_m": 0.27290939010791504,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.721794068813324,
+          "max_human_displacement_m": 1.7791541497688876
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 1.1597261428833008,
+          "normalized_goal_progress": 0.11663305322343777,
+          "minimum_clearance_m": 0.1381301501200049,
+          "discomfort_seconds": 0.75,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 2.858131170272827,
+          "max_human_displacement_m": 8.596322903854729
+        }
+      },
+      "file": "branch-ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b.npz",
+      "sha256": "3f1383b708c88898e9a0e0c42c6e20db7ed35c369ec9802e88b0d55ba702dcbc"
+    },
+    {
+      "anchor_id": "2cc42bc74f43bf9700be4ad080e90e0fd5f8aebfc2ad7bb7d8bf1c01bec920b5",
+      "intervention": "wait",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442001,
+      "initial_episode_sha256": "285d634fb298286e5a6e3e24bcc56b0d8ef1f1a49f0e5c6897128360df4e952d",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/1",
+      "parent_episode_id": 1,
+      "branch_id": "c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983",
+      "scenario_group": "crowdnav-h10-effective-seed-6442001",
+      "partition": "development",
+      "initial_state_sha256": "4827bd59506d97183cca36980ba5602c436f83f6996b5e768a4cc0ded4b8847e",
+      "initial_observation_sha256": "648e48ac6d601fc77205d7c6d372a288565b126f28086f8699121128458501a9",
+      "initial_rng_sha256": "e73972659625e411bedacb712ba4334fdfbe5b1fff4b5529f0e71b8eff32a5a2",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 19,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "a9626e490d61eba29a428f07b5d4b38fc6cead32ae672ac2f37f5723d9011a0c",
+      "seconds": 0.18761370005086064,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.0,
+          "normalized_goal_progress": 0.0,
+          "minimum_clearance_m": 0.22119349491246998,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.0,
+          "max_human_displacement_m": 0.35583081108742015
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.3112649917602539,
+          "normalized_goal_progress": 0.03130375785123587,
+          "minimum_clearance_m": 0.22119349491246998,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.6269177198410034,
+          "max_human_displacement_m": 1.7791541497688876
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 1.1316423416137695,
+          "normalized_goal_progress": 0.11380867997955955,
+          "minimum_clearance_m": 0.14819753950089692,
+          "discomfort_seconds": 1.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 2.793811321258545,
+          "max_human_displacement_m": 8.596322903854729
+        }
+      },
+      "file": "branch-c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983.npz",
+      "sha256": "23a61165f9aa0888436786ad0d3e725a5a34afa85adcb6e2cca0208c6c122585"
+    },
+    {
+      "anchor_id": "2cc42bc74f43bf9700be4ad080e90e0fd5f8aebfc2ad7bb7d8bf1c01bec920b5",
+      "intervention": "fast_progress",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442001,
+      "initial_episode_sha256": "285d634fb298286e5a6e3e24bcc56b0d8ef1f1a49f0e5c6897128360df4e952d",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/1",
+      "parent_episode_id": 1,
+      "branch_id": "fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3",
+      "scenario_group": "crowdnav-h10-effective-seed-6442001",
+      "partition": "development",
+      "initial_state_sha256": "4827bd59506d97183cca36980ba5602c436f83f6996b5e768a4cc0ded4b8847e",
+      "initial_observation_sha256": "648e48ac6d601fc77205d7c6d372a288565b126f28086f8699121128458501a9",
+      "initial_rng_sha256": "e73972659625e411bedacb712ba4334fdfbe5b1fff4b5529f0e71b8eff32a5a2",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 19,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "07eb44158d7cdac45f260a0edf115db038400825c0d8efe2234911c4bd20eb63",
+      "seconds": 0.19147040008101612,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.2500009536743164,
+          "normalized_goal_progress": 0.02514246549906468,
+          "minimum_clearance_m": 0.2706537325502333,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.2499999850988388,
+          "max_human_displacement_m": 0.35583081108742015
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.7057895660400391,
+          "normalized_goal_progress": 0.07098088848444485,
+          "minimum_clearance_m": 0.2706537325502333,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.9227659702301025,
+          "max_human_displacement_m": 1.7791541497688876
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 1.2077102661132812,
+          "normalized_goal_progress": 0.1214587914659579,
+          "minimum_clearance_m": 0.11553952686046437,
+          "discomfort_seconds": 0.75,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 2.8994762897491455,
+          "max_human_displacement_m": 8.596322903854729
+        }
+      },
+      "file": "branch-fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3.npz",
+      "sha256": "7ff8675395fef989e801d71c35967573c9800fd20251bf00c49f19bfb924119d"
+    },
+    {
+      "anchor_id": "82e4b38794571be60e436293e58683fe609f3f17f3bcc5ff800253764d9e04fe",
+      "intervention": "factual",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442001,
+      "initial_episode_sha256": "285d634fb298286e5a6e3e24bcc56b0d8ef1f1a49f0e5c6897128360df4e952d",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/1",
+      "parent_episode_id": 1,
+      "branch_id": "06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32",
+      "scenario_group": "crowdnav-h10-effective-seed-6442001",
+      "partition": "development",
+      "initial_state_sha256": "54eff863ed04fc09476363c7b4f7818000d711ac3bfcc6df9b3fe3e6eec93ccf",
+      "initial_observation_sha256": "77202424e4081523e8539d843a4ea295579cc630627f8dcbf099e97ac4e2217b",
+      "initial_rng_sha256": "720d64cfee0d3a6b51b7fb3162e8c3f19e20cbb8cc5895d078cfe999b507968d",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 46,
+      "actual_branch_transitions": 1,
+      "stop": "simulator_termination",
+      "trajectory_fingerprint": "c6eeaf7502a86579351b26e69d95bd04a49aa81847d684f9426a5a67e0469b3b",
+      "seconds": 0.23538159998133779,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": 0.0,
+          "normalized_goal_progress": 0.0,
+          "minimum_clearance_m": -0.3544012274489582,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.0,
+          "max_human_displacement_m": 0.24999999940817652
+        },
+        "5": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": 0.0,
+          "normalized_goal_progress": 0.0,
+          "minimum_clearance_m": -0.3544012274489582,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.0,
+          "max_human_displacement_m": 0.24999999940817652
+        },
+        "20": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": 0.0,
+          "normalized_goal_progress": 0.0,
+          "minimum_clearance_m": -0.3544012274489582,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.0,
+          "max_human_displacement_m": 0.24999999940817652
+        }
+      },
+      "file": "branch-06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32.npz",
+      "sha256": "32ff035029de83a4d0fd424bf04bcac5a77a269736e5c64d08866e3c02438e13"
+    },
+    {
+      "anchor_id": "82e4b38794571be60e436293e58683fe609f3f17f3bcc5ff800253764d9e04fe",
+      "intervention": "progress",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442001,
+      "initial_episode_sha256": "285d634fb298286e5a6e3e24bcc56b0d8ef1f1a49f0e5c6897128360df4e952d",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/1",
+      "parent_episode_id": 1,
+      "branch_id": "d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130",
+      "scenario_group": "crowdnav-h10-effective-seed-6442001",
+      "partition": "development",
+      "initial_state_sha256": "54eff863ed04fc09476363c7b4f7818000d711ac3bfcc6df9b3fe3e6eec93ccf",
+      "initial_observation_sha256": "77202424e4081523e8539d843a4ea295579cc630627f8dcbf099e97ac4e2217b",
+      "initial_rng_sha256": "720d64cfee0d3a6b51b7fb3162e8c3f19e20cbb8cc5895d078cfe999b507968d",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 46,
+      "actual_branch_transitions": 1,
+      "stop": "simulator_termination",
+      "trajectory_fingerprint": "cbd8bfcd77b2b72838249d1b085f540ee1de1ef3f74305492349d00ca7235f0d",
+      "seconds": 0.2082989999325946,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": 0.16249942779541016,
+          "normalized_goal_progress": 0.016342482686231393,
+          "minimum_clearance_m": -0.47381863560575793,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.16249993443489075,
+          "max_human_displacement_m": 0.24999999940817652
+        },
+        "5": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": 0.16249942779541016,
+          "normalized_goal_progress": 0.016342482686231393,
+          "minimum_clearance_m": -0.47381863560575793,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.16249993443489075,
+          "max_human_displacement_m": 0.24999999940817652
+        },
+        "20": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": 0.16249942779541016,
+          "normalized_goal_progress": 0.016342482686231393,
+          "minimum_clearance_m": -0.47381863560575793,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.16249993443489075,
+          "max_human_displacement_m": 0.24999999940817652
+        }
+      },
+      "file": "branch-d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130.npz",
+      "sha256": "0a6f132f8d1e3609be0f4cb7311bf67271f2130ea9d6bc0e3a804e869965539f"
+    },
+    {
+      "anchor_id": "82e4b38794571be60e436293e58683fe609f3f17f3bcc5ff800253764d9e04fe",
+      "intervention": "cautious",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442001,
+      "initial_episode_sha256": "285d634fb298286e5a6e3e24bcc56b0d8ef1f1a49f0e5c6897128360df4e952d",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/1",
+      "parent_episode_id": 1,
+      "branch_id": "cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a",
+      "scenario_group": "crowdnav-h10-effective-seed-6442001",
+      "partition": "development",
+      "initial_state_sha256": "54eff863ed04fc09476363c7b4f7818000d711ac3bfcc6df9b3fe3e6eec93ccf",
+      "initial_observation_sha256": "77202424e4081523e8539d843a4ea295579cc630627f8dcbf099e97ac4e2217b",
+      "initial_rng_sha256": "720d64cfee0d3a6b51b7fb3162e8c3f19e20cbb8cc5895d078cfe999b507968d",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 46,
+      "actual_branch_transitions": 1,
+      "stop": "simulator_termination",
+      "trajectory_fingerprint": "80ddeeb2d37a093e2956eabeb8debe905e7cd62538f7afb8b1d69a4108bda86e",
+      "seconds": 0.20675310003571212,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": -0.2303752899169922,
+          "normalized_goal_progress": -0.023168722732636742,
+          "minimum_clearance_m": -0.11134830906792553,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.25,
+          "max_human_displacement_m": 0.24999999940817652
+        },
+        "5": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": -0.2303752899169922,
+          "normalized_goal_progress": -0.023168722732636742,
+          "minimum_clearance_m": -0.11134830906792553,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.25,
+          "max_human_displacement_m": 0.24999999940817652
+        },
+        "20": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": -0.2303752899169922,
+          "normalized_goal_progress": -0.023168722732636742,
+          "minimum_clearance_m": -0.11134830906792553,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.25,
+          "max_human_displacement_m": 0.24999999940817652
+        }
+      },
+      "file": "branch-cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a.npz",
+      "sha256": "3b452fe2e83891a35381a128235de45569fcbc945594753d76cc0d0de653fa32"
+    },
+    {
+      "anchor_id": "82e4b38794571be60e436293e58683fe609f3f17f3bcc5ff800253764d9e04fe",
+      "intervention": "lateral",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442001,
+      "initial_episode_sha256": "285d634fb298286e5a6e3e24bcc56b0d8ef1f1a49f0e5c6897128360df4e952d",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/1",
+      "parent_episode_id": 1,
+      "branch_id": "45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d",
+      "scenario_group": "crowdnav-h10-effective-seed-6442001",
+      "partition": "development",
+      "initial_state_sha256": "54eff863ed04fc09476363c7b4f7818000d711ac3bfcc6df9b3fe3e6eec93ccf",
+      "initial_observation_sha256": "77202424e4081523e8539d843a4ea295579cc630627f8dcbf099e97ac4e2217b",
+      "initial_rng_sha256": "720d64cfee0d3a6b51b7fb3162e8c3f19e20cbb8cc5895d078cfe999b507968d",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 46,
+      "actual_branch_transitions": 1,
+      "stop": "simulator_termination",
+      "trajectory_fingerprint": "00c21765f8bb99d50eefef5ea3916ce4933dce2b7289242726eae5eb0e70b508",
+      "seconds": 0.21494370000436902,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": -0.0009508132934570312,
+          "normalized_goal_progress": -9.562279693515987e-05,
+          "minimum_clearance_m": -0.2654374522482118,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.13749991357326508,
+          "max_human_displacement_m": 0.24999999940817652
+        },
+        "5": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": -0.0009508132934570312,
+          "normalized_goal_progress": -9.562279693515987e-05,
+          "minimum_clearance_m": -0.2654374522482118,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.13749991357326508,
+          "max_human_displacement_m": 0.24999999940817652
+        },
+        "20": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": -0.0009508132934570312,
+          "normalized_goal_progress": -9.562279693515987e-05,
+          "minimum_clearance_m": -0.2654374522482118,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.13749991357326508,
+          "max_human_displacement_m": 0.24999999940817652
+        }
+      },
+      "file": "branch-45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d.npz",
+      "sha256": "db7250db0f472de431d3c39e7fe7ca7f4a7489c5cbc0fbeb009b801afabe3de9"
+    },
+    {
+      "anchor_id": "82e4b38794571be60e436293e58683fe609f3f17f3bcc5ff800253764d9e04fe",
+      "intervention": "wait",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442001,
+      "initial_episode_sha256": "285d634fb298286e5a6e3e24bcc56b0d8ef1f1a49f0e5c6897128360df4e952d",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/1",
+      "parent_episode_id": 1,
+      "branch_id": "85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d",
+      "scenario_group": "crowdnav-h10-effective-seed-6442001",
+      "partition": "development",
+      "initial_state_sha256": "54eff863ed04fc09476363c7b4f7818000d711ac3bfcc6df9b3fe3e6eec93ccf",
+      "initial_observation_sha256": "77202424e4081523e8539d843a4ea295579cc630627f8dcbf099e97ac4e2217b",
+      "initial_rng_sha256": "720d64cfee0d3a6b51b7fb3162e8c3f19e20cbb8cc5895d078cfe999b507968d",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 46,
+      "actual_branch_transitions": 1,
+      "stop": "simulator_termination",
+      "trajectory_fingerprint": "c6eeaf7502a86579351b26e69d95bd04a49aa81847d684f9426a5a67e0469b3b",
+      "seconds": 0.2271052000578493,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": 0.0,
+          "normalized_goal_progress": 0.0,
+          "minimum_clearance_m": -0.3544012274489582,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.0,
+          "max_human_displacement_m": 0.24999999940817652
+        },
+        "5": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": 0.0,
+          "normalized_goal_progress": 0.0,
+          "minimum_clearance_m": -0.3544012274489582,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.0,
+          "max_human_displacement_m": 0.24999999940817652
+        },
+        "20": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": 0.0,
+          "normalized_goal_progress": 0.0,
+          "minimum_clearance_m": -0.3544012274489582,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.0,
+          "max_human_displacement_m": 0.24999999940817652
+        }
+      },
+      "file": "branch-85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d.npz",
+      "sha256": "32ff035029de83a4d0fd424bf04bcac5a77a269736e5c64d08866e3c02438e13"
+    },
+    {
+      "anchor_id": "82e4b38794571be60e436293e58683fe609f3f17f3bcc5ff800253764d9e04fe",
+      "intervention": "fast_progress",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442001,
+      "initial_episode_sha256": "285d634fb298286e5a6e3e24bcc56b0d8ef1f1a49f0e5c6897128360df4e952d",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/1",
+      "parent_episode_id": 1,
+      "branch_id": "771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c",
+      "scenario_group": "crowdnav-h10-effective-seed-6442001",
+      "partition": "development",
+      "initial_state_sha256": "54eff863ed04fc09476363c7b4f7818000d711ac3bfcc6df9b3fe3e6eec93ccf",
+      "initial_observation_sha256": "77202424e4081523e8539d843a4ea295579cc630627f8dcbf099e97ac4e2217b",
+      "initial_rng_sha256": "720d64cfee0d3a6b51b7fb3162e8c3f19e20cbb8cc5895d078cfe999b507968d",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 46,
+      "actual_branch_transitions": 1,
+      "stop": "simulator_termination",
+      "trajectory_fingerprint": "c7746e69bbd720b5ddc2a21edb55398d8e087ffac1c6263e60529eaefde7311f",
+      "seconds": 0.20955589995719492,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": 0.2500009536743164,
+          "normalized_goal_progress": 0.02514246549906468,
+          "minimum_clearance_m": -0.5032786756523022,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.2499999850988388,
+          "max_human_displacement_m": 0.24999999940817652
+        },
+        "5": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": 0.2500009536743164,
+          "normalized_goal_progress": 0.02514246549906468,
+          "minimum_clearance_m": -0.5032786756523022,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.2499999850988388,
+          "max_human_displacement_m": 0.24999999940817652
+        },
+        "20": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": true,
+          "geometric_overlap": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "horizon_exhausted": false,
+          "incomplete": false,
+          "goal_progress_m": 0.2500009536743164,
+          "normalized_goal_progress": 0.02514246549906468,
+          "minimum_clearance_m": -0.5032786756523022,
+          "discomfort_seconds": 0.25,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.2499999850988388,
+          "max_human_displacement_m": 0.24999999940817652
+        }
+      },
+      "file": "branch-771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c.npz",
+      "sha256": "e361df7cc0188aa0632d8a45dda9860cdab5f09d0047ecf659487dd5dcd91f81"
+    },
+    {
+      "anchor_id": "1d6da0b4f3e4b44c3834692c49e2844e3b06e46c694c6c2aecf2260208d0a33d",
+      "intervention": "factual",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442003,
+      "initial_episode_sha256": "616b2fd5949a64e03dd79dfa832a9f2abc7d69c089f11a285f313ccdca321ed0",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/3",
+      "parent_episode_id": 3,
+      "branch_id": "95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec",
+      "scenario_group": "crowdnav-h10-effective-seed-6442003",
+      "partition": "development",
+      "initial_state_sha256": "380afe01347219f16a2523af4fbe6ec183a89ccf098f575e557656ee19dac4ae",
+      "initial_observation_sha256": "1b26eb3fb13d7195ae2dc678bc60b15e27d1a77aebd2346dd828a5c8c7494edf",
+      "initial_rng_sha256": "518646235294ca937dfc4a3f5082b78324eb73c46ff2470970b5d323a9220f59",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 19,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "4dc2c8cc61fc34e4e70330cd98f564d4dd44a79ef3c26ff82f229cd88880796f",
+      "seconds": 0.200382599956356,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.0,
+          "normalized_goal_progress": 0.0,
+          "minimum_clearance_m": 1.2047149104672525,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.0,
+          "max_human_displacement_m": 0.23525570559022096
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.6999988555908203,
+          "normalized_goal_progress": 0.05954851316529665,
+          "minimum_clearance_m": 1.2047149104672525,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.6999998688697815,
+          "max_human_displacement_m": 1.188042410416325
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.3249988555908203,
+          "normalized_goal_progress": 0.2828558026136047,
+          "minimum_clearance_m": 1.2047149104672525,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.3249998092651367,
+          "max_human_displacement_m": 5.056867613781631
+        }
+      },
+      "file": "branch-95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec.npz",
+      "sha256": "a82ed4cc91962b7ef601d245cdfe72ef1eaa2d2e5d7a347e1dc0880ac8bd276d"
+    },
+    {
+      "anchor_id": "1d6da0b4f3e4b44c3834692c49e2844e3b06e46c694c6c2aecf2260208d0a33d",
+      "intervention": "progress",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442003,
+      "initial_episode_sha256": "616b2fd5949a64e03dd79dfa832a9f2abc7d69c089f11a285f313ccdca321ed0",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/3",
+      "parent_episode_id": 3,
+      "branch_id": "baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7",
+      "scenario_group": "crowdnav-h10-effective-seed-6442003",
+      "partition": "development",
+      "initial_state_sha256": "380afe01347219f16a2523af4fbe6ec183a89ccf098f575e557656ee19dac4ae",
+      "initial_observation_sha256": "1b26eb3fb13d7195ae2dc678bc60b15e27d1a77aebd2346dd828a5c8c7494edf",
+      "initial_rng_sha256": "518646235294ca937dfc4a3f5082b78324eb73c46ff2470970b5d323a9220f59",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 19,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "77f3771ac2b5bdfee3bd5926f01df7bf0a37ea97539b481c2454dcab2314d213",
+      "seconds": 0.18815569998696446,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.16249847412109375,
+          "normalized_goal_progress": 0.013823654779225706,
+          "minimum_clearance_m": 1.2047149104672525,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.16249980032444,
+          "max_human_displacement_m": 0.23525570559022096
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.8624992370605469,
+          "normalized_goal_progress": 0.0733723302016093,
+          "minimum_clearance_m": 1.2047149104672525,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.8625000715255737,
+          "max_human_displacement_m": 1.188042410416325
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.487499237060547,
+          "normalized_goal_progress": 0.29667961964991735,
+          "minimum_clearance_m": 1.198097661591653,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.487499952316284,
+          "max_human_displacement_m": 5.056867613781631
+        }
+      },
+      "file": "branch-baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7.npz",
+      "sha256": "a36ca343f7ce5d76b4fd756b186e2103f7dcc10b5efd31ddc8e4081e04d92a84"
+    },
+    {
+      "anchor_id": "1d6da0b4f3e4b44c3834692c49e2844e3b06e46c694c6c2aecf2260208d0a33d",
+      "intervention": "cautious",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442003,
+      "initial_episode_sha256": "616b2fd5949a64e03dd79dfa832a9f2abc7d69c089f11a285f313ccdca321ed0",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/3",
+      "parent_episode_id": 3,
+      "branch_id": "022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d",
+      "scenario_group": "crowdnav-h10-effective-seed-6442003",
+      "partition": "development",
+      "initial_state_sha256": "380afe01347219f16a2523af4fbe6ec183a89ccf098f575e557656ee19dac4ae",
+      "initial_observation_sha256": "1b26eb3fb13d7195ae2dc678bc60b15e27d1a77aebd2346dd828a5c8c7494edf",
+      "initial_rng_sha256": "518646235294ca937dfc4a3f5082b78324eb73c46ff2470970b5d323a9220f59",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 19,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "0c48094178104d63914a028bdc90a02e49593a03940d2508cec9e700406cd273",
+      "seconds": 0.1997245999518782,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.17499923706054688,
+          "normalized_goal_progress": 0.014887087727052427,
+          "minimum_clearance_m": 1.2047149104672525,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.17500004172325134,
+          "max_human_displacement_m": 0.23525570559022096
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.8749990463256836,
+          "normalized_goal_progress": 0.07443568202089254,
+          "minimum_clearance_m": 1.2047149104672525,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.8749998807907104,
+          "max_human_displacement_m": 1.188042410416325
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.4999990463256836,
+          "normalized_goal_progress": 0.2977429714692006,
+          "minimum_clearance_m": 1.1915845307009185,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.499999523162842,
+          "max_human_displacement_m": 5.056867613781631
+        }
+      },
+      "file": "branch-022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d.npz",
+      "sha256": "f439fbccf3ecb971a3c8c54347038c46ba543650523782c0104f8e69583da9b3"
+    },
+    {
+      "anchor_id": "1d6da0b4f3e4b44c3834692c49e2844e3b06e46c694c6c2aecf2260208d0a33d",
+      "intervention": "lateral",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442003,
+      "initial_episode_sha256": "616b2fd5949a64e03dd79dfa832a9f2abc7d69c089f11a285f313ccdca321ed0",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/3",
+      "parent_episode_id": 3,
+      "branch_id": "fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2",
+      "scenario_group": "crowdnav-h10-effective-seed-6442003",
+      "partition": "development",
+      "initial_state_sha256": "380afe01347219f16a2523af4fbe6ec183a89ccf098f575e557656ee19dac4ae",
+      "initial_observation_sha256": "1b26eb3fb13d7195ae2dc678bc60b15e27d1a77aebd2346dd828a5c8c7494edf",
+      "initial_rng_sha256": "518646235294ca937dfc4a3f5082b78324eb73c46ff2470970b5d323a9220f59",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 19,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "cbd2646f045a8ae210dd09bdbd5b93a6ae4aac436e7641c2c79ee0ff80881c59",
+      "seconds": 0.20985470002051443,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": -0.000804901123046875,
+          "normalized_goal_progress": -6.847249069009399e-05,
+          "minimum_clearance_m": 1.2047149104672525,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.13749979436397552,
+          "max_human_displacement_m": 0.23525570559022096
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.6991949081420898,
+          "normalized_goal_progress": 0.05948012180315003,
+          "minimum_clearance_m": 1.2047149104672525,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.8374997973442078,
+          "max_human_displacement_m": 1.188042410416325
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.32419490814209,
+          "normalized_goal_progress": 0.28278741125145807,
+          "minimum_clearance_m": 1.2047149104672525,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.4624996185302734,
+          "max_human_displacement_m": 5.056867613781631
+        }
+      },
+      "file": "branch-fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2.npz",
+      "sha256": "e0cf468eb281434956855b932cd5cef9a5d39006fee9c4d241015cd3be2c0bd0"
+    },
+    {
+      "anchor_id": "1d6da0b4f3e4b44c3834692c49e2844e3b06e46c694c6c2aecf2260208d0a33d",
+      "intervention": "wait",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442003,
+      "initial_episode_sha256": "616b2fd5949a64e03dd79dfa832a9f2abc7d69c089f11a285f313ccdca321ed0",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/3",
+      "parent_episode_id": 3,
+      "branch_id": "3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6",
+      "scenario_group": "crowdnav-h10-effective-seed-6442003",
+      "partition": "development",
+      "initial_state_sha256": "380afe01347219f16a2523af4fbe6ec183a89ccf098f575e557656ee19dac4ae",
+      "initial_observation_sha256": "1b26eb3fb13d7195ae2dc678bc60b15e27d1a77aebd2346dd828a5c8c7494edf",
+      "initial_rng_sha256": "518646235294ca937dfc4a3f5082b78324eb73c46ff2470970b5d323a9220f59",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 19,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "4dc2c8cc61fc34e4e70330cd98f564d4dd44a79ef3c26ff82f229cd88880796f",
+      "seconds": 0.19173600000794977,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.0,
+          "normalized_goal_progress": 0.0,
+          "minimum_clearance_m": 1.2047149104672525,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.0,
+          "max_human_displacement_m": 0.23525570559022096
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.6999988555908203,
+          "normalized_goal_progress": 0.05954851316529665,
+          "minimum_clearance_m": 1.2047149104672525,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.6999998688697815,
+          "max_human_displacement_m": 1.188042410416325
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.3249988555908203,
+          "normalized_goal_progress": 0.2828558026136047,
+          "minimum_clearance_m": 1.2047149104672525,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.3249998092651367,
+          "max_human_displacement_m": 5.056867613781631
+        }
+      },
+      "file": "branch-3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6.npz",
+      "sha256": "a82ed4cc91962b7ef601d245cdfe72ef1eaa2d2e5d7a347e1dc0880ac8bd276d"
+    },
+    {
+      "anchor_id": "1d6da0b4f3e4b44c3834692c49e2844e3b06e46c694c6c2aecf2260208d0a33d",
+      "intervention": "fast_progress",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442003,
+      "initial_episode_sha256": "616b2fd5949a64e03dd79dfa832a9f2abc7d69c089f11a285f313ccdca321ed0",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/3",
+      "parent_episode_id": 3,
+      "branch_id": "d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e",
+      "scenario_group": "crowdnav-h10-effective-seed-6442003",
+      "partition": "development",
+      "initial_state_sha256": "380afe01347219f16a2523af4fbe6ec183a89ccf098f575e557656ee19dac4ae",
+      "initial_observation_sha256": "1b26eb3fb13d7195ae2dc678bc60b15e27d1a77aebd2346dd828a5c8c7494edf",
+      "initial_rng_sha256": "518646235294ca937dfc4a3f5082b78324eb73c46ff2470970b5d323a9220f59",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 19,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "4035d2187aeb021df9d48b8f73f085f0e7f9b2d5dd341e968ef8d6293ebe8f9c",
+      "seconds": 0.19189490005373955,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.2499990463256836,
+          "normalized_goal_progress": 0.021267279771295392,
+          "minimum_clearance_m": 1.1812178384653835,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.24999989569187164,
+          "max_human_displacement_m": 0.23525570559022096
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.9499988555908203,
+          "normalized_goal_progress": 0.08081587406513552,
+          "minimum_clearance_m": 1.1812178384653835,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.9499998092651367,
+          "max_human_displacement_m": 1.188042410416325
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.5749988555908203,
+          "normalized_goal_progress": 0.3041231635134436,
+          "minimum_clearance_m": 1.1538119759236067,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.5749998092651367,
+          "max_human_displacement_m": 5.056867613781631
+        }
+      },
+      "file": "branch-d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e.npz",
+      "sha256": "ff324ccf87e057449a4bb3ce915d8426c963d8a0d8f1fff86d0d18c1c1701648"
+    },
+    {
+      "anchor_id": "2a2a2647332afcedf2e1e69ed6a426c26e317b79d4f145545393cae7ca0c303b",
+      "intervention": "factual",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442003,
+      "initial_episode_sha256": "616b2fd5949a64e03dd79dfa832a9f2abc7d69c089f11a285f313ccdca321ed0",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/3",
+      "parent_episode_id": 3,
+      "branch_id": "bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176",
+      "scenario_group": "crowdnav-h10-effective-seed-6442003",
+      "partition": "development",
+      "initial_state_sha256": "f6c8b288188d216d3517925fa2552d6e324688faeaf75f664cebd5f2bfba9762",
+      "initial_observation_sha256": "27a9c22f0994ab4eb5e7ef334e0868a0150aba13111b72324df7e586e09bbe09",
+      "initial_rng_sha256": "cbdab0d981f345927823ecdd56d3e06017ccb1a0b9a9c305baaa504806285a11",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 95,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "bd7f9695a3812230d8b779713f18683ed5a92d6c9bd0abb2153f2f8e998f7809",
+      "seconds": 0.447446700069122,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.0,
+          "normalized_goal_progress": 0.0,
+          "minimum_clearance_m": 5.398544584436304,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.0,
+          "max_human_displacement_m": 0.2500000048397632
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.6999988555908203,
+          "normalized_goal_progress": 0.05954851316529665,
+          "minimum_clearance_m": 4.174392575061451,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.6999998688697815,
+          "max_human_displacement_m": 1.250000024198816
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.3249988555908203,
+          "normalized_goal_progress": 0.2828558026136047,
+          "minimum_clearance_m": 0.9836626975934459,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.3249998092651367,
+          "max_human_displacement_m": 5.000000096795264
+        }
+      },
+      "file": "branch-bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176.npz",
+      "sha256": "d2e74cd111ed488da5f1f12571892a07a8354ba590bd46b7501b7b5de7ce2440"
+    },
+    {
+      "anchor_id": "2a2a2647332afcedf2e1e69ed6a426c26e317b79d4f145545393cae7ca0c303b",
+      "intervention": "progress",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442003,
+      "initial_episode_sha256": "616b2fd5949a64e03dd79dfa832a9f2abc7d69c089f11a285f313ccdca321ed0",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/3",
+      "parent_episode_id": 3,
+      "branch_id": "77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20",
+      "scenario_group": "crowdnav-h10-effective-seed-6442003",
+      "partition": "development",
+      "initial_state_sha256": "f6c8b288188d216d3517925fa2552d6e324688faeaf75f664cebd5f2bfba9762",
+      "initial_observation_sha256": "27a9c22f0994ab4eb5e7ef334e0868a0150aba13111b72324df7e586e09bbe09",
+      "initial_rng_sha256": "cbdab0d981f345927823ecdd56d3e06017ccb1a0b9a9c305baaa504806285a11",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 95,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "c6fa12914ffb11194e133042a7bd3cfdb26fe481b1dcd006302c97554a806ce6",
+      "seconds": 0.6126321000047028,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.16249847412109375,
+          "normalized_goal_progress": 0.013823654779225706,
+          "minimum_clearance_m": 5.237087249978675,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.16249980032444,
+          "max_human_displacement_m": 0.2500000048397632
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.8624992370605469,
+          "normalized_goal_progress": 0.0733723302016093,
+          "minimum_clearance_m": 4.014708745647949,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.8625000715255737,
+          "max_human_displacement_m": 1.250000024198816
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.487499237060547,
+          "normalized_goal_progress": 0.29667961964991735,
+          "minimum_clearance_m": 0.9628286297430015,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.487499952316284,
+          "max_human_displacement_m": 5.000000096795264
+        }
+      },
+      "file": "branch-77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20.npz",
+      "sha256": "275637d52c9ae82d40681f0d57fd3e06c3874a1beabf4401617241e9690ad9fb"
+    },
+    {
+      "anchor_id": "2a2a2647332afcedf2e1e69ed6a426c26e317b79d4f145545393cae7ca0c303b",
+      "intervention": "cautious",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442003,
+      "initial_episode_sha256": "616b2fd5949a64e03dd79dfa832a9f2abc7d69c089f11a285f313ccdca321ed0",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/3",
+      "parent_episode_id": 3,
+      "branch_id": "18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767",
+      "scenario_group": "crowdnav-h10-effective-seed-6442003",
+      "partition": "development",
+      "initial_state_sha256": "f6c8b288188d216d3517925fa2552d6e324688faeaf75f664cebd5f2bfba9762",
+      "initial_observation_sha256": "27a9c22f0994ab4eb5e7ef334e0868a0150aba13111b72324df7e586e09bbe09",
+      "initial_rng_sha256": "cbdab0d981f345927823ecdd56d3e06017ccb1a0b9a9c305baaa504806285a11",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 95,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "3d0dbeb1f18ffe69ef6579e2496296a9530d0110e1330aff14baa0e38141ca37",
+      "seconds": 0.4450339999748394,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.17499923706054688,
+          "normalized_goal_progress": 0.014887087727052427,
+          "minimum_clearance_m": 5.224669852882265,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.17500004172325134,
+          "max_human_displacement_m": 0.2500000048397632
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.8749990463256836,
+          "normalized_goal_progress": 0.07443568202089254,
+          "minimum_clearance_m": 4.0024334993202615,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.8749998807907104,
+          "max_human_displacement_m": 1.250000024198816
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.4999990463256836,
+          "normalized_goal_progress": 0.2977429714692006,
+          "minimum_clearance_m": 0.9619033044940375,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.499999523162842,
+          "max_human_displacement_m": 5.000000096795264
+        }
+      },
+      "file": "branch-18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767.npz",
+      "sha256": "555d907409d9400564c3ece56d8ac8e5e6a414beea38eb7c6a8756fdb79124ce"
+    },
+    {
+      "anchor_id": "2a2a2647332afcedf2e1e69ed6a426c26e317b79d4f145545393cae7ca0c303b",
+      "intervention": "lateral",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442003,
+      "initial_episode_sha256": "616b2fd5949a64e03dd79dfa832a9f2abc7d69c089f11a285f313ccdca321ed0",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/3",
+      "parent_episode_id": 3,
+      "branch_id": "a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b",
+      "scenario_group": "crowdnav-h10-effective-seed-6442003",
+      "partition": "development",
+      "initial_state_sha256": "f6c8b288188d216d3517925fa2552d6e324688faeaf75f664cebd5f2bfba9762",
+      "initial_observation_sha256": "27a9c22f0994ab4eb5e7ef334e0868a0150aba13111b72324df7e586e09bbe09",
+      "initial_rng_sha256": "cbdab0d981f345927823ecdd56d3e06017ccb1a0b9a9c305baaa504806285a11",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 95,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "8ea15cf925d457b423435a88969ca202aece106159bab3fc26f5f0713435d780",
+      "seconds": 0.4477737999986857,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": -0.000804901123046875,
+          "normalized_goal_progress": -6.847249069009399e-05,
+          "minimum_clearance_m": 5.415431325840751,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.13749979436397552,
+          "max_human_displacement_m": 0.2500000048397632
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.6991949081420898,
+          "normalized_goal_progress": 0.05948012180315003,
+          "minimum_clearance_m": 4.199682429849675,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.8374997973442078,
+          "max_human_displacement_m": 1.250000024198816
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.32419490814209,
+          "normalized_goal_progress": 0.28278741125145807,
+          "minimum_clearance_m": 1.082844933590469,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.4624996185302734,
+          "max_human_displacement_m": 5.000000096795264
+        }
+      },
+      "file": "branch-a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b.npz",
+      "sha256": "14223d32693351c150fee1d5d6f51e2fceccacf3feaa3fd87a2a6144d3bb3213"
+    },
+    {
+      "anchor_id": "2a2a2647332afcedf2e1e69ed6a426c26e317b79d4f145545393cae7ca0c303b",
+      "intervention": "wait",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442003,
+      "initial_episode_sha256": "616b2fd5949a64e03dd79dfa832a9f2abc7d69c089f11a285f313ccdca321ed0",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/3",
+      "parent_episode_id": 3,
+      "branch_id": "af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2",
+      "scenario_group": "crowdnav-h10-effective-seed-6442003",
+      "partition": "development",
+      "initial_state_sha256": "f6c8b288188d216d3517925fa2552d6e324688faeaf75f664cebd5f2bfba9762",
+      "initial_observation_sha256": "27a9c22f0994ab4eb5e7ef334e0868a0150aba13111b72324df7e586e09bbe09",
+      "initial_rng_sha256": "cbdab0d981f345927823ecdd56d3e06017ccb1a0b9a9c305baaa504806285a11",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 95,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "bd7f9695a3812230d8b779713f18683ed5a92d6c9bd0abb2153f2f8e998f7809",
+      "seconds": 0.41489030001685023,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.0,
+          "normalized_goal_progress": 0.0,
+          "minimum_clearance_m": 5.398544584436304,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.0,
+          "max_human_displacement_m": 0.2500000048397632
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.6999988555908203,
+          "normalized_goal_progress": 0.05954851316529665,
+          "minimum_clearance_m": 4.174392575061451,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.6999998688697815,
+          "max_human_displacement_m": 1.250000024198816
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.3249988555908203,
+          "normalized_goal_progress": 0.2828558026136047,
+          "minimum_clearance_m": 0.9836626975934459,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.3249998092651367,
+          "max_human_displacement_m": 5.000000096795264
+        }
+      },
+      "file": "branch-af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2.npz",
+      "sha256": "d2e74cd111ed488da5f1f12571892a07a8354ba590bd46b7501b7b5de7ce2440"
+    },
+    {
+      "anchor_id": "2a2a2647332afcedf2e1e69ed6a426c26e317b79d4f145545393cae7ca0c303b",
+      "intervention": "fast_progress",
+      "continuation": "cautious",
+      "horizon": 20,
+      "effective_seed": 6442003,
+      "initial_episode_sha256": "616b2fd5949a64e03dd79dfa832a9f2abc7d69c089f11a285f313ccdca321ed0",
+      "scenario_id": "circle-crossing-v0/H10/train/6440000/3",
+      "parent_episode_id": 3,
+      "branch_id": "6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016",
+      "scenario_group": "crowdnav-h10-effective-seed-6442003",
+      "partition": "development",
+      "initial_state_sha256": "f6c8b288188d216d3517925fa2552d6e324688faeaf75f664cebd5f2bfba9762",
+      "initial_observation_sha256": "27a9c22f0994ab4eb5e7ef334e0868a0150aba13111b72324df7e586e09bbe09",
+      "initial_rng_sha256": "cbdab0d981f345927823ecdd56d3e06017ccb1a0b9a9c305baaa504806285a11",
+      "configuration_sha256": "b185a3fb382b905c31fd27672a7435888670489e677a57d53c7622af0906ff0a",
+      "reconstruction_transitions": 95,
+      "actual_branch_transitions": 20,
+      "stop": "horizon_exhausted",
+      "trajectory_fingerprint": "1968cb52817e8bb360d7cd938bbedf37716937be0220d486bd89edfa326e2d41",
+      "seconds": 0.47900799999479204,
+      "robot_visible_to_humans": false,
+      "metrics": {
+        "1": {
+          "steps": 1,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.2499990463256836,
+          "normalized_goal_progress": 0.021267279771295392,
+          "minimum_clearance_m": 5.1501729053019,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 0.25,
+          "path_length_m": 0.24999989569187164,
+          "max_human_displacement_m": 0.2500000048397632
+        },
+        "5": {
+          "steps": 5,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 0.9499988555908203,
+          "normalized_goal_progress": 0.08081587406513552,
+          "minimum_clearance_m": 3.928807644574455,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 1.25,
+          "path_length_m": 0.9499998092651367,
+          "max_human_displacement_m": 1.250000024198816
+        },
+        "20": {
+          "steps": 20,
+          "success": false,
+          "sim_collision": false,
+          "geometric_overlap": false,
+          "timeout": false,
+          "terminated": false,
+          "truncated": false,
+          "horizon_exhausted": true,
+          "incomplete": false,
+          "goal_progress_m": 3.5749988555908203,
+          "normalized_goal_progress": 0.3041231635134436,
+          "minimum_clearance_m": 0.9474208448252521,
+          "discomfort_seconds": 0.0,
+          "elapsed_seconds": 5.0,
+          "path_length_m": 3.5749998092651367,
+          "max_human_displacement_m": 5.000000096795264
+        }
+      },
+      "file": "branch-6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016.npz",
+      "sha256": "42df45f0204348bb2a3d34a1a0a59cfe3c8350269c073969837ad95fac0881ef"
+    }
+  ],
+  "incomplete_branches": [],
+  "preference_pairs": [
+    {
+      "left": "f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442",
+      "right": "d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442",
+      "right": "d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442",
+      "right": "d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442",
+      "right": "a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442",
+      "right": "a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442",
+      "right": "a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442",
+      "right": "3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb",
+      "horizon": 1,
+      "preference": "tie"
+    },
+    {
+      "left": "f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442",
+      "right": "3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb",
+      "horizon": 5,
+      "preference": "tie"
+    },
+    {
+      "left": "f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442",
+      "right": "3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442",
+      "right": "03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef",
+      "horizon": 1,
+      "preference": "tie"
+    },
+    {
+      "left": "f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442",
+      "right": "03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef",
+      "horizon": 5,
+      "preference": "tie"
+    },
+    {
+      "left": "f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442",
+      "right": "03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442",
+      "right": "ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442",
+      "right": "ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "f7d224b034428823124f48ae21c51caf0f1b18d02ebec2711f81f3f710be1442",
+      "right": "ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c",
+      "right": "a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242",
+      "horizon": 1,
+      "preference": "tie"
+    },
+    {
+      "left": "d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c",
+      "right": "a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242",
+      "horizon": 5,
+      "preference": "tie"
+    },
+    {
+      "left": "d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c",
+      "right": "a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c",
+      "right": "3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c",
+      "right": "3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c",
+      "right": "3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c",
+      "right": "03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c",
+      "right": "03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c",
+      "right": "03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c",
+      "right": "ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c",
+      "right": "ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "d2cee5fc131e08f3aac45d0cef26f3678de7a1df78a4625bd603bfb2e50a8e5c",
+      "right": "ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242",
+      "right": "3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242",
+      "right": "3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242",
+      "right": "3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242",
+      "right": "03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242",
+      "right": "03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242",
+      "right": "03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242",
+      "right": "ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242",
+      "right": "ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "a59602be29f51b908d7164fe19211763580a6b95e945d1b34ff048a3c740f242",
+      "right": "ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb",
+      "right": "03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef",
+      "horizon": 1,
+      "preference": "tie"
+    },
+    {
+      "left": "3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb",
+      "right": "03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef",
+      "horizon": 5,
+      "preference": "tie"
+    },
+    {
+      "left": "3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb",
+      "right": "03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb",
+      "right": "ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb",
+      "right": "ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "3d3ecc693e5dd668b458dc8a820fea9541704e54bd22b439f4cde038401805eb",
+      "right": "ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef",
+      "right": "ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef",
+      "right": "ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "03026512c5720718b6910e9b5bb91b4504422a00c36d4136a1d2198c25dda7ef",
+      "right": "ab2a4183c15173bd82dc8685c0694c3471ccad7d4a2c20665bb3607bc2c4d040",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878",
+      "right": "21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878",
+      "right": "21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878",
+      "right": "21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878",
+      "right": "87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878",
+      "right": "87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878",
+      "right": "87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878",
+      "right": "8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878",
+      "right": "8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878",
+      "right": "8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878",
+      "right": "b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b",
+      "horizon": 1,
+      "preference": "tie"
+    },
+    {
+      "left": "c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878",
+      "right": "b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b",
+      "horizon": 5,
+      "preference": "tie"
+    },
+    {
+      "left": "c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878",
+      "right": "b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878",
+      "right": "14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878",
+      "right": "14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c3223fe5c64ae1c4b65630e266b5ae38a841a8d4892831967ad42517e518c878",
+      "right": "14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166",
+      "right": "87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5",
+      "horizon": 1,
+      "preference": "tie"
+    },
+    {
+      "left": "21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166",
+      "right": "87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166",
+      "right": "87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166",
+      "right": "8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166",
+      "right": "8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166",
+      "right": "8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166",
+      "right": "b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166",
+      "right": "b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166",
+      "right": "b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166",
+      "right": "14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166",
+      "right": "14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "21a22713846a4f00fc1af800d4264fe7949043894048a00dfe0ea72356f4e166",
+      "right": "14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5",
+      "right": "8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5",
+      "right": "8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5",
+      "right": "8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5",
+      "right": "b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5",
+      "right": "b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5",
+      "right": "b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5",
+      "right": "14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5",
+      "right": "14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "87acead87e818ad7838ac35a02f460f012a0e78203f35641782b2f7a8268ede5",
+      "right": "14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434",
+      "right": "b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434",
+      "right": "b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434",
+      "right": "b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434",
+      "right": "14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434",
+      "right": "14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "8cad8375898cf06751dd091901420ae34392cbbf1dcbcec73d11fb3662376434",
+      "right": "14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b",
+      "right": "14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b",
+      "right": "14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "b6887d9233269c61e8633d99bd6dce8c6f06b06a27977fcbb6ecb1585289808b",
+      "right": "14682f6293ee9af2a7d5685301c52839e9c00ff49a33e1be655476ac54113450",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07",
+      "right": "d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07",
+      "right": "d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07",
+      "right": "d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07",
+      "right": "ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07",
+      "right": "ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07",
+      "right": "ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07",
+      "right": "ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07",
+      "right": "ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07",
+      "right": "ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07",
+      "right": "c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983",
+      "horizon": 1,
+      "preference": "tie"
+    },
+    {
+      "left": "c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07",
+      "right": "c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983",
+      "horizon": 5,
+      "preference": "tie"
+    },
+    {
+      "left": "c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07",
+      "right": "c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07",
+      "right": "fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07",
+      "right": "fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c0d592a15df07cec42a70aea4938974ef5b92d4af9bf9c68fcbef86af031fe07",
+      "right": "fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883",
+      "right": "ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883",
+      "right": "ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883",
+      "right": "ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883",
+      "right": "ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883",
+      "right": "ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883",
+      "right": "ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883",
+      "right": "c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883",
+      "right": "c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883",
+      "right": "c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883",
+      "right": "fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883",
+      "right": "fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "d75d56e1d1785df9edf805322c06ab4372437b56b390106997a078c1853fc883",
+      "right": "fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf",
+      "right": "ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf",
+      "right": "ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf",
+      "right": "ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf",
+      "right": "c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf",
+      "right": "c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf",
+      "right": "c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf",
+      "right": "fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf",
+      "right": "fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "ee896d2dc870ab751a1568334aed960c748dce3ae9c9746e57b30c9596acafaf",
+      "right": "fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b",
+      "right": "c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b",
+      "right": "c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b",
+      "right": "c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b",
+      "right": "fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b",
+      "right": "fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "ced8bee9069933c8b9dfeb8ff1bde299cf5a6d001ab843bddb683f401548673b",
+      "right": "fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983",
+      "right": "fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983",
+      "right": "fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "c3f6d04125e190cedfc8856f10b4105301826dd646fda234f94d66a881783983",
+      "right": "fc616fa2ffbbdcc4be54763f1af646640f3cb0ada4ddf8478ba27ef1563cadb3",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32",
+      "right": "d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32",
+      "right": "d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32",
+      "right": "d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32",
+      "right": "cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32",
+      "right": "cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32",
+      "right": "cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32",
+      "right": "45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32",
+      "right": "45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32",
+      "right": "45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32",
+      "right": "85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d",
+      "horizon": 1,
+      "preference": "tie"
+    },
+    {
+      "left": "06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32",
+      "right": "85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d",
+      "horizon": 5,
+      "preference": "tie"
+    },
+    {
+      "left": "06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32",
+      "right": "85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32",
+      "right": "771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32",
+      "right": "771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "06d441f578283e6bac23500ce7832e02dbc781bbc284cf90d8fb94636fe72c32",
+      "right": "771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130",
+      "right": "cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130",
+      "right": "cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130",
+      "right": "cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130",
+      "right": "45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130",
+      "right": "45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130",
+      "right": "45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130",
+      "right": "85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130",
+      "right": "85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130",
+      "right": "85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130",
+      "right": "771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130",
+      "right": "771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "d90b08dbd0321881b9418febe31e110ee13079af8d77e1e4a8946bec6bbe3130",
+      "right": "771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a",
+      "right": "45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a",
+      "right": "45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a",
+      "right": "45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a",
+      "right": "85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a",
+      "right": "85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a",
+      "right": "85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a",
+      "right": "771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a",
+      "right": "771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "cb1617d10cb4b256d894cace0aaa29b75b1c2b0ccd7f802e80e948324e6bb78a",
+      "right": "771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d",
+      "right": "85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d",
+      "right": "85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d",
+      "right": "85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d",
+      "right": "771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d",
+      "right": "771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "45f28331a95772289a3269f9bda26a11eca6b4248f5a2ff8e51bf550cada006d",
+      "right": "771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d",
+      "right": "771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d",
+      "right": "771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "85752e744181e982e1184db24ca15f941b4eefe56668dbe36e97b66cd3b7f05d",
+      "right": "771d6d9dd603ff8bb9220a92afdfe39f997f1b6deb9d825fa8242c0b9013010c",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec",
+      "right": "baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec",
+      "right": "baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec",
+      "right": "baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec",
+      "right": "022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec",
+      "right": "022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec",
+      "right": "022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec",
+      "right": "fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2",
+      "horizon": 1,
+      "preference": "tie"
+    },
+    {
+      "left": "95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec",
+      "right": "fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2",
+      "horizon": 5,
+      "preference": "tie"
+    },
+    {
+      "left": "95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec",
+      "right": "fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec",
+      "right": "3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6",
+      "horizon": 1,
+      "preference": "tie"
+    },
+    {
+      "left": "95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec",
+      "right": "3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6",
+      "horizon": 5,
+      "preference": "tie"
+    },
+    {
+      "left": "95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec",
+      "right": "3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec",
+      "right": "d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec",
+      "right": "d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "95e4d0632cf1ea9ad3a9d918383919f66815fe3df56ace2920925c4be19eeeec",
+      "right": "d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7",
+      "right": "022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d",
+      "horizon": 1,
+      "preference": "tie"
+    },
+    {
+      "left": "baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7",
+      "right": "022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d",
+      "horizon": 5,
+      "preference": "tie"
+    },
+    {
+      "left": "baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7",
+      "right": "022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7",
+      "right": "fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7",
+      "right": "fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7",
+      "right": "fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7",
+      "right": "3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7",
+      "right": "3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7",
+      "right": "3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7",
+      "right": "d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7",
+      "right": "d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "baa746ea0a2640904da75e08f57a0ce87d6bc5463ccc3834c758cb27ce6652f7",
+      "right": "d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d",
+      "right": "fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d",
+      "right": "fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d",
+      "right": "fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d",
+      "right": "3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6",
+      "horizon": 1,
+      "preference": "preferred"
+    },
+    {
+      "left": "022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d",
+      "right": "3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6",
+      "horizon": 5,
+      "preference": "preferred"
+    },
+    {
+      "left": "022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d",
+      "right": "3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d",
+      "right": "d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d",
+      "right": "d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "022f6f4764569ea9402b6882a20285c358a5a4ed6f8f927198e1839985e9ff9d",
+      "right": "d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2",
+      "right": "3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6",
+      "horizon": 1,
+      "preference": "tie"
+    },
+    {
+      "left": "fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2",
+      "right": "3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6",
+      "horizon": 5,
+      "preference": "tie"
+    },
+    {
+      "left": "fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2",
+      "right": "3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2",
+      "right": "d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2",
+      "right": "d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "fe401dddc875f02a5b13af1832381c6d3fe3b2013e760f46df5fbeaa4b062ed2",
+      "right": "d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6",
+      "right": "d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e",
+      "horizon": 1,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6",
+      "right": "d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e",
+      "horizon": 5,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "3d8b0a0efee4dbe4e8dcc933c3bed9f2224e4ef232da75392f49904065ef7be6",
+      "right": "d31bc32f7550cb51681e29a6274d3a65a2cf5fc5ab5f4a2b2f3a42ea0ac4e30e",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176",
+      "right": "77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176",
+      "right": "77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176",
+      "right": "77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176",
+      "right": "18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176",
+      "right": "18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176",
+      "right": "18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176",
+      "right": "a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b",
+      "horizon": 1,
+      "preference": "tie"
+    },
+    {
+      "left": "bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176",
+      "right": "a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b",
+      "horizon": 5,
+      "preference": "tie"
+    },
+    {
+      "left": "bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176",
+      "right": "a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176",
+      "right": "af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2",
+      "horizon": 1,
+      "preference": "tie"
+    },
+    {
+      "left": "bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176",
+      "right": "af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2",
+      "horizon": 5,
+      "preference": "tie"
+    },
+    {
+      "left": "bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176",
+      "right": "af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176",
+      "right": "6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176",
+      "right": "6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "bd5a3e60089fccadc8e344e854b3bd986247b0dadcdf099c194f3a1131e81176",
+      "right": "6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20",
+      "right": "18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767",
+      "horizon": 1,
+      "preference": "tie"
+    },
+    {
+      "left": "77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20",
+      "right": "18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767",
+      "horizon": 5,
+      "preference": "tie"
+    },
+    {
+      "left": "77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20",
+      "right": "18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767",
+      "horizon": 20,
+      "preference": "tie"
+    },
+    {
+      "left": "77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20",
+      "right": "a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20",
+      "right": "a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20",
+      "right": "a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20",
+      "right": "af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20",
+      "right": "af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20",
+      "right": "af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20",
+      "right": "6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20",
+      "right": "6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "77687ba0db444097b51deeb78e2235cb232a1203531a5a0f20ba7aac8d3c9f20",
+      "right": "6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767",
+      "right": "a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767",
+      "right": "a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767",
+      "right": "a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767",
+      "right": "af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767",
+      "right": "af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767",
+      "right": "af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767",
+      "right": "6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767",
+      "right": "6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "18e926c586996620c1d1487d4bda96339cac7c51e87324fb41aeceefd7b24767",
+      "right": "6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016",
+      "horizon": 20,
+      "preference": "dispreferred"
+    },
+    {
+      "left": "a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b",
+      "right": "af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2",
+      "horizon": 1,
+      "preference": "tie"
+    },
+    {
+      "left": "a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b",
+      "right": "af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2",
+      "horizon": 5,
+      "preference": "tie"
+    },
+    {
+      "left": "a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b",
+      "right": "af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2",
+      "horizon": 20,
+      "preference": "preferred"
+    },
+    {
+      "left": "a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b",
+      "right": "6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b",
+      "right": "6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "a7f12cf3541d79eaacdcbaf3893c7a86a8e2c363fa784485796684c9e14c206b",
+      "right": "6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016",
+      "horizon": 20,
+      "preference": "uncertain"
+    },
+    {
+      "left": "af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2",
+      "right": "6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016",
+      "horizon": 1,
+      "preference": "uncertain"
+    },
+    {
+      "left": "af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2",
+      "right": "6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016",
+      "horizon": 5,
+      "preference": "uncertain"
+    },
+    {
+      "left": "af48175b39df06e334bfa260da08cb85924df0dfc7113147de8b9b57ec11b8d2",
+      "right": "6cade3ff28412e681f0c1c087a9c0c69d323dd400f1ce51236129c7f025a0016",
+      "horizon": 20,
+      "preference": "dispreferred"
+    }
+  ],
+  "preference_protocol": "provisional Pareto comparison across success, collision, overlap, proximity, progress and discomfort; 0.05m ties for distance axes",
+  "audit_reward_sha256": "65b231f3e0bfb4a98fafcd4c61d42eddf2c7af73006cffd8a6c076f4146fbb19",
+  "audit_reward_used_for_preferences": false,
+  "reverse_order_exact": true,
+  "human_dynamics": {
+    "maximum_human_displacement_m": 8.596322903854729,
+    "different_human_trajectories_on_common_prefix": false,
+    "different_robot_trajectories_on_common_prefix": true
+  },
+  "cost": {
+    "simulator_reconstruction_transitions": 2256,
+    "simulator_branch_transitions": 1140,
+    "simulator_transitions_total": 3396,
+    "seconds": 17.027525099925697,
+    "approved_cli_transition_cap": 5500,
+    "payload_bytes": 556656,
+    "new_training_steps": 0,
+    "paid_llm_calls": 0
+  },
+  "stop_counts": {
+    "horizon_exhausted": 28,
+    "simulator_termination": 8
+  }
+}

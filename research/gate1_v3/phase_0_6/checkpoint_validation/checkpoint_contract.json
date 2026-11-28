@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "entry_points": "pilot_checkpoint.save_checkpoint / restore_checkpoint",
+  "supported": "same pinned CPU SB3, fixed H10 no GST, single DummyVecEnv+Monitor, one-step SAC, no action noise or VecNormalize",
+  "boundary": "completed rollout, replay insertion, gradient updates; episode-terminal observations already processed by vector auto-reset",
+  "files": [
+    "model.zip",
+    "replay.pkl.gz",
+    "state.pkl",
+    "checkpoint.json"
+  ],
+  "publication": "private staging directory renamed on the same volume after data and checksums",
+  "restore": "validate identity and bytes, load model without force_reset, replay current scenario prefix with native ORCA, verify observation and state, restore vector/monitor and independent RNGs, then restore process RNG last",
+  "trusted_only": "SB3 and pickle files must originate from the controlled pilot; hashes provide integrity and identity checks",
+  "schedule": "single frozen cumulative horizon, no reset_num_timesteps, no scheduler or action-noise state beyond frozen CPU SAC configuration",
+  "numeric_acceptance": "exact recorded fingerprints under deterministic CPU smoke, no cross-hardware claim"
+}

@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "role": "development",
+  "readiness": "GO_AFTER_EXPLICIT_USER_APPROVAL",
+  "full_run_started": false,
+  "prospective_stages_b_c_started": false,
+  "paid_llm_calls": 0,
+  "locked_scenario_episodes_launched": 0,
+  "phase_0_6_frozen_bindings_verified": true,
+  "step_9_bound_package_runner_verified": true,
+  "preflight": {
+    "exit": 0,
+    "planned_training_steps": 4900000,
+    "training_and_reconstruction_ceiling": 5000000,
+    "evaluation_steps_ceiling": 2040000,
+    "max_wall_seconds": 144000,
+    "max_candidate_generation_attempts": 100,
+    "training_seeds": [
+      22000000,
+      24000000
+    ],
+    "validation_first_effective_seed": 28000000,
+    "final_development_first_effective_seed": 29001000,
+    "estimated_serial_hours": [
+      20,
+      34
+    ],
+    "recommended_free_space_gb": [
+      30,
+      40
+    ],
+    "available_disk_bytes_during_preflight": 75856695296
+  },
+  "gate_1_offline_profile": {
+    "evidence_load_seconds": 26.460559500032105,
+    "attempt_seconds": 2.235854799975641,
+    "total_wall_seconds": 28.696416400023736,
+    "total_cpu_seconds": 20.171875,
+    "process_peak_working_set_bytes": 1522835456,
+    "output_bytes": 269965,
+    "status": "eligible_without_warnings",
+    "paid_llm_calls": 0,
+    "simulator_transitions": 0
+  },
+  "mock_transport_production_parser_mapping_and_numeric_executor": "passed",
+  "historical_reproduction": {
+    "exact": true,
+    "rewards": 30,
+    "views": 5,
+    "view_reward_rows": 150,
+    "wall_seconds": 50.491495099966414,
+    "cpu_seconds": 45.765625,
+    "cache_hits": 90,
+    "cache_misses": 210,
+    "cache_directory_bytes": 1250794,
+    "new_training_steps": 0,
+    "new_simulator_rollouts": 0,
+    "paid_llm_calls": 0
+  },
+  "regression": {
+    "passed": 351,
+    "skipped_live_smoke": 1,
+    "wall_seconds": 140.15662779996637,
+    "simulator_transitions": 957
+  },
+  "ruff": {
+    "documented_project_scope": "pass",
+    "unscoped_repository_including_vendor_and_generated_artifacts": "reported 2836 findings"
+  },
+  "successful_live_smoke": {
+    "wall_seconds": 291.95,
+    "pytest_passed": 2,
+    "trial_count": 4,
+    "training_transitions": 520,
+    "validation_transitions": 838,
+    "final_development_transitions": 788,
+    "reconstruction_transitions": 362,
+    "final_development_case_reports": 4,
+    "attempts": 6,
+    "invalid_attempts": 2,
+    "eligible_candidate_scoring_seconds": [
+      1.859,
+      1.956,
+      2.043,
+      2.371
+    ],
+    "exact_checkpoint_restoration_after_gradient_updates": true,
+    "resume_reuses_completed_outputs": true,
+    "storage_bytes": 70198336,
+    "storage_breakdown_bytes": {
+      "anchors": 289128,
+      "episode_rng": 330614,
+      "transitions": 335898,
+      "optimization": 1574,
+      "checkpoints": 68079746
+    }
+  },
+  "earlier_live_attempts": [
+    {
+      "wall_seconds": 150.68,
+      "simulator_transitions": 994,
+      "finding": "The checkpoint identity rejected a worker source change made during the initial check."
+    },
+    {
+      "wall_seconds": 161.94,
+      "simulator_transitions": 1104,
+      "finding": "The fixed source revealed that replay sampling consumes NumPy RNG between simulator steps. V3 now captures and verifies the active episode RNG history."
+    }
+  ],
+  "aggregate_simulator_validation": {
+    "transitions": 6520,
+    "summed_test_wall_seconds": 863.02,
+    "transition_limit": 10000,
+    "wall_limit_seconds": 900,
+    "includes_both_full_regression_passes": true
+  },
+  "limitations": [
+    "Mocked LLM only. External provider availability, authentication and billing were not exercised.",
+    "The archived panels support zero equal-duration matched native arrival versus collision witnesses. The hard rule was tested with a constructed pair.",
+    "CPS and learnability results remain diagnostic. Eligibility is not a safety or learnability guarantee.",
+    "One environment and deterministic CPU qualified. Full-scale throughput, storage, and write overhead remain estimates.",
+    "The archive fails closed if it has committed more rows than the latest learner checkpoint. Resume from a matched committed prefix or inspect the preserved data."
+  ],
+  "changed_files": [
+    "card_plus/dataset/candidate_loop.py",
+    "code_generation/self_reflection/query_llm_crowdnav.py",
+    "code_generation/self_reflection/crowdnav_card_sac_h10.py",
+    "research/gate1_v3/experimental_gate.py",
+    "research/gate1_v3/experimental_runner.py",
+    "research/gate1_v3/experimental_run.v1.json",
+    "research/gate1_v3/EXPERIMENTAL_RUN.md",
+    "research/tests/test_experimental_pipeline.py",
+    "research/gate1_v3/experimental_preflight.v1.json"
+  ],
+  "changed_file_sha256": {
+    "card_plus/dataset/candidate_loop.py": "554e56f26f2de88d95898420faa31aca7e246fa64929f4e1a2a2344392d210f7",
+    "code_generation/self_reflection/query_llm_crowdnav.py": "2c5f4ec7adec6e41857c254579558affeb5cdb6fffba47080e1344ddd68df474",
+    "code_generation/self_reflection/crowdnav_card_sac_h10.py": "cbe0fc2ae421145818a32e644328d274cda5b5aa831adf80999d851d0d27fb13",
+    "research/gate1_v3/experimental_gate.py": "818ff474a3f343300924a33c30c53b32922175502d8b21099b6fde5284513ad6",
+    "research/gate1_v3/experimental_runner.py": "5b90bd722999a2d5483941936b8758ca9b160f009083f63767bf7f5fd441186c",
+    "research/gate1_v3/experimental_run.v1.json": "15983f505e726923bcfd66a8b5d0d96ae6042a1bf78d972fcf3e963be9b47ecc",
+    "research/gate1_v3/EXPERIMENTAL_RUN.md": "b5b749a05a6d199cc96900a5043bb36b012042ae9efe145aa4e01df29b4e4f1b",
+    "research/tests/test_experimental_pipeline.py": "8864a213de659269a840c1dd8b5fa807c4582573312a873cf648e7149424dbed"
+  }
+}

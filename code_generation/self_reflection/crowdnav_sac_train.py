@@ -50,6 +50,34 @@ SAC_VALIDATION_SEED_OFFSET = 2_000_000
 SAC_ISOLATED_FINAL_EVAL_SEED = 3_000_000
 
 
+def preflight_sac_scenarios(args, seed, steps, *, final_seed=None, final_episodes=0):
+    """Check generic flat SAC's actual train-phase resets in strict research mode."""
+    if not (sac_disjoint_eval_enabled() or os.environ.get("CARD_SCENARIO_PROTOCOL")):
+        return
+    from card_plus.dataset.scenario_isolation import CASE_SIZES, Reservation, check_configured_protocol, check_isolation
+    from code_generation.self_reflection.crowdnav_env_utils import build_config
+
+    size = CASE_SIZES["train"]
+    eval_seed = seed + SAC_VALIDATION_SEED_OFFSET if sac_disjoint_eval_enabled() else seed
+    frequency = max(1, args.eval_freq // args.train_num)
+    # Upper bound callback calls using vector steps, plus end-of-run trajectory passes.
+    vector_steps = (steps + args.train_num - 1) // args.train_num
+    eval_resets = max(
+        (vector_steps // frequency + 3) * (args.n_eval_episodes + 1),
+        args.trajectory_num + 2,
+    )
+    partitions = {
+        "train": [Reservation("train", seed, 0, vector_steps + 1, size, args.train_num)],
+        "validation": [Reservation("train", eval_seed, 0, eval_resets, size, args.eval_num)],
+    }
+    if final_seed is not None:
+        partitions["final"] = [Reservation("train", final_seed, 0, final_episodes, size)]
+    check_isolation(partitions)
+    config = build_config(args.task_name, {"human_num": 10} if getattr(args, "sac_h10", False) else None)
+    randomization = "with_random" if config.env.randomize_attributes else "no_random"
+    check_configured_protocol(config.sim.human_num, randomization, partitions)
+
+
 def sac_disjoint_eval_enabled() -> bool:
     return os.environ.get("CARD_SAC_DISJOINT_EVAL") == "1"
 
@@ -67,11 +95,12 @@ def train_and_eval_sac(
     train_steps: Optional[int] = None,
 ) -> Tuple[dict, list, list]:
     """Train (or continue) SAC on flat obs and collect eval trajectories."""
+    steps_budget = int(args.train_max_steps if train_steps is None else train_steps)
+    preflight_sac_scenarios(args, seed, steps_budget)
     log_path_root = os.path.join(os.path.dirname(specific_code_path), f"seed_{seed}")
     os.makedirs(log_path_root, exist_ok=True)
     if not use_ground_truth_reward:
         load_reward_function(code=specific_code)
-    steps_budget = int(args.train_max_steps if train_steps is None else train_steps)
 
     if args.task_name not in CROWDNAV_TASKS:
         raise ValueError(f"Unknown CrowdNav task: {args.task_name}")

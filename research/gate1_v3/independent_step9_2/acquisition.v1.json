@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "families_required": 2,
+  "inventory_size_per_family": {"minimum": 2, "maximum": 4},
+  "delivery": "One complete sealed submission per family. Preserve every submitted candidate. No regeneration or substitutions after matching. Collect both seals and document lineage review before running offline matching.",
+  "separation": "Use independent external authors or generation provenance and fresh contexts without shared reward code. Share only the relevant brief and neutral submission documents. An independent reviewer attests lineage with no access to match results before both seals are accepted.",
+  "order": "Require exactly two families. Sort by reviewed lineage identifier. Within each choose the first qualifying pair in ascending lexicographic order of sorted raw UTF-8 source hashes. Freeze blinded order by ascending raw source hashes.",
+  "source_fingerprint": "SHA-256 of the exact UTF-8 source string",
+  "ast_fingerprint": "Existing registry AST fingerprint, null for unparseable source",
+  "scope": "Offline fixed evidence only. No candidate creation in the project context. No execution release."
+}

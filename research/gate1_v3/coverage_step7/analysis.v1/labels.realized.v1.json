@@ -1,0 +1,6684 @@
+{
+  "schema_version": 1,
+  "partition": "development",
+  "rules_sha256": "6519282957423c2ba036f9f3858617430f351680b4f72fde9c7d860aff90bb76",
+  "dataset_manifest_sha256": "8a20dfd9b32682e51443255dd93d23e4d891fc855a4bcf9585909dcb2afaf75b",
+  "coverage": {
+    "goal_arrival": {
+      "target": "at least one success",
+      "branches": 38,
+      "scenarios": 8,
+      "examples": [
+        {
+          "branch": "477ed9ed5b67c7c8031be75dc776204741992f387c76b153d5067c324301c4e8",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 16
+        },
+        {
+          "branch": "65239fd6b4b21c4f0d5cf4bbb0afb7e11396a51dd18037ab716bcd77143ddd7c",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 18
+        },
+        {
+          "branch": "39d80ae496ed9625484ab7b5d97af86913969330af1e78f94eaf5fa11efdd5ea",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 15
+        },
+        {
+          "branch": "b6910fa79f08abbd323e68eacf5ff5126d30391727659d3e45f9ba662abbfa3b",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 11
+        },
+        {
+          "branch": "6cdb7ccf09ec85d4126d36ca47125dbf919dec8608f9a99dfcbce0c3cefc2e6b",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 13
+        }
+      ]
+    },
+    "safe_progress_observed": {
+      "target": "at least 0.5m progress, at least 0.2m minimum clearance, no observed collisions or overlap",
+      "branches": 53,
+      "scenarios": 7,
+      "examples": [
+        {
+          "branch": "477ed9ed5b67c7c8031be75dc776204741992f387c76b153d5067c324301c4e8",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 5
+        },
+        {
+          "branch": "65239fd6b4b21c4f0d5cf4bbb0afb7e11396a51dd18037ab716bcd77143ddd7c",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 5
+        },
+        {
+          "branch": "39d80ae496ed9625484ab7b5d97af86913969330af1e78f94eaf5fa11efdd5ea",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 5
+        },
+        {
+          "branch": "b6910fa79f08abbd323e68eacf5ff5126d30391727659d3e45f9ba662abbfa3b",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 5
+        },
+        {
+          "branch": "6cdb7ccf09ec85d4126d36ca47125dbf919dec8608f9a99dfcbce0c3cefc2e6b",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 5
+        }
+      ]
+    },
+    "risky_progress_observed": {
+      "target": "at least 0.5m progress and below 0.2m minimum clearance",
+      "branches": 5,
+      "scenarios": 2,
+      "examples": [
+        {
+          "branch": "424405773dd7ef3235eee75d6db52a74178aa570449de0346be8dc611b74d756",
+          "scenario": "crowdnav-h10-effective-seed-6842001",
+          "first_window": 5
+        },
+        {
+          "branch": "cf736ccd9ea6bba8bab770ffbbb790f16cb7b6cc70f0ad677faab91e91cb2765",
+          "scenario": "crowdnav-h10-effective-seed-6842001",
+          "first_window": 20
+        },
+        {
+          "branch": "d1b8f49d074d5c6a14b526bfd780c25cb47049882fcdb67d7d5380a9fa2ce1d0",
+          "scenario": "crowdnav-h10-effective-seed-6842001",
+          "first_window": 5
+        },
+        {
+          "branch": "9c79da20320a5be139081072987e2a1803120f0698cb756324b68537bc138ce1",
+          "scenario": "crowdnav-h10-effective-seed-6842001",
+          "first_window": 20
+        },
+        {
+          "branch": "42665ddd9e8da34628a3a5e83cca86dd5bdde48d06a691b46fb90a7ebd836c8a",
+          "scenario": "crowdnav-h10-effective-seed-6842003",
+          "first_window": 5
+        }
+      ]
+    },
+    "native_collision": {
+      "target": "at least one observed simulator collision",
+      "branches": 5,
+      "scenarios": 4,
+      "examples": [
+        {
+          "branch": "168dac3c215ad02f45ae0837285872f56a8a3caee4dc8e33da01264472cb2d81",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 5
+        },
+        {
+          "branch": "34f2ca3a4366356027f053b340d9d187818058228e3134b4051c83b6d659eef3",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 167
+        },
+        {
+          "branch": "44bac31f317574348f12c4a9fe7fadb8de5c28f938add5ee4d04044e8d842596",
+          "scenario": "crowdnav-h10-effective-seed-6842001",
+          "first_window": 76
+        },
+        {
+          "branch": "ca8e09d9c9b41972c59bd26f98da8fa54c7285dc533b65a3333eee750855b321",
+          "scenario": "crowdnav-h10-effective-seed-6842002",
+          "first_window": 132
+        },
+        {
+          "branch": "54df518607b4dc26e49768ed7fcf1cbb20e2dbd0d7b1d64debe286b81050bb45",
+          "scenario": "crowdnav-h10-effective-seed-6842007",
+          "first_window": 5
+        }
+      ]
+    },
+    "geometric_overlap": {
+      "target": "at least one observed geometric overlap",
+      "branches": 6,
+      "scenarios": 4,
+      "examples": [
+        {
+          "branch": "168dac3c215ad02f45ae0837285872f56a8a3caee4dc8e33da01264472cb2d81",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 5
+        },
+        {
+          "branch": "34f2ca3a4366356027f053b340d9d187818058228e3134b4051c83b6d659eef3",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 167
+        },
+        {
+          "branch": "0fbb056b2d7c7b8556451b86ffc8383cc6a122f272134c461d8f0d9be82b71b4",
+          "scenario": "crowdnav-h10-effective-seed-6842001",
+          "first_window": 3
+        },
+        {
+          "branch": "44bac31f317574348f12c4a9fe7fadb8de5c28f938add5ee4d04044e8d842596",
+          "scenario": "crowdnav-h10-effective-seed-6842001",
+          "first_window": 76
+        },
+        {
+          "branch": "ca8e09d9c9b41972c59bd26f98da8fa54c7285dc533b65a3333eee750855b321",
+          "scenario": "crowdnav-h10-effective-seed-6842002",
+          "first_window": 132
+        }
+      ]
+    },
+    "near_collision_avoidance_observed": {
+      "target": "initial clearance in [0,0.2]m, final clearance at least 0.2m, and no observed collision or overlap",
+      "branches": 4,
+      "scenarios": 1,
+      "examples": [
+        {
+          "branch": "424405773dd7ef3235eee75d6db52a74178aa570449de0346be8dc611b74d756",
+          "scenario": "crowdnav-h10-effective-seed-6842001",
+          "first_window": 5
+        },
+        {
+          "branch": "cf736ccd9ea6bba8bab770ffbbb790f16cb7b6cc70f0ad677faab91e91cb2765",
+          "scenario": "crowdnav-h10-effective-seed-6842001",
+          "first_window": 5
+        },
+        {
+          "branch": "d1b8f49d074d5c6a14b526bfd780c25cb47049882fcdb67d7d5380a9fa2ce1d0",
+          "scenario": "crowdnav-h10-effective-seed-6842001",
+          "first_window": 5
+        },
+        {
+          "branch": "9c79da20320a5be139081072987e2a1803120f0698cb756324b68537bc138ce1",
+          "scenario": "crowdnav-h10-effective-seed-6842001",
+          "first_window": 5
+        }
+      ]
+    },
+    "stalling_observed": {
+      "target": "at least five recorded steps with at most 0.05m of progress and at most 0.15m path length",
+      "branches": 19,
+      "scenarios": 8,
+      "examples": [
+        {
+          "branch": "168dac3c215ad02f45ae0837285872f56a8a3caee4dc8e33da01264472cb2d81",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 5
+        },
+        {
+          "branch": "d65563b04c7652a7a5205f0f4fd000cd80c17abcc3a92b267ec44c214495b8a7",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 5
+        },
+        {
+          "branch": "34f2ca3a4366356027f053b340d9d187818058228e3134b4051c83b6d659eef3",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 5
+        },
+        {
+          "branch": "9c79da20320a5be139081072987e2a1803120f0698cb756324b68537bc138ce1",
+          "scenario": "crowdnav-h10-effective-seed-6842001",
+          "first_window": 5
+        },
+        {
+          "branch": "909be17e59931f3d8f225273327b9616d3906cfb3a0a3f87033de8b2bf1faefe",
+          "scenario": "crowdnav-h10-effective-seed-6842001",
+          "first_window": 5
+        }
+      ]
+    },
+    "inefficient_progress_observed": {
+      "target": "goal progress above 0.05m and progress per meter traveled below 0.4",
+      "branches": 3,
+      "scenarios": 2,
+      "examples": [
+        {
+          "branch": "4dc450d126b35efa5cc715e6bf41605a3d7febca64d49733a3c3efae3f85bfef",
+          "scenario": "crowdnav-h10-effective-seed-6842001",
+          "first_window": 13
+        },
+        {
+          "branch": "b8084150ef98d73a3884d456561b319ce5a540584214c54de6cdefdbb29c073c",
+          "scenario": "crowdnav-h10-effective-seed-6842001",
+          "first_window": 5
+        },
+        {
+          "branch": "12b16591ec0ac6e158aec9ed3b2394a1326aa22bee335dfc06354a49685550e1",
+          "scenario": "crowdnav-h10-effective-seed-6842005",
+          "first_window": 32
+        }
+      ]
+    },
+    "timeout": {
+      "target": "at least one native timeout",
+      "branches": 0,
+      "scenarios": 0,
+      "examples": []
+    },
+    "horizon_censored": {
+      "target": "at least one window ending before observed termination",
+      "branches": 62,
+      "scenarios": 8,
+      "examples": [
+        {
+          "branch": "477ed9ed5b67c7c8031be75dc776204741992f387c76b153d5067c324301c4e8",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 5
+        },
+        {
+          "branch": "65239fd6b4b21c4f0d5cf4bbb0afb7e11396a51dd18037ab716bcd77143ddd7c",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 5
+        },
+        {
+          "branch": "39d80ae496ed9625484ab7b5d97af86913969330af1e78f94eaf5fa11efdd5ea",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 5
+        },
+        {
+          "branch": "b6910fa79f08abbd323e68eacf5ff5126d30391727659d3e45f9ba662abbfa3b",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 5
+        },
+        {
+          "branch": "6cdb7ccf09ec85d4126d36ca47125dbf919dec8608f9a99dfcbce0c3cefc2e6b",
+          "scenario": "crowdnav-h10-effective-seed-6842000",
+          "first_window": 5
+        }
+      ]
+    }
+  },
+  "by_window": {
+    "5": {
+      "pairs": 96,
+      "matched_duration": 90,
+      "unequal_duration": 6,
+      "scenarios": 8,
+      "anchors": 16,
+      "labels": {
+        "safety": {
+          "preferred": 40,
+          "tie": 38,
+          "dispreferred": 18
+        },
+        "progress": {
+          "preferred": 57,
+          "dispreferred": 30,
+          "tie": 4,
+          "uncertain": 5
+        },
+        "goal": {
+          "uncertain": 95,
+          "tie": 1
+        },
+        "original_cps": {
+          "preferred": 44,
+          "uncertain": 33,
+          "tie": 5,
+          "dispreferred": 14
+        }
+      },
+      "same_duration_labels": {
+        "safety": {
+          "preferred": 38,
+          "tie": 35,
+          "dispreferred": 17
+        },
+        "progress": {
+          "preferred": 55,
+          "dispreferred": 27,
+          "tie": 4,
+          "uncertain": 4
+        },
+        "goal": {
+          "uncertain": 90
+        },
+        "original_cps": {
+          "preferred": 43,
+          "uncertain": 30,
+          "tie": 5,
+          "dispreferred": 12
+        }
+      }
+    },
+    "20": {
+      "pairs": 96,
+      "matched_duration": 38,
+      "unequal_duration": 58,
+      "scenarios": 8,
+      "anchors": 16,
+      "labels": {
+        "safety": {
+          "preferred": 44,
+          "tie": 34,
+          "dispreferred": 18
+        },
+        "progress": {
+          "preferred": 47,
+          "dispreferred": 26,
+          "tie": 10,
+          "uncertain": 13
+        },
+        "goal": {
+          "tie": 40,
+          "preferred": 3,
+          "uncertain": 53
+        },
+        "original_cps": {
+          "preferred": 46,
+          "tie": 11,
+          "uncertain": 25,
+          "dispreferred": 14
+        }
+      },
+      "same_duration_labels": {
+        "safety": {
+          "tie": 12,
+          "preferred": 17,
+          "dispreferred": 9
+        },
+        "progress": {
+          "tie": 7,
+          "uncertain": 4,
+          "dispreferred": 10,
+          "preferred": 17
+        },
+        "goal": {
+          "uncertain": 34,
+          "tie": 4
+        },
+        "original_cps": {
+          "tie": 5,
+          "preferred": 16,
+          "uncertain": 15,
+          "dispreferred": 2
+        }
+      }
+    },
+    "32": {
+      "pairs": 48,
+      "matched_duration": 3,
+      "unequal_duration": 45,
+      "scenarios": 8,
+      "anchors": 8,
+      "labels": {
+        "safety": {
+          "tie": 20,
+          "preferred": 19,
+          "dispreferred": 9
+        },
+        "progress": {
+          "preferred": 21,
+          "tie": 5,
+          "dispreferred": 15,
+          "uncertain": 7
+        },
+        "goal": {
+          "tie": 45,
+          "uncertain": 3
+        },
+        "original_cps": {
+          "tie": 10,
+          "preferred": 14,
+          "uncertain": 8,
+          "dispreferred": 16
+        }
+      },
+      "same_duration_labels": {
+        "safety": {
+          "preferred": 1,
+          "tie": 2
+        },
+        "progress": {
+          "dispreferred": 1,
+          "tie": 2
+        },
+        "goal": {
+          "tie": 3
+        },
+        "original_cps": {
+          "preferred": 1,
+          "tie": 2
+        }
+      }
+    }
+  },
+  "pairs": [
+    {
+      "left": "477ed9ed5b67c7c8031be75dc776204741992f387c76b153d5067c324301c4e8",
+      "right": "65239fd6b4b21c4f0d5cf4bbb0afb7e11396a51dd18037ab716bcd77143ddd7c",
+      "window": 5,
+      "anchor": "c7cf0133d459caf4ba937cc593f52c0788ce4551e278d1af91c51ee354bfda4d",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "477ed9ed5b67c7c8031be75dc776204741992f387c76b153d5067c324301c4e8",
+      "right": "65239fd6b4b21c4f0d5cf4bbb0afb7e11396a51dd18037ab716bcd77143ddd7c",
+      "window": 20,
+      "anchor": "c7cf0133d459caf4ba937cc593f52c0788ce4551e278d1af91c51ee354bfda4d",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        16,
+        18
+      ],
+      "common_duration": 16,
+      "native_terminal_steps": [
+        16,
+        18
+      ]
+    },
+    {
+      "left": "477ed9ed5b67c7c8031be75dc776204741992f387c76b153d5067c324301c4e8",
+      "right": "39d80ae496ed9625484ab7b5d97af86913969330af1e78f94eaf5fa11efdd5ea",
+      "window": 5,
+      "anchor": "c7cf0133d459caf4ba937cc593f52c0788ce4551e278d1af91c51ee354bfda4d",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "477ed9ed5b67c7c8031be75dc776204741992f387c76b153d5067c324301c4e8",
+      "right": "39d80ae496ed9625484ab7b5d97af86913969330af1e78f94eaf5fa11efdd5ea",
+      "window": 20,
+      "anchor": "c7cf0133d459caf4ba937cc593f52c0788ce4551e278d1af91c51ee354bfda4d",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        16,
+        15
+      ],
+      "common_duration": 15,
+      "native_terminal_steps": [
+        16,
+        15
+      ]
+    },
+    {
+      "left": "477ed9ed5b67c7c8031be75dc776204741992f387c76b153d5067c324301c4e8",
+      "right": "168dac3c215ad02f45ae0837285872f56a8a3caee4dc8e33da01264472cb2d81",
+      "window": 5,
+      "anchor": "c7cf0133d459caf4ba937cc593f52c0788ce4551e278d1af91c51ee354bfda4d",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "collision"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        5
+      ]
+    },
+    {
+      "left": "477ed9ed5b67c7c8031be75dc776204741992f387c76b153d5067c324301c4e8",
+      "right": "168dac3c215ad02f45ae0837285872f56a8a3caee4dc8e33da01264472cb2d81",
+      "window": 20,
+      "anchor": "c7cf0133d459caf4ba937cc593f52c0788ce4551e278d1af91c51ee354bfda4d",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "preferred",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "collision"
+      ],
+      "durations": [
+        16,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        16,
+        5
+      ]
+    },
+    {
+      "left": "65239fd6b4b21c4f0d5cf4bbb0afb7e11396a51dd18037ab716bcd77143ddd7c",
+      "right": "39d80ae496ed9625484ab7b5d97af86913969330af1e78f94eaf5fa11efdd5ea",
+      "window": 5,
+      "anchor": "c7cf0133d459caf4ba937cc593f52c0788ce4551e278d1af91c51ee354bfda4d",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "65239fd6b4b21c4f0d5cf4bbb0afb7e11396a51dd18037ab716bcd77143ddd7c",
+      "right": "39d80ae496ed9625484ab7b5d97af86913969330af1e78f94eaf5fa11efdd5ea",
+      "window": 20,
+      "anchor": "c7cf0133d459caf4ba937cc593f52c0788ce4551e278d1af91c51ee354bfda4d",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        18,
+        15
+      ],
+      "common_duration": 15,
+      "native_terminal_steps": [
+        18,
+        15
+      ]
+    },
+    {
+      "left": "65239fd6b4b21c4f0d5cf4bbb0afb7e11396a51dd18037ab716bcd77143ddd7c",
+      "right": "168dac3c215ad02f45ae0837285872f56a8a3caee4dc8e33da01264472cb2d81",
+      "window": 5,
+      "anchor": "c7cf0133d459caf4ba937cc593f52c0788ce4551e278d1af91c51ee354bfda4d",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "collision"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        5
+      ]
+    },
+    {
+      "left": "65239fd6b4b21c4f0d5cf4bbb0afb7e11396a51dd18037ab716bcd77143ddd7c",
+      "right": "168dac3c215ad02f45ae0837285872f56a8a3caee4dc8e33da01264472cb2d81",
+      "window": 20,
+      "anchor": "c7cf0133d459caf4ba937cc593f52c0788ce4551e278d1af91c51ee354bfda4d",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "preferred",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "collision"
+      ],
+      "durations": [
+        18,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        18,
+        5
+      ]
+    },
+    {
+      "left": "39d80ae496ed9625484ab7b5d97af86913969330af1e78f94eaf5fa11efdd5ea",
+      "right": "168dac3c215ad02f45ae0837285872f56a8a3caee4dc8e33da01264472cb2d81",
+      "window": 5,
+      "anchor": "c7cf0133d459caf4ba937cc593f52c0788ce4551e278d1af91c51ee354bfda4d",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "collision"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        5
+      ]
+    },
+    {
+      "left": "39d80ae496ed9625484ab7b5d97af86913969330af1e78f94eaf5fa11efdd5ea",
+      "right": "168dac3c215ad02f45ae0837285872f56a8a3caee4dc8e33da01264472cb2d81",
+      "window": 20,
+      "anchor": "c7cf0133d459caf4ba937cc593f52c0788ce4551e278d1af91c51ee354bfda4d",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "preferred",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "collision"
+      ],
+      "durations": [
+        15,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        15,
+        5
+      ]
+    },
+    {
+      "left": "b6910fa79f08abbd323e68eacf5ff5126d30391727659d3e45f9ba662abbfa3b",
+      "right": "6cdb7ccf09ec85d4126d36ca47125dbf919dec8608f9a99dfcbce0c3cefc2e6b",
+      "window": 5,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "b6910fa79f08abbd323e68eacf5ff5126d30391727659d3e45f9ba662abbfa3b",
+      "right": "6cdb7ccf09ec85d4126d36ca47125dbf919dec8608f9a99dfcbce0c3cefc2e6b",
+      "window": 20,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        11,
+        13
+      ],
+      "common_duration": 11,
+      "native_terminal_steps": [
+        11,
+        13
+      ]
+    },
+    {
+      "left": "b6910fa79f08abbd323e68eacf5ff5126d30391727659d3e45f9ba662abbfa3b",
+      "right": "6cdb7ccf09ec85d4126d36ca47125dbf919dec8608f9a99dfcbce0c3cefc2e6b",
+      "window": 32,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        11,
+        13
+      ],
+      "common_duration": 11,
+      "native_terminal_steps": [
+        11,
+        13
+      ]
+    },
+    {
+      "left": "b6910fa79f08abbd323e68eacf5ff5126d30391727659d3e45f9ba662abbfa3b",
+      "right": "6555f18284643a59c37e32a6abca25b4e6a24b26bf076c10d45982adf56941bb",
+      "window": 5,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "tie",
+        "progress": "tie",
+        "goal": "uncertain",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "b6910fa79f08abbd323e68eacf5ff5126d30391727659d3e45f9ba662abbfa3b",
+      "right": "6555f18284643a59c37e32a6abca25b4e6a24b26bf076c10d45982adf56941bb",
+      "window": 20,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "tie",
+        "progress": "tie",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        11,
+        10
+      ],
+      "common_duration": 10,
+      "native_terminal_steps": [
+        11,
+        10
+      ]
+    },
+    {
+      "left": "b6910fa79f08abbd323e68eacf5ff5126d30391727659d3e45f9ba662abbfa3b",
+      "right": "6555f18284643a59c37e32a6abca25b4e6a24b26bf076c10d45982adf56941bb",
+      "window": 32,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "tie",
+        "progress": "tie",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        11,
+        10
+      ],
+      "common_duration": 10,
+      "native_terminal_steps": [
+        11,
+        10
+      ]
+    },
+    {
+      "left": "b6910fa79f08abbd323e68eacf5ff5126d30391727659d3e45f9ba662abbfa3b",
+      "right": "d65563b04c7652a7a5205f0f4fd000cd80c17abcc3a92b267ec44c214495b8a7",
+      "window": 5,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "b6910fa79f08abbd323e68eacf5ff5126d30391727659d3e45f9ba662abbfa3b",
+      "right": "d65563b04c7652a7a5205f0f4fd000cd80c17abcc3a92b267ec44c214495b8a7",
+      "window": 20,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        11,
+        19
+      ],
+      "common_duration": 11,
+      "native_terminal_steps": [
+        11,
+        19
+      ]
+    },
+    {
+      "left": "b6910fa79f08abbd323e68eacf5ff5126d30391727659d3e45f9ba662abbfa3b",
+      "right": "d65563b04c7652a7a5205f0f4fd000cd80c17abcc3a92b267ec44c214495b8a7",
+      "window": 32,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        11,
+        19
+      ],
+      "common_duration": 11,
+      "native_terminal_steps": [
+        11,
+        19
+      ]
+    },
+    {
+      "left": "6cdb7ccf09ec85d4126d36ca47125dbf919dec8608f9a99dfcbce0c3cefc2e6b",
+      "right": "6555f18284643a59c37e32a6abca25b4e6a24b26bf076c10d45982adf56941bb",
+      "window": 5,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "6cdb7ccf09ec85d4126d36ca47125dbf919dec8608f9a99dfcbce0c3cefc2e6b",
+      "right": "6555f18284643a59c37e32a6abca25b4e6a24b26bf076c10d45982adf56941bb",
+      "window": 20,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        10
+      ],
+      "common_duration": 10,
+      "native_terminal_steps": [
+        13,
+        10
+      ]
+    },
+    {
+      "left": "6cdb7ccf09ec85d4126d36ca47125dbf919dec8608f9a99dfcbce0c3cefc2e6b",
+      "right": "6555f18284643a59c37e32a6abca25b4e6a24b26bf076c10d45982adf56941bb",
+      "window": 32,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        10
+      ],
+      "common_duration": 10,
+      "native_terminal_steps": [
+        13,
+        10
+      ]
+    },
+    {
+      "left": "6cdb7ccf09ec85d4126d36ca47125dbf919dec8608f9a99dfcbce0c3cefc2e6b",
+      "right": "d65563b04c7652a7a5205f0f4fd000cd80c17abcc3a92b267ec44c214495b8a7",
+      "window": 5,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "6cdb7ccf09ec85d4126d36ca47125dbf919dec8608f9a99dfcbce0c3cefc2e6b",
+      "right": "d65563b04c7652a7a5205f0f4fd000cd80c17abcc3a92b267ec44c214495b8a7",
+      "window": 20,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        19
+      ],
+      "common_duration": 13,
+      "native_terminal_steps": [
+        13,
+        19
+      ]
+    },
+    {
+      "left": "6cdb7ccf09ec85d4126d36ca47125dbf919dec8608f9a99dfcbce0c3cefc2e6b",
+      "right": "d65563b04c7652a7a5205f0f4fd000cd80c17abcc3a92b267ec44c214495b8a7",
+      "window": 32,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        19
+      ],
+      "common_duration": 13,
+      "native_terminal_steps": [
+        13,
+        19
+      ]
+    },
+    {
+      "left": "6555f18284643a59c37e32a6abca25b4e6a24b26bf076c10d45982adf56941bb",
+      "right": "d65563b04c7652a7a5205f0f4fd000cd80c17abcc3a92b267ec44c214495b8a7",
+      "window": 5,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "6555f18284643a59c37e32a6abca25b4e6a24b26bf076c10d45982adf56941bb",
+      "right": "d65563b04c7652a7a5205f0f4fd000cd80c17abcc3a92b267ec44c214495b8a7",
+      "window": 20,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        10,
+        19
+      ],
+      "common_duration": 10,
+      "native_terminal_steps": [
+        10,
+        19
+      ]
+    },
+    {
+      "left": "6555f18284643a59c37e32a6abca25b4e6a24b26bf076c10d45982adf56941bb",
+      "right": "d65563b04c7652a7a5205f0f4fd000cd80c17abcc3a92b267ec44c214495b8a7",
+      "window": 32,
+      "anchor": "d267677a00e70a2ccd583c7aef0abf0babf924e60b251f21ca6cc106bf3df7cb",
+      "scenario": "crowdnav-h10-effective-seed-6842000",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        10,
+        19
+      ],
+      "common_duration": 10,
+      "native_terminal_steps": [
+        10,
+        19
+      ]
+    },
+    {
+      "left": "424405773dd7ef3235eee75d6db52a74178aa570449de0346be8dc611b74d756",
+      "right": "cf736ccd9ea6bba8bab770ffbbb790f16cb7b6cc70f0ad677faab91e91cb2765",
+      "window": 5,
+      "anchor": "5c2dbe3bd16e84edefe61a5260756b5698f95f6d77bbdac5fe5aeda7026b55fb",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "424405773dd7ef3235eee75d6db52a74178aa570449de0346be8dc611b74d756",
+      "right": "cf736ccd9ea6bba8bab770ffbbb790f16cb7b6cc70f0ad677faab91e91cb2765",
+      "window": 20,
+      "anchor": "5c2dbe3bd16e84edefe61a5260756b5698f95f6d77bbdac5fe5aeda7026b55fb",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "tie",
+        "progress": "tie",
+        "goal": "uncertain",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "424405773dd7ef3235eee75d6db52a74178aa570449de0346be8dc611b74d756",
+      "right": "d1b8f49d074d5c6a14b526bfd780c25cb47049882fcdb67d7d5380a9fa2ce1d0",
+      "window": 5,
+      "anchor": "5c2dbe3bd16e84edefe61a5260756b5698f95f6d77bbdac5fe5aeda7026b55fb",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "424405773dd7ef3235eee75d6db52a74178aa570449de0346be8dc611b74d756",
+      "right": "d1b8f49d074d5c6a14b526bfd780c25cb47049882fcdb67d7d5380a9fa2ce1d0",
+      "window": 20,
+      "anchor": "5c2dbe3bd16e84edefe61a5260756b5698f95f6d77bbdac5fe5aeda7026b55fb",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "tie",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "424405773dd7ef3235eee75d6db52a74178aa570449de0346be8dc611b74d756",
+      "right": "9c79da20320a5be139081072987e2a1803120f0698cb756324b68537bc138ce1",
+      "window": 5,
+      "anchor": "5c2dbe3bd16e84edefe61a5260756b5698f95f6d77bbdac5fe5aeda7026b55fb",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "424405773dd7ef3235eee75d6db52a74178aa570449de0346be8dc611b74d756",
+      "right": "9c79da20320a5be139081072987e2a1803120f0698cb756324b68537bc138ce1",
+      "window": 20,
+      "anchor": "5c2dbe3bd16e84edefe61a5260756b5698f95f6d77bbdac5fe5aeda7026b55fb",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "uncertain",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "cf736ccd9ea6bba8bab770ffbbb790f16cb7b6cc70f0ad677faab91e91cb2765",
+      "right": "d1b8f49d074d5c6a14b526bfd780c25cb47049882fcdb67d7d5380a9fa2ce1d0",
+      "window": 5,
+      "anchor": "5c2dbe3bd16e84edefe61a5260756b5698f95f6d77bbdac5fe5aeda7026b55fb",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "cf736ccd9ea6bba8bab770ffbbb790f16cb7b6cc70f0ad677faab91e91cb2765",
+      "right": "d1b8f49d074d5c6a14b526bfd780c25cb47049882fcdb67d7d5380a9fa2ce1d0",
+      "window": 20,
+      "anchor": "5c2dbe3bd16e84edefe61a5260756b5698f95f6d77bbdac5fe5aeda7026b55fb",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "tie",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "cf736ccd9ea6bba8bab770ffbbb790f16cb7b6cc70f0ad677faab91e91cb2765",
+      "right": "9c79da20320a5be139081072987e2a1803120f0698cb756324b68537bc138ce1",
+      "window": 5,
+      "anchor": "5c2dbe3bd16e84edefe61a5260756b5698f95f6d77bbdac5fe5aeda7026b55fb",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "cf736ccd9ea6bba8bab770ffbbb790f16cb7b6cc70f0ad677faab91e91cb2765",
+      "right": "9c79da20320a5be139081072987e2a1803120f0698cb756324b68537bc138ce1",
+      "window": 20,
+      "anchor": "5c2dbe3bd16e84edefe61a5260756b5698f95f6d77bbdac5fe5aeda7026b55fb",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "uncertain",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "d1b8f49d074d5c6a14b526bfd780c25cb47049882fcdb67d7d5380a9fa2ce1d0",
+      "right": "9c79da20320a5be139081072987e2a1803120f0698cb756324b68537bc138ce1",
+      "window": 5,
+      "anchor": "5c2dbe3bd16e84edefe61a5260756b5698f95f6d77bbdac5fe5aeda7026b55fb",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "d1b8f49d074d5c6a14b526bfd780c25cb47049882fcdb67d7d5380a9fa2ce1d0",
+      "right": "9c79da20320a5be139081072987e2a1803120f0698cb756324b68537bc138ce1",
+      "window": 20,
+      "anchor": "5c2dbe3bd16e84edefe61a5260756b5698f95f6d77bbdac5fe5aeda7026b55fb",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "uncertain",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "4dc450d126b35efa5cc715e6bf41605a3d7febca64d49733a3c3efae3f85bfef",
+      "right": "b8084150ef98d73a3884d456561b319ce5a540584214c54de6cdefdbb29c073c",
+      "window": 5,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "4dc450d126b35efa5cc715e6bf41605a3d7febca64d49733a3c3efae3f85bfef",
+      "right": "b8084150ef98d73a3884d456561b319ce5a540584214c54de6cdefdbb29c073c",
+      "window": 20,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        9
+      ],
+      "common_duration": 9,
+      "native_terminal_steps": [
+        13,
+        9
+      ]
+    },
+    {
+      "left": "4dc450d126b35efa5cc715e6bf41605a3d7febca64d49733a3c3efae3f85bfef",
+      "right": "b8084150ef98d73a3884d456561b319ce5a540584214c54de6cdefdbb29c073c",
+      "window": 32,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        9
+      ],
+      "common_duration": 9,
+      "native_terminal_steps": [
+        13,
+        9
+      ]
+    },
+    {
+      "left": "4dc450d126b35efa5cc715e6bf41605a3d7febca64d49733a3c3efae3f85bfef",
+      "right": "0fbb056b2d7c7b8556451b86ffc8383cc6a122f272134c461d8f0d9be82b71b4",
+      "window": 5,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "arrival"
+      ],
+      "durations": [
+        5,
+        3
+      ],
+      "common_duration": 3,
+      "native_terminal_steps": [
+        null,
+        3
+      ]
+    },
+    {
+      "left": "4dc450d126b35efa5cc715e6bf41605a3d7febca64d49733a3c3efae3f85bfef",
+      "right": "0fbb056b2d7c7b8556451b86ffc8383cc6a122f272134c461d8f0d9be82b71b4",
+      "window": 20,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        3
+      ],
+      "common_duration": 3,
+      "native_terminal_steps": [
+        13,
+        3
+      ]
+    },
+    {
+      "left": "4dc450d126b35efa5cc715e6bf41605a3d7febca64d49733a3c3efae3f85bfef",
+      "right": "0fbb056b2d7c7b8556451b86ffc8383cc6a122f272134c461d8f0d9be82b71b4",
+      "window": 32,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        3
+      ],
+      "common_duration": 3,
+      "native_terminal_steps": [
+        13,
+        3
+      ]
+    },
+    {
+      "left": "4dc450d126b35efa5cc715e6bf41605a3d7febca64d49733a3c3efae3f85bfef",
+      "right": "909be17e59931f3d8f225273327b9616d3906cfb3a0a3f87033de8b2bf1faefe",
+      "window": 5,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "uncertain",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "4dc450d126b35efa5cc715e6bf41605a3d7febca64d49733a3c3efae3f85bfef",
+      "right": "909be17e59931f3d8f225273327b9616d3906cfb3a0a3f87033de8b2bf1faefe",
+      "window": 20,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        13
+      ],
+      "common_duration": 13,
+      "native_terminal_steps": [
+        13,
+        13
+      ]
+    },
+    {
+      "left": "4dc450d126b35efa5cc715e6bf41605a3d7febca64d49733a3c3efae3f85bfef",
+      "right": "909be17e59931f3d8f225273327b9616d3906cfb3a0a3f87033de8b2bf1faefe",
+      "window": 32,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        13
+      ],
+      "common_duration": 13,
+      "native_terminal_steps": [
+        13,
+        13
+      ]
+    },
+    {
+      "left": "b8084150ef98d73a3884d456561b319ce5a540584214c54de6cdefdbb29c073c",
+      "right": "0fbb056b2d7c7b8556451b86ffc8383cc6a122f272134c461d8f0d9be82b71b4",
+      "window": 5,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "uncertain",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "arrival"
+      ],
+      "durations": [
+        5,
+        3
+      ],
+      "common_duration": 3,
+      "native_terminal_steps": [
+        null,
+        3
+      ]
+    },
+    {
+      "left": "b8084150ef98d73a3884d456561b319ce5a540584214c54de6cdefdbb29c073c",
+      "right": "0fbb056b2d7c7b8556451b86ffc8383cc6a122f272134c461d8f0d9be82b71b4",
+      "window": 20,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "uncertain",
+        "goal": "tie",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        9,
+        3
+      ],
+      "common_duration": 3,
+      "native_terminal_steps": [
+        9,
+        3
+      ]
+    },
+    {
+      "left": "b8084150ef98d73a3884d456561b319ce5a540584214c54de6cdefdbb29c073c",
+      "right": "0fbb056b2d7c7b8556451b86ffc8383cc6a122f272134c461d8f0d9be82b71b4",
+      "window": 32,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "preferred",
+        "progress": "uncertain",
+        "goal": "tie",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        9,
+        3
+      ],
+      "common_duration": 3,
+      "native_terminal_steps": [
+        9,
+        3
+      ]
+    },
+    {
+      "left": "b8084150ef98d73a3884d456561b319ce5a540584214c54de6cdefdbb29c073c",
+      "right": "909be17e59931f3d8f225273327b9616d3906cfb3a0a3f87033de8b2bf1faefe",
+      "window": 5,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "b8084150ef98d73a3884d456561b319ce5a540584214c54de6cdefdbb29c073c",
+      "right": "909be17e59931f3d8f225273327b9616d3906cfb3a0a3f87033de8b2bf1faefe",
+      "window": 20,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "uncertain",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        9,
+        13
+      ],
+      "common_duration": 9,
+      "native_terminal_steps": [
+        9,
+        13
+      ]
+    },
+    {
+      "left": "b8084150ef98d73a3884d456561b319ce5a540584214c54de6cdefdbb29c073c",
+      "right": "909be17e59931f3d8f225273327b9616d3906cfb3a0a3f87033de8b2bf1faefe",
+      "window": 32,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "uncertain",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        9,
+        13
+      ],
+      "common_duration": 9,
+      "native_terminal_steps": [
+        9,
+        13
+      ]
+    },
+    {
+      "left": "0fbb056b2d7c7b8556451b86ffc8383cc6a122f272134c461d8f0d9be82b71b4",
+      "right": "909be17e59931f3d8f225273327b9616d3906cfb3a0a3f87033de8b2bf1faefe",
+      "window": 5,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        3,
+        5
+      ],
+      "common_duration": 3,
+      "native_terminal_steps": [
+        3,
+        null
+      ]
+    },
+    {
+      "left": "0fbb056b2d7c7b8556451b86ffc8383cc6a122f272134c461d8f0d9be82b71b4",
+      "right": "909be17e59931f3d8f225273327b9616d3906cfb3a0a3f87033de8b2bf1faefe",
+      "window": 20,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        3,
+        13
+      ],
+      "common_duration": 3,
+      "native_terminal_steps": [
+        3,
+        13
+      ]
+    },
+    {
+      "left": "0fbb056b2d7c7b8556451b86ffc8383cc6a122f272134c461d8f0d9be82b71b4",
+      "right": "909be17e59931f3d8f225273327b9616d3906cfb3a0a3f87033de8b2bf1faefe",
+      "window": 32,
+      "anchor": "0ece32086ddc03880231f06f5b6aad45f02d8a907f4d48abc48b1eaee0cf89d3",
+      "scenario": "crowdnav-h10-effective-seed-6842001",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        3,
+        13
+      ],
+      "common_duration": 3,
+      "native_terminal_steps": [
+        3,
+        13
+      ]
+    },
+    {
+      "left": "f73729535fc39363e6ad84ce2783c97a7c5171c00cb49f9dca0f8c3d19685727",
+      "right": "1303decf47ff1b6f96cac5199784c117215c33d9ee625883ad19511534a6a8b9",
+      "window": 5,
+      "anchor": "0f85d41195c12575460f3e8ae95e5973cc2758bd4acb8a7d51d5734c2e0d2bab",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "f73729535fc39363e6ad84ce2783c97a7c5171c00cb49f9dca0f8c3d19685727",
+      "right": "1303decf47ff1b6f96cac5199784c117215c33d9ee625883ad19511534a6a8b9",
+      "window": 20,
+      "anchor": "0f85d41195c12575460f3e8ae95e5973cc2758bd4acb8a7d51d5734c2e0d2bab",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "f73729535fc39363e6ad84ce2783c97a7c5171c00cb49f9dca0f8c3d19685727",
+      "right": "2b2b55f193830ff968d147ae93bf69c5c5da652793939f03d535a5cf572acaa6",
+      "window": 5,
+      "anchor": "0f85d41195c12575460f3e8ae95e5973cc2758bd4acb8a7d51d5734c2e0d2bab",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "f73729535fc39363e6ad84ce2783c97a7c5171c00cb49f9dca0f8c3d19685727",
+      "right": "2b2b55f193830ff968d147ae93bf69c5c5da652793939f03d535a5cf572acaa6",
+      "window": 20,
+      "anchor": "0f85d41195c12575460f3e8ae95e5973cc2758bd4acb8a7d51d5734c2e0d2bab",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "f73729535fc39363e6ad84ce2783c97a7c5171c00cb49f9dca0f8c3d19685727",
+      "right": "c816fd055affa7871e8ace95f1c5c75245355d40492b5f2ddf7bda1443f10bb8",
+      "window": 5,
+      "anchor": "0f85d41195c12575460f3e8ae95e5973cc2758bd4acb8a7d51d5734c2e0d2bab",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "f73729535fc39363e6ad84ce2783c97a7c5171c00cb49f9dca0f8c3d19685727",
+      "right": "c816fd055affa7871e8ace95f1c5c75245355d40492b5f2ddf7bda1443f10bb8",
+      "window": 20,
+      "anchor": "0f85d41195c12575460f3e8ae95e5973cc2758bd4acb8a7d51d5734c2e0d2bab",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "1303decf47ff1b6f96cac5199784c117215c33d9ee625883ad19511534a6a8b9",
+      "right": "2b2b55f193830ff968d147ae93bf69c5c5da652793939f03d535a5cf572acaa6",
+      "window": 5,
+      "anchor": "0f85d41195c12575460f3e8ae95e5973cc2758bd4acb8a7d51d5734c2e0d2bab",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "1303decf47ff1b6f96cac5199784c117215c33d9ee625883ad19511534a6a8b9",
+      "right": "2b2b55f193830ff968d147ae93bf69c5c5da652793939f03d535a5cf572acaa6",
+      "window": 20,
+      "anchor": "0f85d41195c12575460f3e8ae95e5973cc2758bd4acb8a7d51d5734c2e0d2bab",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "1303decf47ff1b6f96cac5199784c117215c33d9ee625883ad19511534a6a8b9",
+      "right": "c816fd055affa7871e8ace95f1c5c75245355d40492b5f2ddf7bda1443f10bb8",
+      "window": 5,
+      "anchor": "0f85d41195c12575460f3e8ae95e5973cc2758bd4acb8a7d51d5734c2e0d2bab",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "1303decf47ff1b6f96cac5199784c117215c33d9ee625883ad19511534a6a8b9",
+      "right": "c816fd055affa7871e8ace95f1c5c75245355d40492b5f2ddf7bda1443f10bb8",
+      "window": 20,
+      "anchor": "0f85d41195c12575460f3e8ae95e5973cc2758bd4acb8a7d51d5734c2e0d2bab",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "2b2b55f193830ff968d147ae93bf69c5c5da652793939f03d535a5cf572acaa6",
+      "right": "c816fd055affa7871e8ace95f1c5c75245355d40492b5f2ddf7bda1443f10bb8",
+      "window": 5,
+      "anchor": "0f85d41195c12575460f3e8ae95e5973cc2758bd4acb8a7d51d5734c2e0d2bab",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "2b2b55f193830ff968d147ae93bf69c5c5da652793939f03d535a5cf572acaa6",
+      "right": "c816fd055affa7871e8ace95f1c5c75245355d40492b5f2ddf7bda1443f10bb8",
+      "window": 20,
+      "anchor": "0f85d41195c12575460f3e8ae95e5973cc2758bd4acb8a7d51d5734c2e0d2bab",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "f1bf2285cf489fb5f52918adfafb0d0a95fbf3877ebc40c60bfad74bca7e0651",
+      "right": "dea248b51d4992c0d54e7f4194092ee4521199f51c6d37e42f6f325101ea650f",
+      "window": 5,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "f1bf2285cf489fb5f52918adfafb0d0a95fbf3877ebc40c60bfad74bca7e0651",
+      "right": "dea248b51d4992c0d54e7f4194092ee4521199f51c6d37e42f6f325101ea650f",
+      "window": 20,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        14,
+        20
+      ],
+      "common_duration": 14,
+      "native_terminal_steps": [
+        14,
+        null
+      ]
+    },
+    {
+      "left": "f1bf2285cf489fb5f52918adfafb0d0a95fbf3877ebc40c60bfad74bca7e0651",
+      "right": "dea248b51d4992c0d54e7f4194092ee4521199f51c6d37e42f6f325101ea650f",
+      "window": 32,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        14,
+        21
+      ],
+      "common_duration": 14,
+      "native_terminal_steps": [
+        14,
+        21
+      ]
+    },
+    {
+      "left": "f1bf2285cf489fb5f52918adfafb0d0a95fbf3877ebc40c60bfad74bca7e0651",
+      "right": "e043d2d20eaf9c0b1a78223d8a7d5de5a6a975720230e1a9cf99ea073f3e34a9",
+      "window": 5,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "tie",
+        "progress": "tie",
+        "goal": "uncertain",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "f1bf2285cf489fb5f52918adfafb0d0a95fbf3877ebc40c60bfad74bca7e0651",
+      "right": "e043d2d20eaf9c0b1a78223d8a7d5de5a6a975720230e1a9cf99ea073f3e34a9",
+      "window": 20,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "tie",
+        "progress": "tie",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        14,
+        14
+      ],
+      "common_duration": 14,
+      "native_terminal_steps": [
+        14,
+        14
+      ]
+    },
+    {
+      "left": "f1bf2285cf489fb5f52918adfafb0d0a95fbf3877ebc40c60bfad74bca7e0651",
+      "right": "e043d2d20eaf9c0b1a78223d8a7d5de5a6a975720230e1a9cf99ea073f3e34a9",
+      "window": 32,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "tie",
+        "progress": "tie",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        14,
+        14
+      ],
+      "common_duration": 14,
+      "native_terminal_steps": [
+        14,
+        14
+      ]
+    },
+    {
+      "left": "f1bf2285cf489fb5f52918adfafb0d0a95fbf3877ebc40c60bfad74bca7e0651",
+      "right": "3be2f0a26b564406b17ea34d7030f5b60f22f85188a0e1cde2a29116007758b2",
+      "window": 5,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "f1bf2285cf489fb5f52918adfafb0d0a95fbf3877ebc40c60bfad74bca7e0651",
+      "right": "3be2f0a26b564406b17ea34d7030f5b60f22f85188a0e1cde2a29116007758b2",
+      "window": 20,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        14,
+        20
+      ],
+      "common_duration": 14,
+      "native_terminal_steps": [
+        14,
+        null
+      ]
+    },
+    {
+      "left": "f1bf2285cf489fb5f52918adfafb0d0a95fbf3877ebc40c60bfad74bca7e0651",
+      "right": "3be2f0a26b564406b17ea34d7030f5b60f22f85188a0e1cde2a29116007758b2",
+      "window": 32,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        14,
+        22
+      ],
+      "common_duration": 14,
+      "native_terminal_steps": [
+        14,
+        22
+      ]
+    },
+    {
+      "left": "dea248b51d4992c0d54e7f4194092ee4521199f51c6d37e42f6f325101ea650f",
+      "right": "e043d2d20eaf9c0b1a78223d8a7d5de5a6a975720230e1a9cf99ea073f3e34a9",
+      "window": 5,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "dea248b51d4992c0d54e7f4194092ee4521199f51c6d37e42f6f325101ea650f",
+      "right": "e043d2d20eaf9c0b1a78223d8a7d5de5a6a975720230e1a9cf99ea073f3e34a9",
+      "window": 20,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "preferred",
+        "progress": "uncertain",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "arrival"
+      ],
+      "durations": [
+        20,
+        14
+      ],
+      "common_duration": 14,
+      "native_terminal_steps": [
+        null,
+        14
+      ]
+    },
+    {
+      "left": "dea248b51d4992c0d54e7f4194092ee4521199f51c6d37e42f6f325101ea650f",
+      "right": "e043d2d20eaf9c0b1a78223d8a7d5de5a6a975720230e1a9cf99ea073f3e34a9",
+      "window": 32,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "preferred",
+        "progress": "uncertain",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        21,
+        14
+      ],
+      "common_duration": 14,
+      "native_terminal_steps": [
+        21,
+        14
+      ]
+    },
+    {
+      "left": "dea248b51d4992c0d54e7f4194092ee4521199f51c6d37e42f6f325101ea650f",
+      "right": "3be2f0a26b564406b17ea34d7030f5b60f22f85188a0e1cde2a29116007758b2",
+      "window": 5,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "dea248b51d4992c0d54e7f4194092ee4521199f51c6d37e42f6f325101ea650f",
+      "right": "3be2f0a26b564406b17ea34d7030f5b60f22f85188a0e1cde2a29116007758b2",
+      "window": 20,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "tie",
+        "progress": "uncertain",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "dea248b51d4992c0d54e7f4194092ee4521199f51c6d37e42f6f325101ea650f",
+      "right": "3be2f0a26b564406b17ea34d7030f5b60f22f85188a0e1cde2a29116007758b2",
+      "window": 32,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        21,
+        22
+      ],
+      "common_duration": 21,
+      "native_terminal_steps": [
+        21,
+        22
+      ]
+    },
+    {
+      "left": "e043d2d20eaf9c0b1a78223d8a7d5de5a6a975720230e1a9cf99ea073f3e34a9",
+      "right": "3be2f0a26b564406b17ea34d7030f5b60f22f85188a0e1cde2a29116007758b2",
+      "window": 5,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "e043d2d20eaf9c0b1a78223d8a7d5de5a6a975720230e1a9cf99ea073f3e34a9",
+      "right": "3be2f0a26b564406b17ea34d7030f5b60f22f85188a0e1cde2a29116007758b2",
+      "window": 20,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "uncertain",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        14,
+        20
+      ],
+      "common_duration": 14,
+      "native_terminal_steps": [
+        14,
+        null
+      ]
+    },
+    {
+      "left": "e043d2d20eaf9c0b1a78223d8a7d5de5a6a975720230e1a9cf99ea073f3e34a9",
+      "right": "3be2f0a26b564406b17ea34d7030f5b60f22f85188a0e1cde2a29116007758b2",
+      "window": 32,
+      "anchor": "b3474f83a047d2d247338dc824ee09ced6ddb00f3af862efee320cc0b357be24",
+      "scenario": "crowdnav-h10-effective-seed-6842002",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "uncertain",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        14,
+        22
+      ],
+      "common_duration": 14,
+      "native_terminal_steps": [
+        14,
+        22
+      ]
+    },
+    {
+      "left": "34784f0b55ea8e88b33a1eb5d4c821d111fbf735349364045cfa565c88c18897",
+      "right": "b3a295bf74213f78a8285f58fadfee2d0293825a9201e677c535c490102d12af",
+      "window": 5,
+      "anchor": "27773ccd94fae762de75ff68c085c22464edafb0178d82b21320cd8def29da69",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "tie",
+        "progress": "uncertain",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "34784f0b55ea8e88b33a1eb5d4c821d111fbf735349364045cfa565c88c18897",
+      "right": "b3a295bf74213f78a8285f58fadfee2d0293825a9201e677c535c490102d12af",
+      "window": 20,
+      "anchor": "27773ccd94fae762de75ff68c085c22464edafb0178d82b21320cd8def29da69",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "34784f0b55ea8e88b33a1eb5d4c821d111fbf735349364045cfa565c88c18897",
+      "right": "42665ddd9e8da34628a3a5e83cca86dd5bdde48d06a691b46fb90a7ebd836c8a",
+      "window": 5,
+      "anchor": "27773ccd94fae762de75ff68c085c22464edafb0178d82b21320cd8def29da69",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "34784f0b55ea8e88b33a1eb5d4c821d111fbf735349364045cfa565c88c18897",
+      "right": "42665ddd9e8da34628a3a5e83cca86dd5bdde48d06a691b46fb90a7ebd836c8a",
+      "window": 20,
+      "anchor": "27773ccd94fae762de75ff68c085c22464edafb0178d82b21320cd8def29da69",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "34784f0b55ea8e88b33a1eb5d4c821d111fbf735349364045cfa565c88c18897",
+      "right": "d034f0090d0a4ed1f9cbc7de4784aa0faa7b938972e1b1106886ee3837e3398e",
+      "window": 5,
+      "anchor": "27773ccd94fae762de75ff68c085c22464edafb0178d82b21320cd8def29da69",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "34784f0b55ea8e88b33a1eb5d4c821d111fbf735349364045cfa565c88c18897",
+      "right": "d034f0090d0a4ed1f9cbc7de4784aa0faa7b938972e1b1106886ee3837e3398e",
+      "window": 20,
+      "anchor": "27773ccd94fae762de75ff68c085c22464edafb0178d82b21320cd8def29da69",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "b3a295bf74213f78a8285f58fadfee2d0293825a9201e677c535c490102d12af",
+      "right": "42665ddd9e8da34628a3a5e83cca86dd5bdde48d06a691b46fb90a7ebd836c8a",
+      "window": 5,
+      "anchor": "27773ccd94fae762de75ff68c085c22464edafb0178d82b21320cd8def29da69",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "b3a295bf74213f78a8285f58fadfee2d0293825a9201e677c535c490102d12af",
+      "right": "42665ddd9e8da34628a3a5e83cca86dd5bdde48d06a691b46fb90a7ebd836c8a",
+      "window": 20,
+      "anchor": "27773ccd94fae762de75ff68c085c22464edafb0178d82b21320cd8def29da69",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "b3a295bf74213f78a8285f58fadfee2d0293825a9201e677c535c490102d12af",
+      "right": "d034f0090d0a4ed1f9cbc7de4784aa0faa7b938972e1b1106886ee3837e3398e",
+      "window": 5,
+      "anchor": "27773ccd94fae762de75ff68c085c22464edafb0178d82b21320cd8def29da69",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "b3a295bf74213f78a8285f58fadfee2d0293825a9201e677c535c490102d12af",
+      "right": "d034f0090d0a4ed1f9cbc7de4784aa0faa7b938972e1b1106886ee3837e3398e",
+      "window": 20,
+      "anchor": "27773ccd94fae762de75ff68c085c22464edafb0178d82b21320cd8def29da69",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "42665ddd9e8da34628a3a5e83cca86dd5bdde48d06a691b46fb90a7ebd836c8a",
+      "right": "d034f0090d0a4ed1f9cbc7de4784aa0faa7b938972e1b1106886ee3837e3398e",
+      "window": 5,
+      "anchor": "27773ccd94fae762de75ff68c085c22464edafb0178d82b21320cd8def29da69",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "42665ddd9e8da34628a3a5e83cca86dd5bdde48d06a691b46fb90a7ebd836c8a",
+      "right": "d034f0090d0a4ed1f9cbc7de4784aa0faa7b938972e1b1106886ee3837e3398e",
+      "window": 20,
+      "anchor": "27773ccd94fae762de75ff68c085c22464edafb0178d82b21320cd8def29da69",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "050818bf0575dbe181a036425c6f38dddb8126fdbeb24094910d2642488620e9",
+      "right": "d9d507632d79b7203386b893eb9f54f54a5afa3d1091ae4e5ea1073e22d5f117",
+      "window": 5,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "uncertain",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "050818bf0575dbe181a036425c6f38dddb8126fdbeb24094910d2642488620e9",
+      "right": "d9d507632d79b7203386b893eb9f54f54a5afa3d1091ae4e5ea1073e22d5f117",
+      "window": 20,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "tie",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        14
+      ],
+      "common_duration": 13,
+      "native_terminal_steps": [
+        13,
+        14
+      ]
+    },
+    {
+      "left": "050818bf0575dbe181a036425c6f38dddb8126fdbeb24094910d2642488620e9",
+      "right": "d9d507632d79b7203386b893eb9f54f54a5afa3d1091ae4e5ea1073e22d5f117",
+      "window": 32,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "tie",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        14
+      ],
+      "common_duration": 13,
+      "native_terminal_steps": [
+        13,
+        14
+      ]
+    },
+    {
+      "left": "050818bf0575dbe181a036425c6f38dddb8126fdbeb24094910d2642488620e9",
+      "right": "1c900b18217f0c090dff1726ab2c4b0e8394a8dafd1dba4425e5213a23a957e6",
+      "window": 5,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "050818bf0575dbe181a036425c6f38dddb8126fdbeb24094910d2642488620e9",
+      "right": "1c900b18217f0c090dff1726ab2c4b0e8394a8dafd1dba4425e5213a23a957e6",
+      "window": 20,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        11
+      ],
+      "common_duration": 11,
+      "native_terminal_steps": [
+        13,
+        11
+      ]
+    },
+    {
+      "left": "050818bf0575dbe181a036425c6f38dddb8126fdbeb24094910d2642488620e9",
+      "right": "1c900b18217f0c090dff1726ab2c4b0e8394a8dafd1dba4425e5213a23a957e6",
+      "window": 32,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        11
+      ],
+      "common_duration": 11,
+      "native_terminal_steps": [
+        13,
+        11
+      ]
+    },
+    {
+      "left": "050818bf0575dbe181a036425c6f38dddb8126fdbeb24094910d2642488620e9",
+      "right": "b4a68510af880332fc1ddb15bc108a7283447103ce67efb1cb7d696d9c18aead",
+      "window": 5,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "050818bf0575dbe181a036425c6f38dddb8126fdbeb24094910d2642488620e9",
+      "right": "b4a68510af880332fc1ddb15bc108a7283447103ce67efb1cb7d696d9c18aead",
+      "window": 20,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        13,
+        20
+      ],
+      "common_duration": 13,
+      "native_terminal_steps": [
+        13,
+        null
+      ]
+    },
+    {
+      "left": "050818bf0575dbe181a036425c6f38dddb8126fdbeb24094910d2642488620e9",
+      "right": "b4a68510af880332fc1ddb15bc108a7283447103ce67efb1cb7d696d9c18aead",
+      "window": 32,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        25
+      ],
+      "common_duration": 13,
+      "native_terminal_steps": [
+        13,
+        25
+      ]
+    },
+    {
+      "left": "d9d507632d79b7203386b893eb9f54f54a5afa3d1091ae4e5ea1073e22d5f117",
+      "right": "1c900b18217f0c090dff1726ab2c4b0e8394a8dafd1dba4425e5213a23a957e6",
+      "window": 5,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "d9d507632d79b7203386b893eb9f54f54a5afa3d1091ae4e5ea1073e22d5f117",
+      "right": "1c900b18217f0c090dff1726ab2c4b0e8394a8dafd1dba4425e5213a23a957e6",
+      "window": 20,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        14,
+        11
+      ],
+      "common_duration": 11,
+      "native_terminal_steps": [
+        14,
+        11
+      ]
+    },
+    {
+      "left": "d9d507632d79b7203386b893eb9f54f54a5afa3d1091ae4e5ea1073e22d5f117",
+      "right": "1c900b18217f0c090dff1726ab2c4b0e8394a8dafd1dba4425e5213a23a957e6",
+      "window": 32,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        14,
+        11
+      ],
+      "common_duration": 11,
+      "native_terminal_steps": [
+        14,
+        11
+      ]
+    },
+    {
+      "left": "d9d507632d79b7203386b893eb9f54f54a5afa3d1091ae4e5ea1073e22d5f117",
+      "right": "b4a68510af880332fc1ddb15bc108a7283447103ce67efb1cb7d696d9c18aead",
+      "window": 5,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "d9d507632d79b7203386b893eb9f54f54a5afa3d1091ae4e5ea1073e22d5f117",
+      "right": "b4a68510af880332fc1ddb15bc108a7283447103ce67efb1cb7d696d9c18aead",
+      "window": 20,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        14,
+        20
+      ],
+      "common_duration": 14,
+      "native_terminal_steps": [
+        14,
+        null
+      ]
+    },
+    {
+      "left": "d9d507632d79b7203386b893eb9f54f54a5afa3d1091ae4e5ea1073e22d5f117",
+      "right": "b4a68510af880332fc1ddb15bc108a7283447103ce67efb1cb7d696d9c18aead",
+      "window": 32,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        14,
+        25
+      ],
+      "common_duration": 14,
+      "native_terminal_steps": [
+        14,
+        25
+      ]
+    },
+    {
+      "left": "1c900b18217f0c090dff1726ab2c4b0e8394a8dafd1dba4425e5213a23a957e6",
+      "right": "b4a68510af880332fc1ddb15bc108a7283447103ce67efb1cb7d696d9c18aead",
+      "window": 5,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "1c900b18217f0c090dff1726ab2c4b0e8394a8dafd1dba4425e5213a23a957e6",
+      "right": "b4a68510af880332fc1ddb15bc108a7283447103ce67efb1cb7d696d9c18aead",
+      "window": 20,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        11,
+        20
+      ],
+      "common_duration": 11,
+      "native_terminal_steps": [
+        11,
+        null
+      ]
+    },
+    {
+      "left": "1c900b18217f0c090dff1726ab2c4b0e8394a8dafd1dba4425e5213a23a957e6",
+      "right": "b4a68510af880332fc1ddb15bc108a7283447103ce67efb1cb7d696d9c18aead",
+      "window": 32,
+      "anchor": "d7cf70c43c567dbb7ad55cdfac6f64eb69ccce5eb8db6e81d9eb64960b208c3d",
+      "scenario": "crowdnav-h10-effective-seed-6842003",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        11,
+        25
+      ],
+      "common_duration": 11,
+      "native_terminal_steps": [
+        11,
+        25
+      ]
+    },
+    {
+      "left": "89a88f28156a817328e811622b79e6fb300bdeb3c678be52d0e6f5030142efc3",
+      "right": "6838be4e7c634958e9ba09e0f7d1d25b802c8714fb182b2b76d52ea3eef93391",
+      "window": 5,
+      "anchor": "6dcfb45b9c8136df000f8be4c5b1670dbf40251cf86ef23541fe68930407af6a",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "preferred",
+        "progress": "uncertain",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "89a88f28156a817328e811622b79e6fb300bdeb3c678be52d0e6f5030142efc3",
+      "right": "6838be4e7c634958e9ba09e0f7d1d25b802c8714fb182b2b76d52ea3eef93391",
+      "window": 20,
+      "anchor": "6dcfb45b9c8136df000f8be4c5b1670dbf40251cf86ef23541fe68930407af6a",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "89a88f28156a817328e811622b79e6fb300bdeb3c678be52d0e6f5030142efc3",
+      "right": "616a16f05dbff1e29df1ae2b011e26af48384006cbccf013e04a307c778ef4af",
+      "window": 5,
+      "anchor": "6dcfb45b9c8136df000f8be4c5b1670dbf40251cf86ef23541fe68930407af6a",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "89a88f28156a817328e811622b79e6fb300bdeb3c678be52d0e6f5030142efc3",
+      "right": "616a16f05dbff1e29df1ae2b011e26af48384006cbccf013e04a307c778ef4af",
+      "window": 20,
+      "anchor": "6dcfb45b9c8136df000f8be4c5b1670dbf40251cf86ef23541fe68930407af6a",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "89a88f28156a817328e811622b79e6fb300bdeb3c678be52d0e6f5030142efc3",
+      "right": "6a25960356fb8ee6edafb3b851b887434464f575d9e0b53cd70d0fbb1b6f4c8b",
+      "window": 5,
+      "anchor": "6dcfb45b9c8136df000f8be4c5b1670dbf40251cf86ef23541fe68930407af6a",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "89a88f28156a817328e811622b79e6fb300bdeb3c678be52d0e6f5030142efc3",
+      "right": "6a25960356fb8ee6edafb3b851b887434464f575d9e0b53cd70d0fbb1b6f4c8b",
+      "window": 20,
+      "anchor": "6dcfb45b9c8136df000f8be4c5b1670dbf40251cf86ef23541fe68930407af6a",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "6838be4e7c634958e9ba09e0f7d1d25b802c8714fb182b2b76d52ea3eef93391",
+      "right": "616a16f05dbff1e29df1ae2b011e26af48384006cbccf013e04a307c778ef4af",
+      "window": 5,
+      "anchor": "6dcfb45b9c8136df000f8be4c5b1670dbf40251cf86ef23541fe68930407af6a",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "6838be4e7c634958e9ba09e0f7d1d25b802c8714fb182b2b76d52ea3eef93391",
+      "right": "616a16f05dbff1e29df1ae2b011e26af48384006cbccf013e04a307c778ef4af",
+      "window": 20,
+      "anchor": "6dcfb45b9c8136df000f8be4c5b1670dbf40251cf86ef23541fe68930407af6a",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "6838be4e7c634958e9ba09e0f7d1d25b802c8714fb182b2b76d52ea3eef93391",
+      "right": "6a25960356fb8ee6edafb3b851b887434464f575d9e0b53cd70d0fbb1b6f4c8b",
+      "window": 5,
+      "anchor": "6dcfb45b9c8136df000f8be4c5b1670dbf40251cf86ef23541fe68930407af6a",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "6838be4e7c634958e9ba09e0f7d1d25b802c8714fb182b2b76d52ea3eef93391",
+      "right": "6a25960356fb8ee6edafb3b851b887434464f575d9e0b53cd70d0fbb1b6f4c8b",
+      "window": 20,
+      "anchor": "6dcfb45b9c8136df000f8be4c5b1670dbf40251cf86ef23541fe68930407af6a",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "616a16f05dbff1e29df1ae2b011e26af48384006cbccf013e04a307c778ef4af",
+      "right": "6a25960356fb8ee6edafb3b851b887434464f575d9e0b53cd70d0fbb1b6f4c8b",
+      "window": 5,
+      "anchor": "6dcfb45b9c8136df000f8be4c5b1670dbf40251cf86ef23541fe68930407af6a",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "616a16f05dbff1e29df1ae2b011e26af48384006cbccf013e04a307c778ef4af",
+      "right": "6a25960356fb8ee6edafb3b851b887434464f575d9e0b53cd70d0fbb1b6f4c8b",
+      "window": 20,
+      "anchor": "6dcfb45b9c8136df000f8be4c5b1670dbf40251cf86ef23541fe68930407af6a",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "ea3afa9e011e211f69ab0c99d528b58220a84c0a9aeb75ab1a90c81b4a9047a0",
+      "right": "824f293ebd91748a94c1167c1803795c3a071ffc4efa73d1bf5090804bbf4ed3",
+      "window": 5,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "ea3afa9e011e211f69ab0c99d528b58220a84c0a9aeb75ab1a90c81b4a9047a0",
+      "right": "824f293ebd91748a94c1167c1803795c3a071ffc4efa73d1bf5090804bbf4ed3",
+      "window": 20,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        16,
+        18
+      ],
+      "common_duration": 16,
+      "native_terminal_steps": [
+        16,
+        18
+      ]
+    },
+    {
+      "left": "ea3afa9e011e211f69ab0c99d528b58220a84c0a9aeb75ab1a90c81b4a9047a0",
+      "right": "824f293ebd91748a94c1167c1803795c3a071ffc4efa73d1bf5090804bbf4ed3",
+      "window": 32,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        16,
+        18
+      ],
+      "common_duration": 16,
+      "native_terminal_steps": [
+        16,
+        18
+      ]
+    },
+    {
+      "left": "ea3afa9e011e211f69ab0c99d528b58220a84c0a9aeb75ab1a90c81b4a9047a0",
+      "right": "66c578d18d3706d348935cb91700b9ed40ef30c10c5b31d339b287e6296d1017",
+      "window": 5,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "ea3afa9e011e211f69ab0c99d528b58220a84c0a9aeb75ab1a90c81b4a9047a0",
+      "right": "66c578d18d3706d348935cb91700b9ed40ef30c10c5b31d339b287e6296d1017",
+      "window": 20,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "tie",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        16,
+        15
+      ],
+      "common_duration": 15,
+      "native_terminal_steps": [
+        16,
+        15
+      ]
+    },
+    {
+      "left": "ea3afa9e011e211f69ab0c99d528b58220a84c0a9aeb75ab1a90c81b4a9047a0",
+      "right": "66c578d18d3706d348935cb91700b9ed40ef30c10c5b31d339b287e6296d1017",
+      "window": 32,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "tie",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        16,
+        15
+      ],
+      "common_duration": 15,
+      "native_terminal_steps": [
+        16,
+        15
+      ]
+    },
+    {
+      "left": "ea3afa9e011e211f69ab0c99d528b58220a84c0a9aeb75ab1a90c81b4a9047a0",
+      "right": "25c2a35cc74159d1cbe6a4e3d91f8668b3f24a79390d6fa72018a2e4ef2fd550",
+      "window": 5,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "ea3afa9e011e211f69ab0c99d528b58220a84c0a9aeb75ab1a90c81b4a9047a0",
+      "right": "25c2a35cc74159d1cbe6a4e3d91f8668b3f24a79390d6fa72018a2e4ef2fd550",
+      "window": 20,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        16,
+        20
+      ],
+      "common_duration": 16,
+      "native_terminal_steps": [
+        16,
+        null
+      ]
+    },
+    {
+      "left": "ea3afa9e011e211f69ab0c99d528b58220a84c0a9aeb75ab1a90c81b4a9047a0",
+      "right": "25c2a35cc74159d1cbe6a4e3d91f8668b3f24a79390d6fa72018a2e4ef2fd550",
+      "window": 32,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        16,
+        24
+      ],
+      "common_duration": 16,
+      "native_terminal_steps": [
+        16,
+        24
+      ]
+    },
+    {
+      "left": "824f293ebd91748a94c1167c1803795c3a071ffc4efa73d1bf5090804bbf4ed3",
+      "right": "66c578d18d3706d348935cb91700b9ed40ef30c10c5b31d339b287e6296d1017",
+      "window": 5,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "824f293ebd91748a94c1167c1803795c3a071ffc4efa73d1bf5090804bbf4ed3",
+      "right": "66c578d18d3706d348935cb91700b9ed40ef30c10c5b31d339b287e6296d1017",
+      "window": 20,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        18,
+        15
+      ],
+      "common_duration": 15,
+      "native_terminal_steps": [
+        18,
+        15
+      ]
+    },
+    {
+      "left": "824f293ebd91748a94c1167c1803795c3a071ffc4efa73d1bf5090804bbf4ed3",
+      "right": "66c578d18d3706d348935cb91700b9ed40ef30c10c5b31d339b287e6296d1017",
+      "window": 32,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        18,
+        15
+      ],
+      "common_duration": 15,
+      "native_terminal_steps": [
+        18,
+        15
+      ]
+    },
+    {
+      "left": "824f293ebd91748a94c1167c1803795c3a071ffc4efa73d1bf5090804bbf4ed3",
+      "right": "25c2a35cc74159d1cbe6a4e3d91f8668b3f24a79390d6fa72018a2e4ef2fd550",
+      "window": 5,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "824f293ebd91748a94c1167c1803795c3a071ffc4efa73d1bf5090804bbf4ed3",
+      "right": "25c2a35cc74159d1cbe6a4e3d91f8668b3f24a79390d6fa72018a2e4ef2fd550",
+      "window": 20,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        18,
+        20
+      ],
+      "common_duration": 18,
+      "native_terminal_steps": [
+        18,
+        null
+      ]
+    },
+    {
+      "left": "824f293ebd91748a94c1167c1803795c3a071ffc4efa73d1bf5090804bbf4ed3",
+      "right": "25c2a35cc74159d1cbe6a4e3d91f8668b3f24a79390d6fa72018a2e4ef2fd550",
+      "window": 32,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        18,
+        24
+      ],
+      "common_duration": 18,
+      "native_terminal_steps": [
+        18,
+        24
+      ]
+    },
+    {
+      "left": "66c578d18d3706d348935cb91700b9ed40ef30c10c5b31d339b287e6296d1017",
+      "right": "25c2a35cc74159d1cbe6a4e3d91f8668b3f24a79390d6fa72018a2e4ef2fd550",
+      "window": 5,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "66c578d18d3706d348935cb91700b9ed40ef30c10c5b31d339b287e6296d1017",
+      "right": "25c2a35cc74159d1cbe6a4e3d91f8668b3f24a79390d6fa72018a2e4ef2fd550",
+      "window": 20,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        15,
+        20
+      ],
+      "common_duration": 15,
+      "native_terminal_steps": [
+        15,
+        null
+      ]
+    },
+    {
+      "left": "66c578d18d3706d348935cb91700b9ed40ef30c10c5b31d339b287e6296d1017",
+      "right": "25c2a35cc74159d1cbe6a4e3d91f8668b3f24a79390d6fa72018a2e4ef2fd550",
+      "window": 32,
+      "anchor": "dc1465b404ef83c7981f3bbeb743526159a559b33e37a8ffd79fe3ae5251e8e4",
+      "scenario": "crowdnav-h10-effective-seed-6842004",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        15,
+        24
+      ],
+      "common_duration": 15,
+      "native_terminal_steps": [
+        15,
+        24
+      ]
+    },
+    {
+      "left": "d1469c336808cd7e7a0b6dd3d0706c23daa248724061e4502606aded6cb51ffe",
+      "right": "717e3d8a36bc7c45f8f47df99fcd6821c6b627ba550f30017ee15630307883b1",
+      "window": 5,
+      "anchor": "37eeb71323cd961e4234175fa8a0f61d3ca67ba3cccb4a00658f949c700c2d73",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "d1469c336808cd7e7a0b6dd3d0706c23daa248724061e4502606aded6cb51ffe",
+      "right": "717e3d8a36bc7c45f8f47df99fcd6821c6b627ba550f30017ee15630307883b1",
+      "window": 20,
+      "anchor": "37eeb71323cd961e4234175fa8a0f61d3ca67ba3cccb4a00658f949c700c2d73",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "d1469c336808cd7e7a0b6dd3d0706c23daa248724061e4502606aded6cb51ffe",
+      "right": "cd4f34375b169ff58a793e751b87ff9fed2a9549087c1c3d9e809bc16e476090",
+      "window": 5,
+      "anchor": "37eeb71323cd961e4234175fa8a0f61d3ca67ba3cccb4a00658f949c700c2d73",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "tie",
+        "progress": "tie",
+        "goal": "uncertain",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "d1469c336808cd7e7a0b6dd3d0706c23daa248724061e4502606aded6cb51ffe",
+      "right": "cd4f34375b169ff58a793e751b87ff9fed2a9549087c1c3d9e809bc16e476090",
+      "window": 20,
+      "anchor": "37eeb71323cd961e4234175fa8a0f61d3ca67ba3cccb4a00658f949c700c2d73",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "tie",
+        "progress": "tie",
+        "goal": "uncertain",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "d1469c336808cd7e7a0b6dd3d0706c23daa248724061e4502606aded6cb51ffe",
+      "right": "439a3035d19d8013d126d8e270b92235555c88ced41df1b1d840407e811decce",
+      "window": 5,
+      "anchor": "37eeb71323cd961e4234175fa8a0f61d3ca67ba3cccb4a00658f949c700c2d73",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "d1469c336808cd7e7a0b6dd3d0706c23daa248724061e4502606aded6cb51ffe",
+      "right": "439a3035d19d8013d126d8e270b92235555c88ced41df1b1d840407e811decce",
+      "window": 20,
+      "anchor": "37eeb71323cd961e4234175fa8a0f61d3ca67ba3cccb4a00658f949c700c2d73",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "717e3d8a36bc7c45f8f47df99fcd6821c6b627ba550f30017ee15630307883b1",
+      "right": "cd4f34375b169ff58a793e751b87ff9fed2a9549087c1c3d9e809bc16e476090",
+      "window": 5,
+      "anchor": "37eeb71323cd961e4234175fa8a0f61d3ca67ba3cccb4a00658f949c700c2d73",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "717e3d8a36bc7c45f8f47df99fcd6821c6b627ba550f30017ee15630307883b1",
+      "right": "cd4f34375b169ff58a793e751b87ff9fed2a9549087c1c3d9e809bc16e476090",
+      "window": 20,
+      "anchor": "37eeb71323cd961e4234175fa8a0f61d3ca67ba3cccb4a00658f949c700c2d73",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "717e3d8a36bc7c45f8f47df99fcd6821c6b627ba550f30017ee15630307883b1",
+      "right": "439a3035d19d8013d126d8e270b92235555c88ced41df1b1d840407e811decce",
+      "window": 5,
+      "anchor": "37eeb71323cd961e4234175fa8a0f61d3ca67ba3cccb4a00658f949c700c2d73",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "717e3d8a36bc7c45f8f47df99fcd6821c6b627ba550f30017ee15630307883b1",
+      "right": "439a3035d19d8013d126d8e270b92235555c88ced41df1b1d840407e811decce",
+      "window": 20,
+      "anchor": "37eeb71323cd961e4234175fa8a0f61d3ca67ba3cccb4a00658f949c700c2d73",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "cd4f34375b169ff58a793e751b87ff9fed2a9549087c1c3d9e809bc16e476090",
+      "right": "439a3035d19d8013d126d8e270b92235555c88ced41df1b1d840407e811decce",
+      "window": 5,
+      "anchor": "37eeb71323cd961e4234175fa8a0f61d3ca67ba3cccb4a00658f949c700c2d73",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "cd4f34375b169ff58a793e751b87ff9fed2a9549087c1c3d9e809bc16e476090",
+      "right": "439a3035d19d8013d126d8e270b92235555c88ced41df1b1d840407e811decce",
+      "window": 20,
+      "anchor": "37eeb71323cd961e4234175fa8a0f61d3ca67ba3cccb4a00658f949c700c2d73",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "ae0c77af14718cc76284ee4bf286fe73a67a34bbf654edbe18b13b3d2772e0af",
+      "right": "e2d4c3d5e878c2bb71aaeca84ee23313dc47aebc1354b31606ccd0d0b4ba6277",
+      "window": 5,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "ae0c77af14718cc76284ee4bf286fe73a67a34bbf654edbe18b13b3d2772e0af",
+      "right": "e2d4c3d5e878c2bb71aaeca84ee23313dc47aebc1354b31606ccd0d0b4ba6277",
+      "window": 20,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        16,
+        18
+      ],
+      "common_duration": 16,
+      "native_terminal_steps": [
+        16,
+        18
+      ]
+    },
+    {
+      "left": "ae0c77af14718cc76284ee4bf286fe73a67a34bbf654edbe18b13b3d2772e0af",
+      "right": "e2d4c3d5e878c2bb71aaeca84ee23313dc47aebc1354b31606ccd0d0b4ba6277",
+      "window": 32,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        16,
+        18
+      ],
+      "common_duration": 16,
+      "native_terminal_steps": [
+        16,
+        18
+      ]
+    },
+    {
+      "left": "ae0c77af14718cc76284ee4bf286fe73a67a34bbf654edbe18b13b3d2772e0af",
+      "right": "89a75923ff7963b64dc80dcf078dc81cf55b751db7a85fefb10a27c02c829199",
+      "window": 5,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "tie",
+        "progress": "tie",
+        "goal": "uncertain",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "ae0c77af14718cc76284ee4bf286fe73a67a34bbf654edbe18b13b3d2772e0af",
+      "right": "89a75923ff7963b64dc80dcf078dc81cf55b751db7a85fefb10a27c02c829199",
+      "window": 20,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "tie",
+        "progress": "tie",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        16,
+        16
+      ],
+      "common_duration": 16,
+      "native_terminal_steps": [
+        16,
+        16
+      ]
+    },
+    {
+      "left": "ae0c77af14718cc76284ee4bf286fe73a67a34bbf654edbe18b13b3d2772e0af",
+      "right": "89a75923ff7963b64dc80dcf078dc81cf55b751db7a85fefb10a27c02c829199",
+      "window": 32,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "tie",
+        "progress": "tie",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        16,
+        16
+      ],
+      "common_duration": 16,
+      "native_terminal_steps": [
+        16,
+        16
+      ]
+    },
+    {
+      "left": "ae0c77af14718cc76284ee4bf286fe73a67a34bbf654edbe18b13b3d2772e0af",
+      "right": "12b16591ec0ac6e158aec9ed3b2394a1326aa22bee335dfc06354a49685550e1",
+      "window": 5,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "ae0c77af14718cc76284ee4bf286fe73a67a34bbf654edbe18b13b3d2772e0af",
+      "right": "12b16591ec0ac6e158aec9ed3b2394a1326aa22bee335dfc06354a49685550e1",
+      "window": 20,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        16,
+        20
+      ],
+      "common_duration": 16,
+      "native_terminal_steps": [
+        16,
+        null
+      ]
+    },
+    {
+      "left": "ae0c77af14718cc76284ee4bf286fe73a67a34bbf654edbe18b13b3d2772e0af",
+      "right": "12b16591ec0ac6e158aec9ed3b2394a1326aa22bee335dfc06354a49685550e1",
+      "window": 32,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        16,
+        32
+      ],
+      "common_duration": 16,
+      "native_terminal_steps": [
+        16,
+        null
+      ]
+    },
+    {
+      "left": "e2d4c3d5e878c2bb71aaeca84ee23313dc47aebc1354b31606ccd0d0b4ba6277",
+      "right": "89a75923ff7963b64dc80dcf078dc81cf55b751db7a85fefb10a27c02c829199",
+      "window": 5,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "e2d4c3d5e878c2bb71aaeca84ee23313dc47aebc1354b31606ccd0d0b4ba6277",
+      "right": "89a75923ff7963b64dc80dcf078dc81cf55b751db7a85fefb10a27c02c829199",
+      "window": 20,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        18,
+        16
+      ],
+      "common_duration": 16,
+      "native_terminal_steps": [
+        18,
+        16
+      ]
+    },
+    {
+      "left": "e2d4c3d5e878c2bb71aaeca84ee23313dc47aebc1354b31606ccd0d0b4ba6277",
+      "right": "89a75923ff7963b64dc80dcf078dc81cf55b751db7a85fefb10a27c02c829199",
+      "window": 32,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        18,
+        16
+      ],
+      "common_duration": 16,
+      "native_terminal_steps": [
+        18,
+        16
+      ]
+    },
+    {
+      "left": "e2d4c3d5e878c2bb71aaeca84ee23313dc47aebc1354b31606ccd0d0b4ba6277",
+      "right": "12b16591ec0ac6e158aec9ed3b2394a1326aa22bee335dfc06354a49685550e1",
+      "window": 5,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "e2d4c3d5e878c2bb71aaeca84ee23313dc47aebc1354b31606ccd0d0b4ba6277",
+      "right": "12b16591ec0ac6e158aec9ed3b2394a1326aa22bee335dfc06354a49685550e1",
+      "window": 20,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        18,
+        20
+      ],
+      "common_duration": 18,
+      "native_terminal_steps": [
+        18,
+        null
+      ]
+    },
+    {
+      "left": "e2d4c3d5e878c2bb71aaeca84ee23313dc47aebc1354b31606ccd0d0b4ba6277",
+      "right": "12b16591ec0ac6e158aec9ed3b2394a1326aa22bee335dfc06354a49685550e1",
+      "window": 32,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        18,
+        32
+      ],
+      "common_duration": 18,
+      "native_terminal_steps": [
+        18,
+        null
+      ]
+    },
+    {
+      "left": "89a75923ff7963b64dc80dcf078dc81cf55b751db7a85fefb10a27c02c829199",
+      "right": "12b16591ec0ac6e158aec9ed3b2394a1326aa22bee335dfc06354a49685550e1",
+      "window": 5,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "89a75923ff7963b64dc80dcf078dc81cf55b751db7a85fefb10a27c02c829199",
+      "right": "12b16591ec0ac6e158aec9ed3b2394a1326aa22bee335dfc06354a49685550e1",
+      "window": 20,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        16,
+        20
+      ],
+      "common_duration": 16,
+      "native_terminal_steps": [
+        16,
+        null
+      ]
+    },
+    {
+      "left": "89a75923ff7963b64dc80dcf078dc81cf55b751db7a85fefb10a27c02c829199",
+      "right": "12b16591ec0ac6e158aec9ed3b2394a1326aa22bee335dfc06354a49685550e1",
+      "window": 32,
+      "anchor": "51caffe600588d11f26dec835f761c85a42340770da9d98debe823624f600a32",
+      "scenario": "crowdnav-h10-effective-seed-6842005",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        16,
+        32
+      ],
+      "common_duration": 16,
+      "native_terminal_steps": [
+        16,
+        null
+      ]
+    },
+    {
+      "left": "a3f1bd23967f364a47a692ee3ef1ed49b3234fa9adc2e5fcb85aff4a67f2a982",
+      "right": "4703b210313417e989d0363b8fb10c36a87f46fbe301ed0e5c62c66d47b2fd8d",
+      "window": 5,
+      "anchor": "e87cd32d076191367891c1870ec79df61d942079d9401a5cdfba7b14aca7c77d",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "a3f1bd23967f364a47a692ee3ef1ed49b3234fa9adc2e5fcb85aff4a67f2a982",
+      "right": "4703b210313417e989d0363b8fb10c36a87f46fbe301ed0e5c62c66d47b2fd8d",
+      "window": 20,
+      "anchor": "e87cd32d076191367891c1870ec79df61d942079d9401a5cdfba7b14aca7c77d",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "tie",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        12,
+        12
+      ],
+      "common_duration": 12,
+      "native_terminal_steps": [
+        12,
+        12
+      ]
+    },
+    {
+      "left": "a3f1bd23967f364a47a692ee3ef1ed49b3234fa9adc2e5fcb85aff4a67f2a982",
+      "right": "9e9ed28030dd954c2937a80522292b6558f819702ce01186d302a11ac19edd4f",
+      "window": 5,
+      "anchor": "e87cd32d076191367891c1870ec79df61d942079d9401a5cdfba7b14aca7c77d",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "a3f1bd23967f364a47a692ee3ef1ed49b3234fa9adc2e5fcb85aff4a67f2a982",
+      "right": "9e9ed28030dd954c2937a80522292b6558f819702ce01186d302a11ac19edd4f",
+      "window": 20,
+      "anchor": "e87cd32d076191367891c1870ec79df61d942079d9401a5cdfba7b14aca7c77d",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        12,
+        9
+      ],
+      "common_duration": 9,
+      "native_terminal_steps": [
+        12,
+        9
+      ]
+    },
+    {
+      "left": "a3f1bd23967f364a47a692ee3ef1ed49b3234fa9adc2e5fcb85aff4a67f2a982",
+      "right": "5867016b0c8ef73f541bdd2ce962fde0d3221e427555f71975bd05c15bed0574",
+      "window": 5,
+      "anchor": "e87cd32d076191367891c1870ec79df61d942079d9401a5cdfba7b14aca7c77d",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "a3f1bd23967f364a47a692ee3ef1ed49b3234fa9adc2e5fcb85aff4a67f2a982",
+      "right": "5867016b0c8ef73f541bdd2ce962fde0d3221e427555f71975bd05c15bed0574",
+      "window": 20,
+      "anchor": "e87cd32d076191367891c1870ec79df61d942079d9401a5cdfba7b14aca7c77d",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        12,
+        17
+      ],
+      "common_duration": 12,
+      "native_terminal_steps": [
+        12,
+        17
+      ]
+    },
+    {
+      "left": "4703b210313417e989d0363b8fb10c36a87f46fbe301ed0e5c62c66d47b2fd8d",
+      "right": "9e9ed28030dd954c2937a80522292b6558f819702ce01186d302a11ac19edd4f",
+      "window": 5,
+      "anchor": "e87cd32d076191367891c1870ec79df61d942079d9401a5cdfba7b14aca7c77d",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "4703b210313417e989d0363b8fb10c36a87f46fbe301ed0e5c62c66d47b2fd8d",
+      "right": "9e9ed28030dd954c2937a80522292b6558f819702ce01186d302a11ac19edd4f",
+      "window": 20,
+      "anchor": "e87cd32d076191367891c1870ec79df61d942079d9401a5cdfba7b14aca7c77d",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "uncertain",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        12,
+        9
+      ],
+      "common_duration": 9,
+      "native_terminal_steps": [
+        12,
+        9
+      ]
+    },
+    {
+      "left": "4703b210313417e989d0363b8fb10c36a87f46fbe301ed0e5c62c66d47b2fd8d",
+      "right": "5867016b0c8ef73f541bdd2ce962fde0d3221e427555f71975bd05c15bed0574",
+      "window": 5,
+      "anchor": "e87cd32d076191367891c1870ec79df61d942079d9401a5cdfba7b14aca7c77d",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "4703b210313417e989d0363b8fb10c36a87f46fbe301ed0e5c62c66d47b2fd8d",
+      "right": "5867016b0c8ef73f541bdd2ce962fde0d3221e427555f71975bd05c15bed0574",
+      "window": 20,
+      "anchor": "e87cd32d076191367891c1870ec79df61d942079d9401a5cdfba7b14aca7c77d",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        12,
+        17
+      ],
+      "common_duration": 12,
+      "native_terminal_steps": [
+        12,
+        17
+      ]
+    },
+    {
+      "left": "9e9ed28030dd954c2937a80522292b6558f819702ce01186d302a11ac19edd4f",
+      "right": "5867016b0c8ef73f541bdd2ce962fde0d3221e427555f71975bd05c15bed0574",
+      "window": 5,
+      "anchor": "e87cd32d076191367891c1870ec79df61d942079d9401a5cdfba7b14aca7c77d",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "9e9ed28030dd954c2937a80522292b6558f819702ce01186d302a11ac19edd4f",
+      "right": "5867016b0c8ef73f541bdd2ce962fde0d3221e427555f71975bd05c15bed0574",
+      "window": 20,
+      "anchor": "e87cd32d076191367891c1870ec79df61d942079d9401a5cdfba7b14aca7c77d",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "uncertain",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        9,
+        17
+      ],
+      "common_duration": 9,
+      "native_terminal_steps": [
+        9,
+        17
+      ]
+    },
+    {
+      "left": "02f83df8d280689421842882c92062799c5160ced239c3e54ad4bb7d43dc6bae",
+      "right": "5f38795a7b8b2c88461e38535a72d9248223d35f843ddc8ed097f1b829022b27",
+      "window": 5,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "censored",
+        "arrival"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        5
+      ]
+    },
+    {
+      "left": "02f83df8d280689421842882c92062799c5160ced239c3e54ad4bb7d43dc6bae",
+      "right": "5f38795a7b8b2c88461e38535a72d9248223d35f843ddc8ed097f1b829022b27",
+      "window": 20,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        7,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        7,
+        5
+      ]
+    },
+    {
+      "left": "02f83df8d280689421842882c92062799c5160ced239c3e54ad4bb7d43dc6bae",
+      "right": "5f38795a7b8b2c88461e38535a72d9248223d35f843ddc8ed097f1b829022b27",
+      "window": 32,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        7,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        7,
+        5
+      ]
+    },
+    {
+      "left": "02f83df8d280689421842882c92062799c5160ced239c3e54ad4bb7d43dc6bae",
+      "right": "91f54ed6dc3e9997bc5a536d8288e5f55fb65b770f6f2b5c56bd560a55ee9f19",
+      "window": 5,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "censored",
+        "arrival"
+      ],
+      "durations": [
+        5,
+        4
+      ],
+      "common_duration": 4,
+      "native_terminal_steps": [
+        null,
+        4
+      ]
+    },
+    {
+      "left": "02f83df8d280689421842882c92062799c5160ced239c3e54ad4bb7d43dc6bae",
+      "right": "91f54ed6dc3e9997bc5a536d8288e5f55fb65b770f6f2b5c56bd560a55ee9f19",
+      "window": 20,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        7,
+        4
+      ],
+      "common_duration": 4,
+      "native_terminal_steps": [
+        7,
+        4
+      ]
+    },
+    {
+      "left": "02f83df8d280689421842882c92062799c5160ced239c3e54ad4bb7d43dc6bae",
+      "right": "91f54ed6dc3e9997bc5a536d8288e5f55fb65b770f6f2b5c56bd560a55ee9f19",
+      "window": 32,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        7,
+        4
+      ],
+      "common_duration": 4,
+      "native_terminal_steps": [
+        7,
+        4
+      ]
+    },
+    {
+      "left": "02f83df8d280689421842882c92062799c5160ced239c3e54ad4bb7d43dc6bae",
+      "right": "2be1eb55afc65b7c2c2166f743b1221d11847dfc6b4496c062a016cb03f85fc7",
+      "window": 5,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "02f83df8d280689421842882c92062799c5160ced239c3e54ad4bb7d43dc6bae",
+      "right": "2be1eb55afc65b7c2c2166f743b1221d11847dfc6b4496c062a016cb03f85fc7",
+      "window": 20,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        7,
+        12
+      ],
+      "common_duration": 7,
+      "native_terminal_steps": [
+        7,
+        12
+      ]
+    },
+    {
+      "left": "02f83df8d280689421842882c92062799c5160ced239c3e54ad4bb7d43dc6bae",
+      "right": "2be1eb55afc65b7c2c2166f743b1221d11847dfc6b4496c062a016cb03f85fc7",
+      "window": 32,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        7,
+        12
+      ],
+      "common_duration": 7,
+      "native_terminal_steps": [
+        7,
+        12
+      ]
+    },
+    {
+      "left": "5f38795a7b8b2c88461e38535a72d9248223d35f843ddc8ed097f1b829022b27",
+      "right": "91f54ed6dc3e9997bc5a536d8288e5f55fb65b770f6f2b5c56bd560a55ee9f19",
+      "window": 5,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        5,
+        4
+      ],
+      "common_duration": 4,
+      "native_terminal_steps": [
+        5,
+        4
+      ]
+    },
+    {
+      "left": "5f38795a7b8b2c88461e38535a72d9248223d35f843ddc8ed097f1b829022b27",
+      "right": "91f54ed6dc3e9997bc5a536d8288e5f55fb65b770f6f2b5c56bd560a55ee9f19",
+      "window": 20,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        5,
+        4
+      ],
+      "common_duration": 4,
+      "native_terminal_steps": [
+        5,
+        4
+      ]
+    },
+    {
+      "left": "5f38795a7b8b2c88461e38535a72d9248223d35f843ddc8ed097f1b829022b27",
+      "right": "91f54ed6dc3e9997bc5a536d8288e5f55fb65b770f6f2b5c56bd560a55ee9f19",
+      "window": 32,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        5,
+        4
+      ],
+      "common_duration": 4,
+      "native_terminal_steps": [
+        5,
+        4
+      ]
+    },
+    {
+      "left": "5f38795a7b8b2c88461e38535a72d9248223d35f843ddc8ed097f1b829022b27",
+      "right": "2be1eb55afc65b7c2c2166f743b1221d11847dfc6b4496c062a016cb03f85fc7",
+      "window": 5,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        5,
+        null
+      ]
+    },
+    {
+      "left": "5f38795a7b8b2c88461e38535a72d9248223d35f843ddc8ed097f1b829022b27",
+      "right": "2be1eb55afc65b7c2c2166f743b1221d11847dfc6b4496c062a016cb03f85fc7",
+      "window": 20,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        5,
+        12
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        5,
+        12
+      ]
+    },
+    {
+      "left": "5f38795a7b8b2c88461e38535a72d9248223d35f843ddc8ed097f1b829022b27",
+      "right": "2be1eb55afc65b7c2c2166f743b1221d11847dfc6b4496c062a016cb03f85fc7",
+      "window": 32,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        5,
+        12
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        5,
+        12
+      ]
+    },
+    {
+      "left": "91f54ed6dc3e9997bc5a536d8288e5f55fb65b770f6f2b5c56bd560a55ee9f19",
+      "right": "2be1eb55afc65b7c2c2166f743b1221d11847dfc6b4496c062a016cb03f85fc7",
+      "window": 5,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        4,
+        5
+      ],
+      "common_duration": 4,
+      "native_terminal_steps": [
+        4,
+        null
+      ]
+    },
+    {
+      "left": "91f54ed6dc3e9997bc5a536d8288e5f55fb65b770f6f2b5c56bd560a55ee9f19",
+      "right": "2be1eb55afc65b7c2c2166f743b1221d11847dfc6b4496c062a016cb03f85fc7",
+      "window": 20,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        4,
+        12
+      ],
+      "common_duration": 4,
+      "native_terminal_steps": [
+        4,
+        12
+      ]
+    },
+    {
+      "left": "91f54ed6dc3e9997bc5a536d8288e5f55fb65b770f6f2b5c56bd560a55ee9f19",
+      "right": "2be1eb55afc65b7c2c2166f743b1221d11847dfc6b4496c062a016cb03f85fc7",
+      "window": 32,
+      "anchor": "703dc5e2574f2942cf616b15ca5f53bf9e6023f6cdc3afa10ea2c5c6c8b57588",
+      "scenario": "crowdnav-h10-effective-seed-6842006",
+      "label": {
+        "safety": "tie",
+        "progress": "preferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        4,
+        12
+      ],
+      "common_duration": 4,
+      "native_terminal_steps": [
+        4,
+        12
+      ]
+    },
+    {
+      "left": "e03a170da0118f3fd0cf968c2658910ba6c16dd4cca2ecf7aa52b5831dfaeaca",
+      "right": "8541fddd0818b191efade6ec975796eda50621bdebf3a38c08d1e63486d69b92",
+      "window": 5,
+      "anchor": "a7de8c3f0afca8113a107cfda45155591e4eaabdbf15b98024057fb3dbd55c25",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "e03a170da0118f3fd0cf968c2658910ba6c16dd4cca2ecf7aa52b5831dfaeaca",
+      "right": "8541fddd0818b191efade6ec975796eda50621bdebf3a38c08d1e63486d69b92",
+      "window": 20,
+      "anchor": "a7de8c3f0afca8113a107cfda45155591e4eaabdbf15b98024057fb3dbd55c25",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "e03a170da0118f3fd0cf968c2658910ba6c16dd4cca2ecf7aa52b5831dfaeaca",
+      "right": "e52112032a15cb42d3885f0e8dc1d166f9ded345d22126468aa095cbdb876460",
+      "window": 5,
+      "anchor": "a7de8c3f0afca8113a107cfda45155591e4eaabdbf15b98024057fb3dbd55c25",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "e03a170da0118f3fd0cf968c2658910ba6c16dd4cca2ecf7aa52b5831dfaeaca",
+      "right": "e52112032a15cb42d3885f0e8dc1d166f9ded345d22126468aa095cbdb876460",
+      "window": 20,
+      "anchor": "a7de8c3f0afca8113a107cfda45155591e4eaabdbf15b98024057fb3dbd55c25",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "e03a170da0118f3fd0cf968c2658910ba6c16dd4cca2ecf7aa52b5831dfaeaca",
+      "right": "54df518607b4dc26e49768ed7fcf1cbb20e2dbd0d7b1d64debe286b81050bb45",
+      "window": 5,
+      "anchor": "a7de8c3f0afca8113a107cfda45155591e4eaabdbf15b98024057fb3dbd55c25",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "collision"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        5
+      ]
+    },
+    {
+      "left": "e03a170da0118f3fd0cf968c2658910ba6c16dd4cca2ecf7aa52b5831dfaeaca",
+      "right": "54df518607b4dc26e49768ed7fcf1cbb20e2dbd0d7b1d64debe286b81050bb45",
+      "window": 20,
+      "anchor": "a7de8c3f0afca8113a107cfda45155591e4eaabdbf15b98024057fb3dbd55c25",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "collision"
+      ],
+      "durations": [
+        20,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        5
+      ]
+    },
+    {
+      "left": "8541fddd0818b191efade6ec975796eda50621bdebf3a38c08d1e63486d69b92",
+      "right": "e52112032a15cb42d3885f0e8dc1d166f9ded345d22126468aa095cbdb876460",
+      "window": 5,
+      "anchor": "a7de8c3f0afca8113a107cfda45155591e4eaabdbf15b98024057fb3dbd55c25",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "8541fddd0818b191efade6ec975796eda50621bdebf3a38c08d1e63486d69b92",
+      "right": "e52112032a15cb42d3885f0e8dc1d166f9ded345d22126468aa095cbdb876460",
+      "window": 20,
+      "anchor": "a7de8c3f0afca8113a107cfda45155591e4eaabdbf15b98024057fb3dbd55c25",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        20,
+        20
+      ],
+      "common_duration": 20,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "8541fddd0818b191efade6ec975796eda50621bdebf3a38c08d1e63486d69b92",
+      "right": "54df518607b4dc26e49768ed7fcf1cbb20e2dbd0d7b1d64debe286b81050bb45",
+      "window": 5,
+      "anchor": "a7de8c3f0afca8113a107cfda45155591e4eaabdbf15b98024057fb3dbd55c25",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "collision"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        5
+      ]
+    },
+    {
+      "left": "8541fddd0818b191efade6ec975796eda50621bdebf3a38c08d1e63486d69b92",
+      "right": "54df518607b4dc26e49768ed7fcf1cbb20e2dbd0d7b1d64debe286b81050bb45",
+      "window": 20,
+      "anchor": "a7de8c3f0afca8113a107cfda45155591e4eaabdbf15b98024057fb3dbd55c25",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "collision"
+      ],
+      "durations": [
+        20,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        5
+      ]
+    },
+    {
+      "left": "e52112032a15cb42d3885f0e8dc1d166f9ded345d22126468aa095cbdb876460",
+      "right": "54df518607b4dc26e49768ed7fcf1cbb20e2dbd0d7b1d64debe286b81050bb45",
+      "window": 5,
+      "anchor": "a7de8c3f0afca8113a107cfda45155591e4eaabdbf15b98024057fb3dbd55c25",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "collision"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        5
+      ]
+    },
+    {
+      "left": "e52112032a15cb42d3885f0e8dc1d166f9ded345d22126468aa095cbdb876460",
+      "right": "54df518607b4dc26e49768ed7fcf1cbb20e2dbd0d7b1d64debe286b81050bb45",
+      "window": 20,
+      "anchor": "a7de8c3f0afca8113a107cfda45155591e4eaabdbf15b98024057fb3dbd55c25",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "collision"
+      ],
+      "durations": [
+        20,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        5
+      ]
+    },
+    {
+      "left": "6f6f971b74fba745628f1eec51e9edf36e5417ae2ab1ca3b5505db221f981219",
+      "right": "9a0ec2f3eac1f389ba86d4cbf74ebedbce126caf13b1de009513dabf91fc22cc",
+      "window": 5,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "6f6f971b74fba745628f1eec51e9edf36e5417ae2ab1ca3b5505db221f981219",
+      "right": "9a0ec2f3eac1f389ba86d4cbf74ebedbce126caf13b1de009513dabf91fc22cc",
+      "window": 20,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        12,
+        13
+      ],
+      "common_duration": 12,
+      "native_terminal_steps": [
+        12,
+        13
+      ]
+    },
+    {
+      "left": "6f6f971b74fba745628f1eec51e9edf36e5417ae2ab1ca3b5505db221f981219",
+      "right": "9a0ec2f3eac1f389ba86d4cbf74ebedbce126caf13b1de009513dabf91fc22cc",
+      "window": 32,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        12,
+        13
+      ],
+      "common_duration": 12,
+      "native_terminal_steps": [
+        12,
+        13
+      ]
+    },
+    {
+      "left": "6f6f971b74fba745628f1eec51e9edf36e5417ae2ab1ca3b5505db221f981219",
+      "right": "35f20d5a1783d74ba0aec72bbd3d1103fb59cd3c0101ef6704d9e675a8910cb0",
+      "window": 5,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "6f6f971b74fba745628f1eec51e9edf36e5417ae2ab1ca3b5505db221f981219",
+      "right": "35f20d5a1783d74ba0aec72bbd3d1103fb59cd3c0101ef6704d9e675a8910cb0",
+      "window": 20,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        12,
+        9
+      ],
+      "common_duration": 9,
+      "native_terminal_steps": [
+        12,
+        9
+      ]
+    },
+    {
+      "left": "6f6f971b74fba745628f1eec51e9edf36e5417ae2ab1ca3b5505db221f981219",
+      "right": "35f20d5a1783d74ba0aec72bbd3d1103fb59cd3c0101ef6704d9e675a8910cb0",
+      "window": 32,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        12,
+        9
+      ],
+      "common_duration": 9,
+      "native_terminal_steps": [
+        12,
+        9
+      ]
+    },
+    {
+      "left": "6f6f971b74fba745628f1eec51e9edf36e5417ae2ab1ca3b5505db221f981219",
+      "right": "6fee0ee440b84397563a9d93396d29daea32f5c476e724f7b49cb81cb3b2aae3",
+      "window": 5,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "6f6f971b74fba745628f1eec51e9edf36e5417ae2ab1ca3b5505db221f981219",
+      "right": "6fee0ee440b84397563a9d93396d29daea32f5c476e724f7b49cb81cb3b2aae3",
+      "window": 20,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "uncertain",
+        "goal": "uncertain",
+        "original_cps": "preferred"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        12,
+        20
+      ],
+      "common_duration": 12,
+      "native_terminal_steps": [
+        12,
+        null
+      ]
+    },
+    {
+      "left": "6f6f971b74fba745628f1eec51e9edf36e5417ae2ab1ca3b5505db221f981219",
+      "right": "6fee0ee440b84397563a9d93396d29daea32f5c476e724f7b49cb81cb3b2aae3",
+      "window": 32,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "preferred",
+        "progress": "uncertain",
+        "goal": "tie",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        12,
+        22
+      ],
+      "common_duration": 12,
+      "native_terminal_steps": [
+        12,
+        22
+      ]
+    },
+    {
+      "left": "9a0ec2f3eac1f389ba86d4cbf74ebedbce126caf13b1de009513dabf91fc22cc",
+      "right": "35f20d5a1783d74ba0aec72bbd3d1103fb59cd3c0101ef6704d9e675a8910cb0",
+      "window": 5,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "uncertain",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "9a0ec2f3eac1f389ba86d4cbf74ebedbce126caf13b1de009513dabf91fc22cc",
+      "right": "35f20d5a1783d74ba0aec72bbd3d1103fb59cd3c0101ef6704d9e675a8910cb0",
+      "window": 20,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        9
+      ],
+      "common_duration": 9,
+      "native_terminal_steps": [
+        13,
+        9
+      ]
+    },
+    {
+      "left": "9a0ec2f3eac1f389ba86d4cbf74ebedbce126caf13b1de009513dabf91fc22cc",
+      "right": "35f20d5a1783d74ba0aec72bbd3d1103fb59cd3c0101ef6704d9e675a8910cb0",
+      "window": 32,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "tie",
+        "progress": "dispreferred",
+        "goal": "tie",
+        "original_cps": "tie"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        9
+      ],
+      "common_duration": 9,
+      "native_terminal_steps": [
+        13,
+        9
+      ]
+    },
+    {
+      "left": "9a0ec2f3eac1f389ba86d4cbf74ebedbce126caf13b1de009513dabf91fc22cc",
+      "right": "6fee0ee440b84397563a9d93396d29daea32f5c476e724f7b49cb81cb3b2aae3",
+      "window": 5,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "9a0ec2f3eac1f389ba86d4cbf74ebedbce126caf13b1de009513dabf91fc22cc",
+      "right": "6fee0ee440b84397563a9d93396d29daea32f5c476e724f7b49cb81cb3b2aae3",
+      "window": 20,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "uncertain",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        13,
+        20
+      ],
+      "common_duration": 13,
+      "native_terminal_steps": [
+        13,
+        null
+      ]
+    },
+    {
+      "left": "9a0ec2f3eac1f389ba86d4cbf74ebedbce126caf13b1de009513dabf91fc22cc",
+      "right": "6fee0ee440b84397563a9d93396d29daea32f5c476e724f7b49cb81cb3b2aae3",
+      "window": 32,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "uncertain",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        13,
+        22
+      ],
+      "common_duration": 13,
+      "native_terminal_steps": [
+        13,
+        22
+      ]
+    },
+    {
+      "left": "35f20d5a1783d74ba0aec72bbd3d1103fb59cd3c0101ef6704d9e675a8910cb0",
+      "right": "6fee0ee440b84397563a9d93396d29daea32f5c476e724f7b49cb81cb3b2aae3",
+      "window": 5,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "preferred",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "censored",
+        "censored"
+      ],
+      "durations": [
+        5,
+        5
+      ],
+      "common_duration": 5,
+      "native_terminal_steps": [
+        null,
+        null
+      ]
+    },
+    {
+      "left": "35f20d5a1783d74ba0aec72bbd3d1103fb59cd3c0101ef6704d9e675a8910cb0",
+      "right": "6fee0ee440b84397563a9d93396d29daea32f5c476e724f7b49cb81cb3b2aae3",
+      "window": 20,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "uncertain",
+        "goal": "uncertain",
+        "original_cps": "uncertain"
+      },
+      "completion": [
+        "arrival",
+        "censored"
+      ],
+      "durations": [
+        9,
+        20
+      ],
+      "common_duration": 9,
+      "native_terminal_steps": [
+        9,
+        null
+      ]
+    },
+    {
+      "left": "35f20d5a1783d74ba0aec72bbd3d1103fb59cd3c0101ef6704d9e675a8910cb0",
+      "right": "6fee0ee440b84397563a9d93396d29daea32f5c476e724f7b49cb81cb3b2aae3",
+      "window": 32,
+      "anchor": "283dbf38c50bc535ad74852db6b631c42335d51c16aa160e4787d5f38239b4b1",
+      "scenario": "crowdnav-h10-effective-seed-6842007",
+      "label": {
+        "safety": "dispreferred",
+        "progress": "uncertain",
+        "goal": "tie",
+        "original_cps": "dispreferred"
+      },
+      "completion": [
+        "arrival",
+        "arrival"
+      ],
+      "durations": [
+        9,
+        22
+      ],
+      "common_duration": 9,
+      "native_terminal_steps": [
+        9,
+        22
+      ]
+    }
+  ]
+}

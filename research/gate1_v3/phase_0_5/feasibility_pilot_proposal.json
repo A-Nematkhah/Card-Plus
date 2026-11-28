@@ -1,0 +1,68 @@
+{
+  "status": "proposed_not_authorized",
+  "stack": "plain CPU SB3 SAC H10, shared audited config, no hyperparameter changes",
+  "rewards": [
+    {
+      "name": "standard simulator reward",
+      "mode": "native flat train and circle validation"
+    },
+    {
+      "name": "archived dense progress reference",
+      "registry_sha256": "0550d1fcf8cca99f0995c8b39797fc1c10f8e00bc6f9ade83079ed753afa52d8",
+      "validation": "restricted executor and deterministic stored SAC replay parity; historical learner quality weak"
+    }
+  ],
+  "training_seeds": [
+    1,
+    2
+  ],
+  "paired_validation": {
+    "phase": "val",
+    "this_seed": 2000000,
+    "cases": [
+      0,
+      99
+    ],
+    "episodes_per_trial_per_stage": 100,
+    "deterministic": true
+  },
+  "stages": [
+    {
+      "checkpoint_steps": 200000,
+      "incremental_train_steps": 800000,
+      "eval_episodes": 400
+    },
+    {
+      "checkpoint_steps": 500000,
+      "incremental_train_steps": 1200000,
+      "eval_episodes": 400
+    }
+  ],
+  "reuse": "Continue each of the four trials in-process from 200k, with its own model, replay and optimizer. Never reuse across rewards or seeds. Evaluate only the two scheduled stages.",
+  "stop_after_stage_1": "Stop when at least one reference meets the feasibility signal on both seeds, or on preflight or runtime failure. Otherwise continue once to 500k. Coverage inference at a data-dependent early stop remains exploratory.",
+  "minimum_signal": "At a scheduled checkpoint, one reference has at least 20 successes per 100 episodes and no more than 10 collisions per 100 on each seed. Checkpoint must match the fixed protocol. These are pilot screening counts, not a statistical safety claim.",
+  "stop_after_stage_2": "If neither reference meets the signal on both seeds, report inconclusive/No-Go. If simulator reward qualifies but dense reward does not, the environment/learner criterion passes; candidate reward suitability remains open.",
+  "caps": {
+    "training_steps": 2000000,
+    "evaluation_episodes": 800,
+    "evaluation_steps_cap_at_200_per_episode": 160000,
+    "stage1_evaluation_steps_cap": 80000,
+    "training_device": "CPU",
+    "torch_threads_per_trial": 2,
+    "provisional_serial_stop_hours": 10,
+    "llm_calls": 0
+  },
+  "measured_historical_throughput": {
+    "source": "logs/crowdnav_sac/h10_baseline_1m_single_seed1/report.json",
+    "train_steps_per_second": 78.27470089074909,
+    "eval_seconds_per_episode": 0.23706374039995717,
+    "training_device": "cpu",
+    "threads": 2
+  },
+  "serial_wall_estimate_hours": {
+    "stage_1": 2.865344840955591,
+    "both_stages": 7.150191894588979,
+    "assumptions": "historical CPU rate; evaluation duration varies by outcome; checkpoint I/O, concurrent load and cold start excluded"
+  },
+  "before_execution": "Approve thresholds, CPU and disk budget and the manifest. Check evaluator emits per-episode outcomes and independent safety metrics, hashes both reward sources, and logs all resets. Separate locked finals are outside pilot."
+}

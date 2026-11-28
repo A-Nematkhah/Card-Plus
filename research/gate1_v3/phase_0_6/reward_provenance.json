@@ -1,0 +1,83 @@
+{
+  "status": "identified_not_frozen_for_execution",
+  "R0": {
+    "reward": "native simulator scalar for flat H10 via SACEnvironment without an injected reward",
+    "current_source_component_sha256": {
+      "CrowdNav_Prediction_AttnGraph/crowd_sim/envs/crowd_sim_var_num.py": "9e0e363349ca8d472c196adfb5fc358feed2e332aa78048653db19b914fce11e",
+      "code_generation/self_reflection/crowdnav_env_utils.py": "353c47e6df1099c4c7236c55991869b4615bad321cb1960c731c2575378b57af",
+      "code_generation/self_reflection/crowdnav_sac_h10.py": "cc2382e55714d566524ad17794aea22c8a93b20741f2719e7f8eb5a51029505e",
+      "card_plus/dataset/recorder.py": "d085f8eecdaa67538cc22edd8d88bc3fa8c834ac0bf7a9b6f22e04337325bc74"
+    },
+    "archived_revision_verified": false,
+    "baseline": {
+      "report": "logs/crowdnav_sac/h10_baseline_1m_single_seed1/report.json",
+      "checkpoint": "logs/crowdnav_sac/h10_baseline_1m_single_seed1/checkpoints/step_000000500000/model.zip",
+      "checkpoint_sha256": "d561c219e7ca01f470fb77507353a7bdf02ec219e55b40605acc9eecf1d3a43d",
+      "local_replay_buffer_present": false,
+      "point": {
+        "steps": 500000,
+        "outcomes": {
+          "success": 95,
+          "collided": 5
+        },
+        "success_rate": 0.95,
+        "collision_rate": 0.05,
+        "train_seconds": 631.4053229999845,
+        "eval_seconds": 18.214253399986774,
+        "device": "cpu",
+        "torch_threads": 2,
+        "checkpoint": "checkpoints/step_000000500000/model.zip"
+      },
+      "checkpoint_metadata": {
+        "stable_baselines3": "2.9.0",
+        "gamma": 0.99,
+        "learning_rate": 0.0003,
+        "buffer_size": 1000000,
+        "learning_starts": 100,
+        "batch_size": 256,
+        "tau": 0.005,
+        "gradient_steps": 1,
+        "ent_coef": "auto",
+        "target_entropy": -2.0,
+        "target_update_interval": 1,
+        "seed": 1,
+        "num_timesteps": 500000,
+        "_n_updates": 499900,
+        "use_sde": false,
+        "n_envs": 1
+      },
+      "configuration_reported": {
+        "policy": "MlpPolicy",
+        "human_num": 10,
+        "predictor": "none",
+        "eval_phase": "val",
+        "eval_nominal_seed": 20001,
+        "eval_initial_case": 0,
+        "eval_episodes": 100,
+        "eval_effective_seed_interval": [
+          20001,
+          20100
+        ],
+        "next_train_case": 5625,
+        "verified_scope": "archived counts agree, checkpoint metadata and file identity checked, no rerun or per-reset hash ledger"
+      }
+    }
+  },
+  "R1": {
+    "source": "results/gate1_labeling_sac_h10_50k/plan.json#progress_baseline",
+    "normalized_source_sha256_with_outer_whitespace": "cb3591099f3bde9f9617a1889b58fc36884e27283864bf3c2d1e3d25b70d81a5",
+    "registry_source_sha256": "0550d1fcf8cca99f0995c8b39797fc1c10f8e00bc6f9ade83079ed753afa52d8",
+    "task_c_selection_matches_registry_identity": true,
+    "historical_task_c_500k": {
+      "success_rate": 0.02,
+      "collision_rate": 0.08,
+      "seed": 3,
+      "episodes": 50,
+      "effective_val_seed_interval": [
+        0,
+        49
+      ],
+      "protocol": "legacy SAC, shared fixed validation panel"
+    }
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "pairs": [
+    {
+      "reward": "R0",
+      "boundary_kind": "mid_episode",
+      "boundary": 11,
+      "trace_rows": 280,
+      "resume_start_state_matches": true,
+      "ledger_parity": true,
+      "resets_after_resume": 5,
+      "differences": [],
+      "checkpoint_file_manifest": {
+        "version": 1,
+        "identity": {
+          "reward_sha256": "a51ad9ee4c1a460069eb1e05d3a1ed269248ccad439b710ccc2095ab03bd169f",
+          "configuration_sha256": "5f8a565523d39c94b2af92558202257547f78c3351a99a85c4c208f9a431b0d1",
+          "scenario_manifest_sha256": "4eb6c7ebcb00abc3de8ab8630abadce28d4373737e4fb82c09f3467250949674",
+          "repository_revision": "1ee27d9110521544b4a0562c8e96ff9417c341a4",
+          "checkpoint_implementation_sha256": "3c3b33a4ffcf3360a5d67a4f132ce18c31bcf097565209f1fea84624cb6b748c",
+          "runtime": {
+            "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+            "numpy": "1.26.4",
+            "torch": "2.11.0+cu128",
+            "stable-baselines3": "2.9.0",
+            "gym": "0.15.7",
+            "gymnasium": "1.3.0",
+            "threads": 1,
+            "deterministic_algorithms": true
+          }
+        },
+        "training_steps": 11,
+        "updates": 8,
+        "schedule_horizon": 280,
+        "files": {
+          "model.zip": "7b61821353139bbb864cffcb386f12231f1f00d6ad0cf17c5cd6ded721c75cc9",
+          "replay.pkl.gz": "0f2755fd798cef8bb08086cce2fd941c236d307fc8ba8e5bd8a58ce1703b990a",
+          "state.pkl": "5b4cbdd8a994681be84fda62d8ab3bc38440b3a69a59ce1f3d7ef6f04e0e7f2a"
+        }
+      },
+      "eval_isolation": [
+        {
+          "before": {
+            "count": 11,
+            "updates": 8,
+            "episodes": 1,
+            "horizon": 280,
+            "schedule": 0.9607142857142857,
+            "parameters_and_optimizers": "21d0b1759c4c4ace97afcfd05cd75acaac26990821d8cceeb6560607f7a8f6d5",
+            "entropy_state": "c72734ef17d3bcc11ca749db40c0baab73cbec7c6a753b2d3b875453f1df86c4",
+            "replay": "ff27b5350008dfae5a20811e7866bdc306f3a6d5af35303b654f6e765d217e2e",
+            "live_simulator": "e6cd6dd9ac8a1e296d29cd5e61d045a0b9bbf10a32d99a92e589e80535f4ceb8",
+            "last_observation": "c4ccef0e3f8e34680a95499f1ca155ddaeb20d982591d56c5797e3d4269830af",
+            "reset_seeds": [
+              null
+            ],
+            "episode_rewards": "613f8b7632d086828994b0d5368e7e7973f4406dfc1ea5c38826a0f857946045",
+            "global_rng": "171251f6f84e24e3eca3502d5de0cd4de255656ad3b788f212533be9680654ee",
+            "gym_rng": "962817df803875fb4fbb4b3be6865e066e04f374d254d79c26726a6cd5d6c0bb"
+          },
+          "after_save": {
+            "count": 11,
+            "updates": 8,
+            "episodes": 1,
+            "horizon": 280,
+            "schedule": 0.9607142857142857,
+            "parameters_and_optimizers": "21d0b1759c4c4ace97afcfd05cd75acaac26990821d8cceeb6560607f7a8f6d5",
+            "entropy_state": "c72734ef17d3bcc11ca749db40c0baab73cbec7c6a753b2d3b875453f1df86c4",
+            "replay": "ff27b5350008dfae5a20811e7866bdc306f3a6d5af35303b654f6e765d217e2e",
+            "live_simulator": "e6cd6dd9ac8a1e296d29cd5e61d045a0b9bbf10a32d99a92e589e80535f4ceb8",
+            "last_observation": "c4ccef0e3f8e34680a95499f1ca155ddaeb20d982591d56c5797e3d4269830af",
+            "reset_seeds": [
+              null
+            ],
+            "episode_rewards": "613f8b7632d086828994b0d5368e7e7973f4406dfc1ea5c38826a0f857946045",
+            "global_rng": "171251f6f84e24e3eca3502d5de0cd4de255656ad3b788f212533be9680654ee",
+            "gym_rng": "962817df803875fb4fbb4b3be6865e066e04f374d254d79c26726a6cd5d6c0bb"
+          },
+          "after_evaluation": {
+            "count": 11,
+            "updates": 8,
+            "episodes": 1,
+            "horizon": 280,
+            "schedule": 0.9607142857142857,
+            "parameters_and_optimizers": "21d0b1759c4c4ace97afcfd05cd75acaac26990821d8cceeb6560607f7a8f6d5",
+            "entropy_state": "c72734ef17d3bcc11ca749db40c0baab73cbec7c6a753b2d3b875453f1df86c4",
+            "replay": "ff27b5350008dfae5a20811e7866bdc306f3a6d5af35303b654f6e765d217e2e",
+            "live_simulator": "e6cd6dd9ac8a1e296d29cd5e61d045a0b9bbf10a32d99a92e589e80535f4ceb8",
+            "last_observation": "c4ccef0e3f8e34680a95499f1ca155ddaeb20d982591d56c5797e3d4269830af",
+            "reset_seeds": [
+              null
+            ],
+            "episode_rewards": "613f8b7632d086828994b0d5368e7e7973f4406dfc1ea5c38826a0f857946045",
+            "global_rng": "171251f6f84e24e3eca3502d5de0cd4de255656ad3b788f212533be9680654ee",
+            "gym_rng": "962817df803875fb4fbb4b3be6865e066e04f374d254d79c26726a6cd5d6c0bb"
+          },
+          "seconds": 0.14806599996518344,
+          "rows": [
+            {
+              "effective_seed": 8000000,
+              "success": false,
+              "collision": true,
+              "timeout": false,
+              "terminated": true,
+              "truncated": false,
+              "normalized_goal_progress": 0.034378342172273195,
+              "discomfort_steps": 3,
+              "discomfort_seconds": 0.75,
+              "geometric_overlap_steps": 2,
+              "minimum_clearance_m": -0.3841623784022757,
+              "navigation_seconds": null,
+              "path_efficiency": null,
+              "steps": 45,
+              "simulator_return": -19.870701728174165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reward": "R1",
+      "boundary_kind": "episode_boundary",
+      "boundary": 9,
+      "trace_rows": 280,
+      "resume_start_state_matches": true,
+      "ledger_parity": true,
+      "resets_after_resume": 5,
+      "differences": [],
+      "checkpoint_file_manifest": {
+        "version": 1,
+        "identity": {
+          "reward_sha256": "25063ab07ea7c1154654663aed1b9348e8413538b70402e8c5e2c04bf44a2cba",
+          "configuration_sha256": "5f8a565523d39c94b2af92558202257547f78c3351a99a85c4c208f9a431b0d1",
+          "scenario_manifest_sha256": "4eb6c7ebcb00abc3de8ab8630abadce28d4373737e4fb82c09f3467250949674",
+          "repository_revision": "1ee27d9110521544b4a0562c8e96ff9417c341a4",
+          "checkpoint_implementation_sha256": "3c3b33a4ffcf3360a5d67a4f132ce18c31bcf097565209f1fea84624cb6b748c",
+          "runtime": {
+            "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+            "numpy": "1.26.4",
+            "torch": "2.11.0+cu128",
+            "stable-baselines3": "2.9.0",
+            "gym": "0.15.7",
+            "gymnasium": "1.3.0",
+            "threads": 1,
+            "deterministic_algorithms": true
+          }
+        },
+        "training_steps": 9,
+        "updates": 6,
+        "schedule_horizon": 280,
+        "files": {
+          "model.zip": "081e10c2e4ef04948e8126c57bc1e1165e39ed2be3360559211a74ad9244d53d",
+          "replay.pkl.gz": "9de0b6df649fbfd773a2c1b406b708e0bbf210ff3ff16a100662da979bfe5c29",
+          "state.pkl": "86273e8876afcbf56a9c5e601d8a6af984fc8b02539d51b3f4f42939745049c3"
+        }
+      },
+      "eval_isolation": [
+        {
+          "before": {
+            "count": 9,
+            "updates": 6,
+            "episodes": 1,
+            "horizon": 280,
+            "schedule": 0.9678571428571429,
+            "parameters_and_optimizers": "54b783df0cb325b1c807baa42a9ae0c54784f0a3050b264ebda2ea4ceeb6981a",
+            "entropy_state": "293abe6f6812351d1c2ad8ab6616107f6bb9459edff359e6b00764ac94894188",
+            "replay": "a361b6aa69691c4eb0bf393bafcb9996a6d3b2ea5da153512d005007f585f0f6",
+            "live_simulator": "f631bbab4b627cae86dbeadc4b6d98040d3c4add41ba396dec5faf051eef5fa4",
+            "last_observation": "a9ada1c2e60be7d15bffdff858f2b99fd519b9792ba576df7d88ff6a9a911d4b",
+            "reset_seeds": [
+              null
+            ],
+            "episode_rewards": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "global_rng": "18b23ec9308960333095beefa456b23ad6527ac7c1ee3f01a60c819518e02990",
+            "gym_rng": "962817df803875fb4fbb4b3be6865e066e04f374d254d79c26726a6cd5d6c0bb"
+          },
+          "after_save": {
+            "count": 9,
+            "updates": 6,
+            "episodes": 1,
+            "horizon": 280,
+            "schedule": 0.9678571428571429,
+            "parameters_and_optimizers": "54b783df0cb325b1c807baa42a9ae0c54784f0a3050b264ebda2ea4ceeb6981a",
+            "entropy_state": "293abe6f6812351d1c2ad8ab6616107f6bb9459edff359e6b00764ac94894188",
+            "replay": "a361b6aa69691c4eb0bf393bafcb9996a6d3b2ea5da153512d005007f585f0f6",
+            "live_simulator": "f631bbab4b627cae86dbeadc4b6d98040d3c4add41ba396dec5faf051eef5fa4",
+            "last_observation": "a9ada1c2e60be7d15bffdff858f2b99fd519b9792ba576df7d88ff6a9a911d4b",
+            "reset_seeds": [
+              null
+            ],
+            "episode_rewards": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "global_rng": "18b23ec9308960333095beefa456b23ad6527ac7c1ee3f01a60c819518e02990",
+            "gym_rng": "962817df803875fb4fbb4b3be6865e066e04f374d254d79c26726a6cd5d6c0bb"
+          },
+          "after_evaluation": {
+            "count": 9,
+            "updates": 6,
+            "episodes": 1,
+            "horizon": 280,
+            "schedule": 0.9678571428571429,
+            "parameters_and_optimizers": "54b783df0cb325b1c807baa42a9ae0c54784f0a3050b264ebda2ea4ceeb6981a",
+            "entropy_state": "293abe6f6812351d1c2ad8ab6616107f6bb9459edff359e6b00764ac94894188",
+            "replay": "a361b6aa69691c4eb0bf393bafcb9996a6d3b2ea5da153512d005007f585f0f6",
+            "live_simulator": "f631bbab4b627cae86dbeadc4b6d98040d3c4add41ba396dec5faf051eef5fa4",
+            "last_observation": "a9ada1c2e60be7d15bffdff858f2b99fd519b9792ba576df7d88ff6a9a911d4b",
+            "reset_seeds": [
+              null
+            ],
+            "episode_rewards": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "global_rng": "18b23ec9308960333095beefa456b23ad6527ac7c1ee3f01a60c819518e02990",
+            "gym_rng": "962817df803875fb4fbb4b3be6865e066e04f374d254d79c26726a6cd5d6c0bb"
+          },
+          "seconds": 0.1522533999523148,
+          "rows": [
+            {
+              "effective_seed": 8000000,
+              "success": false,
+              "collision": true,
+              "timeout": false,
+              "terminated": true,
+              "truncated": false,
+              "normalized_goal_progress": -0.021089257607211025,
+              "discomfort_steps": 4,
+              "discomfort_seconds": 1.0,
+              "geometric_overlap_steps": 2,
+              "minimum_clearance_m": -0.36440154236166306,
+              "navigation_seconds": null,
+              "path_efficiency": null,
+              "steps": 48,
+              "simulator_return": -20.810321983249185
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "measured_steps_completed_pairs": 1215,
+  "seconds": 84.94965389999561,
+  "failures": [],
+  "smoke_config": {
+    "seed": 6000000,
+    "eval_seed": 8000000,
+    "horizon": 280,
+    "mid": 11,
+    "buffer_size": 512,
+    "batch_size": 8,
+    "learning_starts": 3,
+    "torch_threads": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "domains": [
+    "Python random",
+    "NumPy global",
+    "PyTorch CPU",
+    "Gymnasium environment, action, observation, model spaces",
+    "optional legacy Gym RNGs"
+  ],
+  "cuda": "unsupported for this CPU checkpoint contract",
+  "restoration_order": [
+    "model initialization and replay load",
+    "reconstruct environment and native ORCA",
+    "restore Gym, Monitor and vector state",
+    "restore global process RNGs last"
+  ],
+  "comparison": "Global and active Gym generator fingerprints checked at each training step, save/eval boundary and resume boundary.",
+  "rows_compared": 560,
+  "replay_sampling": "ReplayBuffer._get_samples captured actual sampled row indices and NumPy RNG fingerprints checked exact; single env means all env indices zero."
+}

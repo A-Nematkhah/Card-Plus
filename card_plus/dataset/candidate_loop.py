@@ -139,6 +139,7 @@ def select_best_reward_candidates(
     run_dir: Optional[str] = None,
     persist_winner: Optional[Callable[[str, str], None]] = None,
     use_learnability: bool = True,
+    experimental: Any = None,
 ) -> CandidateSelectionResult:
     """Generate until ``n_candidates`` pass the gate, then pick max composite."""
     if n_candidates < 1:
@@ -163,12 +164,16 @@ def select_best_reward_candidates(
         "BLUE",
     )
 
-    rewrite_tmpl = _reject_rewrite_template(suicide=gate_cfg.dataset_suicide_probe)
+    rewrite_tmpl = (_reject_rewrite_template(suicide=gate_cfg.dataset_suicide_probe) if experimental is None else
+                    "The previous candidate was ineligible.\n{gate_feedback}\n"
+                    "Correct the confirmed defects in a new reward. Warnings describe limited offline evidence. "
+                    + _RESPONSE_INSTRUCTION)
 
     while len(accepted) < n_candidates and llm_calls < budget:
         code_generator.message_history = list(base_history)
         if slot > 0:
-            code_generator.append_human(_ALTERNATIVE_PROMPT)
+            code_generator.append_human(_ALTERNATIVE_PROMPT if experimental is None else
+                                        "Propose a distinct reward design. " + _RESPONSE_INSTRUCTION)
 
         slot_ok = False
         for attempt in range(max_retries_per_slot):
@@ -180,6 +185,8 @@ def select_best_reward_candidates(
                     map_dict, step, generate_type=f"candidate_s{slot}_a{attempt}", max_tries=1,
                 )
             except RuntimeError as exc:
+                if experimental is not None:
+                    experimental.log_attempt(slot, attempt, error=str(exc), messages=code_generator.message_history)
                 print_with_color(
                     f"  candidate slot={slot} try={attempt}: codegen failed: {exc}",
                     "YELLOW",
@@ -187,7 +194,11 @@ def select_best_reward_candidates(
                 code_generator.append_human(rewrite_tmpl.format(gate_feedback=str(exc)))
                 continue
             suffix = f"cand{slot}_try{attempt}"
-            gate = run_dataset_gate(
+            if experimental is not None:
+                specific_code = specific_code.replace("\r\n", "\n")
+                experimental.log_attempt(slot, attempt, general=general_code, source=specific_code,
+                                         response=response, messages=code_generator.message_history)
+            gate = experimental.inspect(specific_code, slot, attempt) if experimental is not None else run_dataset_gate(
                 gate_cfg,
                 reward_code=specific_code,
                 run_dir=run_dir,
@@ -198,7 +209,7 @@ def select_best_reward_candidates(
             reject_reason = None
 
             # Phase-5: reject oversized diffs vs best on disk (when enabled).
-            if keep and gate_cfg.dataset_max_diff_gate and run_dir:
+            if experimental is None and keep and gate_cfg.dataset_max_diff_gate and run_dir:
                 best_path = Path(run_dir) / "card_plus_best" / "specific.py"
                 max_lines = int(gate_cfg.max_diff_lines or 60)
                 if best_path.is_file():
@@ -246,7 +257,7 @@ def select_best_reward_candidates(
         retries_by_slot.append(attempt)
         if not slot_ok:
             # warn mode: after retries, soft-accept the best attempt of this slot.
-            if mode == "warn":
+            if experimental is None and mode == "warn":
                 slot_attempts = [
                     r for r in all_attempts if r.slot == slot and r.gate is not None and r.gate.scored
                 ]
@@ -268,6 +279,8 @@ def select_best_reward_candidates(
         slot += 1
 
     if not accepted:
+        if experimental is not None:
+            experimental.finish(None, accepted, n_candidates, llm_calls)
         scored = [r for r in all_attempts if r.gate is not None and r.gate.scored]
         detail = (
             f"best_fail_composite={max(r.composite for r in scored):.4f}"
@@ -286,10 +299,15 @@ def select_best_reward_candidates(
         )
 
     winner = (
-        pick_best_accepted(accepted) if use_learnability
+        experimental.choose(accepted) if experimental is not None
+        else pick_best_accepted(accepted) if use_learnability
         else max(accepted, key=lambda r: (r.composite, -r.slot, -r.attempt))
     )
-    selection = "composite+learnability" if use_learnability else "composite"
+    if experimental is not None:
+        experimental.finish(winner, accepted, n_candidates, llm_calls)
+    selection = experimental.settings["selection"] if experimental is not None else (
+        "composite+learnability" if use_learnability else "composite"
+    )
     win_learn = learnability_bonus(winner.gate)
     print_with_color(
         f"Selected among passers by {selection}: "
@@ -326,7 +344,7 @@ def select_best_reward_candidates(
             )
 
     if run_dir is not None:
-        if winner.gate is not None:
+        if winner.gate is not None and experimental is None:
             write_dataset_gate_report(winner.gate, run_dir, step)
         out = Path(run_dir) / f"llm_candidates_{step}.json"
         median_retries = float(median(retries_by_slot))

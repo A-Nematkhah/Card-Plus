@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "role": "development",
+  "simulation": "stock flat CPU H10, no GST, robot invisible to human policy",
+  "scenario_phase": "train",
+  "nominal_seed": 6840000,
+  "cases": [0, 1, 2, 3, 4, 5, 6, 7],
+  "scenario_target": [8, 12],
+  "policy": {
+    "checkpoint": "logs/crowdnav_sac/h10_baseline_1m_single_seed1/checkpoints/step_000000500000/model.zip",
+    "sha256": "d561c219e7ca01f470fb77507353a7bdf02ec219e55b40605acc9eecf1d3a43d",
+    "checkpoint_report_sha256": "f860201d0562b8eaaece06689116465298a924ff9a73e5a097a95f05ec9a4368",
+    "parent_report_sha256": "e37c8269dec9d644fb55a9dbe511be71b35496bc95a04c20b5dad34858486e22",
+    "archive_evaluation_effective_seeds": [20001, 20100],
+    "training_reset_ledger": null,
+    "training_seed": 1,
+    "training_steps": 500000,
+    "deterministic_inference": true
+  },
+  "phase_0_6_scenario_manifest_sha256": "e52b012fd32b85c9ac8e3b3ac9ccbffa0e6e66412d8bb8bbde6669323091af16",
+  "step5_manifest_sha256": "786923ac43c5434f850e5e9af5ce291eb53b1b253e6996f51319a97cd728ff0e",
+  "step6_results_sha256": "e66f1707917e2fdbcdd9cf76d65a8efce591cdd63b805e342b532fb0eab7c0af",
+  "anchor_capture_offsets": [0, 9, 19, 29, 34, 39, 44, 49, 54, 59, 64, 69, 74, 79, 84, 89, 94],
+  "anchor_selection": {
+    "early": "Prefer the lowest nonnegative clearance at offsets 0 through 29, choosing the earlier offset on ties. If none is nonnegative use the earliest record.",
+    "late": "Among unused captures after the early anchor, use the closest to 14 transitions before observed factual arrival, preferring earlier ties. Without arrival use minimum clearance among these captures. If no later anchor exists retain the scenario with only one scored anchor."
+  },
+  "early_max_transitions": 20,
+  "late_max_transitions": 32,
+  "intervention_steps": 8,
+  "interventions": ["factual", "cautious", "fast_progress", "wait"],
+  "continuation": "deterministic_500k_native_reward_sac",
+  "stationary_timeout_probe_cases": [0, 1, 2],
+  "verification": "Repeat first scenario early factual and late cautious in reverse order. Verify every factual branch against the recorded suffix.",
+  "behavior_targets": {
+    "goal_arrival": "at least one success",
+    "safe_progress_observed": "at least 0.5m progress, at least 0.2m minimum clearance, no observed collisions or overlap",
+    "risky_progress_observed": "at least 0.5m progress and below 0.2m minimum clearance",
+    "native_collision": "at least one observed simulator collision",
+    "geometric_overlap": "at least one observed geometric overlap",
+    "near_collision_avoidance_observed": "initial clearance in [0,0.2]m, final clearance at least 0.2m, and no observed collision or overlap",
+    "stalling_observed": "at least five recorded steps with at most 0.05m of progress and at most 0.15m path length",
+    "inefficient_progress_observed": "goal progress above 0.05m and progress per meter traveled below 0.4",
+    "timeout": "at least one native timeout",
+    "horizon_censored": "at least one window ending before observed termination"
+  },
+  "limits": {
+    "collection_transitions": 8200,
+    "collection_seconds": 600,
+    "aggregate_transitions": 10000,
+    "aggregate_simulator_seconds": 900,
+    "new_training": 0,
+    "paid_llm_calls": 0
+  }
+}

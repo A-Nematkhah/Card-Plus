@@ -1,0 +1,32 @@
+{
+  "status": "stopped_at_user_request",
+  "complete_trials": 0,
+  "completed_stages": [],
+  "last_training_steps_observed_in_reset_ledger": 80235,
+  "exact_final_training_steps": null,
+  "trial": {
+    "reward": "R0",
+    "seed": 1
+  },
+  "elapsed_seconds_to_last_recorded_reset": 1207.8134911060333,
+  "recorded_reset_counts": {
+    "train": 680
+  },
+  "actual_evaluation_steps": 0,
+  "saved_checkpoint_files": [],
+  "prior_cost_fields": {
+    "actual_pilot_training_steps": 0,
+    "actual_pilot_evaluation_steps": 0,
+    "paid_llm_calls": 0,
+    "saved_pilot_checkpoints": 0,
+    "historical_throughput_estimate_serial_hours": {
+      "stage_1": 2.865344840955591,
+      "both_stages": 7.150191894588979
+    },
+    "estimate_caveats": "Phase 0.5 historic throughput, excludes instrumentation overhead, I/O, concurrent load and startup",
+    "requested_wall_hours_ceiling": 9,
+    "preflight_resource_qualification": "pending"
+  },
+  "paid_llm_calls": 0,
+  "locked_final_accessed": false
+}

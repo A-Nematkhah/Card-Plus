@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "partition": "development",
+  "dataset_manifest_content_sha256": "cc3b220ceaeafba845f5f37ddfbd75d731febb3a18010241a34adff325dd95c1",
+  "horizons": [1, 5, 20],
+  "gamma": 0.99,
+  "reward_tie_abs_tolerance": 0.00000001,
+  "distance_tie_m": 0.05,
+  "safety_benefits": ["sim_collision", "geometric_overlap", "minimum_clearance_m", "discomfort_seconds"],
+  "progress_benefits": ["success", "goal_progress_m"],
+  "label_policy": "Retain the Step 5 Pareto rule and its exact labels. Use native collision and geometric overlap separately. Keep unequal early native terminal outcomes as observed; no continuation is imputed. Mark incomplete or unequal simulator-truncated comparisons uncertain. Censor nonterminal rows at each horizon. Compare only shared anchors and continuation policies.",
+  "primary_score": "Directional agreement for discounted sums. Predicted ties do not earn agreement. Average pair indicators within anchor, then equal-weight anchors within scenario, then equal-weight scenarios with support. Keep each horizon separate.",
+  "sensitivity": {
+    "offsets": [-1.0, 1.0],
+    "scales": [0.1, 10.0],
+    "options": ["undiscounted", "discounted_mean", "common_prefix", "equal_length_only", "without_native_terminal_reward"]
+  }
+}

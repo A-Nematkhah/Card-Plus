@@ -1,0 +1,56 @@
+{
+  "status": "blocked_no_proven_untouched_families",
+  "matched_pairs": [],
+  "eligible_untouched_families": [],
+  "candidate_source_hashes": [],
+  "candidate_canonical_ast_hashes": [],
+  "registry_sha256": "5a7f6dae88f1279f3dde0acc9a8ff5713da7d9365ea9ad51471ebb38be48fbf6",
+  "historical_reward_families": {
+    "control/progress_baseline": 1,
+    "control/sparse": 1,
+    "control/hack_away": 1,
+    "control/random_projection": 1,
+    "PPO_GST_H20_2026-11-18-19-30-06": 1,
+    "PPO_GST_H20_2026-11-19-07-42-55": 16,
+    "PPO_GST_H20_2026-11-18-21-54-40": 1,
+    "PPO_GST_H20_2026-11-18-08-44-21": 8
+  },
+  "reward_zoos": {
+    "reward_zoo.json": {
+      "file_sha256": "4f4c245ecc432609883bfea3819707c61e245e0f623050a8aeaec4b736078158",
+      "entries": 30,
+      "historical_exact_source_matches": 15,
+      "historical_canonical_ast_matches": 15,
+      "online_labels": 0,
+      "source_types": {
+        "llm_candidate": 28,
+        "mutation_scale2": 1,
+        "mutation_scale05": 1
+      },
+      "admissible_families": 0
+    },
+    "reward_zoo_labeled.json": {
+      "file_sha256": "329e542436d827781dc82c38e0cab17b1b014e42c637c6861720538a1113d200",
+      "entries": 32,
+      "historical_exact_source_matches": 16,
+      "historical_canonical_ast_matches": 16,
+      "online_labels": 7,
+      "source_types": {
+        "progress_baseline": 1,
+        "llm_candidate": 28,
+        "mutation_scale2": 1,
+        "mutation_scale05": 1,
+        "archive_import": 1
+      },
+      "admissible_families": 0
+    }
+  },
+  "ppo_candidate_manifest_counts": {
+    "PPO_GST_H20_2026-11-18-08-44-21": 3,
+    "PPO_GST_H20_2026-11-18-19-30-06": 1,
+    "PPO_GST_H20_2026-11-18-21-54-40": 1,
+    "PPO_GST_H20_2026-11-19-07-42-55": 5
+  },
+  "reason": "Archived families informed prior work. Records outside the 30-source panel lack independent lineage or were already scored. Novel authorship and blinding cannot be inferred from file or AST novelty.",
+  "required_input": "Sealed source inventory from two independent families with documented provenance and no prior use in metric design, tuning, reward generation feedback or online evaluation."
+}

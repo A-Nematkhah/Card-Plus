@@ -17,6 +17,7 @@ from stable_baselines3 import SAC
 from card_plus.dataset.recorder import step_circle_gt
 from card_plus.dataset.numeric_reward import compile_numeric_reward
 from card_plus.dataset.rescore import _scalar_reward
+from card_plus.dataset.scenario_isolation import CASE_SIZES, Reservation, check_configured_protocol, check_isolation
 from code_generation.self_reflection.crowdnav_env_utils import MAX_HUMANS_PAD, make_crowdnav_env
 
 DEFAULT_HUMAN_NUM = 10
@@ -131,6 +132,8 @@ def main():
         parser.error("step counts, evaluation counts and threads must be positive")
     if not 1 <= args.human_num <= MAX_HUMANS_PAD:
         parser.error(f"--human-num must be between 1 and {MAX_HUMANS_PAD}")
+    if args.eval_episodes > CASE_SIZES[args.eval_phase]:
+        parser.error("Evaluation episode count would wrap and reuse cases")
     if args.device == "cuda" and not torch.cuda.is_available():
         parser.error("CUDA was requested but PyTorch cannot use it")
 
@@ -163,7 +166,21 @@ def main():
         best = report["best"]
         if args.steps < history[-1]["steps"]:
             parser.error("--steps is a total target and cannot precede the checkpoint")
-    else:
+    role = "validation" if args.eval_phase == "val" else "final"
+    next_case = report["next_train_case"] if previous else 0
+    completed_steps = history[-1]["steps"] if previous else 0
+    partitions = {
+        "train": [Reservation("train", args.seed, 0, args.steps + 1, CASE_SIZES["train"]),
+                  Reservation("train", args.seed, next_case, args.steps - completed_steps + 1,
+                              CASE_SIZES["train"])],
+        role: [Reservation(args.eval_phase, args.eval_seed, 0, args.eval_episodes, CASE_SIZES[args.eval_phase])],
+    }
+    try:
+        check_isolation(partitions)
+        check_configured_protocol(args.human_num, "with_random", partitions)
+    except ValueError as exc:
+        parser.error(str(exc))
+    if previous is None:
         args.out.mkdir(parents=True, exist_ok=False)
         checkpoints.mkdir()
         history = []

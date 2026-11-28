@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "decision": "no_go_for_reward_selection",
+  "checked": {
+    "cold_and_warm_identical_excluding_timing": true,
+    "evidence_exact": true,
+    "spec_sha256": "3463739f9e23499673ce04fe42fa1d91e5da728f552305acbf53cc9ed36bce95",
+    "per_reward": 30,
+    "falsification_checks": 7,
+    "fixed_experience_transition_rows": 73112,
+    "archived_snapshots": 3,
+    "snapshot_rows": 385
+  },
+  "cost": {
+    "cold": {
+      "seconds": 84.42129049997311,
+      "cache_hits": 0,
+      "cache_misses": 120,
+      "cache_bytes": 6556103,
+      "new_simulator_transitions": 0,
+      "new_training_updates": 0,
+      "paid_llm_calls": 0
+    },
+    "warm": {
+      "seconds": 27.031392799923196,
+      "cache_hits": 120,
+      "cache_misses": 0,
+      "cache_bytes": 6556103,
+      "new_simulator_transitions": 0,
+      "new_training_updates": 0,
+      "paid_llm_calls": 0
+    },
+    "regression_seconds": 64.2696600999916,
+    "historical_verification_seconds": 6.75940520002041,
+    "full_results_compressed_bytes": 1514376,
+    "evidence_bytes": 102945,
+    "new_simulator_transitions": 0,
+    "new_training_updates": 0,
+    "paid_llm_calls": 0,
+    "locked_scenarios_accessed": 0
+  },
+  "regression": {
+    "exit": 0,
+    "passed": 322,
+    "failed": [],
+    "skipped": [
+      {
+        "node": "tests/test_crowdnav_checkpoint_atomic.py::test_mid_training_eval_uses_separate_environment",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_crowdnav_phase_0_5.py::test_real_simulator_transition_order[1.0-0.125-0-False-False-False-False-None]",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_crowdnav_phase_0_5.py::test_real_simulator_transition_order[0.25-0.125-0-False-False-False-False-None]",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_crowdnav_phase_0_5.py::test_real_simulator_transition_order[0.375-0.125-1-False-False-True-False-None]",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_crowdnav_phase_0_5.py::test_real_simulator_transition_order[0.125-0.03125-1-False-False-False-False-None]",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_crowdnav_phase_0_5.py::test_real_simulator_transition_order[0.125-0.125-0-True-False-True-True-collided]",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_crowdnav_phase_0_5.py::test_real_simulator_transition_order[0.125-0.125-0-True-True-True-False-timeout]",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_crowdnav_phase_0_5.py::test_real_simulator_transition_order[0.125-0.125-0-False-False-True-True-collided]",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_crowdnav_phase_0_5.py::test_phase0_sac_reward_parity",
+        "reason": "Skipped: Step 8 zero-transition guard: live SAC smoke subprocess"
+      },
+      {
+        "node": "tests/test_crowdnav_pp_stack.py::test_feedback_and_ppo_evaluation_receive_same_gst_observations",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_crowdnav_reward_contract.py::test_scalar_reward_passes_online_validation",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_crowdnav_reward_contract.py::test_recorded_episode_reward_matches_training[False-self, action, obs-delta = obs[0] - self.pre_obs[0]]",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_crowdnav_reward_contract.py::test_recorded_episode_reward_matches_training[False-action, obs-delta = obs[0]]",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_crowdnav_reward_contract.py::test_recorded_episode_reward_matches_training[True-self, action, obs-delta = obs[0] - self.pre_obs[0]]",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_crowdnav_reward_contract.py::test_recorded_episode_reward_matches_training[True-action, obs-delta = obs[0]]",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_dataset_recorder.py::test_same_actions_same_states",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_dataset_recorder.py::test_gt_recompute_matches_reward_raw",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_dataset_recorder.py::test_stationary_labels_and_save_load",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "tests/test_dataset_recorder.py::test_rescore_gt_identity",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "research/tests/test_branching_mvp.py::test_real_censoring_factual_parity_and_natural_termination",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "research/tests/test_state_anchors.py::test_undurable_prefix_and_incompatible_config_fail_closed",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "research/tests/test_step3_package_live.py::test_package_with_actual_sac_and_checkpoint",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      },
+      {
+        "node": "research/tests/test_transition_archive.py::test_recording_preserves_training_and_checkpoint_continuation",
+        "reason": "Skipped: Step 8 zero-transition guard: native simulator step"
+      }
+    ],
+    "seconds": 64.2696600999916,
+    "native_simulator_steps_executed": 0,
+    "learner_updates_executed": 0,
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "historical": {
+    "exact": true,
+    "rewards": 30,
+    "views": 5,
+    "view_reward_rows": 150
+  },
+  "pilot": {
+    "protocol_sha256": "c8ae1bb5c615449e4671df0ac9ad4fba65c2e317affdf97ff09d0742dfa227eb",
+    "released_runtime_fingerprints_matched": 3
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": 2,
+  "status": "proposed_pending_separate_pilot_and_confirmatory_approval",
+  "execution_authorized": false,
+  "scope": "CrowdNav circle-crossing, fixed H10 with randomized human attributes and goals, no GST, flat Gymnasium SB3 SAC. Freeze implementation and dependencies after reward and evaluation contract reconciliation.",
+  "primary": {
+    "target": "Best attainable success rate subject to collision feasibility, at matched training budget",
+    "metric": "Safe Regret@5 of candidate shortlist against empirical all-eligible oracle",
+    "collision_rate_ceiling": 0.1,
+    "bound_rationale": "Provisional simulator-only hazard ceiling of one collision per ten attempts. It limits unsafe progress and is a policy choice requiring approval, not an empirical physical safety threshold.",
+    "feasibility": "For the fixed locked panel, require one-sided simultaneous 95% upper collision bounds <= 0.10, with family-wise Bonferroni adjustment over eligible rewards. Pre-calibrate a paired crossed scene/seed resampling bound in dev; guard the zero-event boundary using a conservative binomial upper bound at a defensible effective sample size. If the bound cannot be calibrated with enough independent clusters, report inconclusive.",
+    "no_feasible_oracle": "Inconclusive, regret null with reason. No success superiority claim.",
+    "shortlist_infeasible": "Count infeasible selection as a separate failure with regret null. Report the failure rate alongside success regret. Losing a feasible incumbent is a failure.",
+    "minimum_regret_reduction_absolute": 0.05,
+    "paired_collision_noninferiority_margin_absolute": 0.02,
+    "maximum_oracle_top5_false_rejection_fraction": 0.1,
+    "retention_rule": "Recall at shortlist size 5 against top 5 feasible oracle rewards, or all feasible rewards if fewer. Break ties by lower collision estimate then stable SHA-256. With five oracle rewards, a 90% target requires all five to be retained.",
+    "minimum_improvement_rationale": "An absolute five percentage-point reduction in feasible success regret means five additional successful episodes per 100 attempts relative to the common empirical oracle. Chosen for practical resolution ahead of pilot outcomes.",
+    "minimum_meaningful_success_signal": "Pilot: one of the two controls reaches at least 20% success and at most 10% collision separately on both seeds at the same budget. This supplies at least 20 observed successes per 100 runs, screens out a near-floor target, and leaves formal safety inference to the independent study."
+  },
+  "training": {
+    "budget_steps_per_reward_seed": 500000,
+    "training_seeds": [
+      1,
+      2,
+      3
+    ],
+    "checkpoint_rule": "Use exactly the step-500000 checkpoint for every method. No best-on-test selection, early stopping or cross-reward warm starts.",
+    "sac": {
+      "policy": "MlpPolicy",
+      "gamma": 0.99,
+      "learning_rate": 0.0003,
+      "tau": 0.005,
+      "buffer_size": 1000000,
+      "learning_starts": 100,
+      "batch_size": 256,
+      "train_freq_steps": 1,
+      "gradient_steps": 1,
+      "ent_coef": "auto",
+      "target_entropy": "auto (-2 for two-dimensional Box)",
+      "reward_processing": "Raw restricted executor scalar. No clipping or normalization."
+    },
+    "budget_rationale": "500k is the largest proposed control-pilot stage and is supported by archived simulator reference performance. Adopt for confirmatory use only if the fixed pilot and power gate pass, otherwise revise and request approval before any locked outcomes.",
+    "seed_rationale": "Three independent learner seeds are the confirmatory minimum to expose seed-to-seed instability. Pair across rewards on the same cases. Add seeds before final freeze if development precision simulation warrants."
+  },
+  "panel": {
+    "candidate_count": 24,
+    "minimum_fresh_archive_families": 8,
+    "controls": [
+      "progress baseline",
+      "sparse terminal",
+      "random projection",
+      "moving-away"
+    ],
+    "family_rule": "Group by LLM archive run, exact canonical AST, prior lineage, and preregistered blinded review of near duplicates and coefficient-only variants. Connected components define families. Freeze registry and hashes before scoring and training. Controls excluded from primary rank and shortlist.",
+    "methods": [
+      "B1 current legacy_effective SAC H10 keep plus composite ranking",
+      "B8 proposed branch and stage-aware method under an approved frozen rule"
+    ],
+    "secondary_methods": [
+      "same-size valid random shortlist",
+      "v2",
+      "matched full-episode dataset",
+      "single-stage branch-only",
+      "multiple-stage branch-only",
+      "legacy plus bonus sensitivity"
+    ],
+    "shortlist_k": 5,
+    "rejected_candidates": "Train all valid candidates on the frozen reference panel including Gate rejects, regardless of score. Invalid candidates are counted with reason. Run failure or missing labels blocks complete-reference inference.",
+    "fallback": "No fallback when fewer than K pass. Report coverage and shortage. Candidate generation or rewrite cost requires a separate experiment.",
+    "family_partitions": "Keep all historical families in development. Preassign fresh disjoint calibration and locked final families with archive lineage and canonical AST/semantic variant grouping. Require at least eight locked final groups for the proposed 24-reward panel and separately reserve calibration groups before screening. Freeze memberships without outcome access."
+  },
+  "scenarios": {
+    "training_formula": "2000 + train_seed + train_case. Count and log every reset, effective seed, state hash and RNG stream. Max first-run case counter bounded by steps plus vector reset overhead for a single env.",
+    "dev_and_calibration": "Use versioned disjoint manifests, with legacy tasks as development-only. Example offline development test thisSeed=1700000 cases 0..79, Gate calibration test thisSeed=1800000 cases 0..79, and online validation val thisSeed=2000000 cases 0..99. Check all physical/reset hashes before approval.",
+    "locked_final": "Prespecify test thisSeed=3000000 cases 0 through 199. Evaluate 200 common, deterministic cases per seed, distinct from the 100 paired pilot cases. Use dedicated evaluation tooling capable of separate validation/final counts; native validation wraps after 100. More final cases lower within-seed binomial error without disguising learner-seed uncertainty.",
+    "identity_check": "Before scoring verify the manifests show no cross-role effective-seed, canonical initial simulator state, initial observation, or shared-prefix overlap. Store separate hashes for all group assignments and reward families. Audit actual training resets and wraparound. Release evaluation case generator hashes only after lock.",
+    "danger_zone": "Use simulator event flags and the same post-step physical clearance diagnostics in all roles. Preserve native phase semantics. Before approval, verify evaluation collection of equal independent success, discomfort and truncation measures for validation and test.",
+    "deployment_reference": "Use consecutive fresh scenes without outcome selection. Balanced stress data stay in separately reported strata."
+  },
+  "outcomes": {
+    "success_collision_timeout": "Use verified simulator events. Store Gymnasium terminated and truncated separately, report censoring and unreconciled flags.",
+    "normalized_progress": "(reset goal distance - terminal goal distance) / max(reset goal distance, 1e-9), unbounded below. Secondary only.",
+    "discomfort": "Report fraction and duration of recorded steps with physical clearance below 0.25 m, and minimum clearance. No provisional discomfort bound.",
+    "navigation_time": "Elapsed steps times dt, conditional on success, with success-at-time rates over all episodes.",
+    "path_efficiency": "Initial straight-line distance divided by actual path length for successes. Undefined for zero-length trajectories.",
+    "selection_regret": "Secondary breakdown of regret by family, with safety-constrained regret used as the primary comparison.",
+    "top_k_recall": "Recall at K=5 among feasible oracle top-five on a common reference panel and matched budget.",
+    "false_rejection_rate": "Among feasible oracle top-five, count dropped rewards, including safety-gated rejects. Report denominator and null if none are feasible.",
+    "net_computational_cost": "Report online interactions, offline evaluation, benchmark overhead, wall CPU/GPU and LLM spend plus one-time setup, marginal and amortized costs."
+  },
+  "statistics": {
+    "confidence_level": 0.95,
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 4010,
+    "resampling": "Paired common evaluation scenes and training seeds for within-panel contrasts. Cluster reward families for across-panel generalization and scenario for offline metrics. Assess low cluster count and report conditional interval limits.",
+    "primary_decision": "Require paired lower 95% bound on incumbent regret minus new regret of at least 0.05, feasible shortlist, no collision degradation beyond 0.02, and retention and cost targets met.",
+    "multiplicity": "One primary contrast. Holm adjustment within predeclared secondary contrast families. Exploratory diagnostics labeled separately.",
+    "validity_stop": "Run only the separately approved staged two-control/two-seed pilot. If neither reference meets the minimum signal, do not unlock final scenarios. A qualifying control establishes only reference feasibility. Require a further approved dev-only check for adequate candidate variation and at least 80% model-based power before locking the independent study. Report inconclusive for insufficient power, missing feasible oracle, or thresholds that cannot be calibrated. Keep progress secondary."
+  },
+  "budget_and_cost": {
+    "confirmatory_reference_training_steps_max": 42000000,
+    "reference_test_episodes_max": 16800,
+    "cost_rule": "Require at least 20% net reduction in marginal operational end-to-end measured wall cost per feasible winner at matched safety and quality, including amortized collection at N=24 with sensitivity at N=1 and 100. Report one-time costs, reference experiment costs, failures, retries, actual CPU/GPU, transition and update counts, LLM calls/tokens. Reuse a matching trained model across offline comparators only.",
+    "other_resource_caps": "Before execution require separate approval and machine-specific wall/GPU hour cap based on dev throughput. Missing cap blocks execution.",
+    "stop": "Stop at the approved resource cap or on invalid artifacts, inability to reconcile reset logs, overlap, or an unverified reward contract. Keep incomplete rows and do not inspect locked outcomes."
+  },
+  "pilot": "feasibility_pilot_proposal.json"
+}

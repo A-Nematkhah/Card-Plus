@@ -309,6 +309,13 @@ def main() -> None:
         raise SystemExit(
             f"final_eval_seed ({args.final_eval_seed}) must differ from train seed ({args.seed})"
         )
+    elif algo == "sac":
+        from code_generation.self_reflection.crowdnav_sac_train import preflight_sac_scenarios
+
+        preflight_sac_scenarios(
+            args, args.seed, args.train_max_steps,
+            final_seed=args.final_eval_seed, final_episodes=args.final_eval_episodes,
+        )
 
     log_path = Path(args.log_path)
     std_file = log_path / "finalists_continue.log"

@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "decision": "GO_FOR_PINNED_CPU_H10_FACTUAL_STATE_ANCHORS",
+  "smoke": {
+    "cases": {
+      "early": "1d4f284e5ba1563c1dd06f62b6b7a4c858bcfaa7fcadaec9763ba2a09ab3d57b.json.gz",
+      "stochastic_human_update": "1d6da0b4f3e4b44c3834692c49e2844e3b06e46c694c6c2aecf2260208d0a33d.json.gz",
+      "middle": "2a2a2647332afcedf2e1e69ed6a426c26e317b79d4f145545393cae7ca0c303b.json.gz",
+      "late": "221fd30e9d15763d1633555466817e7006290204badfdddf76ea8f5f8aa955ec.json.gz",
+      "before_timeout": "762f254e65ddf7d465daff4a77c145cb6268bbb5eb44ac9c3f8beab6ab6afade.json.gz",
+      "near_collision": "81c6062054089ea34b2bc99e7aa7257953adefc563613314f81cb3617b0c0979.json.gz",
+      "collision_terminal": "4aad0c18cd2972ed9ded0bd1b4678c72c2b71fc0eaf9caff2f02cd7dfddfc404.json.gz",
+      "timeout_terminal": "1078b5b0982ff9aa2af06a853e6fc25db117c9cbc37c620eee922f0cba007233.json.gz"
+    },
+    "runs": [
+      [
+        {
+          "anchor": "1d4f284e5ba1563c1dd06f62b6b7a4c858bcfaa7fcadaec9763ba2a09ab3d57b.json.gz",
+          "kind": "pre_transition",
+          "offset": 0,
+          "simulator_transitions": 1,
+          "exact": true,
+          "terminal": false,
+          "sim_collision": false,
+          "timeout": false,
+          "seconds": 0.09098099998664111
+        },
+        {
+          "anchor": "1d6da0b4f3e4b44c3834692c49e2844e3b06e46c694c6c2aecf2260208d0a33d.json.gz",
+          "kind": "pre_transition",
+          "offset": 19,
+          "simulator_transitions": 20,
+          "exact": true,
+          "terminal": false,
+          "sim_collision": false,
+          "timeout": false,
+          "seconds": 0.13312929996754974
+        },
+        {
+          "anchor": "2a2a2647332afcedf2e1e69ed6a426c26e317b79d4f145545393cae7ca0c303b.json.gz",
+          "kind": "pre_transition",
+          "offset": 95,
+          "simulator_transitions": 96,
+          "exact": true,
+          "terminal": false,
+          "sim_collision": false,
+          "timeout": false,
+          "seconds": 0.3761159999994561
+        },
+        {
+          "anchor": "221fd30e9d15763d1633555466817e7006290204badfdddf76ea8f5f8aa955ec.json.gz",
+          "kind": "pre_transition",
+          "offset": 145,
+          "simulator_transitions": 146,
+          "exact": true,
+          "terminal": false,
+          "sim_collision": false,
+          "timeout": false,
+          "seconds": 0.6354307000292465
+        },
+        {
+          "anchor": "762f254e65ddf7d465daff4a77c145cb6268bbb5eb44ac9c3f8beab6ab6afade.json.gz",
+          "kind": "pre_transition",
+          "offset": 196,
+          "simulator_transitions": 197,
+          "exact": true,
+          "terminal": true,
+          "sim_collision": false,
+          "timeout": true,
+          "seconds": 0.7336278000148013
+        },
+        {
+          "anchor": "81c6062054089ea34b2bc99e7aa7257953adefc563613314f81cb3617b0c0979.json.gz",
+          "kind": "pre_transition",
+          "offset": 140,
+          "simulator_transitions": 141,
+          "exact": true,
+          "terminal": true,
+          "sim_collision": true,
+          "timeout": false,
+          "seconds": 0.49389349995180964
+        },
+        {
+          "anchor": "4aad0c18cd2972ed9ded0bd1b4678c72c2b71fc0eaf9caff2f02cd7dfddfc404.json.gz",
+          "kind": "terminal",
+          "offset": 11,
+          "simulator_transitions": 11,
+          "exact": true,
+          "terminal": true,
+          "sim_collision": true,
+          "timeout": false,
+          "seconds": 0.09661390003748238
+        },
+        {
+          "anchor": "1078b5b0982ff9aa2af06a853e6fc25db117c9cbc37c620eee922f0cba007233.json.gz",
+          "kind": "terminal",
+          "offset": 197,
+          "simulator_transitions": 197,
+          "exact": true,
+          "terminal": true,
+          "sim_collision": false,
+          "timeout": true,
+          "seconds": 0.6913257000269368
+        }
+      ],
+      [
+        {
+          "anchor": "1078b5b0982ff9aa2af06a853e6fc25db117c9cbc37c620eee922f0cba007233.json.gz",
+          "kind": "terminal",
+          "offset": 197,
+          "simulator_transitions": 197,
+          "exact": true,
+          "terminal": true,
+          "sim_collision": false,
+          "timeout": true,
+          "seconds": 0.7313670000294223
+        },
+        {
+          "anchor": "4aad0c18cd2972ed9ded0bd1b4678c72c2b71fc0eaf9caff2f02cd7dfddfc404.json.gz",
+          "kind": "terminal",
+          "offset": 11,
+          "simulator_transitions": 11,
+          "exact": true,
+          "terminal": true,
+          "sim_collision": true,
+          "timeout": false,
+          "seconds": 0.10569469991605729
+        },
+        {
+          "anchor": "81c6062054089ea34b2bc99e7aa7257953adefc563613314f81cb3617b0c0979.json.gz",
+          "kind": "pre_transition",
+          "offset": 140,
+          "simulator_transitions": 141,
+          "exact": true,
+          "terminal": true,
+          "sim_collision": true,
+          "timeout": false,
+          "seconds": 0.49144120002165437
+        },
+        {
+          "anchor": "762f254e65ddf7d465daff4a77c145cb6268bbb5eb44ac9c3f8beab6ab6afade.json.gz",
+          "kind": "pre_transition",
+          "offset": 196,
+          "simulator_transitions": 197,
+          "exact": true,
+          "terminal": true,
+          "sim_collision": false,
+          "timeout": true,
+          "seconds": 0.6623651999980211
+        },
+        {
+          "anchor": "221fd30e9d15763d1633555466817e7006290204badfdddf76ea8f5f8aa955ec.json.gz",
+          "kind": "pre_transition",
+          "offset": 145,
+          "simulator_transitions": 146,
+          "exact": true,
+          "terminal": false,
+          "sim_collision": false,
+          "timeout": false,
+          "seconds": 0.6077944999560714
+        },
+        {
+          "anchor": "2a2a2647332afcedf2e1e69ed6a426c26e317b79d4f145545393cae7ca0c303b.json.gz",
+          "kind": "pre_transition",
+          "offset": 95,
+          "simulator_transitions": 96,
+          "exact": true,
+          "terminal": false,
+          "sim_collision": false,
+          "timeout": false,
+          "seconds": 0.38661789998877794
+        },
+        {
+          "anchor": "1d6da0b4f3e4b44c3834692c49e2844e3b06e46c694c6c2aecf2260208d0a33d.json.gz",
+          "kind": "pre_transition",
+          "offset": 19,
+          "simulator_transitions": 20,
+          "exact": true,
+          "terminal": false,
+          "sim_collision": false,
+          "timeout": false,
+          "seconds": 0.14593809994403273
+        },
+        {
+          "anchor": "1d4f284e5ba1563c1dd06f62b6b7a4c858bcfaa7fcadaec9763ba2a09ab3d57b.json.gz",
+          "kind": "pre_transition",
+          "offset": 0,
+          "simulator_transitions": 1,
+          "exact": true,
+          "terminal": false,
+          "sim_collision": false,
+          "timeout": false,
+          "seconds": 0.09021050005685538
+        }
+      ]
+    ],
+    "median_reconstruction_seconds": 0.43902955000521615,
+    "simulator_transitions": 1618,
+    "archive_anchor_count": 19,
+    "anchor_bytes": 404364,
+    "recording_transitions": 396,
+    "training_pairs": [
+      {
+        "False": {
+          "seconds": 2.960931400069967,
+          "state": "2af4ba59e94df57064a41c4ff1c77898f14e9d9a507922a85401de5867d05bf9",
+          "anchors": 0
+        },
+        "True": {
+          "seconds": 2.8559922999702394,
+          "state": "2af4ba59e94df57064a41c4ff1c77898f14e9d9a507922a85401de5867d05bf9",
+          "anchors": 11
+        }
+      },
+      {
+        "True": {
+          "seconds": 2.591426400002092,
+          "state": "2af4ba59e94df57064a41c4ff1c77898f14e9d9a507922a85401de5867d05bf9",
+          "anchors": 11
+        },
+        "False": {
+          "seconds": 2.682265799958259,
+          "state": "2af4ba59e94df57064a41c4ff1c77898f14e9d9a507922a85401de5867d05bf9",
+          "anchors": 0
+        }
+      },
+      {
+        "False": {
+          "seconds": 2.70812730002217,
+          "state": "2af4ba59e94df57064a41c4ff1c77898f14e9d9a507922a85401de5867d05bf9",
+          "anchors": 0
+        },
+        "True": {
+          "seconds": 2.8318731000181288,
+          "state": "2af4ba59e94df57064a41c4ff1c77898f14e9d9a507922a85401de5867d05bf9",
+          "anchors": 11
+        }
+      }
+    ],
+    "training_transitions": 1536,
+    "median_relative_overhead": -0.033866665994690126
+  },
+  "anchor_storage": {
+    "median_bytes": 17989,
+    "min_bytes": 16178,
+    "max_bytes": 34371
+  },
+  "stochastic_transition": {
+    "actual_human_goal_change": true,
+    "observed_rng_change": true,
+    "exact_reconstruction": true
+  },
+  "live_cli_after_learning_starts": {
+    "anchor": "63356c906c2c3f5741eec125da85f7eeabb49ffe74ae9d8168124cfc417aa319.json.gz",
+    "kind": "pre_transition",
+    "offset": 144,
+    "simulator_transitions": 145,
+    "exact": true,
+    "terminal": false,
+    "sim_collision": false,
+    "timeout": false,
+    "seconds": 0.5519927000859752,
+    "cumulative_step": 144
+  },
+  "regression": {
+    "passed": 323,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 29,
+    "exit": 0,
+    "seconds": 75.09897639998235,
+    "simulator_transitions": 900
+  },
+  "preliminary_failed_checks": [
+    "Missing archive API attribute before first transition",
+    "Changed RNG sequence missed timeout in 600 transitions",
+    "Constructor-sampled ORCA config was initially compared as static"
+  ],
+  "historical_parity": {
+    "exact": true,
+    "rewards": 30,
+    "views": 5,
+    "view_reward_rows": 150
+  },
+  "ruff": "passed",
+  "counted_simulator_transitions": 6641,
+  "transition_breakdown": {
+    "initial_probe": 1,
+    "timeout_seed_retry": 600,
+    "pre_reconstruction_config_retry": 396,
+    "preliminary_suite": 899,
+    "final_suite": 900,
+    "initial_recording": 396,
+    "fresh_ordered_replays": 1618,
+    "paired_training": 1536,
+    "live_cli_training": 150,
+    "live_cli_reconstruction": 145
+  },
+  "locked_final_scenarios_accessed": false,
+  "pilot_protocol_and_runtime_fingerprints_unchanged": true,
+  "paid_llm_calls": 0
+}

@@ -15,5 +15,6 @@ Run these commands from the repository root. Each command accepts `--help` for i
 | `python research/scripts/optimize_reward_coeffs.py` | Tune numeric coefficients in one reward against an offline dataset. |
 | `python research/scripts/collect_gate_table.py` | Export gate and archive metrics from experiment runs. |
 | `python research/scripts/write_scenario_split.py` | Create a stratified train and validation split for a dataset. |
+| `python -m research.gate1_v3.offline_benchmark.benchmark --help` | Compare Gate 1 implementations using existing trajectories and compatible online labels. [Offline benchmark guide](gate1_v3/offline_benchmark/README.md) |
 
 Run the archived tests with `python -m pytest research/tests -q`.

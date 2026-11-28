@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "partition": "development",
+  "source": "Step 4 fixed stationary development smoke",
+  "anchors": [
+    {
+      "anchor": "research/gate1_v3/branching_mvp/inputs/anchors/668bdec089f920687b6016a915421b932edf83664234451d86f4884a62619971.json.gz",
+      "archive": "research/gate1_v3/branching_mvp/inputs/transitions",
+      "partition": "development"
+    },
+    {
+      "anchor": "research/gate1_v3/branching_mvp/inputs/anchors/61b74032ca51e08bfaa2f4b36e44072f688e8d4f92a488d510404ba1b88df6a9.json.gz",
+      "archive": "research/gate1_v3/branching_mvp/inputs/transitions",
+      "partition": "development"
+    },
+    {
+      "anchor": "research/gate1_v3/branching_mvp/inputs/anchors/2cc42bc74f43bf9700be4ad080e90e0fd5f8aebfc2ad7bb7d8bf1c01bec920b5.json.gz",
+      "archive": "research/gate1_v3/branching_mvp/inputs/transitions",
+      "partition": "development"
+    },
+    {
+      "anchor": "research/gate1_v3/branching_mvp/inputs/anchors/82e4b38794571be60e436293e58683fe609f3f17f3bcc5ff800253764d9e04fe.json.gz",
+      "archive": "research/gate1_v3/branching_mvp/inputs/transitions",
+      "partition": "development"
+    },
+    {
+      "anchor": "research/gate1_v3/branching_mvp/inputs/anchors/1d6da0b4f3e4b44c3834692c49e2844e3b06e46c694c6c2aecf2260208d0a33d.json.gz",
+      "archive": "research/gate1_v3/branching_mvp/inputs/transitions",
+      "partition": "development"
+    },
+    {
+      "anchor": "research/gate1_v3/branching_mvp/inputs/anchors/2a2a2647332afcedf2e1e69ed6a426c26e317b79d4f145545393cae7ca0c303b.json.gz",
+      "archive": "research/gate1_v3/branching_mvp/inputs/transitions",
+      "partition": "development"
+    }
+  ]
+}

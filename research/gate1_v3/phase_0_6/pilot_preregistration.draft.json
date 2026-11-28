@@ -1,0 +1,29 @@
+{
+  "status": "draft_blocked_unfrozen",
+  "execution_authorized_under_this_draft": false,
+  "stack": "SB3 SAC H10 no GST, exactly R0 and R1, paired learner seeds and 100 validation scenarios per checkpoint",
+  "stage_1": {
+    "steps_per_trial": 200000,
+    "trials": 4
+  },
+  "stage_2": {
+    "steps_per_trial": 500000,
+    "continue": "all four if the confirmed shared rule fails at stage 1"
+  },
+  "R0": {
+    "minimum_success_per_seed": 0.5,
+    "maximum_collision_per_seed": 0.1
+  },
+  "R1": {
+    "minimum_success_per_seed": null,
+    "maximum_collision_per_seed": null,
+    "unapproved_resolution_to_consider": {
+      "minimum_success_per_seed": 0.2,
+      "maximum_collision_per_seed": 0.1
+    }
+  },
+  "training_steps_cap": 2000000,
+  "execution_hours_cap": 9,
+  "paid_llm_calls_cap": 0,
+  "change_from_phase_0_5": "Proposed ceiling 9 vs 10 hours. R0 success floor 50% vs 20%. Phase 0.6 expects both rewards to meet a criterion for early stop, versus either in Phase 0.5. Await explicit R1 criterion."
+}

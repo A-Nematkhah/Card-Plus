@@ -1,0 +1,108 @@
+{
+  "schema_version": 2,
+  "status": "scientific_design_frozen_execution_blocked_at_preflight",
+  "amendment_reason": "Approved R1 thresholds, symmetric continuation and nine-hour ceiling replace the unresolved draft rule.",
+  "references_sha256": {
+    "phase_0_6_amendment": "c6bdb1933effb14da67579fc70bd323eec3839919a44af917362e73dae4c7d06",
+    "previous_draft": "723587bf5319add9b61468726919d896e5e2395c129885fba84e762b0b768700",
+    "phase_0_5_pilot": "2acc9d93ca9acfd23983fcfb411b3b216cdefbd97900a71135ced3deaf045ef1",
+    "phase_0_5_preregistration": "1cae16ac065f3ffa78518d47af1ed995eb36bad6dbb32d61d5e0db541edfb33e",
+    "reward_source_identity_evidence": "1c8ea061467bbab660ed7ba357534ad0eec6064cefd189e93fd69ebb92da6c04"
+  },
+  "algorithm": "SB3 2.9.0 SAC MlpPolicy, H10, no GST, raw reward, CPU two threads per trial",
+  "sac": {
+    "gamma": 0.99,
+    "learning_rate": 0.0003,
+    "learning_starts": 100,
+    "buffer_size": 1000000,
+    "batch_size": 256,
+    "tau": 0.005,
+    "train_frequency_steps": 1,
+    "gradient_steps": 1,
+    "target_update_interval": 1,
+    "ent_coef": "auto",
+    "target_entropy": "auto",
+    "use_sde": false
+  },
+  "rewards": {
+    "R0": {
+      "source": "native flat CrowdNav simulator reward",
+      "minimum_success_per_seed": 0.5,
+      "maximum_collision_per_seed": 0.1
+    },
+    "R1": {
+      "source": "archived Task C progress_baseline",
+      "minimum_success_per_seed": 0.2,
+      "maximum_collision_per_seed": 0.1
+    }
+  },
+  "learner_seeds": [
+    1,
+    2
+  ],
+  "scenarios": {
+    "validation": {
+      "phase": "val",
+      "this_seed": 2000000,
+      "cases_inclusive": [
+        0,
+        99
+      ],
+      "deterministic": true,
+      "episodes_per_trial_checkpoint": 100
+    },
+    "reserved_locked_final": {
+      "phase": "test",
+      "this_seed": 3000000,
+      "cases_inclusive": [
+        0,
+        199
+      ],
+      "pilot_access": false,
+      "reservation_only": true
+    },
+    "preflight_manifest_status": "Requires fresh materialized validation identities and reset-ledger verification."
+  },
+  "stages": [
+    {
+      "checkpoint_steps_per_trial": 200000,
+      "stop_rule": "Stop for feasibility iff both reward thresholds pass separately on both seeds. Otherwise extend all four, subject to correctness and resources."
+    },
+    {
+      "checkpoint_steps_per_trial": 500000,
+      "stop_rule": "Stop unconditionally."
+    }
+  ],
+  "budget": {
+    "trials": 4,
+    "stage_one_total_train_steps": 800000,
+    "stage_two_additional_train_steps": 1200000,
+    "maximum_train_steps": 2000000,
+    "maximum_wall_hours_including_checkpoint_io": 9,
+    "paid_llm_calls": 0,
+    "maximum_planned_evaluation_episodes": 800
+  },
+  "evaluation": {
+    "primary_feasibility": [
+      "success",
+      "simulator_collision"
+    ],
+    "secondary_and_diagnostics": [
+      "timeout",
+      "goal_progress",
+      "discomfort",
+      "geometric_overlap",
+      "navigation_time",
+      "path_efficiency",
+      "episode_length",
+      "reward_distribution",
+      "throughput",
+      "actor_and_critic_loss",
+      "entropy_coefficient",
+      "numerical_instability"
+    ],
+    "statistics": "Wilson per-seed episode proportions and paired scene bootstrap, with separate interpretation of between-seed variation."
+  },
+  "execution_gate": "No training before every mandatory preflight succeeds including deterministic exact checkpoint-resume verification.",
+  "implementation_status": "Exact checkpoint-resume unsupported in current entry point. Execution bundle remains blocked."
+}

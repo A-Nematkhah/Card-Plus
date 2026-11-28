@@ -1,0 +1,24 @@
+{
+  "pytest": {
+    "command": "python -m pytest tests research/tests -q --basetemp .pytest_cache/phase06-final-checkpoint-tests",
+    "passed": 293,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 27,
+    "seconds": 73.73
+  },
+  "ruff": {
+    "command": "ruff check card_plus code_generation scripts tests research",
+    "status": "passed"
+  },
+  "legacy": {
+    "command": "python -m research.gate1_v3.phase0_audit --out .pytest_cache/phase06-checkpoint-legacy",
+    "scores_exact": 30,
+    "all_reward_rows_and_offline_views_exact": true,
+    "offline_views": 5,
+    "datasets_portable_content_digests_match": true,
+    "maximum_absolute_score_difference": 0.0
+  },
+  "protected_tracked_diff": [],
+  "checkpoint_corrupt_or_wrong_identity_fails_explicitly": true
+}

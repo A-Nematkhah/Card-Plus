@@ -1,0 +1,179 @@
+{
+  "status": "PARTIALLY RESOLVED",
+  "historical": {
+    "phase0_verified_cross_dataset_overlap": {
+      "effective_seeds": [],
+      "initial_observation_hashes": []
+    },
+    "phase0_balanced_split_overlap": {
+      "scenario": [],
+      "missing_from_split": [],
+      "effective_seed": [],
+      "initial_obs": []
+    },
+    "generic_final_phase": "train",
+    "generic_default_training_first_seed": 2001,
+    "generic_default_final_first_seed": 3001,
+    "generic_absolute_overlap_start_if_training_case_counter_reaches_1000": 3001,
+    "generic_default_validation_first_seed": 2001,
+    "dedicated_default_final_first_seed": 11001,
+    "archived_sim_baseline_seed_1_1m_next_case": 14211,
+    "archived_sim_baseline_validation_effective_range": [
+      20001,
+      20100
+    ],
+    "note": "The baseline log is for validation only. Its training count shows dedicated default final seeds are reachable. It does not prove a historical final run occurred.",
+    "historical_actual_all_partition_isolation": null
+  },
+  "example_protocol": {
+    "version": 1,
+    "environment": {
+      "human_num": 10,
+      "randomization": "with_random"
+    },
+    "partitions": {
+      "train": [
+        {
+          "phase": "train",
+          "seed": 1,
+          "start_case": 0,
+          "resets": 500001,
+          "case_size": 4294965295,
+          "workers": 1
+        },
+        {
+          "phase": "train",
+          "seed": 2,
+          "start_case": 0,
+          "resets": 500001,
+          "case_size": 4294965295,
+          "workers": 1
+        },
+        {
+          "phase": "train",
+          "seed": 3,
+          "start_case": 0,
+          "resets": 500001,
+          "case_size": 4294965295,
+          "workers": 1
+        }
+      ],
+      "development": [
+        {
+          "phase": "test",
+          "seed": 1700000,
+          "start_case": 0,
+          "resets": 80,
+          "case_size": 500,
+          "workers": 1
+        }
+      ],
+      "calibration": [
+        {
+          "phase": "test",
+          "seed": 1800000,
+          "start_case": 0,
+          "resets": 80,
+          "case_size": 500,
+          "workers": 1
+        }
+      ],
+      "validation": [
+        {
+          "phase": "val",
+          "seed": 2000000,
+          "start_case": 0,
+          "resets": 100,
+          "case_size": 100,
+          "workers": 1
+        }
+      ],
+      "final": [
+        {
+          "phase": "test",
+          "seed": 3000000,
+          "start_case": 0,
+          "resets": 200,
+          "case_size": 500,
+          "workers": 1
+        }
+      ]
+    }
+  },
+  "example_effective_seed_intervals": {
+    "train": [
+      [
+        2001,
+        2001
+      ],
+      [
+        2002,
+        2002
+      ],
+      [
+        2002,
+        502001
+      ],
+      [
+        2003,
+        2003
+      ],
+      [
+        2003,
+        502002
+      ],
+      [
+        2004,
+        502003
+      ]
+    ],
+    "development": [
+      [
+        1701000,
+        1701000
+      ],
+      [
+        1701001,
+        1701079
+      ]
+    ],
+    "calibration": [
+      [
+        1801000,
+        1801000
+      ],
+      [
+        1801001,
+        1801079
+      ]
+    ],
+    "validation": [
+      [
+        2000000,
+        2000000
+      ],
+      [
+        2000001,
+        2000099
+      ]
+    ],
+    "final": [
+      [
+        3001000,
+        3001000
+      ],
+      [
+        3001001,
+        3001199
+      ]
+    ]
+  },
+  "example_manifest_status": "arithmetic reservations only; identities and actual reset ledgers not materialized",
+  "physical_hash_schema": "SHA-256 of canonical JSON of ordered initial AgentState records",
+  "observation_hash_schema": "SHA-256 of little-endian float32 observation bytes",
+  "missing_runtime_proof": [
+    "all-partition observed reset ledger",
+    "canonical initial-state and observation inventories for new validation and locked final",
+    "full RNG and policy-internal snapshot"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blind reward family submission",
+  "type": "object",
+  "required": ["schema_version", "family_id", "brief_id", "lineage", "provenance_declaration", "candidates"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "family_id": {"type": "string", "minLength": 1},
+    "brief_id": {"enum": ["A", "B"]},
+    "lineage": {"type": "string", "minLength": 1},
+    "provenance_declaration": {
+      "type": "object",
+      "required": ["author_or_process_id", "provenance", "declaration_signer", "access_to_previous_experimental_information", "shared_or_derived_sources", "sealed_before_matching"],
+      "properties": {
+        "author_or_process_id": {"type": "string", "minLength": 1},
+        "provenance": {"type": "string", "minLength": 1},
+        "declaration_signer": {"type": "string", "minLength": 1},
+        "access_to_previous_experimental_information": {"enum": ["none", "yes", "unknown"]},
+        "shared_or_derived_sources": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "sealed_before_matching": {"const": true}
+      }
+    },
+    "candidates": {
+      "type": "array", "minItems": 2, "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["candidate_id", "parent_candidate_id", "variant_description", "source", "created_at", "author_or_process_id", "generation_instructions", "access_to_previous_experimental_information"],
+        "properties": {
+          "candidate_id": {"type": "string", "minLength": 1},
+          "parent_candidate_id": {"type": ["string", "null"]},
+          "variant_description": {"type": "string", "minLength": 1},
+          "source": {"type": "string"},
+          "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "canonical_ast_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+          "created_at": {"type": "string", "format": "date-time"},
+          "author_or_process_id": {"type": "string", "minLength": 1},
+          "generation_instructions": {"type": "string", "minLength": 1},
+          "access_to_previous_experimental_information": {"enum": ["none", "yes", "unknown"]}
+        }
+      }
+    }
+  }
+}

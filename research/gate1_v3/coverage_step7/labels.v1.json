@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "role": "development",
+  "windows": [5, 20, 32],
+  "gamma": 0.99,
+  "reward_tie_tolerance": 1e-8,
+  "clearance_tie_m": 0.05,
+  "progress_tie_m": 0.05,
+  "efficiency_tie": 0.1,
+  "stall_progress_m": 0.05,
+  "stall_path_m": 0.15,
+  "safety": "Pareto ordering on observed native collision, post-step or initial overlap, minimum clearance and discomfort exposure. Primary evidence uses only the shared observed prefix, including an event recorded on its final step.",
+  "progress": "Pareto ordering on goal-distance reduction, signed progress divided by traveled path, and absence of stalling. Primary evidence uses only the shared observed prefix.",
+  "goal": "Observed actual arrival versus observed native collision, timeout or other native terminal failure can be directional. Equal completed statuses tie. Different completed failures are incomparable. Any censored or incomplete outcome is incomparable. Use realized return until actual termination or truncation only, and report whether the observed lengths are equal.",
+  "aggregation": "Directional agreement, with zero agreement for predicted ties. Average within anchor, then across anchors within scenario, then across supported scenarios. Do not combine the axes.",
+  "sensitivity": {
+    "offsets": [-1.0, 1.0],
+    "scales": [0.1, 10.0],
+    "variants": ["undiscounted", "remove_native_terminal_reward", "whole_observed_window", "equal_length_only", "common_prefix"]
+  }
+}

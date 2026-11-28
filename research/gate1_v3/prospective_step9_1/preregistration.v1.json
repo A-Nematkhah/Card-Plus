@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "scope": "Step 9.1 prospective development comparison, separate from Phase 0.6",
+  "status": "rules_frozen_candidate_identity_release_blocked",
+  "execution_authorized": false,
+  "stage_approvals": {
+    "A": "protocol preparation only",
+    "B": "separate explicit execution approval required after release preflight",
+    "C": "separate explicit execution approval required after Stage B qualification"
+  },
+  "candidate_selection": {
+    "required_untouched_families": 2,
+    "variants_per_family": 2,
+    "lineage": "Require a sealed inventory with documented independent provenance and no prior use in diagnostic development, feedback, or online evaluation. Reject historical source and AST matches, derivative and undocumented families. Validate restricted execution and finite outputs.",
+    "scale_each_full_panel": {
+      "ratio_order": "high-effective-support variant divided by low-effective-support variant",
+      "absolute_reward_p95_ratio_inclusive": [0.9, 1.1],
+      "signed_median_difference_max_fraction_of_larger_absolute_p95": 0.1,
+      "terminal_absolute_median_ratio_inclusive": [0.85, 1.15],
+      "terminal_zero_rule": "both zero qualify, one zero fails"
+    },
+    "alignment_each_full_panel": {"success_vs_collision_auc_max_delta": 0.05, "success_vs_timeout_auc_max_delta": 0.05},
+    "alignment_step7_20_common_prefix": {"safety_cps_max_delta": 0.1, "progress_cps_max_delta": 0.1,
+                                       "minimum_directional_pairs_per_axis": 30, "minimum_scenarios_per_axis": 5},
+    "effective_support": {"min_high_minus_low_on_each_full_panel": 0.15, "min_every_leave_one_scenario_out": 0.1},
+    "ordering": "Freeze family inventory order by stable signed lineage identifier, then choose the first eligible family pair and the first qualifying source-hash pair in each. Freeze blinded order from ascending source hash before the first online outcome.",
+    "entries": [],
+    "matching_results": [],
+    "identity_manifest_sha256": null
+  },
+  "learner": {
+    "implementation": "SB3 2.9.0 SAC MlpPolicy, flat H10 stock CPU, one environment per process, no GST, raw reward",
+    "learner_seeds": [15000000, 16000000],
+    "initialization": "Fresh actor, critics and replay. Identical initialization within seed block; compare startup fingerprints.",
+    "torch_threads": 2,
+    "torch_deterministic_algorithms": true,
+    "gamma": 0.99,
+    "learning_rate": 0.0003,
+    "learning_starts": 100,
+    "buffer_size": 1000000,
+    "batch_size": 256,
+    "tau": 0.005,
+    "train_frequency_steps": 1,
+    "gradient_steps": 1,
+    "entropy": "auto with initial coefficient 1 and automatic target entropy",
+    "target_update_interval": 1,
+    "use_sde": false,
+    "reward_normalization": false,
+    "observation_normalization": false,
+    "checkpoint_steps": [1000, 5000, 10000, 50000, 100000, 150000, 500000],
+    "reference_steps": 500000
+  },
+  "stage_B": {
+    "trials_reserved": 4,
+    "controls": ["native simulator reward", "historical progress_baseline"],
+    "execution_order": "Per seed block run native control then weak control; finish the first block before beginning the second. Stop as soon as qualification cannot pass. Do not use early learning as a futility proxy.",
+    "evaluate": {"checkpoint": 500000, "episodes_per_trial": 100, "partition": "control_qualification"},
+    "qualification_per_seed": {"native_min_success": 0.5, "native_max_collision": 0.1, "native_minus_weak_min_success": 0.2},
+    "reuse_exact_training_steps": 0
+  },
+  "stage_C": {
+    "trials_reserved": 8,
+    "required_screening": {"5000": 50, "10000": 50, "150000": 100},
+    "optional_screening_only_by_explicit_budget_approval": {"1000": 50, "50000": 100, "100000": 100},
+    "reference_endpoint": {"checkpoint": 500000, "episodes_per_trial": 100, "partition": "endpoint"},
+    "primary_shortlist_size": 1,
+    "gate_2_secondary_shortlist_size": 2,
+    "micro": {
+      "primary_micro_only": "All four candidates at 5k",
+      "primary_hybrid": "Up to two legacy Gate 1 passing candidates at 10k",
+      "evaluation": "Per-seed collision cap 0.10; require at least one observed success for a nominee; rank by descending mean success, ascending mean collision, then blinded order. Record abstention rather than fill from failures. Report how many nominations hinge solely on ties.",
+      "exploration_arms": "The 1k checkpoint is descriptive if separately approved; keep it and all other non-primary checkpoints irrespective of observed outcomes."
+    },
+    "endpoints_sealed_until_nominations_frozen": true
+  },
+  "analysis": {
+    "endpoint_collision_cap_each_seed": 0.10,
+    "good_reward": "Feasible and mean endpoint success at least 0.20 and within 0.05 of the best feasible reward.",
+    "falsification": {
+      "incremental_min_success_gain": 0.10,
+      "max_additional_collision_per_seed": 0.02,
+      "gate2_noninferiority_success_margin": 0.05,
+      "minimum_screening_cost_reduction_factor": 2,
+      "mechanistic_min_mean_paired_success_gain": 0.10,
+      "mechanistic_consistency": "Report all four paired contrasts. A practical directional result requires positive family means in both families and no collision degradation beyond the frozen margin on either seed. A failed margin is negative development evidence; failed controls, unavailable contrasts, or no feasible endpoint oracle are inconclusive for selection."
+    },
+    "statistics": "Average over paired learner seeds. Report the four family-by-seed contrasts separately. Conditional intervals use 10,000 paired scenario resamples with seed 9041 and the same indices across methods and learner seeds. Use exact uniform random shortlist expectations. Report conditional uncertainty, tie-only wins, abstention, false rejection, observed shortlist outcomes and regret; do not generalize across families.",
+    "undefined": "An empty feasible set makes feasible recall and regret undefined. An infeasible or abstained nomination has no numeric feasible regret. Report observed outcomes, eligibility counts and reason. No good reward means the false-rejection denominator is unavailable."
+  },
+  "retention": "Use verified permanent numeric shards; retain model/replay/RNG/optimizer checkpoints, reset and checkpoint lineage, strict reward and runtime fingerprints, learning logs, evaluation trajectories or metrics, exact nominations and actual evaluation cost. Verify at every milestone and preserve the archive after budget exhaustion.",
+  "release_preconditions": ["two signed untouched family inventories and four frozen reward identities",
+                            "actual matches under the frozen rules",
+                            "scope-specific scheduler binding exact checkpoint cadence and reservations",
+                            "explicit Stage B execution approval"],
+  "resource_limits_current_stage": {"simulator_transitions": 0, "optimizer_updates": 0, "paid_llm_calls": 0}
+}

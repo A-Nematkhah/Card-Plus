@@ -1,0 +1,66 @@
+{
+  "head": "1ee27d9110521544b4a0562c8e96ff9417c341a4",
+  "pytest": {
+    "command": "python -m pytest tests research/tests -q --basetemp .pytest_cache/phase05-final",
+    "passed": 291,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 27,
+    "seconds": 75.34,
+    "new_tests": 15
+  },
+  "preliminary_tests": {
+    "command": "python -m pytest tests/test_crowdnav_phase_0_5.py -q --basetemp .pytest_cache/phase05-targeted",
+    "passed": 7,
+    "failed": 8,
+    "skipped": 0,
+    "reason": "Wrap fixture expected wrong reset counter, and diagnostic comparisons returned NumPy bool scalars. Both corrected."
+  },
+  "ruff": {
+    "command": "ruff check card_plus code_generation scripts tests research",
+    "status": "passed"
+  },
+  "legacy": {
+    "reproduction_command": "python -m research.gate1_v3.phase0_audit --out .pytest_cache/phase05-legacy",
+    "historical_scores_exact": 30,
+    "max_absolute_drift": 0.0,
+    "all_five_views_and_reward_reports_equal_to_phase0": true,
+    "datasets_digest_match": true,
+    "measured_run": {
+      "wall_seconds": 54.47249339998234,
+      "process_cpu_seconds": 52.078125,
+      "new_simulator_transitions": 0,
+      "optimizer_updates": 0,
+      "llm_calls": 0,
+      "llm_tokens": 0,
+      "gpu_seconds": 0
+    }
+  },
+  "protected_results_tracked_diff": [],
+  "protected_git_paths": [
+    "results/datasets",
+    "results/gate1_labeling_sac_h10_50k",
+    "results/gate1_diagnosis",
+    "results/gate_saturation.json",
+    "results/learned_judge_g2.json"
+  ],
+  "new_scenario_negative_cli": {
+    "effective_overlap": 2001,
+    "expected_and_actual_exit": 2,
+    "output_created": false,
+    "command": "python -m code_generation.self_reflection.crowdnav_sac_h10 --out .pytest_cache/phase05-refused --steps 2000 --eval-phase test --eval-seed 1001"
+  },
+  "heuristic_collection_smoke": {
+    "episodes": 2,
+    "steps": 4,
+    "provenance_verified": true,
+    "command": "python -m card_plus.dataset --out .pytest_cache/phase05-collect --n-cases 1 --pool 1 --human-num 10 --max-steps 2 --policies stationary,go_to_goal --this-seed 1700000"
+  },
+  "transition_evidence": {
+    "steps": 654,
+    "command": "python -m research.gate1_v3.phase_0_5.collect_evidence"
+  },
+  "training_pilot_steps": 0,
+  "paid_llm_calls": 0,
+  "phase1_started": false
+}

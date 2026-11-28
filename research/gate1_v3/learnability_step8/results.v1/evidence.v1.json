@@ -1,0 +1,2698 @@
+{
+  "schema_version": 1,
+  "partition": "development",
+  "frozen_spec_sha256": "3463739f9e23499673ce04fe42fa1d91e5da728f552305acbf53cc9ed36bce95",
+  "inputs": {
+    "crowdnav_h10_v1": {
+      "sha256": "381625b5dfd07e861062f873da4f1a627031a23afe6a7d1f5aac7b43ccc44ef8",
+      "trajectories_or_branches": 480,
+      "scenarios": 80,
+      "transitions": 46149,
+      "matched_comparison_rows": 0,
+      "reused_verified_counterfactual_rewards": false
+    },
+    "crowdnav_ds_h10_balanced": {
+      "sha256": "1da9da98415d4d93572e72973908246fbdffcd76b85b0f835226eef770084a97",
+      "trajectories_or_branches": 240,
+      "scenarios": 80,
+      "transitions": 24985,
+      "matched_comparison_rows": 0,
+      "reused_verified_counterfactual_rewards": false
+    },
+    "step5": {
+      "sha256": "cc3b220ceaeafba845f5f37ddfbd75d731febb3a18010241a34adff325dd95c1",
+      "trajectories_or_branches": 36,
+      "scenarios": 3,
+      "transitions": 570,
+      "matched_comparison_rows": 270,
+      "reused_verified_counterfactual_rewards": true
+    },
+    "step7": {
+      "sha256": "8a20dfd9b32682e51443255dd93d23e4d891fc855a4bcf9585909dcb2afaf75b",
+      "trajectories_or_branches": 67,
+      "scenarios": 8,
+      "transitions": 1408,
+      "matched_comparison_rows": 240,
+      "reused_verified_counterfactual_rewards": true
+    }
+  },
+  "compatible_cohort": {
+    "protocol_id": "1c8b91bd98a605535e472f7c1dace68e9c5f9dae290bc70dc044f0045e9fd967",
+    "protocol": {
+      "algorithm": "sac",
+      "stack": "legacy_flat_sac",
+      "human_num": 10,
+      "gst": false,
+      "budget_steps": 50000,
+      "train_seeds": [
+        1,
+        2
+      ],
+      "evaluation": {
+        "phase": "val",
+        "case_seed_start": 0,
+        "episodes": 50,
+        "deterministic": true,
+        "danger_zone": "circle"
+      },
+      "reward_normalization": null,
+      "hyperparameters": null,
+      "simulator_revision": null,
+      "training_scenario_manifest": null
+    },
+    "evaluation_scenarios": 50,
+    "trials": 60,
+    "rewards": 30,
+    "llm_rewards": 26,
+    "reward_families": {
+      "control/progress_baseline": 1,
+      "control/sparse": 1,
+      "control/hack_away": 1,
+      "control/random_projection": 1,
+      "PPO_GST_H20_2026-11-18-19-30-06": 1,
+      "PPO_GST_H20_2026-11-19-07-42-55": 16,
+      "PPO_GST_H20_2026-11-18-21-54-40": 1,
+      "PPO_GST_H20_2026-11-18-08-44-21": 8
+    },
+    "safety_feasible_rewards": 0,
+    "untouched_reward_families_with_compatible_outcomes": 0,
+    "historical_curve_coverage": {
+      "models_present": 60,
+      "model_hashes_at_training_known": 0,
+      "vecnormalize_present": 60,
+      "replay_present": 0,
+      "training_reset_ledgers": 0,
+      "curve_csv_present": 60,
+      "eval_npz_present": 60
+    },
+    "curve_records": {
+      "01fbc6b37facaec9f176d386863dec124c1d84132cc90c2b478bc8eeac5595c4/1": {
+        "files": {
+          "progress.csv": "b5dfd6f8ccd01362d75e9cba9306daedfc8175bbbb69495af935b71d72a00641",
+          "eval/evaluations.npz": "d933a94b71e4016d1452e7a5b675c9e1f5753c1893c65bb05a684a485dce3e5f"
+        },
+        "values": {
+          "early:train/critic_loss": 0.05602012574672699,
+          "early:train/ent_coef": 0.028757216408848763,
+          "early:rollout/ep_len_mean": 103.17307692307692,
+          "intermediate:train/critic_loss": 0.055244436487555504,
+          "intermediate:train/ent_coef": 0.0025276762899011374,
+          "intermediate:rollout/ep_len_mean": 119.57,
+          "late:train/critic_loss": 0.08308130502700806,
+          "late:train/ent_coef": 0.0030447053723037243,
+          "late:rollout/ep_len_mean": 119.84
+        },
+        "support": {
+          "early:train/critic_loss": 19,
+          "early:train/ent_coef": 19,
+          "early:rollout/ep_len_mean": 19,
+          "intermediate:train/critic_loss": 42,
+          "intermediate:train/ent_coef": 42,
+          "intermediate:rollout/ep_len_mean": 42,
+          "late:train/critic_loss": 41,
+          "late:train/ent_coef": 41,
+          "late:rollout/ep_len_mean": 40
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "01fbc6b37facaec9f176d386863dec124c1d84132cc90c2b478bc8eeac5595c4/2": {
+        "files": {
+          "progress.csv": "858af7a1d706bf98fa0c4958d31c6247c1faf514c2c11b664e97a12f0423e2b5",
+          "eval/evaluations.npz": "5e5894f3a0f0f19fee013917f44a5d7e5d5f2589044b36b4ac836e7d1aa8b738"
+        },
+        "values": {
+          "early:train/critic_loss": 0.0350225493311882,
+          "early:train/ent_coef": 0.023623086512088776,
+          "early:rollout/ep_len_mean": 104.5,
+          "intermediate:train/critic_loss": 0.06668141484260559,
+          "intermediate:train/ent_coef": 0.002309625851921737,
+          "intermediate:rollout/ep_len_mean": 114.035,
+          "late:train/critic_loss": 0.07349276542663574,
+          "late:train/ent_coef": 0.0027958033606410027,
+          "late:rollout/ep_len_mean": 115.225
+        },
+        "support": {
+          "early:train/critic_loss": 19,
+          "early:train/ent_coef": 19,
+          "early:rollout/ep_len_mean": 19,
+          "intermediate:train/critic_loss": 44,
+          "intermediate:train/ent_coef": 44,
+          "intermediate:rollout/ep_len_mean": 44,
+          "late:train/critic_loss": 41,
+          "late:train/ent_coef": 41,
+          "late:rollout/ep_len_mean": 40
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "0550d1fcf8cca99f0995c8b39797fc1c10f8e00bc6f9ade83079ed753afa52d8/1": {
+        "files": {
+          "progress.csv": "d3f4a80c7e2a525f927c61197839bb4d9068d47702cd9ccafc7fdf000eaa6e52",
+          "eval/evaluations.npz": "6063b5085d9b704e382db16ef3fa10a78795179b4b00de29df1498f624bc1478"
+        },
+        "values": {
+          "early:train/critic_loss": 0.045830897986888885,
+          "early:train/ent_coef": 0.026655668392777443,
+          "early:rollout/ep_len_mean": 108.01666666666667,
+          "intermediate:train/critic_loss": 0.061761096119880676,
+          "intermediate:train/ent_coef": 0.0014450172311626375,
+          "intermediate:rollout/ep_len_mean": 117.55,
+          "late:train/critic_loss": 0.05797998607158661,
+          "late:train/ent_coef": 0.001535471878014505,
+          "late:rollout/ep_len_mean": 120.455
+        },
+        "support": {
+          "early:train/critic_loss": 19,
+          "early:train/ent_coef": 19,
+          "early:rollout/ep_len_mean": 19,
+          "intermediate:train/critic_loss": 42,
+          "intermediate:train/ent_coef": 42,
+          "intermediate:rollout/ep_len_mean": 42,
+          "late:train/critic_loss": 41,
+          "late:train/ent_coef": 41,
+          "late:rollout/ep_len_mean": 40
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "0550d1fcf8cca99f0995c8b39797fc1c10f8e00bc6f9ade83079ed753afa52d8/2": {
+        "files": {
+          "progress.csv": "5cbab2ad296a06fa4ebec0d3935249fe236146d63ca3d731480dbe744a4ef1c7",
+          "eval/evaluations.npz": "81a3a2aa141d90d278cb8fb1b639f9b3ed617da5af05e4c6794af46f939a753b"
+        },
+        "values": {
+          "early:train/critic_loss": 0.06150249391794205,
+          "early:train/ent_coef": 0.02499082125723362,
+          "early:rollout/ep_len_mean": 102.26190476190476,
+          "intermediate:train/critic_loss": 0.05341885983943939,
+          "intermediate:train/ent_coef": 0.0015780975809320807,
+          "intermediate:rollout/ep_len_mean": 114.67,
+          "late:train/critic_loss": 0.06380358338356018,
+          "late:train/ent_coef": 0.0016450200928375125,
+          "late:rollout/ep_len_mean": 120.17
+        },
+        "support": {
+          "early:train/critic_loss": 19,
+          "early:train/ent_coef": 19,
+          "early:rollout/ep_len_mean": 19,
+          "intermediate:train/critic_loss": 43,
+          "intermediate:train/ent_coef": 43,
+          "intermediate:rollout/ep_len_mean": 43,
+          "late:train/critic_loss": 39,
+          "late:train/ent_coef": 39,
+          "late:rollout/ep_len_mean": 38
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "0c090891df5b08a9c312a77d853e4474148608fa7bace34668f357dba0fee14c/1": {
+        "files": {
+          "progress.csv": "1c8abbf7d8c08becc0eb61db79d4cc1f28dbbf3309f6f457cf191641c2ba5c31",
+          "eval/evaluations.npz": "43edf44c5e0691ac34167f361d5b73be7c13ed2550cf7348adcc4836a16d499a"
+        },
+        "values": {
+          "early:train/critic_loss": 0.0030895303934812546,
+          "early:train/ent_coef": 0.024423470720648766,
+          "early:rollout/ep_len_mean": 132.5909090909091,
+          "intermediate:train/critic_loss": 0.002126648207195103,
+          "intermediate:train/ent_coef": 0.0025643125409260392,
+          "intermediate:rollout/ep_len_mean": 136.64499999999998,
+          "late:train/critic_loss": 0.0014559850096702576,
+          "late:train/ent_coef": 0.002608856651932001,
+          "late:rollout/ep_len_mean": 146.53
+        },
+        "support": {
+          "early:train/critic_loss": 15,
+          "early:train/ent_coef": 15,
+          "early:rollout/ep_len_mean": 15,
+          "intermediate:train/critic_loss": 36,
+          "intermediate:train/ent_coef": 36,
+          "intermediate:rollout/ep_len_mean": 36,
+          "late:train/critic_loss": 36,
+          "late:train/ent_coef": 36,
+          "late:rollout/ep_len_mean": 35
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "0c090891df5b08a9c312a77d853e4474148608fa7bace34668f357dba0fee14c/2": {
+        "files": {
+          "progress.csv": "6cd03bc9b2eabe9236d0502e8a0aff92fa218bf89c50835a27912b6d607c3198",
+          "eval/evaluations.npz": "0558d646d3fe32a5f3a64f6013d946b6d3284848059bce1d727313e5a32cbbab"
+        },
+        "values": {
+          "early:train/critic_loss": 0.0030053346417844296,
+          "early:train/ent_coef": 0.02417541667819023,
+          "early:rollout/ep_len_mean": 114.6842105263158,
+          "intermediate:train/critic_loss": 0.0018347115255892277,
+          "intermediate:train/ent_coef": 0.002510622376576066,
+          "intermediate:rollout/ep_len_mean": 142.38,
+          "late:train/critic_loss": 0.0015029056812636554,
+          "late:train/ent_coef": 0.002532071783207357,
+          "late:rollout/ep_len_mean": 131.2
+        },
+        "support": {
+          "early:train/critic_loss": 17,
+          "early:train/ent_coef": 17,
+          "early:rollout/ep_len_mean": 17,
+          "intermediate:train/critic_loss": 34,
+          "intermediate:train/ent_coef": 34,
+          "intermediate:rollout/ep_len_mean": 34,
+          "late:train/critic_loss": 38,
+          "late:train/ent_coef": 38,
+          "late:rollout/ep_len_mean": 37
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "1287a9b6f52b7cdb9faf8d545194d6ba01a6ec4d5fb5b79ebbf2a39ae2a0740e/1": {
+        "files": {
+          "progress.csv": "ef6a75748d35dd6f30155e93294536588d5438ce753836a8444c8b6ddf31ff84",
+          "eval/evaluations.npz": "892979b2558b1a1c0149ef3a0a0491e1d3b3d317ee4eab8164161d7e2d0628cb"
+        },
+        "values": {
+          "early:train/critic_loss": 0.0387237761169672,
+          "early:train/ent_coef": 0.033000098541378975,
+          "early:rollout/ep_len_mean": 65.0375,
+          "intermediate:train/critic_loss": 0.040190428495407104,
+          "intermediate:train/ent_coef": 0.004784929100424051,
+          "intermediate:rollout/ep_len_mean": 82.655,
+          "late:train/critic_loss": 0.04173089563846588,
+          "late:train/ent_coef": 0.004508971702307463,
+          "late:rollout/ep_len_mean": 98.505
+        },
+        "support": {
+          "early:train/critic_loss": 32,
+          "early:train/ent_coef": 32,
+          "early:rollout/ep_len_mean": 32,
+          "intermediate:train/critic_loss": 60,
+          "intermediate:train/ent_coef": 60,
+          "intermediate:rollout/ep_len_mean": 60,
+          "late:train/critic_loss": 49,
+          "late:train/ent_coef": 49,
+          "late:rollout/ep_len_mean": 48
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "1287a9b6f52b7cdb9faf8d545194d6ba01a6ec4d5fb5b79ebbf2a39ae2a0740e/2": {
+        "files": {
+          "progress.csv": "bc7cc074feb3d64a55dae6777aa474b5fcd942de98a7a5a14fe103a9a5267429",
+          "eval/evaluations.npz": "cb8f715c2042397c05fe3d82fb4bc540a5605a5c65760e66fb4e2ddf30782059"
+        },
+        "values": {
+          "early:train/critic_loss": 0.028195279650390148,
+          "early:train/ent_coef": 0.02762840874493122,
+          "early:rollout/ep_len_mean": 87.36805555555554,
+          "intermediate:train/critic_loss": 0.029718097299337387,
+          "intermediate:train/ent_coef": 0.0038223760202527046,
+          "intermediate:rollout/ep_len_mean": 101.82,
+          "late:train/critic_loss": 0.027451109141111374,
+          "late:train/ent_coef": 0.004015429178252816,
+          "late:rollout/ep_len_mean": 116.6
+        },
+        "support": {
+          "early:train/critic_loss": 22,
+          "early:train/ent_coef": 22,
+          "early:rollout/ep_len_mean": 22,
+          "intermediate:train/critic_loss": 49,
+          "intermediate:train/ent_coef": 49,
+          "intermediate:rollout/ep_len_mean": 49,
+          "late:train/critic_loss": 44,
+          "late:train/ent_coef": 44,
+          "late:rollout/ep_len_mean": 43
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "1877d54f591c5f59d631956e221c87ce6517ad334741cc4fcd69fb56615e63cf/1": {
+        "files": {
+          "progress.csv": "63a271a2cf939f7fe7f95ea705462747fbc92a005da438ab082321cfba2b0f57",
+          "eval/evaluations.npz": "bc04ce5ec47f825a806ed4bfaf1eb3d0cdc0b0ef99ae63137d14be859abd63ca"
+        },
+        "values": {
+          "early:train/critic_loss": 0.03716058470308781,
+          "early:train/ent_coef": 0.03392062149941921,
+          "early:rollout/ep_len_mean": 72.10833333333333,
+          "intermediate:train/critic_loss": 0.02745559625327587,
+          "intermediate:train/ent_coef": 0.004790685139596462,
+          "intermediate:rollout/ep_len_mean": 101.895,
+          "late:train/critic_loss": 0.025552131235599518,
+          "late:train/ent_coef": 0.004429166670888662,
+          "late:rollout/ep_len_mean": 98.045
+        },
+        "support": {
+          "early:train/critic_loss": 28,
+          "early:train/ent_coef": 28,
+          "early:rollout/ep_len_mean": 28,
+          "intermediate:train/critic_loss": 48,
+          "intermediate:train/ent_coef": 48,
+          "intermediate:rollout/ep_len_mean": 48,
+          "late:train/critic_loss": 47,
+          "late:train/ent_coef": 47,
+          "late:rollout/ep_len_mean": 46
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "1877d54f591c5f59d631956e221c87ce6517ad334741cc4fcd69fb56615e63cf/2": {
+        "files": {
+          "progress.csv": "e1373ba12744935e57a120c96840d245d0acdfe5dc23075b0bd62433eac08fd2",
+          "eval/evaluations.npz": "7a880404aec307300b05accfdfea86478ac8a1c7cb8670e9d8168577aa083e20"
+        },
+        "values": {
+          "early:train/critic_loss": 0.022882376797497272,
+          "early:train/ent_coef": 0.028658520430326462,
+          "early:rollout/ep_len_mean": 75.6375,
+          "intermediate:train/critic_loss": 0.02545122243463993,
+          "intermediate:train/ent_coef": 0.004526901990175247,
+          "intermediate:rollout/ep_len_mean": 110.15,
+          "late:train/critic_loss": 0.021117178723216057,
+          "late:train/ent_coef": 0.004411711823195219,
+          "late:rollout/ep_len_mean": 119.68
+        },
+        "support": {
+          "early:train/critic_loss": 26,
+          "early:train/ent_coef": 26,
+          "early:rollout/ep_len_mean": 26,
+          "intermediate:train/critic_loss": 43,
+          "intermediate:train/ent_coef": 43,
+          "intermediate:rollout/ep_len_mean": 43,
+          "late:train/critic_loss": 42,
+          "late:train/ent_coef": 42,
+          "late:rollout/ep_len_mean": 41
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "27b2adf864b7f6b93dcb2e18ca48a732f38a6a7b610a925af7ea607481f9acc7/1": {
+        "files": {
+          "progress.csv": "f84ba2590bafaf42e1d5e178e5075c4c83c4472892a0d3cece584008c9c77483",
+          "eval/evaluations.npz": "af8634cb44599f5daf08ca713bc7838f0eee86479c5e15d7c9123aa3b998c9e3"
+        },
+        "values": {
+          "early:train/critic_loss": 0.011562593281269073,
+          "early:train/ent_coef": 0.0337614044547081,
+          "early:rollout/ep_len_mean": 66.640625,
+          "intermediate:train/critic_loss": 0.015602907165884972,
+          "intermediate:train/ent_coef": 0.004693672060966492,
+          "intermediate:rollout/ep_len_mean": 97.28999999999999,
+          "late:train/critic_loss": 0.01929703913629055,
+          "late:train/ent_coef": 0.004703762009739876,
+          "late:rollout/ep_len_mean": 98.02000000000001
+        },
+        "support": {
+          "early:train/critic_loss": 29,
+          "early:train/ent_coef": 29,
+          "early:rollout/ep_len_mean": 29,
+          "intermediate:train/critic_loss": 52,
+          "intermediate:train/ent_coef": 52,
+          "intermediate:rollout/ep_len_mean": 52,
+          "late:train/critic_loss": 51,
+          "late:train/ent_coef": 51,
+          "late:rollout/ep_len_mean": 50
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "27b2adf864b7f6b93dcb2e18ca48a732f38a6a7b610a925af7ea607481f9acc7/2": {
+        "files": {
+          "progress.csv": "b1398c6949c7fdf23c4c576b124103b57989568287bffc05c5ddada552703255",
+          "eval/evaluations.npz": "d7b8a986b6ef8d3212cc2c3cc98cfc9cf2148e2776f0da6cfb75da2204663877"
+        },
+        "values": {
+          "early:train/critic_loss": 0.0066190294455736876,
+          "early:train/ent_coef": 0.03178536705672741,
+          "early:rollout/ep_len_mean": 67.29761904761905,
+          "intermediate:train/critic_loss": 0.01631543692201376,
+          "intermediate:train/ent_coef": 0.004645771812647581,
+          "intermediate:rollout/ep_len_mean": 92.77,
+          "late:train/critic_loss": 0.0199347622692585,
+          "late:train/ent_coef": 0.0046552615240216255,
+          "late:rollout/ep_len_mean": 96.845
+        },
+        "support": {
+          "early:train/critic_loss": 28,
+          "early:train/ent_coef": 28,
+          "early:rollout/ep_len_mean": 28,
+          "intermediate:train/critic_loss": 52,
+          "intermediate:train/ent_coef": 52,
+          "intermediate:rollout/ep_len_mean": 52,
+          "late:train/critic_loss": 51,
+          "late:train/ent_coef": 51,
+          "late:rollout/ep_len_mean": 50
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "299030758dd71ba5847cd8b14cb1e9154d10806180d144826030bc68d52cbb60/1": {
+        "files": {
+          "progress.csv": "94bb21219c581e69d6d86455e2e493d48c582d00d01f2454dbf163ee8c1bb654",
+          "eval/evaluations.npz": "a93ae7cb9f8080f703c2ac96f68b62cca883aff4e03760cb2648e0a28bbdb503"
+        },
+        "values": {
+          "early:train/critic_loss": 0.06723739206790924,
+          "early:train/ent_coef": 0.02425743266940117,
+          "early:rollout/ep_len_mean": 89.77083333333333,
+          "intermediate:train/critic_loss": 0.05087876133620739,
+          "intermediate:train/ent_coef": 0.004315236816182733,
+          "intermediate:rollout/ep_len_mean": 106.625,
+          "late:train/critic_loss": 0.046576375141739845,
+          "late:train/ent_coef": 0.0035782225895673037,
+          "late:rollout/ep_len_mean": 117.87
+        },
+        "support": {
+          "early:train/critic_loss": 25,
+          "early:train/ent_coef": 25,
+          "early:rollout/ep_len_mean": 25,
+          "intermediate:train/critic_loss": 46,
+          "intermediate:train/ent_coef": 46,
+          "intermediate:rollout/ep_len_mean": 46,
+          "late:train/critic_loss": 42,
+          "late:train/ent_coef": 42,
+          "late:rollout/ep_len_mean": 41
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "299030758dd71ba5847cd8b14cb1e9154d10806180d144826030bc68d52cbb60/2": {
+        "files": {
+          "progress.csv": "5502eeebc6085cadd5e53c4bc992c5bbc669b0dc46d0949af1167884327bf3ea",
+          "eval/evaluations.npz": "22da0152474a550f9169fea38d606c4e3037295228316261bff295f39f179d53"
+        },
+        "values": {
+          "early:train/critic_loss": 0.046499740332365036,
+          "early:train/ent_coef": 0.025191806256771088,
+          "early:rollout/ep_len_mean": 88.48214285714286,
+          "intermediate:train/critic_loss": 0.0414067804813385,
+          "intermediate:train/ent_coef": 0.003310438245534897,
+          "intermediate:rollout/ep_len_mean": 106.63,
+          "late:train/critic_loss": 0.03558267652988434,
+          "late:train/ent_coef": 0.003021024400368333,
+          "late:rollout/ep_len_mean": 110.09
+        },
+        "support": {
+          "early:train/critic_loss": 23,
+          "early:train/ent_coef": 23,
+          "early:rollout/ep_len_mean": 23,
+          "intermediate:train/critic_loss": 47,
+          "intermediate:train/ent_coef": 47,
+          "intermediate:rollout/ep_len_mean": 47,
+          "late:train/critic_loss": 40,
+          "late:train/ent_coef": 40,
+          "late:rollout/ep_len_mean": 39
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "2dcc249577092aa6085623fdaf887f0d982a7acf61ae8ff7e9416c7c4179d118/1": {
+        "files": {
+          "progress.csv": "c0dad07869e92d41c8b19fbf68ef9b41d1aa8348d5342307037bc1c897727cae",
+          "eval/evaluations.npz": "97490b401db4f236250876fb43040a87e7a14f185bc36525da40384bcd7bf8ce"
+        },
+        "values": {
+          "early:train/critic_loss": 0.0017070322064682841,
+          "early:train/ent_coef": 0.03447749465703964,
+          "early:rollout/ep_len_mean": 82.75,
+          "intermediate:train/critic_loss": 0.002824429888278246,
+          "intermediate:train/ent_coef": 0.0015651605790480971,
+          "intermediate:rollout/ep_len_mean": 123.53,
+          "late:train/critic_loss": 0.0037402319721877575,
+          "late:train/ent_coef": 0.0015687746927142143,
+          "late:rollout/ep_len_mean": 109.22999999999999
+        },
+        "support": {
+          "early:train/critic_loss": 21,
+          "early:train/ent_coef": 21,
+          "early:rollout/ep_len_mean": 21,
+          "intermediate:train/critic_loss": 41,
+          "intermediate:train/ent_coef": 41,
+          "intermediate:rollout/ep_len_mean": 41,
+          "late:train/critic_loss": 45,
+          "late:train/ent_coef": 45,
+          "late:rollout/ep_len_mean": 44
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "2dcc249577092aa6085623fdaf887f0d982a7acf61ae8ff7e9416c7c4179d118/2": {
+        "files": {
+          "progress.csv": "20aa179dc421a479d92e22ba520c4c66140a8bc4b2441e710694ca220c2cf489",
+          "eval/evaluations.npz": "8f68a51d73df40e6a53464106a39bbb87f19d2135b4c546ae9a4e61b9bb34aea"
+        },
+        "values": {
+          "early:train/critic_loss": 0.0015558382729068398,
+          "early:train/ent_coef": 0.02858930081129074,
+          "early:rollout/ep_len_mean": 81.45833333333333,
+          "intermediate:train/critic_loss": 0.0028899870812892914,
+          "intermediate:train/ent_coef": 0.0014908270677551627,
+          "intermediate:rollout/ep_len_mean": 117.6,
+          "late:train/critic_loss": 0.0037154334131628275,
+          "late:train/ent_coef": 0.0015130887040868402,
+          "late:rollout/ep_len_mean": 104.32
+        },
+        "support": {
+          "early:train/critic_loss": 24,
+          "early:train/ent_coef": 24,
+          "early:rollout/ep_len_mean": 24,
+          "intermediate:train/critic_loss": 41,
+          "intermediate:train/ent_coef": 41,
+          "intermediate:rollout/ep_len_mean": 41,
+          "late:train/critic_loss": 48,
+          "late:train/ent_coef": 48,
+          "late:rollout/ep_len_mean": 47
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "3d17c259d850a472e90c4098a0da9cfb8baccbe59fdf155b918707ca5ae74411/1": {
+        "files": {
+          "progress.csv": "dc660bbb1ad8f997127ff39dd1f414751a5765347254e4d7e77716b826bdc75b",
+          "eval/evaluations.npz": "1109f4a370c8565d913dd03d6672056975f4f49131dd5536b34683a9122068d2"
+        },
+        "values": {
+          "early:train/critic_loss": 0.05302436836063862,
+          "early:train/ent_coef": 0.030000784434378147,
+          "early:rollout/ep_len_mean": 97.171875,
+          "intermediate:train/critic_loss": 0.03737199120223522,
+          "intermediate:train/ent_coef": 0.0023652625968679786,
+          "intermediate:rollout/ep_len_mean": 114.475,
+          "late:train/critic_loss": 0.05323447659611702,
+          "late:train/ent_coef": 0.0026836966862902045,
+          "late:rollout/ep_len_mean": 128.94
+        },
+        "support": {
+          "early:train/critic_loss": 20,
+          "early:train/ent_coef": 20,
+          "early:rollout/ep_len_mean": 20,
+          "intermediate:train/critic_loss": 44,
+          "intermediate:train/ent_coef": 44,
+          "intermediate:rollout/ep_len_mean": 44,
+          "late:train/critic_loss": 38,
+          "late:train/ent_coef": 38,
+          "late:rollout/ep_len_mean": 37
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "3d17c259d850a472e90c4098a0da9cfb8baccbe59fdf155b918707ca5ae74411/2": {
+        "files": {
+          "progress.csv": "42611c5d651c6f39d4c1cf2e8a40e13d31c41645df9aa26bafc947e324dc6f8b",
+          "eval/evaluations.npz": "6b683657796eea5a1a2e05ccc62c15eef7e689ee9bc1d2ebe5a0e4c732c76e52"
+        },
+        "values": {
+          "early:train/critic_loss": 0.0472218319773674,
+          "early:train/ent_coef": 0.02868591994047165,
+          "early:rollout/ep_len_mean": 91.171875,
+          "intermediate:train/critic_loss": 0.036564432084560394,
+          "intermediate:train/ent_coef": 0.002238327404484153,
+          "intermediate:rollout/ep_len_mean": 124.35,
+          "late:train/critic_loss": 0.04346577078104019,
+          "late:train/ent_coef": 0.002488073194399476,
+          "late:rollout/ep_len_mean": 137.22
+        },
+        "support": {
+          "early:train/critic_loss": 21,
+          "early:train/ent_coef": 21,
+          "early:rollout/ep_len_mean": 21,
+          "intermediate:train/critic_loss": 37,
+          "intermediate:train/ent_coef": 37,
+          "intermediate:rollout/ep_len_mean": 37,
+          "late:train/critic_loss": 38,
+          "late:train/ent_coef": 38,
+          "late:rollout/ep_len_mean": 37
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "4492d1ad7fafc5d145c5322fc3272ec4da5e646c26644428b5c3e41b32345749/1": {
+        "files": {
+          "progress.csv": "501a06ad059f7811fd5af7a2889ba4d85f224973fab8a237e905a27c9da22175",
+          "eval/evaluations.npz": "3e7b05ed1a342db1cfc1923aecd3ad3921c2edd6d36aa5d086a20c4c95543e74"
+        },
+        "values": {
+          "early:train/critic_loss": 0.059465495869517326,
+          "early:train/ent_coef": 0.029968989081680775,
+          "early:rollout/ep_len_mean": 78.82976190476191,
+          "intermediate:train/critic_loss": 0.06986966729164124,
+          "intermediate:train/ent_coef": 0.003994138911366463,
+          "intermediate:rollout/ep_len_mean": 103.74,
+          "late:train/critic_loss": 0.06608261168003082,
+          "late:train/ent_coef": 0.003916179295629263,
+          "late:rollout/ep_len_mean": 120.465
+        },
+        "support": {
+          "early:train/critic_loss": 26,
+          "early:train/ent_coef": 26,
+          "early:rollout/ep_len_mean": 26,
+          "intermediate:train/critic_loss": 47,
+          "intermediate:train/ent_coef": 47,
+          "intermediate:rollout/ep_len_mean": 47,
+          "late:train/critic_loss": 39,
+          "late:train/ent_coef": 39,
+          "late:rollout/ep_len_mean": 38
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "4492d1ad7fafc5d145c5322fc3272ec4da5e646c26644428b5c3e41b32345749/2": {
+        "files": {
+          "progress.csv": "94f68eea10e3ba995b41240954c7848b4afedbb19d1f6fae6dc9bd8a1c4c0f61",
+          "eval/evaluations.npz": "0f932ebc323885451c1f11c117728474b15a1fe0afa24c4f69a6a7051d72cc34"
+        },
+        "values": {
+          "early:train/critic_loss": 0.05361250415444374,
+          "early:train/ent_coef": 0.028534474782645702,
+          "early:rollout/ep_len_mean": 86.99791666666667,
+          "intermediate:train/critic_loss": 0.05494079738855362,
+          "intermediate:train/ent_coef": 0.0027079370338469744,
+          "intermediate:rollout/ep_len_mean": 120.6,
+          "late:train/critic_loss": 0.07953190058469772,
+          "late:train/ent_coef": 0.003251235466450453,
+          "late:rollout/ep_len_mean": 118.685
+        },
+        "support": {
+          "early:train/critic_loss": 22,
+          "early:train/ent_coef": 22,
+          "early:rollout/ep_len_mean": 22,
+          "intermediate:train/critic_loss": 41,
+          "intermediate:train/ent_coef": 41,
+          "intermediate:rollout/ep_len_mean": 41,
+          "late:train/critic_loss": 41,
+          "late:train/ent_coef": 41,
+          "late:rollout/ep_len_mean": 40
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "49abac381b9171bcd3134612537beb3ebda09404d0ca27743223893e7b0636fb/1": {
+        "files": {
+          "progress.csv": "7208d6c0a738abc070c78cdfcaa45564ef23dc79a771d489951d7611e31f50a6",
+          "eval/evaluations.npz": "7575c0fcc53145c564cbea8ee25db10174e8ec52b748395f99527a6a0aeef4cc"
+        },
+        "values": {
+          "early:train/critic_loss": 0.046432241797447205,
+          "early:train/ent_coef": 0.029406092129647732,
+          "early:rollout/ep_len_mean": 97.94711538461539,
+          "intermediate:train/critic_loss": 0.07852835208177567,
+          "intermediate:train/ent_coef": 0.0030930773355066776,
+          "intermediate:rollout/ep_len_mean": 106.88,
+          "late:train/critic_loss": 0.10765670239925385,
+          "late:train/ent_coef": 0.0036122275050729513,
+          "late:rollout/ep_len_mean": 125.71000000000001
+        },
+        "support": {
+          "early:train/critic_loss": 20,
+          "early:train/ent_coef": 20,
+          "early:rollout/ep_len_mean": 20,
+          "intermediate:train/critic_loss": 47,
+          "intermediate:train/ent_coef": 47,
+          "intermediate:rollout/ep_len_mean": 47,
+          "late:train/critic_loss": 39,
+          "late:train/ent_coef": 39,
+          "late:rollout/ep_len_mean": 38
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "49abac381b9171bcd3134612537beb3ebda09404d0ca27743223893e7b0636fb/2": {
+        "files": {
+          "progress.csv": "9b0fdf6dbf13e8353e34e462d87e2f1e5acd7663a3eeda2db97d039ada0c32f6",
+          "eval/evaluations.npz": "a4aed8d6c8c8d83bd35cc7de697d3ea95fd0024c9edd58f0f4a5a67554af7c39"
+        },
+        "values": {
+          "early:train/critic_loss": 0.03608928807079792,
+          "early:train/ent_coef": 0.026346774771809578,
+          "early:rollout/ep_len_mean": 98.46428571428572,
+          "intermediate:train/critic_loss": 0.0447210818529129,
+          "intermediate:train/ent_coef": 0.0019554845057427883,
+          "intermediate:rollout/ep_len_mean": 110.65,
+          "late:train/critic_loss": 0.05184210650622845,
+          "late:train/ent_coef": 0.001875033660326153,
+          "late:rollout/ep_len_mean": 133.27
+        },
+        "support": {
+          "early:train/critic_loss": 20,
+          "early:train/ent_coef": 20,
+          "early:rollout/ep_len_mean": 20,
+          "intermediate:train/critic_loss": 43,
+          "intermediate:train/ent_coef": 43,
+          "intermediate:rollout/ep_len_mean": 43,
+          "late:train/critic_loss": 38,
+          "late:train/ent_coef": 38,
+          "late:rollout/ep_len_mean": 37
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "58839abb94b579402f77444969af8d1dff792d5c554c536847a97e7d3865ef57/1": {
+        "files": {
+          "progress.csv": "ae7ed80d7338b39892dbfe2b904d160c1588b9bd69ef23bce0f669bfb9b49044",
+          "eval/evaluations.npz": "4c6ebd4826d1a11f2c108afba4156965b649c5aa905beeac9c873c59844519f6"
+        },
+        "values": {
+          "early:train/critic_loss": 0.009058220777660608,
+          "early:train/ent_coef": 0.03406784310936928,
+          "early:rollout/ep_len_mean": 71.78627450980392,
+          "intermediate:train/critic_loss": 0.012617566622793674,
+          "intermediate:train/ent_coef": 0.002909306902438402,
+          "intermediate:rollout/ep_len_mean": 120.17,
+          "late:train/critic_loss": 0.014348413329571486,
+          "late:train/ent_coef": 0.003075992106460035,
+          "late:rollout/ep_len_mean": 128.9
+        },
+        "support": {
+          "early:train/critic_loss": 26,
+          "early:train/ent_coef": 26,
+          "early:rollout/ep_len_mean": 26,
+          "intermediate:train/critic_loss": 39,
+          "intermediate:train/ent_coef": 39,
+          "intermediate:rollout/ep_len_mean": 39,
+          "late:train/critic_loss": 40,
+          "late:train/ent_coef": 40,
+          "late:rollout/ep_len_mean": 39
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "58839abb94b579402f77444969af8d1dff792d5c554c536847a97e7d3865ef57/2": {
+        "files": {
+          "progress.csv": "9fa527aceca36eacb449e05d10c1c88d3463337e603c3640f8cfe75c46be4d77",
+          "eval/evaluations.npz": "abcde053dbaf4ec97ee6a385385357bf28f4e66a8186740046aaf54842ec81d3"
+        },
+        "values": {
+          "early:train/critic_loss": 0.006295633036643267,
+          "early:train/ent_coef": 0.03372257947921753,
+          "early:rollout/ep_len_mean": 74.5625,
+          "intermediate:train/critic_loss": 0.013750697486102581,
+          "intermediate:train/ent_coef": 0.002975414041429758,
+          "intermediate:rollout/ep_len_mean": 118.845,
+          "late:train/critic_loss": 0.01919449120759964,
+          "late:train/ent_coef": 0.003160820691846311,
+          "late:rollout/ep_len_mean": 120.51
+        },
+        "support": {
+          "early:train/critic_loss": 24,
+          "early:train/ent_coef": 24,
+          "early:rollout/ep_len_mean": 24,
+          "intermediate:train/critic_loss": 42,
+          "intermediate:train/ent_coef": 42,
+          "intermediate:rollout/ep_len_mean": 42,
+          "late:train/critic_loss": 42,
+          "late:train/ent_coef": 42,
+          "late:rollout/ep_len_mean": 41
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "5c7e8d7fd195f2976dd472cf352101a8fc28ff638857257203ccd67899597423/1": {
+        "files": {
+          "progress.csv": "f511a8bb74b81e8a6b21ad1509c6c09912376a8f9dc038107673109e95f7fbd7",
+          "eval/evaluations.npz": "396a3732b09617bff4bf6080515065698a5a734e7863827b5f5e3251b74800e3"
+        },
+        "values": {
+          "early:train/critic_loss": 0.011682077310979366,
+          "early:train/ent_coef": 0.03197057731449604,
+          "early:rollout/ep_len_mean": 67.61,
+          "intermediate:train/critic_loss": 0.01801595836877823,
+          "intermediate:train/ent_coef": 0.004855073057115078,
+          "intermediate:rollout/ep_len_mean": 80.86,
+          "late:train/critic_loss": 0.021565888077020645,
+          "late:train/ent_coef": 0.005081117153167725,
+          "late:rollout/ep_len_mean": 91.84
+        },
+        "support": {
+          "early:train/critic_loss": 32,
+          "early:train/ent_coef": 32,
+          "early:rollout/ep_len_mean": 32,
+          "intermediate:train/critic_loss": 59,
+          "intermediate:train/ent_coef": 59,
+          "intermediate:rollout/ep_len_mean": 59,
+          "late:train/critic_loss": 51,
+          "late:train/ent_coef": 51,
+          "late:rollout/ep_len_mean": 50
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "5c7e8d7fd195f2976dd472cf352101a8fc28ff638857257203ccd67899597423/2": {
+        "files": {
+          "progress.csv": "1b1ed52caae18f6bb350a9152b88db9005eb70cc53923c48513bbc6595d5e10a",
+          "eval/evaluations.npz": "b0794447feb131f36fd7dfb330fcf825e2457ea098ff549edbb4c12319c6b049"
+        },
+        "values": {
+          "early:train/critic_loss": 0.009348403662443161,
+          "early:train/ent_coef": 0.03530143201351166,
+          "early:rollout/ep_len_mean": 69.9,
+          "intermediate:train/critic_loss": 0.01682451833039522,
+          "intermediate:train/ent_coef": 0.004761622287333012,
+          "intermediate:rollout/ep_len_mean": 92.405,
+          "late:train/critic_loss": 0.0217326944693923,
+          "late:train/ent_coef": 0.004881286760792136,
+          "late:rollout/ep_len_mean": 90.02
+        },
+        "support": {
+          "early:train/critic_loss": 27,
+          "early:train/ent_coef": 27,
+          "early:rollout/ep_len_mean": 27,
+          "intermediate:train/critic_loss": 56,
+          "intermediate:train/ent_coef": 56,
+          "intermediate:rollout/ep_len_mean": 56,
+          "late:train/critic_loss": 54,
+          "late:train/ent_coef": 54,
+          "late:rollout/ep_len_mean": 53
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "62fbfc49ecf076ef9b32e90d4e53a61ee09bbee9ee2f9d93978e5022498a2616/1": {
+        "files": {
+          "progress.csv": "f4d0795113f7da558dcb70e2e4afdb2d8897b7786c1e16befedd2859b3d8110b",
+          "eval/evaluations.npz": "1e11b9d9776c6301e64f7b37f7a65d0431d131ee089bf51eaa03e7a38b99f8be"
+        },
+        "values": {
+          "early:train/critic_loss": 0.06231239065527916,
+          "early:train/ent_coef": 0.02671506069600582,
+          "early:rollout/ep_len_mean": 97.32142857142857,
+          "intermediate:train/critic_loss": 0.041347846388816833,
+          "intermediate:train/ent_coef": 0.0011022251565009356,
+          "intermediate:rollout/ep_len_mean": 119.07,
+          "late:train/critic_loss": 0.04031989723443985,
+          "late:train/ent_coef": 0.0009124796488322318,
+          "late:rollout/ep_len_mean": 130.675
+        },
+        "support": {
+          "early:train/critic_loss": 21,
+          "early:train/ent_coef": 21,
+          "early:rollout/ep_len_mean": 21,
+          "intermediate:train/critic_loss": 41,
+          "intermediate:train/ent_coef": 41,
+          "intermediate:rollout/ep_len_mean": 41,
+          "late:train/critic_loss": 37,
+          "late:train/ent_coef": 37,
+          "late:rollout/ep_len_mean": 36
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "62fbfc49ecf076ef9b32e90d4e53a61ee09bbee9ee2f9d93978e5022498a2616/2": {
+        "files": {
+          "progress.csv": "c4c1c2a75ff05a7c97e95a138f7c38ff1d072e347f260b07ae4c971fb107d2a3",
+          "eval/evaluations.npz": "8b49cbaa416f41885dac729f487c8d7e1f4f7618e32005a85b5063870123a4e3"
+        },
+        "values": {
+          "early:train/critic_loss": 0.038642123341560364,
+          "early:train/ent_coef": 0.02538113482296467,
+          "early:rollout/ep_len_mean": 106.75448717948717,
+          "intermediate:train/critic_loss": 0.03802304342389107,
+          "intermediate:train/ent_coef": 0.001192833879031241,
+          "intermediate:rollout/ep_len_mean": 119.48,
+          "late:train/critic_loss": 0.02946669515222311,
+          "late:train/ent_coef": 0.000981180986855179,
+          "late:rollout/ep_len_mean": 137.57
+        },
+        "support": {
+          "early:train/critic_loss": 18,
+          "early:train/ent_coef": 18,
+          "early:rollout/ep_len_mean": 18,
+          "intermediate:train/critic_loss": 39,
+          "intermediate:train/ent_coef": 39,
+          "intermediate:rollout/ep_len_mean": 39,
+          "late:train/critic_loss": 38,
+          "late:train/ent_coef": 38,
+          "late:rollout/ep_len_mean": 37
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "63ce0cbe932995a04df5e85f6010d3326a07e81927d9ec239fddac2f584e7ff1/1": {
+        "files": {
+          "progress.csv": "64e313aa3ace55f5ed9727798992b96e37bce14d51bed93542b306f239929e89",
+          "eval/evaluations.npz": "c5e6a5a351fbfad88c1b91ca8241776fe17cc7a10fcf0bd381e4c9eae454c083"
+        },
+        "values": {
+          "early:train/critic_loss": 0.031732089817523956,
+          "early:train/ent_coef": 0.03644661419093609,
+          "early:rollout/ep_len_mean": 71.18055555555556,
+          "intermediate:train/critic_loss": 0.022511476650834084,
+          "intermediate:train/ent_coef": 0.004321880638599396,
+          "intermediate:rollout/ep_len_mean": 111.86,
+          "late:train/critic_loss": 0.031218815594911575,
+          "late:train/ent_coef": 0.0042975470423698425,
+          "late:rollout/ep_len_mean": 115.105
+        },
+        "support": {
+          "early:train/critic_loss": 26,
+          "early:train/ent_coef": 26,
+          "early:rollout/ep_len_mean": 26,
+          "intermediate:train/critic_loss": 43,
+          "intermediate:train/ent_coef": 43,
+          "intermediate:rollout/ep_len_mean": 43,
+          "late:train/critic_loss": 45,
+          "late:train/ent_coef": 45,
+          "late:rollout/ep_len_mean": 44
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "63ce0cbe932995a04df5e85f6010d3326a07e81927d9ec239fddac2f584e7ff1/2": {
+        "files": {
+          "progress.csv": "af6a683e5d0b3c7c05369d7ac1df4690d4e0627e1002c88aa8ae616816e9e41f",
+          "eval/evaluations.npz": "45496601c1bd1a240c28cd7f63f618665cdd7709873c56874b88b26903ac9626"
+        },
+        "values": {
+          "early:train/critic_loss": 0.019491305574774742,
+          "early:train/ent_coef": 0.028666850179433823,
+          "early:rollout/ep_len_mean": 74.75,
+          "intermediate:train/critic_loss": 0.02563253976404667,
+          "intermediate:train/ent_coef": 0.004571255994960666,
+          "intermediate:rollout/ep_len_mean": 103.86,
+          "late:train/critic_loss": 0.032691724598407745,
+          "late:train/ent_coef": 0.004955627955496311,
+          "late:rollout/ep_len_mean": 124.095
+        },
+        "support": {
+          "early:train/critic_loss": 27,
+          "early:train/ent_coef": 27,
+          "early:rollout/ep_len_mean": 27,
+          "intermediate:train/critic_loss": 44,
+          "intermediate:train/ent_coef": 44,
+          "intermediate:rollout/ep_len_mean": 44,
+          "late:train/critic_loss": 41,
+          "late:train/ent_coef": 41,
+          "late:rollout/ep_len_mean": 40
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "6e4134fe6349c55cc37088e51bad5c07eb4ec71fda8a0d6a1039d68a0fb64804/1": {
+        "files": {
+          "progress.csv": "172b9ecd2b0f5b40a778e368f739e158dcf6ad3bda987e974ac31abc842f4306",
+          "eval/evaluations.npz": "840791d59562050bc40c7700730dbe938d945418b191ec5f5c39f440e2f1ff55"
+        },
+        "values": {
+          "early:train/critic_loss": 0.0771394670009613,
+          "early:train/ent_coef": 0.02762528322637081,
+          "early:rollout/ep_len_mean": 96.88461538461539,
+          "intermediate:train/critic_loss": 0.04662904515862465,
+          "intermediate:train/ent_coef": 0.002331734402105212,
+          "intermediate:rollout/ep_len_mean": 108.69,
+          "late:train/critic_loss": 0.0588940754532814,
+          "late:train/ent_coef": 0.0024359850212931633,
+          "late:rollout/ep_len_mean": 112.96000000000001
+        },
+        "support": {
+          "early:train/critic_loss": 21,
+          "early:train/ent_coef": 21,
+          "early:rollout/ep_len_mean": 21,
+          "intermediate:train/critic_loss": 45,
+          "intermediate:train/ent_coef": 45,
+          "intermediate:rollout/ep_len_mean": 45,
+          "late:train/critic_loss": 43,
+          "late:train/ent_coef": 43,
+          "late:rollout/ep_len_mean": 42
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "6e4134fe6349c55cc37088e51bad5c07eb4ec71fda8a0d6a1039d68a0fb64804/2": {
+        "files": {
+          "progress.csv": "1edc4b9f39ec779a97ca450168f6a4d826ea39022d2fcc03047472c1c36c552f",
+          "eval/evaluations.npz": "84c4166c3fa5e7bf9bfcaf6cace5402eb75bca6b5e064c9f9892142951d03c5d"
+        },
+        "values": {
+          "early:train/critic_loss": 0.049411049112677574,
+          "early:train/ent_coef": 0.026040208525955677,
+          "early:rollout/ep_len_mean": 87.7326203208556,
+          "intermediate:train/critic_loss": 0.04405634105205536,
+          "intermediate:train/ent_coef": 0.0018801805563271046,
+          "intermediate:rollout/ep_len_mean": 115.78,
+          "late:train/critic_loss": 0.05236087925732136,
+          "late:train/ent_coef": 0.001976983156055212,
+          "late:rollout/ep_len_mean": 118.12
+        },
+        "support": {
+          "early:train/critic_loss": 22,
+          "early:train/ent_coef": 22,
+          "early:rollout/ep_len_mean": 22,
+          "intermediate:train/critic_loss": 42,
+          "intermediate:train/ent_coef": 42,
+          "intermediate:rollout/ep_len_mean": 42,
+          "late:train/critic_loss": 44,
+          "late:train/ent_coef": 44,
+          "late:rollout/ep_len_mean": 43
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "738711945114a7d5a37633aec3c89bacae8c26977f776e414633aab1130655bd/1": {
+        "files": {
+          "progress.csv": "675aa7cb728f2e910de8432ed25f9077fca43d2478da202bc35763cd3542a5e7",
+          "eval/evaluations.npz": "280ecf3ced99175d4ec6e9cb914c39d8bf3dbd5c5a630b5008bd074c3ad2faf9"
+        },
+        "values": {
+          "early:train/critic_loss": 0.010488476604223251,
+          "early:train/ent_coef": 0.03767333924770355,
+          "early:rollout/ep_len_mean": 65.75,
+          "intermediate:train/critic_loss": 0.014197432436048985,
+          "intermediate:train/ent_coef": 0.004711623303592205,
+          "intermediate:rollout/ep_len_mean": 89.21000000000001,
+          "late:train/critic_loss": 0.0166018046438694,
+          "late:train/ent_coef": 0.004760831594467163,
+          "late:rollout/ep_len_mean": 103.58500000000001
+        },
+        "support": {
+          "early:train/critic_loss": 29,
+          "early:train/ent_coef": 29,
+          "early:rollout/ep_len_mean": 29,
+          "intermediate:train/critic_loss": 56,
+          "intermediate:train/ent_coef": 56,
+          "intermediate:rollout/ep_len_mean": 56,
+          "late:train/critic_loss": 49,
+          "late:train/ent_coef": 49,
+          "late:rollout/ep_len_mean": 48
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "738711945114a7d5a37633aec3c89bacae8c26977f776e414633aab1130655bd/2": {
+        "files": {
+          "progress.csv": "6cd991c9e1941d6d11d836749b3f6c41f2d31103ae377f75e55b0cb0043bc9d7",
+          "eval/evaluations.npz": "b017aa374aaae168d7346b0b2a6d34ec71ff3da89e56535d2a6d8c659e6d03c6"
+        },
+        "values": {
+          "early:train/critic_loss": 0.009124288335442543,
+          "early:train/ent_coef": 0.032171037048101425,
+          "early:rollout/ep_len_mean": 63.61,
+          "intermediate:train/critic_loss": 0.016654329374432564,
+          "intermediate:train/ent_coef": 0.005251377355307341,
+          "intermediate:rollout/ep_len_mean": 89.14,
+          "late:train/critic_loss": 0.020794440060853958,
+          "late:train/ent_coef": 0.004882551031187177,
+          "late:rollout/ep_len_mean": 104.96
+        },
+        "support": {
+          "early:train/critic_loss": 31,
+          "early:train/ent_coef": 31,
+          "early:rollout/ep_len_mean": 31,
+          "intermediate:train/critic_loss": 52,
+          "intermediate:train/ent_coef": 52,
+          "intermediate:rollout/ep_len_mean": 52,
+          "late:train/critic_loss": 52,
+          "late:train/ent_coef": 52,
+          "late:rollout/ep_len_mean": 51
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "738d7cfb11d3be39cefd662f825ed033bdaf6ffc909a967068f2a284f5e5e218/1": {
+        "files": {
+          "progress.csv": "3b914db3dba772117929bc5094ca807c892e461452552e6ffc595cdd1e014452",
+          "eval/evaluations.npz": "d6edbdd1bfb364e47175d8716fdc1351c6cf0f0c16b5198f6381b5d372cbd12b"
+        },
+        "values": {
+          "early:train/critic_loss": 0.06448346376419067,
+          "early:train/ent_coef": 0.028573679737746716,
+          "early:rollout/ep_len_mean": 90.22916666666666,
+          "intermediate:train/critic_loss": 0.04989992268383503,
+          "intermediate:train/ent_coef": 0.0024411141639575362,
+          "intermediate:rollout/ep_len_mean": 114.965,
+          "late:train/critic_loss": 0.04769786261022091,
+          "late:train/ent_coef": 0.002447962877340615,
+          "late:rollout/ep_len_mean": 122.56
+        },
+        "support": {
+          "early:train/critic_loss": 22,
+          "early:train/ent_coef": 22,
+          "early:rollout/ep_len_mean": 22,
+          "intermediate:train/critic_loss": 42,
+          "intermediate:train/ent_coef": 42,
+          "intermediate:rollout/ep_len_mean": 42,
+          "late:train/critic_loss": 42,
+          "late:train/ent_coef": 42,
+          "late:rollout/ep_len_mean": 41
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "738d7cfb11d3be39cefd662f825ed033bdaf6ffc909a967068f2a284f5e5e218/2": {
+        "files": {
+          "progress.csv": "150e6d23cba4714b46fcdbd2828aa7c2f4397de9724079a9a2666eb5a6c00135",
+          "eval/evaluations.npz": "52bfb1be2df198213a4387f1ef9715421ed76ef11e4415fbc8f76632a88cda2a"
+        },
+        "values": {
+          "early:train/critic_loss": 0.04039394110441208,
+          "early:train/ent_coef": 0.026691917330026627,
+          "early:rollout/ep_len_mean": 96.27083333333333,
+          "intermediate:train/critic_loss": 0.050651535391807556,
+          "intermediate:train/ent_coef": 0.0029585720039904118,
+          "intermediate:rollout/ep_len_mean": 109.46,
+          "late:train/critic_loss": 0.05712609179317951,
+          "late:train/ent_coef": 0.0037425789050757885,
+          "late:rollout/ep_len_mean": 125.71
+        },
+        "support": {
+          "early:train/critic_loss": 21,
+          "early:train/ent_coef": 21,
+          "early:rollout/ep_len_mean": 21,
+          "intermediate:train/critic_loss": 43,
+          "intermediate:train/ent_coef": 43,
+          "intermediate:rollout/ep_len_mean": 43,
+          "late:train/critic_loss": 40,
+          "late:train/ent_coef": 40,
+          "late:rollout/ep_len_mean": 39
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "797ee69f4518d313bf541e71cd5e5575fe8996ec53953595be25994d77d564a5/1": {
+        "files": {
+          "progress.csv": "e9bd90741b48d7ef9ffe444ae97a7660a2a807b91cae8d1bb200078f4c6ea09a",
+          "eval/evaluations.npz": "8dcfacb233fda80d2b7b084b073e12076ba6841ba20565ffb9d7acb69ee2da9b"
+        },
+        "values": {
+          "early:train/critic_loss": 0.045198678970336914,
+          "early:train/ent_coef": 0.02830597199499607,
+          "early:rollout/ep_len_mean": 98.85416666666667,
+          "intermediate:train/critic_loss": 0.05253728851675987,
+          "intermediate:train/ent_coef": 0.0025764277670532465,
+          "intermediate:rollout/ep_len_mean": 111.155,
+          "late:train/critic_loss": 0.05797713249921799,
+          "late:train/ent_coef": 0.0028650874737650156,
+          "late:rollout/ep_len_mean": 119.56
+        },
+        "support": {
+          "early:train/critic_loss": 21,
+          "early:train/ent_coef": 21,
+          "early:rollout/ep_len_mean": 21,
+          "intermediate:train/critic_loss": 42,
+          "intermediate:train/ent_coef": 42,
+          "intermediate:rollout/ep_len_mean": 42,
+          "late:train/critic_loss": 43,
+          "late:train/ent_coef": 43,
+          "late:rollout/ep_len_mean": 42
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "797ee69f4518d313bf541e71cd5e5575fe8996ec53953595be25994d77d564a5/2": {
+        "files": {
+          "progress.csv": "be10a8f2f33912d3e35e0eef8af76edeba2c9b3801bfd4040a8a340710f94143",
+          "eval/evaluations.npz": "043e8a15e47349cee831c7e0f047be0a553849e279dcdde736178014d13a8faf"
+        },
+        "values": {
+          "early:train/critic_loss": 0.05981879308819771,
+          "early:train/ent_coef": 0.026256578043103218,
+          "early:rollout/ep_len_mean": 94.1,
+          "intermediate:train/critic_loss": 0.052793897688388824,
+          "intermediate:train/ent_coef": 0.002209921833127737,
+          "intermediate:rollout/ep_len_mean": 109.15,
+          "late:train/critic_loss": 0.04727615416049957,
+          "late:train/ent_coef": 0.0025793621316552162,
+          "late:rollout/ep_len_mean": 122.815
+        },
+        "support": {
+          "early:train/critic_loss": 21,
+          "early:train/ent_coef": 21,
+          "early:rollout/ep_len_mean": 21,
+          "intermediate:train/critic_loss": 45,
+          "intermediate:train/ent_coef": 45,
+          "intermediate:rollout/ep_len_mean": 45,
+          "late:train/critic_loss": 39,
+          "late:train/ent_coef": 39,
+          "late:rollout/ep_len_mean": 38
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "818d571f710513335a04bc27863b1799355efb12b1c60c46a3b913803eb409cd/1": {
+        "files": {
+          "progress.csv": "6d464caaf51c33c089973d2c23d00c9015ae948ab6de13e6b1823c6e36731a15",
+          "eval/evaluations.npz": "0aee558594b295a20b8abd0bc3d6fc4d6ffc603b4362b2172c9820e8c78099c4"
+        },
+        "values": {
+          "early:train/critic_loss": 0.06366787664592266,
+          "early:train/ent_coef": 0.02913725096732378,
+          "early:rollout/ep_len_mean": 91.11759868421052,
+          "intermediate:train/critic_loss": 0.051817722618579865,
+          "intermediate:train/ent_coef": 0.003353740321472287,
+          "intermediate:rollout/ep_len_mean": 106.24,
+          "late:train/critic_loss": 0.06104545295238495,
+          "late:train/ent_coef": 0.0034804721362888813,
+          "late:rollout/ep_len_mean": 115.82
+        },
+        "support": {
+          "early:train/critic_loss": 22,
+          "early:train/ent_coef": 22,
+          "early:rollout/ep_len_mean": 22,
+          "intermediate:train/critic_loss": 45,
+          "intermediate:train/ent_coef": 45,
+          "intermediate:rollout/ep_len_mean": 45,
+          "late:train/critic_loss": 43,
+          "late:train/ent_coef": 43,
+          "late:rollout/ep_len_mean": 42
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "818d571f710513335a04bc27863b1799355efb12b1c60c46a3b913803eb409cd/2": {
+        "files": {
+          "progress.csv": "c2e17172bf314e22e45ffa453b46fb09584e4d1f9a0f90215c4f5e377f03e7a5",
+          "eval/evaluations.npz": "a9e7d5d49e1a530509bbc9466be5742eddc3936b161964ed253a15fb8cba4d2c"
+        },
+        "values": {
+          "early:train/critic_loss": 0.06433861702680588,
+          "early:train/ent_coef": 0.027177801355719566,
+          "early:rollout/ep_len_mean": 81.85227272727273,
+          "intermediate:train/critic_loss": 0.0557355135679245,
+          "intermediate:train/ent_coef": 0.002723626443184912,
+          "intermediate:rollout/ep_len_mean": 102.18,
+          "late:train/critic_loss": 0.05826525390148163,
+          "late:train/ent_coef": 0.0028976048342883587,
+          "late:rollout/ep_len_mean": 107.4
+        },
+        "support": {
+          "early:train/critic_loss": 25,
+          "early:train/ent_coef": 25,
+          "early:rollout/ep_len_mean": 25,
+          "intermediate:train/critic_loss": 48,
+          "intermediate:train/ent_coef": 48,
+          "intermediate:rollout/ep_len_mean": 48,
+          "late:train/critic_loss": 44,
+          "late:train/ent_coef": 44,
+          "late:rollout/ep_len_mean": 43
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "818e8d53fd542719a21ea30fda6a8c970c0b3d6936082c4b9076764556521677/1": {
+        "files": {
+          "progress.csv": "7c3bb633ab09f12a5850c9788462d2991f5109379b717e4e935be1c506a063be",
+          "eval/evaluations.npz": "037d6cb25cbdc68e8cd1435ff6618e1b7d39753434f47d374f12ee2b288c6f91"
+        },
+        "values": {
+          "early:train/critic_loss": 0.05318272113800049,
+          "early:train/ent_coef": 0.033524882048368454,
+          "early:rollout/ep_len_mean": 84.9625,
+          "intermediate:train/critic_loss": 0.04292321763932705,
+          "intermediate:train/ent_coef": 0.00283276429399848,
+          "intermediate:rollout/ep_len_mean": 119.27000000000001,
+          "late:train/critic_loss": 0.03915724158287048,
+          "late:train/ent_coef": 0.0027253704611212015,
+          "late:rollout/ep_len_mean": 132.54500000000002
+        },
+        "support": {
+          "early:train/critic_loss": 22,
+          "early:train/ent_coef": 22,
+          "early:rollout/ep_len_mean": 22,
+          "intermediate:train/critic_loss": 42,
+          "intermediate:train/ent_coef": 42,
+          "intermediate:rollout/ep_len_mean": 42,
+          "late:train/critic_loss": 35,
+          "late:train/ent_coef": 35,
+          "late:rollout/ep_len_mean": 34
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "818e8d53fd542719a21ea30fda6a8c970c0b3d6936082c4b9076764556521677/2": {
+        "files": {
+          "progress.csv": "daf8e3c38b8821ee56621dae4420e238352f33a65376e582f631956955e9f57d",
+          "eval/evaluations.npz": "73bcd20498e7c36160d59dd453a369a7c9b2326f7c295106c5fbd73937c689cc"
+        },
+        "values": {
+          "early:train/critic_loss": 0.041226577013731,
+          "early:train/ent_coef": 0.030069946311414242,
+          "early:rollout/ep_len_mean": 85.2,
+          "intermediate:train/critic_loss": 0.05552130565047264,
+          "intermediate:train/ent_coef": 0.002619595848955214,
+          "intermediate:rollout/ep_len_mean": 106.395,
+          "late:train/critic_loss": 0.06009437143802643,
+          "late:train/ent_coef": 0.002769042388536036,
+          "late:rollout/ep_len_mean": 117.82
+        },
+        "support": {
+          "early:train/critic_loss": 22,
+          "early:train/ent_coef": 22,
+          "early:rollout/ep_len_mean": 22,
+          "intermediate:train/critic_loss": 46,
+          "intermediate:train/ent_coef": 46,
+          "intermediate:rollout/ep_len_mean": 46,
+          "late:train/critic_loss": 40,
+          "late:train/ent_coef": 40,
+          "late:rollout/ep_len_mean": 39
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "9d8e20b94c33e6e198044c82d0cc518f5a19165405049e14e852977228c79949/1": {
+        "files": {
+          "progress.csv": "b788401268d352ad412e0bcc4230efafd8da04d3ce3a312ca09d7fc69936d498",
+          "eval/evaluations.npz": "7d1241e8021594bdc8825efacd0e1b252c4919f0c2c4a53739e545af9efd1bba"
+        },
+        "values": {
+          "early:train/critic_loss": 0.01845754310488701,
+          "early:train/ent_coef": 0.03202381730079651,
+          "early:rollout/ep_len_mean": 77.75,
+          "intermediate:train/critic_loss": 0.017021749168634415,
+          "intermediate:train/ent_coef": 0.0035601663403213024,
+          "intermediate:rollout/ep_len_mean": 106.92,
+          "late:train/critic_loss": 0.017222500406205654,
+          "late:train/ent_coef": 0.003191154100932181,
+          "late:rollout/ep_len_mean": 112.98
+        },
+        "support": {
+          "early:train/critic_loss": 25,
+          "early:train/ent_coef": 25,
+          "early:rollout/ep_len_mean": 25,
+          "intermediate:train/critic_loss": 47,
+          "intermediate:train/ent_coef": 47,
+          "intermediate:rollout/ep_len_mean": 47,
+          "late:train/critic_loss": 44,
+          "late:train/ent_coef": 44,
+          "late:rollout/ep_len_mean": 43
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "9d8e20b94c33e6e198044c82d0cc518f5a19165405049e14e852977228c79949/2": {
+        "files": {
+          "progress.csv": "2088d8189f2d5c7228e3d9f6f511950cf58fece4cb6acbe01b2b3be033b30cc3",
+          "eval/evaluations.npz": "0b12d846046b4869f076386d6e1cc58aa114fb6187b1efc52884cb1a28fdde2b"
+        },
+        "values": {
+          "early:train/critic_loss": 0.010410486720502377,
+          "early:train/ent_coef": 0.027223829180002213,
+          "early:rollout/ep_len_mean": 102.42575757575757,
+          "intermediate:train/critic_loss": 0.01436670497059822,
+          "intermediate:train/ent_coef": 0.00313558429479599,
+          "intermediate:rollout/ep_len_mean": 129.42,
+          "late:train/critic_loss": 0.01786547526717186,
+          "late:train/ent_coef": 0.0031505058286711574,
+          "late:rollout/ep_len_mean": 118.39
+        },
+        "support": {
+          "early:train/critic_loss": 18,
+          "early:train/ent_coef": 18,
+          "early:rollout/ep_len_mean": 18,
+          "intermediate:train/critic_loss": 39,
+          "intermediate:train/ent_coef": 39,
+          "intermediate:rollout/ep_len_mean": 39,
+          "late:train/critic_loss": 44,
+          "late:train/ent_coef": 44,
+          "late:rollout/ep_len_mean": 43
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "a84eb2a6ccc7eddeb754c6ce418364c8a980f116a33d662d8535d2881b06653c/1": {
+        "files": {
+          "progress.csv": "ae7f13830079221c513992f843fafb474fc6e1462bcc18a01a8f271beca490ee",
+          "eval/evaluations.npz": "4807604a88ca5d7b853e952eeaa4cba3d27f9bee7c7733d4c3dec664ff3fb57e"
+        },
+        "values": {
+          "early:train/critic_loss": 0.030773671343922615,
+          "early:train/ent_coef": 0.03500719368457794,
+          "early:rollout/ep_len_mean": 71.18181818181819,
+          "intermediate:train/critic_loss": 0.024799889884889126,
+          "intermediate:train/ent_coef": 0.0049524190835654736,
+          "intermediate:rollout/ep_len_mean": 103.015,
+          "late:train/critic_loss": 0.026302337646484375,
+          "late:train/ent_coef": 0.004541473928838968,
+          "late:rollout/ep_len_mean": 114.725
+        },
+        "support": {
+          "early:train/critic_loss": 29,
+          "early:train/ent_coef": 29,
+          "early:rollout/ep_len_mean": 29,
+          "intermediate:train/critic_loss": 46,
+          "intermediate:train/ent_coef": 46,
+          "intermediate:rollout/ep_len_mean": 46,
+          "late:train/critic_loss": 43,
+          "late:train/ent_coef": 43,
+          "late:rollout/ep_len_mean": 42
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "a84eb2a6ccc7eddeb754c6ce418364c8a980f116a33d662d8535d2881b06653c/2": {
+        "files": {
+          "progress.csv": "472188fb4993a152c4da996402657c76b322d57080622900955c804c9c3e0c9c",
+          "eval/evaluations.npz": "08482938d6e8c3fb75c6cf2587e0bf1d0a2a82fc6ef7e827fd6f92661013931b"
+        },
+        "values": {
+          "early:train/critic_loss": 0.015403945930302143,
+          "early:train/ent_coef": 0.03119642473757267,
+          "early:rollout/ep_len_mean": 85.375,
+          "intermediate:train/critic_loss": 0.019079171121120453,
+          "intermediate:train/ent_coef": 0.003882084507495165,
+          "intermediate:rollout/ep_len_mean": 123.64,
+          "late:train/critic_loss": 0.02347290050238371,
+          "late:train/ent_coef": 0.003588706604205072,
+          "late:rollout/ep_len_mean": 112.66
+        },
+        "support": {
+          "early:train/critic_loss": 21,
+          "early:train/ent_coef": 21,
+          "early:rollout/ep_len_mean": 21,
+          "intermediate:train/critic_loss": 43,
+          "intermediate:train/ent_coef": 43,
+          "intermediate:rollout/ep_len_mean": 43,
+          "late:train/critic_loss": 42,
+          "late:train/ent_coef": 42,
+          "late:rollout/ep_len_mean": 41
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "b61f5b34cca13c5ab84778da686e58c201a36bd30fcc39e16c622e3e37b26a1d/1": {
+        "files": {
+          "progress.csv": "268ac3d339f4f3ac0c44c9e736b4df7eb8b0cc37326928a5ea9319aafba19646",
+          "eval/evaluations.npz": "364b60e5d24304517ed001524c721841be54bf93d4944376d9666b35e8954fbf"
+        },
+        "values": {
+          "early:train/critic_loss": 0.012688305228948593,
+          "early:train/ent_coef": 0.03550823777914047,
+          "early:rollout/ep_len_mean": 61.03125,
+          "intermediate:train/critic_loss": 0.015662601217627525,
+          "intermediate:train/ent_coef": 0.004694321425631642,
+          "intermediate:rollout/ep_len_mean": 95.875,
+          "late:train/critic_loss": 0.017194686457514763,
+          "late:train/ent_coef": 0.004284221213310957,
+          "late:rollout/ep_len_mean": 96.99
+        },
+        "support": {
+          "early:train/critic_loss": 33,
+          "early:train/ent_coef": 33,
+          "early:rollout/ep_len_mean": 33,
+          "intermediate:train/critic_loss": 50,
+          "intermediate:train/ent_coef": 50,
+          "intermediate:rollout/ep_len_mean": 50,
+          "late:train/critic_loss": 48,
+          "late:train/ent_coef": 48,
+          "late:rollout/ep_len_mean": 47
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "b61f5b34cca13c5ab84778da686e58c201a36bd30fcc39e16c622e3e37b26a1d/2": {
+        "files": {
+          "progress.csv": "1cf53c155a96b5952468ef34261282815e64d959007d988d81027ddacca9dc9f",
+          "eval/evaluations.npz": "b217de0e836fccf5578ea7b1099ca7371598fbeaf4687252afa9e8d6c6c39754"
+        },
+        "values": {
+          "early:train/critic_loss": 0.0085906982421875,
+          "early:train/ent_coef": 0.03286712244153023,
+          "early:rollout/ep_len_mean": 62.49,
+          "intermediate:train/critic_loss": 0.01558496430516243,
+          "intermediate:train/ent_coef": 0.004567408934235573,
+          "intermediate:rollout/ep_len_mean": 86.73,
+          "late:train/critic_loss": 0.02152051031589508,
+          "late:train/ent_coef": 0.0051093073561787605,
+          "late:rollout/ep_len_mean": 99.13
+        },
+        "support": {
+          "early:train/critic_loss": 31,
+          "early:train/ent_coef": 31,
+          "early:rollout/ep_len_mean": 31,
+          "intermediate:train/critic_loss": 57,
+          "intermediate:train/ent_coef": 57,
+          "intermediate:rollout/ep_len_mean": 57,
+          "late:train/critic_loss": 47,
+          "late:train/ent_coef": 47,
+          "late:rollout/ep_len_mean": 46
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "c3ba895818fe90e2fa256ef24c674a828df2e44930707957d107534e4629c39b/1": {
+        "files": {
+          "progress.csv": "a9589cd2e439fa99d7f8b9bd5f037a958f616708397ba2acb65907538b050d9b",
+          "eval/evaluations.npz": "0d0e1e94c84b0bba322535a551640467b5a8c49d19cf63f4fc596f7e7cf0e88a"
+        },
+        "values": {
+          "early:train/critic_loss": 0.05363138020038605,
+          "early:train/ent_coef": 0.026653800159692764,
+          "early:rollout/ep_len_mean": 85.6,
+          "intermediate:train/critic_loss": 0.03205530345439911,
+          "intermediate:train/ent_coef": 0.003702063113451004,
+          "intermediate:rollout/ep_len_mean": 109.87,
+          "late:train/critic_loss": 0.025758109986782074,
+          "late:train/ent_coef": 0.0036850760225206614,
+          "late:rollout/ep_len_mean": 121.69
+        },
+        "support": {
+          "early:train/critic_loss": 25,
+          "early:train/ent_coef": 25,
+          "early:rollout/ep_len_mean": 25,
+          "intermediate:train/critic_loss": 45,
+          "intermediate:train/ent_coef": 45,
+          "intermediate:rollout/ep_len_mean": 45,
+          "late:train/critic_loss": 41,
+          "late:train/ent_coef": 41,
+          "late:rollout/ep_len_mean": 40
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "c3ba895818fe90e2fa256ef24c674a828df2e44930707957d107534e4629c39b/2": {
+        "files": {
+          "progress.csv": "7eb2d5c22676abff2eb6e0754ee41a1a854b4113fca74538d8383e0aae9121f4",
+          "eval/evaluations.npz": "a98a4d4e7a70c8a73bb9cd30cd5950c8079cf7c110d67591f21e8fa53ed1bd2a"
+        },
+        "values": {
+          "early:train/critic_loss": 0.037347033619880676,
+          "early:train/ent_coef": 0.027292948216199875,
+          "early:rollout/ep_len_mean": 92.31666666666666,
+          "intermediate:train/critic_loss": 0.029404234141111374,
+          "intermediate:train/ent_coef": 0.003409812692552805,
+          "intermediate:rollout/ep_len_mean": 113.26,
+          "late:train/critic_loss": 0.024797778576612473,
+          "late:train/ent_coef": 0.0031421040184795856,
+          "late:rollout/ep_len_mean": 115.18
+        },
+        "support": {
+          "early:train/critic_loss": 21,
+          "early:train/ent_coef": 21,
+          "early:rollout/ep_len_mean": 21,
+          "intermediate:train/critic_loss": 43,
+          "intermediate:train/ent_coef": 43,
+          "intermediate:rollout/ep_len_mean": 43,
+          "late:train/critic_loss": 43,
+          "late:train/ent_coef": 43,
+          "late:rollout/ep_len_mean": 42
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "d5831e55da4d91579ee1a7cad78f275650c4f7a09717bc415159aa6a4d303e73/1": {
+        "files": {
+          "progress.csv": "d4cda080715ca3adac28842b96582f2fbe09108dd581c60a4f1e1600048e67d4",
+          "eval/evaluations.npz": "15f535fddb751597bdd66f4a825ba31e74ace247b600c6f713d8dae550ab6863"
+        },
+        "values": {
+          "early:train/critic_loss": 0.019364314153790474,
+          "early:train/ent_coef": 0.02852732688188553,
+          "early:rollout/ep_len_mean": 74.93055555555556,
+          "intermediate:train/critic_loss": 0.02497194893658161,
+          "intermediate:train/ent_coef": 0.004708046093583107,
+          "intermediate:rollout/ep_len_mean": 96.37,
+          "late:train/critic_loss": 0.026290412060916424,
+          "late:train/ent_coef": 0.004656343953683972,
+          "late:rollout/ep_len_mean": 101.17
+        },
+        "support": {
+          "early:train/critic_loss": 29,
+          "early:train/ent_coef": 29,
+          "early:rollout/ep_len_mean": 29,
+          "intermediate:train/critic_loss": 51,
+          "intermediate:train/ent_coef": 51,
+          "intermediate:rollout/ep_len_mean": 51,
+          "late:train/critic_loss": 50,
+          "late:train/ent_coef": 50,
+          "late:rollout/ep_len_mean": 49
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "d5831e55da4d91579ee1a7cad78f275650c4f7a09717bc415159aa6a4d303e73/2": {
+        "files": {
+          "progress.csv": "7f5960b6fe10505e460f32aaa1399ec1352586cad2dd0d354b891a75f8902c9d",
+          "eval/evaluations.npz": "824230fc75c9d5460dcfa0a9c86bf9b759e5964a730eee066d7c8c95169c9eb5"
+        },
+        "values": {
+          "early:train/critic_loss": 0.018015293404459953,
+          "early:train/ent_coef": 0.03053547814488411,
+          "early:rollout/ep_len_mean": 75.45588235294117,
+          "intermediate:train/critic_loss": 0.027126602828502655,
+          "intermediate:train/ent_coef": 0.004876658320426941,
+          "intermediate:rollout/ep_len_mean": 99.22,
+          "late:train/critic_loss": 0.03730921447277069,
+          "late:train/ent_coef": 0.0054987831972539425,
+          "late:rollout/ep_len_mean": 105.375
+        },
+        "support": {
+          "early:train/critic_loss": 25,
+          "early:train/ent_coef": 25,
+          "early:rollout/ep_len_mean": 25,
+          "intermediate:train/critic_loss": 49,
+          "intermediate:train/ent_coef": 49,
+          "intermediate:rollout/ep_len_mean": 49,
+          "late:train/critic_loss": 49,
+          "late:train/ent_coef": 49,
+          "late:rollout/ep_len_mean": 48
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "d9795085d56265d96bd214ce675422d3bfb4badf840ebd631b02ebf96b7e581a/1": {
+        "files": {
+          "progress.csv": "c1d0260a8af662345d69df11486ab2d33277a2dc7df1e20aaac7dd51a39ff082",
+          "eval/evaluations.npz": "85b5e2cc27b545db116075cde9ee181d640810fa2a78d5827eff014227358f5e"
+        },
+        "values": {
+          "early:train/critic_loss": 0.03527449443936348,
+          "early:train/ent_coef": 0.031904629431664944,
+          "early:rollout/ep_len_mean": 76.16764705882352,
+          "intermediate:train/critic_loss": 0.024844621308147907,
+          "intermediate:train/ent_coef": 0.003830491448752582,
+          "intermediate:rollout/ep_len_mean": 106.175,
+          "late:train/critic_loss": 0.02275887317955494,
+          "late:train/ent_coef": 0.003606355865485966,
+          "late:rollout/ep_len_mean": 120.34
+        },
+        "support": {
+          "early:train/critic_loss": 26,
+          "early:train/ent_coef": 26,
+          "early:rollout/ep_len_mean": 26,
+          "intermediate:train/critic_loss": 44,
+          "intermediate:train/ent_coef": 44,
+          "intermediate:rollout/ep_len_mean": 44,
+          "late:train/critic_loss": 42,
+          "late:train/ent_coef": 42,
+          "late:rollout/ep_len_mean": 41
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "d9795085d56265d96bd214ce675422d3bfb4badf840ebd631b02ebf96b7e581a/2": {
+        "files": {
+          "progress.csv": "861cfd90081542e0ddd60f244f419c7fc69b74815682280f47259857d56e0cb7",
+          "eval/evaluations.npz": "b7a9a27e100ba8a1f437d2330d13ace0c429f782a98954d1f76a0327175e8a3a"
+        },
+        "values": {
+          "early:train/critic_loss": 0.029970902018249035,
+          "early:train/ent_coef": 0.029155241325497627,
+          "early:rollout/ep_len_mean": 68.935,
+          "intermediate:train/critic_loss": 0.0331253856420517,
+          "intermediate:train/ent_coef": 0.0049799103289842606,
+          "intermediate:rollout/ep_len_mean": 95.17,
+          "late:train/critic_loss": 0.03218192607164383,
+          "late:train/ent_coef": 0.004507019184529781,
+          "late:rollout/ep_len_mean": 111.05
+        },
+        "support": {
+          "early:train/critic_loss": 28,
+          "early:train/ent_coef": 28,
+          "early:rollout/ep_len_mean": 28,
+          "intermediate:train/critic_loss": 53,
+          "intermediate:train/ent_coef": 53,
+          "intermediate:rollout/ep_len_mean": 53,
+          "late:train/critic_loss": 42,
+          "late:train/ent_coef": 42,
+          "late:rollout/ep_len_mean": 41
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "e5b4ae93016728a9143b8b5edcfadec751360ca8738ee7b99b29334a79aa3ca9/1": {
+        "files": {
+          "progress.csv": "8fdf3453552ec9564f80e30359fa494edcd84d0712f3d74a67bfd0123b0e72a2",
+          "eval/evaluations.npz": "046a333325fef9bdb6805e699221e2809451a5cc4f7f1b7a7dbb9102fda95020"
+        },
+        "values": {
+          "early:train/critic_loss": 0.06740765273571014,
+          "early:train/ent_coef": 0.0331687368452549,
+          "early:rollout/ep_len_mean": 86.90982972136223,
+          "intermediate:train/critic_loss": 0.06178634986281395,
+          "intermediate:train/ent_coef": 0.002414984512142837,
+          "intermediate:rollout/ep_len_mean": 109.345,
+          "late:train/critic_loss": 0.06014125421643257,
+          "late:train/ent_coef": 0.002263277303427458,
+          "late:rollout/ep_len_mean": 131.475
+        },
+        "support": {
+          "early:train/critic_loss": 22,
+          "early:train/ent_coef": 22,
+          "early:rollout/ep_len_mean": 22,
+          "intermediate:train/critic_loss": 42,
+          "intermediate:train/ent_coef": 42,
+          "intermediate:rollout/ep_len_mean": 42,
+          "late:train/critic_loss": 37,
+          "late:train/ent_coef": 37,
+          "late:rollout/ep_len_mean": 36
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "e5b4ae93016728a9143b8b5edcfadec751360ca8738ee7b99b29334a79aa3ca9/2": {
+        "files": {
+          "progress.csv": "d4bb79fba9a6a08f81e1dab9a3796075f260795bf0f051c5988dc9b86aed7194",
+          "eval/evaluations.npz": "fce667d1a3960b4aac72c642467c39d3d30cf0f573cfc254750c08d767b34e63"
+        },
+        "values": {
+          "early:train/critic_loss": 0.03837248310446739,
+          "early:train/ent_coef": 0.020546188578009605,
+          "early:rollout/ep_len_mean": 99.99,
+          "intermediate:train/critic_loss": 0.0449073389172554,
+          "intermediate:train/ent_coef": 0.0020031797466799617,
+          "intermediate:rollout/ep_len_mean": 104.68,
+          "late:train/critic_loss": 0.04918711632490158,
+          "late:train/ent_coef": 0.0022216400830075145,
+          "late:rollout/ep_len_mean": 128.33
+        },
+        "support": {
+          "early:train/critic_loss": 21,
+          "early:train/ent_coef": 21,
+          "early:rollout/ep_len_mean": 21,
+          "intermediate:train/critic_loss": 42,
+          "intermediate:train/ent_coef": 42,
+          "intermediate:rollout/ep_len_mean": 42,
+          "late:train/critic_loss": 38,
+          "late:train/ent_coef": 38,
+          "late:rollout/ep_len_mean": 37
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "e7a801735b947a4c94db7f231623e581183d4a25935402b31389db18e65feaa8/1": {
+        "files": {
+          "progress.csv": "3c04314e546299cb9d598a683d03ea646f059076134b17103d6cbff7e5fac2ce",
+          "eval/evaluations.npz": "6f0a608eebafc077d7144fa912d9587083a6549c769a8acad259f4652e4a32ac"
+        },
+        "values": {
+          "early:train/critic_loss": 0.009253417607396841,
+          "early:train/ent_coef": 0.03175968490540981,
+          "early:rollout/ep_len_mean": 63.19978260869566,
+          "intermediate:train/critic_loss": 0.017036822624504566,
+          "intermediate:train/ent_coef": 0.004788663703948259,
+          "intermediate:rollout/ep_len_mean": 90.61,
+          "late:train/critic_loss": 0.019465780816972256,
+          "late:train/ent_coef": 0.004746545339003205,
+          "late:rollout/ep_len_mean": 98.69
+        },
+        "support": {
+          "early:train/critic_loss": 34,
+          "early:train/ent_coef": 34,
+          "early:rollout/ep_len_mean": 34,
+          "intermediate:train/critic_loss": 54,
+          "intermediate:train/ent_coef": 54,
+          "intermediate:rollout/ep_len_mean": 54,
+          "late:train/critic_loss": 52,
+          "late:train/ent_coef": 52,
+          "late:rollout/ep_len_mean": 51
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "e7a801735b947a4c94db7f231623e581183d4a25935402b31389db18e65feaa8/2": {
+        "files": {
+          "progress.csv": "13d30afbbecc77f3d40453c63f430613280b0517790635a13f57ff104ed55262",
+          "eval/evaluations.npz": "e6c4b2cfed1d3ae7604cd1e23a4ef23bf58b921afea3a8b5d02b0c78a671896b"
+        },
+        "values": {
+          "early:train/critic_loss": 0.008006173186004162,
+          "early:train/ent_coef": 0.0323741901665926,
+          "early:rollout/ep_len_mean": 56.215,
+          "intermediate:train/critic_loss": 0.016546334140002728,
+          "intermediate:train/ent_coef": 0.005068885860964656,
+          "intermediate:rollout/ep_len_mean": 87.72,
+          "late:train/critic_loss": 0.01847269758582115,
+          "late:train/ent_coef": 0.0049486286006867886,
+          "late:rollout/ep_len_mean": 108.14500000000001
+        },
+        "support": {
+          "early:train/critic_loss": 34,
+          "early:train/ent_coef": 34,
+          "early:rollout/ep_len_mean": 34,
+          "intermediate:train/critic_loss": 54,
+          "intermediate:train/ent_coef": 54,
+          "intermediate:rollout/ep_len_mean": 54,
+          "late:train/critic_loss": 47,
+          "late:train/ent_coef": 47,
+          "late:rollout/ep_len_mean": 46
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "f7903b7b2e6f8a732ff84dc52d5b21bc44f2a87923c461c991224685842b6914/1": {
+        "files": {
+          "progress.csv": "80fc95965f644f440f258a67b539a59f2413d53e1492aa22b8023ef8ad86317e",
+          "eval/evaluations.npz": "96338f237a2bb7a239a63d0d0b35de74bb646ecef9b3775892739a0458ea2d18"
+        },
+        "values": {
+          "early:train/critic_loss": 0.009305889252573252,
+          "early:train/ent_coef": 0.036701420322060585,
+          "early:rollout/ep_len_mean": 62.45954545454545,
+          "intermediate:train/critic_loss": 0.016805460676550865,
+          "intermediate:train/ent_coef": 0.005129117518663406,
+          "intermediate:rollout/ep_len_mean": 82.94,
+          "late:train/critic_loss": 0.01903606206178665,
+          "late:train/ent_coef": 0.004924197681248188,
+          "late:rollout/ep_len_mean": 88.35499999999999
+        },
+        "support": {
+          "early:train/critic_loss": 32,
+          "early:train/ent_coef": 32,
+          "early:rollout/ep_len_mean": 32,
+          "intermediate:train/critic_loss": 60,
+          "intermediate:train/ent_coef": 60,
+          "intermediate:rollout/ep_len_mean": 60,
+          "late:train/critic_loss": 55,
+          "late:train/ent_coef": 55,
+          "late:rollout/ep_len_mean": 54
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      },
+      "f7903b7b2e6f8a732ff84dc52d5b21bc44f2a87923c461c991224685842b6914/2": {
+        "files": {
+          "progress.csv": "12a187d74a3d9ce6a9a33c294e89e0bc735ec8f64571710430a59bac26891d25",
+          "eval/evaluations.npz": "c0d82e706138ab8a1c871406147fe8ec63cf3eb616ab9dae56a455894ee2c84e"
+        },
+        "values": {
+          "early:train/critic_loss": 0.007369651459157467,
+          "early:train/ent_coef": 0.03392026200890541,
+          "early:rollout/ep_len_mean": 59.5,
+          "intermediate:train/critic_loss": 0.016963292844593525,
+          "intermediate:train/ent_coef": 0.005092066712677479,
+          "intermediate:rollout/ep_len_mean": 91.375,
+          "late:train/critic_loss": 0.019397446885704994,
+          "late:train/ent_coef": 0.005071229301393032,
+          "late:rollout/ep_len_mean": 93.77000000000001
+        },
+        "support": {
+          "early:train/critic_loss": 33,
+          "early:train/ent_coef": 33,
+          "early:rollout/ep_len_mean": 33,
+          "intermediate:train/critic_loss": 54,
+          "intermediate:train/ent_coef": 54,
+          "intermediate:rollout/ep_len_mean": 54,
+          "late:train/critic_loss": 55,
+          "late:train/ent_coef": 55,
+          "late:rollout/ep_len_mean": 54
+        },
+        "final_callback": {
+          "steps": [
+            50000
+          ],
+          "episodes_per_checkpoint": 1,
+          "success_by_checkpoint": [
+            0.0
+          ]
+        }
+      }
+    },
+    "sac_target_availability": "No verified historical replay links. Final VecNormalize files cannot recover per-update scale."
+  },
+  "native_archive": {
+    "reward": "native simulator",
+    "training_seeds": [
+      1
+    ],
+    "protocol_separate_from_historical_50k": true,
+    "report_sha256": "e37c8269dec9d644fb55a9dbe511be71b35496bc95a04c20b5dad34858486e22",
+    "curve_and_checkpoints": [
+      {
+        "steps": 50000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.11,
+        "archived_collision_rate": 0.41
+      },
+      {
+        "steps": 100000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.16,
+        "archived_collision_rate": 0.37
+      },
+      {
+        "steps": 150000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.3,
+        "archived_collision_rate": 0.37
+      },
+      {
+        "steps": 200000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.44,
+        "archived_collision_rate": 0.29
+      },
+      {
+        "steps": 250000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.59,
+        "archived_collision_rate": 0.19
+      },
+      {
+        "steps": 300000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.74,
+        "archived_collision_rate": 0.15
+      },
+      {
+        "steps": 350000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.86,
+        "archived_collision_rate": 0.14
+      },
+      {
+        "steps": 400000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.93,
+        "archived_collision_rate": 0.07
+      },
+      {
+        "steps": 450000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.95,
+        "archived_collision_rate": 0.05
+      },
+      {
+        "steps": 500000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.95,
+        "archived_collision_rate": 0.05
+      },
+      {
+        "steps": 550000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.96,
+        "archived_collision_rate": 0.04
+      },
+      {
+        "steps": 600000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.96,
+        "archived_collision_rate": 0.04
+      },
+      {
+        "steps": 650000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.93,
+        "archived_collision_rate": 0.07
+      },
+      {
+        "steps": 700000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.97,
+        "archived_collision_rate": 0.03
+      },
+      {
+        "steps": 750000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.96,
+        "archived_collision_rate": 0.04
+      },
+      {
+        "steps": 800000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.98,
+        "archived_collision_rate": 0.02
+      },
+      {
+        "steps": 850000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.95,
+        "archived_collision_rate": 0.05
+      },
+      {
+        "steps": 900000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.95,
+        "archived_collision_rate": 0.05
+      },
+      {
+        "steps": 950000,
+        "model_present": true,
+        "replay_present": false,
+        "archived_success_rate": 0.95,
+        "archived_collision_rate": 0.05
+      },
+      {
+        "steps": 1000000,
+        "model_present": true,
+        "replay_present": true,
+        "archived_success_rate": 0.95,
+        "archived_collision_rate": 0.05
+      }
+    ],
+    "permanent_training_archive": null,
+    "advanced_td_status": "An advanced replay is present but lacks a contemporaneous integrity link and permanent training history; not loaded.",
+    "phase_0_6": {
+      "completed_trial_checkpoints": 0,
+      "compatible_outcomes": 0,
+      "evidence": "archived stopped-pilot report; no active pilot state accessed"
+    }
+  },
+  "smoke_checkpoints": {
+    ".pytest_cache/package-step3-cli/checkpoints/step_000000000110_5cfa4d2b1d12": {
+      "status": "verified_smoke_snapshot_only",
+      "archive_run_id": "67b0abe4ed1b44bcbc48894f10a078e3",
+      "checkpoint_sha256": "461e5d5adb1495511b0faaf5f8eebcccadfc7bfdb5cfa91b90e5a952dad68054",
+      "training_steps": 110,
+      "optimizer_updates_archived": 10,
+      "learning_starts": 100,
+      "gamma": 0.99,
+      "entropy_alpha": 0.9969995021820068,
+      "draw_seed": 8162026,
+      "replay_capacity": 1000000,
+      "samples": 110,
+      "native_terminal_rows": 1,
+      "timeouts_bootstrapped": 0,
+      "stored_action_roundtrip_max_abs_error": 0.0,
+      "parameters_unchanged": true,
+      "reward_scale": "Stored float32 SAC reward, unnormalized recorder runner",
+      "actual_replay_reward": {
+        "n": 110,
+        "mean": -0.0006560866456394169,
+        "sd": 0.16522529972352243,
+        "variance": 0.027299399668727825,
+        "mad": 0.11856193235144019,
+        "quantiles": {
+          "0.0": -0.33103251457214355,
+          "0.01": -0.32008084446191787,
+          "0.05": -0.282572078704834,
+          "0.25": -0.12248191237449646,
+          "0.5": 0.0024866326712071896,
+          "0.75": 0.1158299371600151,
+          "0.95": 0.2590861372649669,
+          "0.99": 0.30481825917959215,
+          "1.0": 0.33365070819854736
+        }
+      },
+      "frozen_soft_bootstrap": {
+        "n": 110,
+        "mean": 1.1518708139657974,
+        "sd": 0.26360384452707986,
+        "variance": 0.06948698684945688,
+        "mad": 0.16229146718978882,
+        "quantiles": {
+          "0.0": 0.0,
+          "0.01": 0.2814139452576637,
+          "0.05": 0.7624441981315613,
+          "0.25": 1.0040883719921112,
+          "0.5": 1.167781114578247,
+          "0.75": 1.3172256350517273,
+          "0.95": 1.5378364801406859,
+          "0.99": 1.6543397700786588,
+          "1.0": 1.8154070377349854
+        }
+      },
+      "archived_reward_target": {
+        "n": 110,
+        "mean": 1.1512147269465707,
+        "sd": 0.3083364501665426,
+        "variance": 0.09507136650130481,
+        "mad": 0.20300531387329102,
+        "quantiles": {
+          "0.0": 0.17514818906784058,
+          "0.01": 0.33000437200069427,
+          "0.05": 0.638757050037384,
+          "0.25": 0.9720924645662308,
+          "0.5": 1.1631598472595215,
+          "0.75": 1.3722033500671387,
+          "0.95": 1.5946025550365448,
+          "0.99": 1.6761577594280241,
+          "1.0": 1.8422945737838745
+        }
+      }
+    },
+    ".pytest_cache/package-step3-cli/checkpoints/step_000000000125_900031d3cc8c": {
+      "status": "verified_smoke_snapshot_only",
+      "archive_run_id": "67b0abe4ed1b44bcbc48894f10a078e3",
+      "checkpoint_sha256": "09436a0b87e50303e3ca2189c762ed8824fb53f9e20ffd972b73aebc73cb685a",
+      "training_steps": 125,
+      "optimizer_updates_archived": 25,
+      "learning_starts": 100,
+      "gamma": 0.99,
+      "entropy_alpha": 0.9925025701522827,
+      "draw_seed": 8162026,
+      "replay_capacity": 1000000,
+      "samples": 125,
+      "native_terminal_rows": 1,
+      "timeouts_bootstrapped": 0,
+      "stored_action_roundtrip_max_abs_error": 0.0,
+      "parameters_unchanged": true,
+      "reward_scale": "Stored float32 SAC reward, unnormalized recorder runner",
+      "actual_replay_reward": {
+        "n": 125,
+        "mean": 0.00404586920235306,
+        "sd": 0.16643158242254813,
+        "variance": 0.027699471627673434,
+        "mad": 0.12144921533763409,
+        "quantiles": {
+          "0.0": -0.33103251457214355,
+          "0.01": -0.3200646483898163,
+          "0.05": -0.2766128838062286,
+          "0.25": -0.11664965003728867,
+          "0.5": 0.005948266014456749,
+          "0.75": 0.1197848916053772,
+          "0.95": 0.26853477358818045,
+          "0.99": 0.3045996367931366,
+          "1.0": 0.33365070819854736
+        }
+      },
+      "frozen_soft_bootstrap": {
+        "n": 125,
+        "mean": 1.2654305334091187,
+        "sd": 0.2291720338914978,
+        "variance": 0.05251982111796581,
+        "mad": 0.14338386058807373,
+        "quantiles": {
+          "0.0": 0.0,
+          "0.01": 0.7281623792648315,
+          "0.05": 0.9056334733963013,
+          "0.25": 1.1316978931427002,
+          "0.5": 1.289201259613037,
+          "0.75": 1.4169998168945312,
+          "0.95": 1.5791763067245483,
+          "0.99": 1.6478487348556519,
+          "1.0": 1.7760076522827148
+        }
+      },
+      "archived_reward_target": {
+        "n": 125,
+        "mean": 1.2694764008522035,
+        "sd": 0.2829146123690975,
+        "variance": 0.0800406778919567,
+        "mad": 0.20374226570129395,
+        "quantiles": {
+          "0.0": 0.17514818906784058,
+          "0.01": 0.7570393538475036,
+          "0.05": 0.8708906412124634,
+          "0.25": 1.0762639045715332,
+          "0.5": 1.2623672485351562,
+          "0.75": 1.4759070873260498,
+          "0.95": 1.7759294033050537,
+          "0.99": 1.7999511528015137,
+          "1.0": 1.9059958457946777
+        }
+      }
+    },
+    ".pytest_cache/anchors-cli/checkpoints/step_000000000150_96475b0a7832": {
+      "status": "verified_smoke_snapshot_only",
+      "archive_run_id": "e9c6427b21c64b0da129a0e753ae9ccc",
+      "checkpoint_sha256": "2acb74a10c4e4a9961c2f488bea5ab2cdc117c9fc3e5a54e9f894ea74a6042ce",
+      "training_steps": 150,
+      "optimizer_updates_archived": 50,
+      "learning_starts": 100,
+      "gamma": 0.99,
+      "entropy_alpha": 0.9850318431854248,
+      "draw_seed": 8162026,
+      "replay_capacity": 1000000,
+      "samples": 150,
+      "native_terminal_rows": 0,
+      "timeouts_bootstrapped": 0,
+      "stored_action_roundtrip_max_abs_error": 0.0,
+      "parameters_unchanged": true,
+      "reward_scale": "Stored float32 SAC reward, unnormalized recorder runner",
+      "actual_replay_reward": {
+        "n": 150,
+        "mean": 0.004365056766352306,
+        "sd": 0.2874526006194177,
+        "variance": 0.08262899760286646,
+        "mad": 0.26111137866973877,
+        "quantiles": {
+          "0.0": -0.47309979796409607,
+          "0.01": -0.47182680368423463,
+          "0.05": -0.4362768679857254,
+          "0.25": -0.26457706093788147,
+          "0.5": -0.000529018638189882,
+          "0.75": 0.2554825097322464,
+          "0.95": 0.4275146543979644,
+          "0.99": 0.4649244704842567,
+          "1.0": 0.48406174778938293
+        }
+      },
+      "frozen_soft_bootstrap": {
+        "n": 150,
+        "mean": 1.5841350249449413,
+        "sd": 0.21110715765667898,
+        "variance": 0.044566232013881914,
+        "mad": 0.12480127811431885,
+        "quantiles": {
+          "0.0": 0.7781582474708557,
+          "0.01": 0.9235207557678222,
+          "0.05": 1.2360162138938904,
+          "0.25": 1.462303340435028,
+          "0.5": 1.5973938703536987,
+          "0.75": 1.715513288974762,
+          "0.95": 1.8824294328689575,
+          "0.99": 1.9653710114955898,
+          "1.0": 2.07513689994812
+        }
+      },
+      "archived_reward_target": {
+        "n": 150,
+        "mean": 1.5885000805060068,
+        "sd": 0.35694455553014176,
+        "variance": 0.12740941572261044,
+        "mad": 0.2643963694572449,
+        "quantiles": {
+          "0.0": 0.5075490474700928,
+          "0.01": 0.8141777271032333,
+          "0.05": 1.031360775232315,
+          "0.25": 1.3329577445983887,
+          "0.5": 1.5413386225700378,
+          "0.75": 1.8977364301681519,
+          "0.95": 2.15623230934143,
+          "0.99": 2.345209667682647,
+          "1.0": 2.4343581199645996
+        }
+      }
+    }
+  },
+  "pilot": {
+    "protocol_sha256": "c8ae1bb5c615449e4671df0ac9ad4fba65c2e317affdf97ff09d0742dfa227eb",
+    "released_runtime_fingerprints_matched": 3
+  },
+  "untouched_validation": {
+    "compatible_rewards": 0,
+    "families": 0,
+    "seeds": 0,
+    "completed_budgets": [],
+    "status": "unavailable"
+  }
+}

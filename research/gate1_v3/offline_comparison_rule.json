@@ -1,0 +1,8 @@
+{
+  "status": "frozen_phase0_offline_rule",
+  "panel": "All rewards in results/gate1_labeling_sac_h10_50k/plan.json. Validate source hashes, canonical AST and restricted compilation. Report all exclusions with reasons.",
+  "profiles": ["legacy_effective", "v2"],
+  "primary_size_match": "Original first 3 per scenario by SHA-256 of phase0-v1|scenario_id|policy_name, compared with all balanced episodes. Retain complete episodes. Use no outcomes for subsampling.",
+  "secondary_size_match": "For each 240-episode view use the first 40 scenario IDs by SHA-256 of phase0-v1|scenario_id. Retain all three selected episodes per scenario.",
+  "analysis": "Compare within LLM and control panels. Descriptive Spearman, Kendall tau-b, top five or panel size if smaller, outcome AUC saturation at 0.99, keep and fixed-pool winner. Historical online joins remain exploratory without verified original content identity, and balanced joins are exploratory by design."
+}

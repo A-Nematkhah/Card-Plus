@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "role": "development",
+  "selection": "seeded",
+  "selection_seed": 240326,
+  "seeds": [22000000, 24000000],
+  "torch_threads": 2,
+  "counterfactual": true,
+  "learnability": true,
+  "sac_targets": false,
+  "record_transitions": true,
+  "anchor_every": 50,
+  "shard_size": 2048,
+  "max_training_steps": 5000000,
+  "max_evaluation_steps": 2040000,
+  "max_wall_seconds": 144000
+}

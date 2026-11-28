@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "decision": "no_go_for_reward_selection",
+  "stage_status": "completed_development_diagnostic",
+  "collection": {
+    "transitions": {
+      "factual": 414,
+      "reconstruction": 1896,
+      "branch": 1408,
+      "repeat_reconstruction": 63,
+      "repeat_branch": 29
+    },
+    "aggregate": 3810,
+    "seconds": 19.849828699952923,
+    "new_training_steps": 0,
+    "paid_llm_calls": 0,
+    "dataset_bytes": 2617337,
+    "dataset_manifest_sha256": "8a20dfd9b32682e51443255dd93d23e4d891fc855a4bcf9585909dcb2afaf75b",
+    "scenarios": 8,
+    "comparison_anchors": 16,
+    "selected_anchors_including_probes": 19,
+    "all_captures": 65,
+    "branches": 67,
+    "exact_repeated_branches": 2
+  },
+  "offline_scoring": {
+    "cold": {
+      "seconds": 6.031617900007404,
+      "cache_hits": 0,
+      "cache_misses": 30,
+      "cache_bytes": 1341357,
+      "new_simulator_transitions": 0
+    },
+    "warm": {
+      "seconds": 4.099645500071347,
+      "cache_hits": 30,
+      "cache_misses": 0,
+      "cache_bytes": 1341357,
+      "new_simulator_transitions": 0
+    },
+    "identical_results": true,
+    "compressed_report_bytes": 460839,
+    "finite_reward_evaluations": 42240
+  },
+  "regression": {
+    "initial": {
+      "exit": 0,
+      "passed": 336,
+      "skipped": [
+        {
+          "node": "tests/test_crowdnav_checkpoint_atomic.py::test_mid_training_eval_uses_separate_environment",
+          "reason": "Skipped: Step 7 prohibits new RL training"
+        },
+        {
+          "node": "research/tests/test_step3_package_live.py::test_package_with_actual_sac_and_checkpoint",
+          "reason": "Skipped: Step 7 prohibits new RL training"
+        },
+        {
+          "node": "research/tests/test_transition_archive.py::test_recording_preserves_training_and_checkpoint_continuation",
+          "reason": "Skipped: Step 7 prohibits new RL training"
+        }
+      ],
+      "failed": [],
+      "seconds": 69.9381982999621,
+      "in_process": {
+        "transitions": 256,
+        "live_step_seconds": 2.0119958992581815
+      },
+      "subprocess_transitions": 439,
+      "subprocess_seconds": 3.3406601999886334,
+      "aggregate_transitions": 695
+    },
+    "final": {
+      "exit": 0,
+      "passed": 337,
+      "skipped": [
+        {
+          "node": "tests/test_crowdnav_checkpoint_atomic.py::test_mid_training_eval_uses_separate_environment",
+          "reason": "Skipped: Step 7 prohibits new RL training"
+        },
+        {
+          "node": "research/tests/test_step3_package_live.py::test_package_with_actual_sac_and_checkpoint",
+          "reason": "Skipped: Step 7 prohibits new RL training"
+        },
+        {
+          "node": "research/tests/test_transition_archive.py::test_recording_preserves_training_and_checkpoint_continuation",
+          "reason": "Skipped: Step 7 prohibits new RL training"
+        }
+      ],
+      "failed": [],
+      "seconds": 69.42359280004166,
+      "in_process": {
+        "transitions": 256,
+        "live_step_seconds": 2.0474649991374463
+      },
+      "subprocess_transitions": 439,
+      "subprocess_seconds": 3.4842181000858545,
+      "aggregate_transitions": 695
+    },
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "history": {
+    "parity": {
+      "exact": true,
+      "rewards": 30,
+      "views": 5,
+      "view_reward_rows": 150
+    },
+    "cost": {
+      "wall_seconds": 7.5795979999238625,
+      "cpu_seconds": 5.1875,
+      "cache_hits": 150,
+      "cache_misses": 0,
+      "cache_directory_bytes": 1250794,
+      "new_training_steps": 0,
+      "new_simulator_rollouts": 0,
+      "paid_llm_calls": 0
+    },
+    "preserved_artifact_sha256": {
+      "step5_manifest": "786923ac43c5434f850e5e9af5ce291eb53b1b253e6996f51319a97cd728ff0e",
+      "step6_results": "e66f1707917e2fdbcdd9cf76d65a8efce591cdd63b805e342b532fb0eab7c0af"
+    }
+  },
+  "pilot": {
+    "preregistration_sha256": "c8ae1bb5c615449e4671df0ac9ad4fba65c2e317affdf97ff09d0742dfa227eb",
+    "published_runtime_source_fingerprints_matched": 3
+  },
+  "resource_accounting": {
+    "simulator_transitions": 5200,
+    "transition_limit": 10000,
+    "collection_plus_both_regression_wall_seconds": 159.21161979995668,
+    "simulator_experiment_time_ceiling_seconds": 900,
+    "new_rl_training": 0,
+    "paid_llm_calls": 0,
+    "locked_scenario_rollouts": 0
+  }
+}

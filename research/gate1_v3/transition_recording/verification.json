@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "timing": {
+    "steps_per_run": 512,
+    "aggregate_environment_transitions": 3072,
+    "simulator": "flat H10 no GST, native simulator reward, stock dynamics",
+    "smoke_overrides": {
+      "threads": 1,
+      "batch_size": 32,
+      "buffer_size": 1024,
+      "shard_rows": 128
+    },
+    "paired_runs": [
+      {
+        "off": {
+          "seconds": 4.480653599952348,
+          "state": "89728af5b3e6d045f895608b56637977c5a06d4ba62fdb6b65c5e3c56781757d"
+        },
+        "on": {
+          "seconds": 4.451510800048709,
+          "state": "89728af5b3e6d045f895608b56637977c5a06d4ba62fdb6b65c5e3c56781757d",
+          "verified_read_seconds": 0.04486260004341602,
+          "bytes": 243980,
+          "flags": {
+            "terminated": 6,
+            "truncated": 0,
+            "sim_collision": 6,
+            "geometric_overlap": 13
+          }
+        },
+        "relative_overhead": -0.006504140356654364
+      },
+      {
+        "off": {
+          "seconds": 4.332809200044721,
+          "state": "89728af5b3e6d045f895608b56637977c5a06d4ba62fdb6b65c5e3c56781757d"
+        },
+        "on": {
+          "seconds": 4.360209399950691,
+          "state": "89728af5b3e6d045f895608b56637977c5a06d4ba62fdb6b65c5e3c56781757d",
+          "verified_read_seconds": 0.04272329993546009,
+          "bytes": 243980,
+          "flags": {
+            "terminated": 6,
+            "truncated": 0,
+            "sim_collision": 6,
+            "geometric_overlap": 13
+          }
+        },
+        "relative_overhead": 0.006323887953729068
+      },
+      {
+        "off": {
+          "seconds": 4.8462107999948785,
+          "state": "89728af5b3e6d045f895608b56637977c5a06d4ba62fdb6b65c5e3c56781757d"
+        },
+        "on": {
+          "seconds": 4.459335400024429,
+          "state": "89728af5b3e6d045f895608b56637977c5a06d4ba62fdb6b65c5e3c56781757d",
+          "verified_read_seconds": 0.036919499980285764,
+          "bytes": 243980,
+          "flags": {
+            "terminated": 6,
+            "truncated": 0,
+            "sim_collision": 6,
+            "geometric_overlap": 13
+          }
+        },
+        "relative_overhead": -0.07983049354164662
+      }
+    ],
+    "median_paired_relative_overhead": -0.006504140356654364,
+    "median_archive_bytes": 243980,
+    "median_verified_read_seconds": 0.04272329993546009
+  },
+  "offline_writer_only_seconds": [
+    0.027656099991872907,
+    0.024886400089599192,
+    0.024103799951262772,
+    0.024388000019825995,
+    0.024488600087352097
+  ],
+  "median_offline_writer_only_seconds": 0.024488600087352097,
+  "offline_writer_test_uses_simulator": false,
+  "smoke_transition_upper_bound_including_retries": 3419,
+  "historical_parity": {
+    "exact": true,
+    "rewards": 30,
+    "views": 5,
+    "view_reward_rows": 150
+  },
+  "regression": {
+    "passed": 68,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 63.04,
+    "focused_final_check": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 11.15
+    }
+  },
+  "fresh_process_cli": {
+    "checkpoint_at": 11,
+    "resumed_at": 24,
+    "active_rows": 24
+  },
+  "frozen_protocol_and_pilot_execution_source_hashes_verified": true,
+  "ruff": "passed",
+  "new_pilot_steps": 0,
+  "paid_llm_calls": 0
+}

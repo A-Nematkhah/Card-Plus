@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "decision": "no_go_for_larger_collection_requiring_robot_conditioned_human_motion",
+  "unmet_acceptance": "The pinned H10 human observation excludes the robot. Human trajectories did not diverge across changed robot actions on common steps.",
+  "example": {
+    "development_scenarios": 3,
+    "anchors": 6,
+    "branches": 36,
+    "factual_episodes": 3,
+    "forward_and_reverse_exact": true,
+    "human_dynamics": {
+      "maximum_human_displacement_m": 8.596322903854729,
+      "different_human_trajectories_on_common_prefix": false,
+      "different_robot_trajectories_on_common_prefix": true
+    },
+    "stop_counts": {
+      "horizon_exhausted": 28,
+      "simulator_termination": 8
+    },
+    "cost": {
+      "simulator_reconstruction_transitions": 2256,
+      "simulator_branch_transitions": 1140,
+      "simulator_transitions_total": 3396,
+      "seconds": 17.027525099925697,
+      "approved_cli_transition_cap": 5500,
+      "payload_bytes": 556656,
+      "new_training_steps": 0,
+      "paid_llm_calls": 0
+    },
+    "total_bytes_including_manifest": 750079,
+    "source_input_bytes": 282464
+  },
+  "archive_audit": {
+    "shards": 39,
+    "anchors": 6,
+    "seconds": 0.5163688999600708
+  },
+  "regression": {
+    "initial": {
+      "exit": 1,
+      "seconds": 90.93971970002167,
+      "simulator_transitions": 900,
+      "passed": 328,
+      "failed": 2,
+      "failure": "Two tests resolved fixture paths against a changed working directory. Tests now establish and restore the documented repository root."
+    },
+    "final": {
+      "exit": 0,
+      "seconds": 83.79631070001051,
+      "simulator_transitions": 957,
+      "passed": 330,
+      "failed": 0,
+      "warnings": 30
+    },
+    "focused": {
+      "passed": 7,
+      "seconds": 11.59
+    },
+    "ruff": "passed",
+    "git_diff_check": "passed"
+  },
+  "resource_limit_probe": {
+    "seconds": 0.31212139991112053,
+    "status": "incomplete",
+    "incomplete_rows": 6
+  },
+  "history": {
+    "exact": true,
+    "rewards": 30,
+    "views": 5,
+    "view_reward_rows": 150,
+    "seconds": 14.091804699972272,
+    "cache_hits": 150
+  },
+  "pilot": {
+    "preregistration_sha256": "c8ae1bb5c615449e4671df0ac9ad4fba65c2e317affdf97ff09d0742dfa227eb",
+    "runtime_file_fingerprints_matched": 3
+  },
+  "resource_accounting": {
+    "simulator_transitions_by_run": {
+      "example_and_reverse": 3396,
+      "initial_regression": 900,
+      "final_regression": 957,
+      "focused_regression": 57,
+      "resource_limit_probe": 2
+    },
+    "aggregate_simulator_transitions": 5312,
+    "aggregate_simulator_transition_ceiling": 10000,
+    "measured_run_seconds_sum": 218.27385049980134,
+    "experiment_seconds_ceiling": 900,
+    "new_research_training_runs": 0,
+    "paid_llm_calls": 0,
+    "locked_scenario_rollouts": 0
+  }
+}

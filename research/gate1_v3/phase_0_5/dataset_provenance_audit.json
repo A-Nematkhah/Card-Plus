@@ -1,0 +1,193 @@
+{
+  "historical": {
+    "crowdnav_h10_v1": {
+      "status": "historical_metadata_incomplete",
+      "verified": {
+        "scoring_digest": "d55b99bf934e472e76388cb13a5d83c2d43f25b50e917c8c641e30836cc75cd3",
+        "portable_content_sha256": "540adab97ea92bac94e6ee8e55326c6a2c1e9b5143b631e1d2e554dabe0e5c34",
+        "manifest_sha256": "62eadbbe375304c506e25b407775b5bdf1acd3dfe89cc63bd2c899677b127325",
+        "schema_counts": {
+          "1": 480
+        },
+        "policy_counts": {
+          "sac": 80,
+          "noisy_sac_n0.2_s0": 80,
+          "go_to_goal": 80,
+          "noisy_goto_n0.2_s0": 80,
+          "stationary": 80,
+          "flee": 80
+        },
+        "effective_seed_range": [
+          1044,
+          1434
+        ]
+      },
+      "recoverable_from_metadata": {
+        "collection": {
+          "n_cases": 80,
+          "pool": 400,
+          "case_offset": 0,
+          "this_seed": 42,
+          "policies": [
+            "sac",
+            "noisy_sac",
+            "go_to_goal",
+            "noisy_go_to_goal",
+            "stationary",
+            "flee"
+          ],
+          "policy_runs": [
+            "sac",
+            "noisy_sac_n0.2_s0",
+            "go_to_goal",
+            "noisy_goto_n0.2_s0",
+            "stationary",
+            "flee"
+          ],
+          "random_seeds": [
+            0
+          ],
+          "noise_seeds": [
+            0
+          ],
+          "noise_std": 0.2,
+          "randomization": "with_random",
+          "human_num": 10,
+          "min_near_path": 0.0,
+          "min_clearance": null,
+          "max_clearance": null,
+          "selection": "balanced",
+          "n_episodes": 480,
+          "seconds": 171.93
+        },
+        "inference_mode_from_current_code": "deterministic SB3 SAC; noisy variant adds separately seeded Gaussian command noise"
+      },
+      "unknown": {
+        "source_checkpoint_sha256": null,
+        "source_reward_sha256": null,
+        "source_training_partition": null,
+        "source_training_seed": null,
+        "source_training_steps": null,
+        "exact_historical_dependencies": null
+      }
+    },
+    "crowdnav_ds_h10_balanced": {
+      "status": "historical_metadata_incomplete",
+      "verified": {
+        "scoring_digest": "b7d095324fb2e36092193b522edd5af6107bcac08f00e90f65fb85b8a41500a5",
+        "portable_content_sha256": "9889d75a2b5874c721434686af5985a1cd94a4be204d1790bd6930b56a4ecde1",
+        "manifest_sha256": "61afda4e88a49df9e58e2ce570176ef300c0c991bbd57f88afa7dfd57f29d2c7",
+        "schema_counts": {
+          "1": 240
+        },
+        "policy_counts": {
+          "random_s0": 22,
+          "sac": 20,
+          "slow_goto_s0.35": 21,
+          "go_to_goal": 29,
+          "stationary": 21,
+          "random_s1": 22,
+          "cautious": 29,
+          "flee": 48,
+          "noisy_goto_n0.3_s0": 28
+        },
+        "effective_seed_range": [
+          1001035,
+          1002831
+        ],
+        "parent_pool_digest": "acf32a5865ccf66d50ad89d56fec82263e0de4090e05e94f51965e59c84eae6d"
+      },
+      "recoverable_from_metadata": {
+        "collection": {
+          "dataset_format_version": 2,
+          "n_cases": 80,
+          "pool": 2500,
+          "case_offset": 0,
+          "this_seed": 1000000,
+          "policies": [
+            "go_to_goal",
+            "slow_go_to_goal",
+            "cautious",
+            "noisy_go_to_goal",
+            "flee",
+            "stationary",
+            "random",
+            "sac"
+          ],
+          "policy_runs": [
+            "cautious",
+            "flee",
+            "go_to_goal",
+            "noisy_goto_n0.3_s0",
+            "random_s0",
+            "random_s1",
+            "sac",
+            "slow_goto_s0.35",
+            "stationary"
+          ],
+          "random_seeds": [
+            0,
+            1
+          ],
+          "noise_seeds": [
+            0
+          ],
+          "noise_std": 0.3,
+          "randomization": "with_random",
+          "human_num": 10,
+          "min_near_path": 0.0,
+          "min_clearance": 0.35,
+          "max_clearance": null,
+          "selection": "balanced_dense",
+          "n_episodes": 240,
+          "seconds": 255.93,
+          "source_pool": "logs/crowdnav_h10_optimized_pool_seed1000000",
+          "source_pool_digest": "acf32a5865ccf66d50ad89d56fec82263e0de4090e05e94f51965e59c84eae6d",
+          "balance_method": "equal outcomes with matched scenarios",
+          "outcome_counts": {
+            "timeout": 80,
+            "success": 80,
+            "collided": 80
+          }
+        },
+        "inference_mode_from_current_code": "deterministic SB3 SAC; noisy variant adds separately seeded Gaussian command noise"
+      },
+      "unknown": {
+        "source_checkpoint_sha256": null,
+        "source_reward_sha256": null,
+        "source_training_partition": null,
+        "source_training_seed": null,
+        "source_training_steps": null,
+        "exact_historical_dependencies": null
+      }
+    }
+  },
+  "archived_reference_checkpoint": {
+    "path": "logs/crowdnav_sac/h10_baseline_1m_single_seed1/checkpoints/step_000000800000/model.zip",
+    "bytes": 4302389,
+    "sha256": "d47b0f73954539f385b16805e673e5fbea88a102622b9aeb143d6499360f0844",
+    "known_role": "archived simulator reward reference, seed 1, 800k",
+    "linked_to_dataset_collection": false
+  },
+  "new_contract": {
+    "schema_version": 1,
+    "sidecar": "provenance.json",
+    "checkpoint_identity": "SHA-256 verified before policy loading and checked again afterward",
+    "training_declaration_trust": "caller-declared; byte checks do not prove training history",
+    "historical_metadata_files_written": 0
+  },
+  "new_collection_smoke": {
+    "checkpoint": null,
+    "episodes": 2,
+    "steps": 4,
+    "fingerprint_sha256": "6fe902af1c1b26750636f2bee21d1b9146562689f837ef51fdef6255335e44a9",
+    "content_sha256": "eb36b7b250e27f93ffb130e0ecb83e45141fc9f89cd6507401dbf079dbdf90ea",
+    "initial_state_and_observation_hashes": {
+      "circle-crossing-v0__seed1700000__test__case0000": {
+        "effective_seed": 1701000,
+        "initial_state_sha256": "4c43f3d4cde0395e1af52ae8afc213a2f49111247b3267633c66fc03c001525d",
+        "initial_observation_sha256": "d1fbc54bc3b3fa1fb7fdc51d55463960ecd0221237208234b6714df756f1d148"
+      }
+    }
+  }
+}

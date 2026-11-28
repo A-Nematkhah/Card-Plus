@@ -1,0 +1,52 @@
+{
+  "method": "Controller's uninterrupted path has no checkpoint/evaluation. Split path executes save and actual evaluate_pilot wrapper before exiting and restoring.",
+  "pairs": {
+    "R0": {
+      "state_equal_before_save_after_save_after_eval": true,
+      "evaluation_rows": [
+        {
+          "effective_seed": 8000000,
+          "success": false,
+          "collision": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "normalized_goal_progress": 0.034378342172273195,
+          "discomfort_steps": 3,
+          "discomfort_seconds": 0.75,
+          "geometric_overlap_steps": 2,
+          "minimum_clearance_m": -0.3841623784022757,
+          "navigation_seconds": null,
+          "path_efficiency": null,
+          "steps": 45,
+          "simulator_return": -19.870701728174165
+        }
+      ],
+      "training_reset_ledgers_match": true
+    },
+    "R1": {
+      "state_equal_before_save_after_save_after_eval": true,
+      "evaluation_rows": [
+        {
+          "effective_seed": 8000000,
+          "success": false,
+          "collision": true,
+          "timeout": false,
+          "terminated": true,
+          "truncated": false,
+          "normalized_goal_progress": -0.021089257607211025,
+          "discomfort_steps": 4,
+          "discomfort_seconds": 1.0,
+          "geometric_overlap_steps": 2,
+          "minimum_clearance_m": -0.36440154236166306,
+          "navigation_seconds": null,
+          "path_efficiency": null,
+          "steps": 48,
+          "simulator_return": -20.810321983249185
+        }
+      ],
+      "training_reset_ledgers_match": true
+    }
+  },
+  "measurement_scope": "smoke validation only; effective evaluation seed 8000000, outside all pilot roles"
+}

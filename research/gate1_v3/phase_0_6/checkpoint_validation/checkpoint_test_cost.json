@@ -1,0 +1,25 @@
+{
+  "successful_transitions": 1215,
+  "successful_seconds": 84.94965389999561,
+  "preliminary": [
+    {
+      "cache": "pilot-checkpoint-smoke",
+      "seconds": 23.395881099975668,
+      "transitions": 291
+    },
+    {
+      "cache": "pilot-checkpoint-smoke-v2",
+      "seconds": 27.013602099963464,
+      "transitions": 291
+    }
+  ],
+  "aggregate_transitions_before_regression": 1797,
+  "aggregate_seconds": 135.35913709993474,
+  "limits": {
+    "transitions": 20000,
+    "wall_seconds": 1800
+  },
+  "actual_pilot_training_steps_during_smoke": 0,
+  "actual_pilot_evaluation_steps_during_smoke": 0,
+  "paid_llm_calls": 0
+}

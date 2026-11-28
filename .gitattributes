@@ -4,3 +4,14 @@ results/**/*.pkl filter=lfs diff=lfs merge=lfs -text
 results/**/*.zip filter=lfs diff=lfs merge=lfs -text
 results/**/*.gif filter=lfs diff=lfs merge=lfs -text
 results/**/*.npz filter=lfs diff=lfs merge=lfs -text
+
+# Preserve the byte-level fingerprints recorded in the Gate 1 research evidence.
+research/gate1_v3/** -text
+research/tests/test_experimental_pipeline.py text eol=lf
+card_plus/dataset/candidate_loop.py text eol=crlf
+code_generation/self_reflection/crowdnav_card_sac_h10.py text eol=lf
+code_generation/self_reflection/query_llm_crowdnav.py text eol=crlf
+code_generation/self_reflection/crowdnav_sac_h10.py text eol=crlf
+code_generation/self_reflection/crowdnav_sac_train.py text eol=crlf
+results/datasets/crowdnav_h10_v1/index.json text eol=crlf
+results/datasets/crowdnav_ds_h10_balanced/index.json text eol=crlf

@@ -1,0 +1,7 @@
+# Checkpoint validation decision
+
+**RESOLVED for the frozen single-environment CPU SAC configuration.** A fresh process restored a checkpoint at step 11 inside an R0 episode and at step 9 immediately following an R1 terminal transition and automatic reset. Both boundaries followed actual SAC updates. Each pair matched the uninterrupted process exactly across 280 traced training steps, including future reset identities, replay data and sampling indices, rewards, flags, losses, entropy, optimizer and network fingerprints, and RNG fingerprints.
+
+Saving and isolated evaluation left all compared training state unchanged. The first two implementation attempts exposed a missing optional RNG attribute in legacy Gym and an unsupported gzip stream type in the SB3 serialization API. Both issues were fixed before the exact parity run. Smoke budget usage, including those attempts, was 1,797 transitions. No actual pilot validation or locked final scene was used in the checkpoint tests.
+
+The frozen scientific design and checksum still match. Full regression finished with 293 passed, zero failures or skips, and Ruff passed. All 30 legacy Gate 1 scores and all five comparison views matched Phase 0 exactly. Both historical dataset digests matched. See the [machine report](checkpoint_resume_test_report.json), [smoke costs](checkpoint_test_cost.json), [regression report](regression_report.json), and [preflight release](../preflight_report.json). Phase 1 remains paused.

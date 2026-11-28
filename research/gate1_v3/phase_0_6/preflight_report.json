@@ -1,0 +1,99 @@
+{
+  "decision": "MANDATORY_PREFLIGHT_PASS_PILOT_RELEASED",
+  "phase_1": "paused",
+  "training_steps": 0,
+  "evaluation_steps": 0,
+  "final_test_accessed": false,
+  "phase_0_5_regression_evidence": {
+    "tests_passed": 291,
+    "legacy_scores_exact": 30,
+    "offline_views_exact": 5,
+    "rerun_in_this_phase": false
+  },
+  "earlier_preflight_checks": [
+    {
+      "name": "unambiguous shared stage stopping rule",
+      "status": "FAILED",
+      "reason": "Phase 0.6 sets R0 at >=50% success and <=10% collision per seed and says both rewards must qualify, but R1 has no success or collision threshold. Phase 0.5 stopped when either reward reached >=20% success and <=10% collision per seed."
+    },
+    {
+      "name": "evaluation and runtime capture",
+      "status": "NOT_READY",
+      "reason": "Current SAC evaluator returns aggregate outcomes and arrival times; pilot requires per-episode paired outcomes, geometry and a live reset ledger with abort-on-overlap. No pilot harness wired."
+    },
+    {
+      "name": "reward source identification",
+      "status": "VERIFIED_IDENTITY_ONLY",
+      "reason": "R0 owning sources and archived R1 source hashed, full protocol remains unfrozen."
+    },
+    {
+      "name": "archived baseline 95 successes and 5 collisions",
+      "status": "VERIFIED_ARCHIVE",
+      "reason": "Aggregate run and checkpoint reports agree; local model SHA-256 and non-executable JSON zip metadata recorded."
+    },
+    {
+      "name": "remaining prospective preflight",
+      "status": "NOT_EXECUTED_AFTER_STOP",
+      "reason": "Fresh manifests, reset-ledger smoke, dependency and resource readiness, and frozen stage rules remain prerequisites."
+    }
+  ],
+  "final_design_sha256": "c8ae1bb5c615449e4671df0ac9ad4fba65c2e317affdf97ff09d0742dfa227eb",
+  "head_at_review": "1ee27d9110521544b4a0562c8e96ff9417c341a4",
+  "checks": [
+    {
+      "check": "shared stage stopping rule",
+      "status": "PASS",
+      "evidence": "Amendment fixes independent per-seed R0/R1 thresholds and all-trial continuation rule."
+    },
+    {
+      "check": "approved design hash and previous draft preserved",
+      "status": "PASS"
+    },
+    {
+      "check": "exact checkpoint continuation",
+      "status": "FAIL",
+      "evidence": "Current checkpoint stores model, replay, and report including next case. It omits live simulator, vector wrapper, action sampler and RNG states; installed SB3 load resets the next learn call by clearing last observation."
+    },
+    {
+      "check": "paired rollout or checkpoint deterministic parity",
+      "status": "NOT_RUN_AFTER_STOP"
+    },
+    {
+      "check": "fresh manifests, hash inventories, live reset ledger, artifact and resource certification",
+      "status": "NOT_COMPLETED_AFTER_STOP"
+    },
+    {
+      "check": "fresh suite, Ruff, exact historical scores, five offline views",
+      "status": "NOT_RUN_AFTER_STOP",
+      "prior_evidence": "Phase 0.5 regression_report.json"
+    }
+  ],
+  "checkpoint_continuation": "RESOLVED",
+  "additional_preflight": {
+    "protocol_unchanged": true,
+    "both_rewards_verified": true,
+    "prior_draft_preserved": true,
+    "regression_passed": true,
+    "fresh_manifest_verified": true,
+    "locked_final_reserved_and_untouched": true,
+    "deterministic_reset_smoke_passed": true,
+    "checkpoint_fault_rejection_tested": true,
+    "resource_estimate_hours": 7.150191894588979,
+    "resource_allowance_hours": 1.5,
+    "estimated_envelope_hours": 8.650191894588978,
+    "historical_rate_and_cost_caveat": "Estimator uses previous one-seed CPU run. A live wall-clock ceiling governs all stages and may leave incomplete results.",
+    "available_ram_bytes": 4635607040,
+    "free_disk_bytes": 76309204992,
+    "logical_cpus": 16
+  },
+  "execution_release": {
+    "ready": true,
+    "protocol_sha256": "c8ae1bb5c615449e4671df0ac9ad4fba65c2e317affdf97ff09d0742dfa227eb",
+    "manifest_sha256": "e52b012fd32b85c9ac8e3b3ac9ccbffa0e6e66412d8bb8bbde6669323091af16",
+    "runtime_sha256": {
+      "research/gate1_v3/phase_0_6/pilot_checkpoint.py": "3c3b33a4ffcf3360a5d67a4f132ce18c31bcf097565209f1fea84624cb6b748c",
+      "research/gate1_v3/phase_0_6/pilot_run.py": "7b3fbb96e895af95f6da28f9f3f1a15d10f1d4f23101cd6aeffc831370aaf778",
+      "research/gate1_v3/phase_0_6/pilot_manifest.py": "a920f538c5734472569902d0087f0d298400bfcad2b34792a9f203359716016e"
+    }
+  }
+}

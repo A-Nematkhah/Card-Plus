@@ -48,6 +48,7 @@ Hard-only (legacy; often too collision-heavy for the gate)::
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -60,7 +61,9 @@ if str(_ROOT) not in sys.path:
 
 from card_plus.dataset.labels import attach_labels
 from card_plus.dataset.policies import get_policy
+from card_plus.dataset.provenance import collection_provenance, file_sha256, learned_source
 from card_plus.dataset.recorder import record_episode
+from card_plus.dataset.scenario_isolation import OFFSETS, state_digest
 from card_plus.dataset.scenarios import (
     DEFAULT_THIS_SEED,
     build_stratified_manifest,
@@ -150,6 +153,7 @@ def collect(
     this_seed: int = DEFAULT_THIS_SEED,
     policies: Sequence[str] = ("go_to_goal", "stationary", "random"),
     sac_path: Optional[str] = None,
+    sac_provenance: Optional[Path] = None,
     max_steps: Optional[int] = None,
     random_seeds: Sequence[int] = (0,),
     noise_seeds: Sequence[int] = (0,),
@@ -183,7 +187,14 @@ def collect(
         noise_std=float(noise_std),
         sac_path=sac_path,
     )
+    if any(episodes_dir.glob("*")) or (out_dir / "index.json").exists():
+        raise FileExistsError(f"Collection requires a fresh output directory: {out_dir}")
+    source = learned_source(sac_path, sac_provenance) if any(
+        key in {"sac", "noisy_sac"} for _, key, _ in jobs
+    ) else None
     prepared_jobs = [(name, get_policy(key, **kwargs)) for name, key, kwargs in jobs]
+    if source is not None and file_sha256(sac_path) != source["checkpoint_sha256"]:
+        raise ValueError("Checkpoint changed while preparing collection policies")
 
     print(
         f"[collect] scanning pool={pool_n} keep={n_cases} seed={this_seed} "
@@ -211,10 +222,6 @@ def collect(
             f"{specs[0].human_num}. Unset CARD_HUMAN_NUM or pass human_num via "
             f"--human-num only (explicit collect config must win)."
         )
-    if episodes_dir.exists():
-        for old in episodes_dir.glob("*"):
-            if old.is_file():
-                old.unlink()
     episodes_dir.mkdir(parents=True, exist_ok=True)
     save_manifest(specs, out_dir / "manifest.json")
     summary = summarize_manifest(specs)
@@ -231,6 +238,7 @@ def collect(
     print(f"[collect] manifest done in {time.time() - t0:.1f}s — {summary}")
 
     index = []
+    initial_identities = {}
     for run_name, policy in prepared_jobs:
         print(f"[collect] policy={run_name} over {len(specs)} cases")
         for spec in specs:
@@ -244,6 +252,14 @@ def collect(
             attach_labels(ep)
             if ep.scenario.human_num != spec.human_num:
                 raise RuntimeError(f"Pedestrian count changed for {spec.scenario_id}")
+            initial = ep.scenario.to_dict()
+            identity = {
+                "effective_seed": OFFSETS[spec.phase] + spec.this_seed + spec.test_case,
+                "initial_state_sha256": state_digest(initial["initial_robot"], initial["initial_humans"]),
+                "initial_observation_sha256": hashlib.sha256(ep.initial_obs.astype("<f4").tobytes()).hexdigest(),
+            }
+            if initial_identities.setdefault(spec.scenario_id, identity) != identity:
+                raise ValueError(f"Scenario identity changed between policies: {spec.scenario_id}")
             fname = f"{spec.scenario_id}__{run_name}.pkl"
             path = save_episode(ep, episodes_dir / fname)
             row = {
@@ -291,6 +307,15 @@ def collect(
         ensure_dataset_split(out_dir, eps, seed=int(this_seed), force=True)
     except Exception as exc:
         print(f"[collect] warning: could not write scenario_split.json: {exc}")
+    files = ["manifest.json", "index.json", "manifest_summary.json", *(row["path"] for row in index)]
+    if (out_dir / "scenario_split.json").is_file():
+        files.append("scenario_split.json")
+    collection_provenance(out_dir, {
+        **{k: v for k, v in meta.items() if k != "seconds"},
+        "max_steps": max_steps, "corridor": corridor, "allow_soft_fill": allow_soft_fill,
+        "phase": "test", "rng": "NumPy global simulator reset; policy generators seeded separately",
+        "initial_identities": initial_identities,
+    }, source, files)
     print(f"[collect] wrote {len(index)} episodes -> {out_dir}")
     return meta
 
@@ -365,6 +390,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "flee,stationary,random,sac,noisy_sac",
     )
     p.add_argument("--sac-path", type=str, default=None, help="SB3 SAC .zip")
+    p.add_argument("--sac-provenance", type=Path, help="Required versioned learned-policy declaration")
     p.add_argument("--max-steps", type=int, default=None, help="Cap horizon (default: env max)")
     p.add_argument(
         "--random-seeds",
@@ -395,6 +421,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         this_seed=int(args.this_seed),
         policies=_parse_csv_strs(args.policies),
         sac_path=args.sac_path,
+        sac_provenance=args.sac_provenance,
         max_steps=args.max_steps,
         random_seeds=random_seeds,
         noise_seeds=_parse_int_list(args.noise_seeds),

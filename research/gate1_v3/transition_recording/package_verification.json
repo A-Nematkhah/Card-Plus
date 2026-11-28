@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "decision": "GO_OPT_IN_SINGLE_ENV_CPU_SAC_H10",
+  "supplied_package_sha256": "e885a5c6ed8c54922a8e1cf5dc5d7e659a7f9311cd92337fafe10c0674042289",
+  "supplied_readme_sha256": "88ef1b16e6853b1eb847a7fff3a2a90fc11ce7371dafbf43edbd121138901f72",
+  "full_regression": {
+    "passed": 321,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 28,
+    "suite": [
+      "tests",
+      "research/tests"
+    ],
+    "exit_code": 0,
+    "seconds": 81.5416247000685,
+    "in_process_crowdnav_transitions": 459,
+    "reported_subprocess_transitions": 439
+  },
+  "ruff": "passed",
+  "historical_parity": {
+    "exact": true,
+    "rewards": 30,
+    "views": 5,
+    "view_reward_rows": 150
+  },
+  "historical_benchmark_wall_seconds": 49.52506260003429,
+  "timing": {
+    "archive_format": "supplied_package",
+    "steps_per_run": 513,
+    "aggregate_environment_transitions": 3078,
+    "simulator": "flat H10 no GST, native simulator reward, stock dynamics",
+    "smoke_overrides": {
+      "threads": 1,
+      "batch_size": 32,
+      "buffer_size": 1024,
+      "shard_rows": 128
+    },
+    "paired_runs": [
+      {
+        "off": {
+          "seconds": 4.614016599953175,
+          "checkpoint_seconds": 0.08158750005532056,
+          "state": "99c50e35391b1b5f4dab3d8db51a414a2073baf4ca98ecc92a5263e86e4d58c8"
+        },
+        "on": {
+          "seconds": 5.035502100014128,
+          "state": "99c50e35391b1b5f4dab3d8db51a414a2073baf4ca98ecc92a5263e86e4d58c8",
+          "verified_read_seconds": 0.02103860001079738,
+          "checkpoint_seconds": 0.09546310000587255,
+          "bytes": 297243,
+          "flags": {
+            "terminated": 7,
+            "truncated": 0,
+            "sim_collision": 7,
+            "geometric_overlap": 14
+          }
+        },
+        "relative_overhead": 0.09134893447614179,
+        "total_relative_overhead": 0.09271673904763778
+      },
+      {
+        "off": {
+          "seconds": 4.523033000063151,
+          "checkpoint_seconds": 0.05709009990096092,
+          "state": "99c50e35391b1b5f4dab3d8db51a414a2073baf4ca98ecc92a5263e86e4d58c8"
+        },
+        "on": {
+          "seconds": 4.549359199940227,
+          "state": "99c50e35391b1b5f4dab3d8db51a414a2073baf4ca98ecc92a5263e86e4d58c8",
+          "verified_read_seconds": 0.017800899920985103,
+          "checkpoint_seconds": 0.07696790003683418,
+          "bytes": 297243,
+          "flags": {
+            "terminated": 7,
+            "truncated": 0,
+            "sim_collision": 7,
+            "geometric_overlap": 14
+          }
+        },
+        "relative_overhead": 0.005820474862046732,
+        "total_relative_overhead": 0.010087938469014235
+      },
+      {
+        "off": {
+          "seconds": 4.360972699942067,
+          "checkpoint_seconds": 0.06036690005566925,
+          "state": "99c50e35391b1b5f4dab3d8db51a414a2073baf4ca98ecc92a5263e86e4d58c8"
+        },
+        "on": {
+          "seconds": 4.5482113000471145,
+          "state": "99c50e35391b1b5f4dab3d8db51a414a2073baf4ca98ecc92a5263e86e4d58c8",
+          "verified_read_seconds": 0.018684900016523898,
+          "checkpoint_seconds": 0.07758319994900376,
+          "bytes": 297243,
+          "flags": {
+            "terminated": 7,
+            "truncated": 0,
+            "sim_collision": 7,
+            "geometric_overlap": 14
+          }
+        },
+        "relative_overhead": 0.04293505439911027,
+        "total_relative_overhead": 0.046242749595277965
+      }
+    ],
+    "median_paired_relative_overhead": 0.04293505439911027,
+    "median_total_relative_overhead": 0.046242749595277965,
+    "median_archive_bytes": 297243,
+    "median_verified_read_seconds": 0.018684900016523898
+  },
+  "native_timeout": {
+    "steps": 396,
+    "episode_step_zero_based": 196,
+    "native_timeout": true,
+    "terminal_observation_preserved": true,
+    "locked_cases_used": false
+  },
+  "fresh_process_resume": {
+    "checkpoint_step": 110,
+    "resume_target_step": 125,
+    "archive_rows": 125,
+    "reconstruction_transitions": 7,
+    "reward_relabel_mismatches_float32": 0
+  },
+  "interrupt_handling": "Injected KeyboardInterrupt after a live SAC gradient update. The archive kept the published shard, discarded the buffered row, and rejected the older prefix token.",
+  "actual_counted_smoke_transitions": 4504,
+  "authorized_smoke_limit": 10000,
+  "frozen_pilot_protocol_and_execution_source_hashes_verified": true,
+  "new_pilot_training_steps": 0,
+  "paid_llm_calls": 0
+}

@@ -85,6 +85,10 @@ def main():
     if args.resume_step is None and reuse_saved_response(run_dir, step):
         return
     rl_args = loaded_objects_dict["rl_args"]
+    if getattr(rl_args, "use_dataset_rescore", False) and getattr(rl_args, "dataset_path", ""):
+        from card_plus.dataset.scenario_isolation import check_gate_dataset
+
+        check_gate_dataset(rl_args.dataset_path, getattr(rl_args, "dataset_split", "all"))
     message_history = loaded_objects_dict["message_history"]
     trajectories_for_check_list = sanitize_trajectories(loaded_objects_dict["trajectories_for_check_list"])
     feedback_str = loaded_objects_dict["feedback_str"]
@@ -92,8 +96,22 @@ def main():
     real_log_path = str(run_dir)
 
     start_query_log(args, real_log_path, LLM_RESPONSE, step, Logger)
+    experiment = None
+    if settings := getattr(rl_args, "gate1_v3", None):
+        from research.gate1_v3.experimental_gate import Gate
+
+        folder = run_dir / "gate1_v3" / str(step)
+        folder.mkdir(parents=True, exist_ok=True)
+        try:
+            with (folder / "generation.started").open("x", encoding="utf-8") as handle:
+                handle.write("Paid generation budget reserved for this round.\n")
+        except FileExistsError as exc:
+            raise SystemExit("Incomplete Gate 1 V3 generation. Review attempt records before retrying paid generation.") from exc
+        experiment = Gate(settings, rl_args.dataset_path, folder)
     code_generator = make_generator(
-        ZeroShotGenerator, real_log_path, rl_args, env_is_valid, message_history
+        ZeroShotGenerator, real_log_path, rl_args,
+        env_is_valid if experiment is None else lambda source, args: (True, "Deferred to Gate 1 V3"),
+        message_history,
     )
     code_generator.on_llm_call = lambda round_step: record_cost_event(
         run_dir, "llm_call", step=round_step
@@ -168,6 +186,7 @@ def main():
             run_dir=real_log_path,
             persist_winner=persist_reward,
             use_learnability=not sac_h10,
+            **({"experimental": experiment} if experiment is not None else {}),
         )
     else:
         response, general_code, specific_code = code_generator.propose_reward(

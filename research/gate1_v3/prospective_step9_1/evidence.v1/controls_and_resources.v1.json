@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "controls": {
+    "source_native": "verified stock source; separate archived 500k policy used only as positive reference",
+    "native_500k_checkpoint_path": "logs/crowdnav_sac/h10_baseline_1m_single_seed1/checkpoints/step_000000500000/model.zip",
+    "native_500k_checkpoint_sha256": "d561c219e7ca01f470fb77507353a7bdf02ec219e55b40605acc9eecf1d3a43d",
+    "native_archived_train_seeds": [
+      1
+    ],
+    "native_archived_500k_success": 0.95,
+    "native_archived_500k_collision": 0.05,
+    "weak_reward_source_hash": "0550d1fcf8cca99f0995c8b39797fc1c10f8e00bc6f9ade83079ed753afa52d8",
+    "weak_reward_canonical_ast_sha256": "2f79cbb5c026f91bd2d2bc3045d54513df6630dd4e1eeb99ed7bc3f8c91c0ff2",
+    "weak_archived_protocol": "legacy separate from raw-reward prospective protocol",
+    "weak_archived_500k_success": 0.02,
+    "weak_archived_500k_collision": 0.08,
+    "phase06_completed_trials": 0,
+    "phase06_observed_ledger_steps": 80235,
+    "phase06_saved_checkpoints": 0,
+    "reusable_trial_slots": 0,
+    "reusable_training_steps": 0,
+    "qualification_reuse_blockers": [
+      "fresh paired initialization and new seed blocks",
+      "different or incomplete archive protocols",
+      "no verified paired native/weak qualification outputs"
+    ]
+  },
+  "planned_budgets": {
+    "B": {
+      "trials": 4,
+      "additional_training_steps": 2000000,
+      "planned_gradient_iterations": 1999600,
+      "evaluation_episodes": 400,
+      "evaluation_step_ceiling": 80000,
+      "serial_hours": [
+        7.69,
+        12.32
+      ],
+      "disk_reserve_gb": 4
+    },
+    "C": {
+      "trials": 8,
+      "additional_training_steps": 4000000,
+      "planned_gradient_iterations": 3999200,
+      "evaluation_episodes": 2400,
+      "evaluation_step_ceiling": 480000,
+      "serial_hours": [
+        15.57,
+        25.03
+      ],
+      "disk_reserve_gb": 8
+    },
+    "all": {
+      "trials": 12,
+      "additional_training_steps": 6000000,
+      "planned_gradient_iterations": 5998800,
+      "evaluation_episodes": 2800,
+      "evaluation_step_ceiling": 560000,
+      "serial_hours": [
+        23.26,
+        37.35
+      ],
+      "disk_reserve_gb": 12
+    }
+  },
+  "optional_eval_step_ceilings": {
+    "candidate_1k": 80000,
+    "candidate_50k_and_100k": 320000,
+    "control_endpoint": 80000
+  },
+  "estimated_avoided_evaluation_steps_vs_reference": 840000,
+  "archived_rates": {
+    "partial_phase06_steps_per_second": 66.42995842555646,
+    "baseline_50k_interval_steps_per_second": 79.18843598345975,
+    "cpu_two_thread_1500_step_rate": 81.9588506247994,
+    "cuda_1500_step_rate": 59.351095011036,
+    "recorder_paired_median_total_overhead": 0.046242749595277965,
+    "compressed_recorder_bytes_per_transition": 579.421052631579,
+    "rate_assumptions_training": [
+      50,
+      80
+    ],
+    "rate_assumptions_evaluation": [
+      250,
+      500
+    ],
+    "reserve_overhead": 0.1,
+    "concurrent_throughput_measured": false
+  },
+  "host": {
+    "logical_cpus": 16,
+    "memory_total_bytes": 16850071552,
+    "memory_free_bytes_at_inspection": 7540514816,
+    "workspace_free_disk_bytes_at_inspection": 76004319232
+  },
+  "screening_panel_arithmetic": {
+    "zero_success_out_of_50_exact_one_sided_95pct_upper": 0.058155079116972264,
+    "collision_cap_inclusive_count": 5,
+    "binomial_pass_probability_at_true_collision_0_10": 0.6161230077242767
+  },
+  "pilot": {
+    "preregistration_sha256": "c8ae1bb5c615449e4671df0ac9ad4fba65c2e317affdf97ff09d0742dfa227eb",
+    "runtime_fingerprints_matched": 3,
+    "locked_scenarios_accessed": 0
+  }
+}
