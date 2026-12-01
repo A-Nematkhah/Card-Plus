@@ -1,0 +1,470 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CARD++ Compact Judge Evidence v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "view",
+    "cutoff_step",
+    "contract",
+    "limitations",
+    "encoding_note",
+    "counterfactual_names",
+    "dictionaries",
+    "metric_definitions",
+    "contexts",
+    "witness_contexts",
+    "candidates",
+    "metric_columns",
+    "metric_values",
+    "context_columns",
+    "witness_return_columns",
+    "witness_context_columns",
+    "branch_context_columns"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "cardpp.compact_evidence.v1"
+    },
+    "view": {
+      "enum": [
+        "E1-Compact-v1",
+        "E2-Compact-v1"
+      ]
+    },
+    "cutoff_step": {
+      "enum": [
+        null,
+        1000,
+        5000,
+        10000
+      ]
+    },
+    "contract": {
+      "type": "object"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "encoding_note": {
+      "type": "string"
+    },
+    "counterfactual_names": {
+      "type": "object",
+      "required": [
+        "axis",
+        "measure"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "axis": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "measure": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "dictionaries": {
+      "type": "object",
+      "required": [
+        "unit",
+        "direction",
+        "category",
+        "method",
+        "panel",
+        "coverage",
+        "missing_reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "type": "array",
+          "items": {}
+        },
+        "direction": {
+          "type": "array",
+          "items": {}
+        },
+        "category": {
+          "type": "array",
+          "items": {}
+        },
+        "method": {
+          "type": "array",
+          "items": {}
+        },
+        "panel": {
+          "type": "array",
+          "items": {}
+        },
+        "coverage": {
+          "type": "array",
+          "items": {}
+        },
+        "missing_reason": {
+          "type": "array",
+          "items": {}
+        }
+      }
+    },
+    "metric_definitions": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                ],
+                "minItems": 3,
+                "maxItems": 3
+              }
+            ]
+          },
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "integer",
+            "minimum": 0
+          }
+        ],
+        "minItems": 5,
+        "maxItems": 5
+      }
+    },
+    "contexts": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "array",
+            "items": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 9
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              ],
+              "minItems": 1,
+              "maxItems": 6
+            }
+          }
+        ],
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "witness_contexts": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {},
+        "minItems": 9,
+        "maxItems": 9
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "reward_source_untrusted",
+          "semantic_summary",
+          "witnesses",
+          "offline",
+          "screening",
+          "learning"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^r_[a-f0-9]{32}$"
+          },
+          "reward_source_untrusted": {
+            "type": "string"
+          },
+          "semantic_summary": {
+            "type": "object",
+            "required": [
+              "status",
+              "components",
+              "facts",
+              "input_dependencies",
+              "bound",
+              "bound_reason",
+              "source_sha256"
+            ]
+          },
+          "witnesses": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "minItems": 5,
+                    "maxItems": 5
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "offline": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "screening": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "learning": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "minItems": 2,
+      "maxItems": 3
+    },
+    "metric_columns": {
+      "const": [
+        "metric",
+        "unit",
+        "direction",
+        "category",
+        "method"
+      ]
+    },
+    "metric_values": {
+      "const": [
+        "metric_index",
+        "value",
+        "observations",
+        "numerator",
+        "denominator",
+        "missing_reason"
+      ]
+    },
+    "context_columns": {
+      "const": [
+        "panel",
+        "source_sha256",
+        "scenario_count",
+        "episode_count",
+        "observation_count",
+        "learner_seed",
+        "last_step",
+        "checkpoint_sha256",
+        "coverage"
+      ]
+    },
+    "witness_return_columns": {
+      "const": [
+        "matched_return",
+        "event_free_return",
+        "strict_event_free_return",
+        "full_discounted_return",
+        "native_contribution"
+      ]
+    },
+    "witness_context_columns": {
+      "const": [
+        "source_sha256",
+        "scenario",
+        "anchor",
+        "horizon",
+        "common_duration",
+        "native_event_asymmetry",
+        "event_free_common_duration",
+        "strict_event_free_common_duration",
+        "sides"
+      ]
+    },
+    "branch_context_columns": {
+      "const": [
+        "branch",
+        "duration",
+        "native_event_steps",
+        "geometry_overlap_steps",
+        "geometric_goal_steps"
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "view": {
+        "const": "E2-Compact-v1"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "cutoff_step": {
+        "type": "null"
+      },
+      "candidates": {
+        "items": {
+          "properties": {
+            "screening": {
+              "type": "null"
+            },
+            "learning": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "cutoff_step": {
+        "enum": [
+          1000,
+          5000,
+          10000
+        ]
+      },
+      "candidates": {
+        "items": {
+          "properties": {
+            "screening": {
+              "type": "array"
+            },
+            "learning": {
+              "type": "array"
+            }
+          }
+        }
+      }
+    }
+  },
+  "description": "Reference bounds, canonical source, complete cutoff and dependency checks are enforced by the compiler and exact local round-trip."
+}

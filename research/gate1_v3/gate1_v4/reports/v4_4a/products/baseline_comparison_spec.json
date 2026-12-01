@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "role": "retrospective_development",
+  "endpoint_product": "separate scoring process only",
+  "same_10k_information_and_60000_learner_steps": [
+    "uniform_random",
+    "V4.1_legacy_shadow",
+    "V4.1_v2_shadow",
+    "V4.1_micro_hard_cap",
+    "V4.1_micro_no_early_hard_cap",
+    "V4.1_partial_ranking",
+    "new_compact_pair_judge"
+  ],
+  "hard_admission_pre_probe_separate": [
+    "Legacy",
+    "V2"
+  ],
+  "later_stage_cost_context_only": [
+    "V4.3_fixed_stage_policies",
+    "V4.3_conservative_acquisition"
+  ],
+  "matched_model_contrast": "B versus C same evidence, order, questions and V4.1 ranking; only model changes",
+  "online_evidence_ablation": "B versus optional D, same provider/model and questions; E2 omits probe packets and their indexed metadata",
+  "archived_E0_contrast": "bundled model-context, question and representation histories; original E0 rule remains frozen",
+  "methods_and_units": [
+    "observed endpoint feasibility",
+    "feasible retention",
+    "near-optimal feasible selection at 5 pp",
+    "selected observed collision",
+    "feasible success regret",
+    "nomination coverage",
+    "abstention",
+    "early screening and final evaluation transitions",
+    "reserved and reported inference costs"
+  ],
+  "small_sample_limits": "Use the original 10% observed collision cap and one-seed development endpoint. No forced fallback, cross-protocol pooling or exact-rank claim from a one-case difference."
+}

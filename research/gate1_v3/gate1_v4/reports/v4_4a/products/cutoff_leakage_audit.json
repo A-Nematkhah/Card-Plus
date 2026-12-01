@@ -1,0 +1,45 @@
+{
+  "endpoint_labels_opened": false,
+  "credential_files_opened": false,
+  "projection_worker": "stdin-only, filesystem and socket opens denied after imports",
+  "real_views": {
+    "E1": [
+      1000,
+      5000,
+      10000
+    ],
+    "E2_cutoff": null,
+    "E2_online_packets": 0
+  },
+  "opaque_candidate_permutation": true,
+  "E0_exact_cache": true,
+  "full_provenance_sidecar_local_only": true,
+  "source_fingerprints": {
+    "V4.0": {
+      "manifest_sha256": "50b14c4cae31ec7803f42b5b934b4b849209aa51ce1d40dfcd3f47f74883c362",
+      "files_verified": 230,
+      "excluded_label_products": [
+        "baseline_replay.csv",
+        "evaluation_labels.json",
+        "scoring_replay.json"
+      ]
+    },
+    "V4.1": {
+      "manifest_sha256": "ccde4105ccdeed2503c9d4bff6d6d5e60baa3fbcab51fe340c5eea566d4f87f9",
+      "files_verified": 18,
+      "excluded_label_products": [
+        "v3_vs_v4_comparison.csv"
+      ]
+    },
+    "V4.2": {
+      "manifest_sha256": "a0c406b8f481de3f19b3928ed2c16770a4cc00d273dfa014b1a33197ed05e58e",
+      "files_verified": 43,
+      "excluded_label_products": []
+    },
+    "V4.3": {
+      "manifest_sha256": "fd93a04872638592019861edc876cbad6ae0ea962d962a01b36bd5190007fbaa",
+      "verified_files": 32,
+      "sealed_endpoint_files_not_opened": 24
+    }
+  }
+}

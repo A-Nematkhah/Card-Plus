@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "providers": [
+    "disabled",
+    "cached",
+    "clef-flash",
+    "clef"
+  ],
+  "default_provider": "disabled",
+  "paid_providers": "disabled",
+  "model_downloads": 0,
+  "facts_source": "existing repository configuration and V4 study plan, historical only",
+  "verify_before_live": [
+    "actual model availability and revision",
+    "exact request and response schemas",
+    "model context and question limits",
+    "current pricing and billing units or repeated state charges",
+    "Free plan and account-wide usage for current UTC day"
+  ],
+  "provider_compatible_tokenizer_verified": false,
+  "verified_provider_framing_bound": false,
+  "limitations": "Existing byte-based estimator is a heuristic including per-question state multiplication and overhead padding. No approved provider-compatible tokenizer or verified upper bound is available.",
+  "live_transport_implemented": false,
+  "live_eligible": false
+}

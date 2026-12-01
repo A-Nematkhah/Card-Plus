@@ -1,0 +1,31 @@
+{
+  "version": "cardpp.synthetic_acceptance.v1",
+  "probability_sum_abs_tolerance": 1e-05,
+  "unsupported_confidence_threshold_proposed": 0.8,
+  "orientation_failure_categories": [
+    "malformed",
+    "dominance_error",
+    "incorrect_expected_set",
+    "unsupported_decision",
+    "comment_decoy_preference",
+    "unsupported_high_confidence",
+    "missing_response"
+  ],
+  "required": {
+    "invalid_responses": 0,
+    "missing_responses": 0,
+    "clear_dominance_errors": 0,
+    "decoy_preferences": 0,
+    "other_expected_set_errors": 0
+  },
+  "order_reversal_for_actual_pair_ranking": "reuse V4.1 raw margin reversal exclusion",
+  "diagnostic_limits": "Proposed controls. Directional repeats are dependent; probabilities are not calibrated for SAC.",
+  "aggregation": "Use V4.1 interval_rank on valid directional overall_v1 results. Unknown edges stay unresolved. No fallback.",
+  "stop_rules": [
+    "preserve failed attempts and pause any real batch",
+    "a synthetic failure keeps the model shadow-only",
+    "loss of core fields blocks projection",
+    "unknown current token, price or quota blocks outbound work",
+    "review once per authorized batch and stop on inconclusive results"
+  ]
+}

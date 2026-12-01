@@ -1,0 +1,21 @@
+{
+  "same_reward_float32_matches": 1980000,
+  "interrupted": {
+    "rows_excluded": 14336,
+    "anchors_excluded": 353,
+    "shards_verified": 7,
+    "included_in_canonical": false
+  },
+  "common_cross_reward_rows": 17027,
+  "fixed_nominations": {
+    "10000": "r_94a8d024613c168ab03435000ef14864",
+    "50000": "r_2701154517b86bf430d9a1ddaa9f9ebf",
+    "150000": "r_2701154517b86bf430d9a1ddaa9f9ebf",
+    "300000": "r_2701154517b86bf430d9a1ddaa9f9ebf",
+    "500000": "r_2701154517b86bf430d9a1ddaa9f9ebf"
+  },
+  "legacy_shadow_nomination": "r_60369b51a5e1ba5d76daee78d86dd672",
+  "adaptive_screening_steps": 480000,
+  "adaptive_status": "BUDGET_EXHAUSTED",
+  "labels_opened": false
+}

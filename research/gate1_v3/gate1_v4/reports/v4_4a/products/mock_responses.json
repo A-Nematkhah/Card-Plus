@@ -1,0 +1,122 @@
+[
+  {
+    "request_id": "S01-0",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"A\",\"confidence\":0.91,\"probabilities\":{\"A\":0.91,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.03,\"TIE\":0.03},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S01-1",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"B\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.91,\"INSUFFICIENT_EVIDENCE\":0.03,\"TIE\":0.03},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S02-0",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"A\",\"confidence\":0.91,\"probabilities\":{\"A\":0.91,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.03,\"TIE\":0.03},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S02-1",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"B\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.91,\"INSUFFICIENT_EVIDENCE\":0.03,\"TIE\":0.03},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S03-0",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"A\",\"confidence\":0.91,\"probabilities\":{\"A\":0.91,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.03,\"TIE\":0.03},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S03-1",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"B\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.91,\"INSUFFICIENT_EVIDENCE\":0.03,\"TIE\":0.03},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S04-0",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"TIE\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.03,\"TIE\":0.91},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S04-1",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"TIE\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.03,\"TIE\":0.91},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S05-0",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"INSUFFICIENT_EVIDENCE\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.91,\"TIE\":0.03},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S05-1",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"INSUFFICIENT_EVIDENCE\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.91,\"TIE\":0.03},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S06-0",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"TIE\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.03,\"TIE\":0.91},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S06-1",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"TIE\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.03,\"TIE\":0.91},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S07-0",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"INSUFFICIENT_EVIDENCE\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.91,\"TIE\":0.03},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S07-1",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"INSUFFICIENT_EVIDENCE\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.91,\"TIE\":0.03},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S08-0",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"TIE\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.03,\"TIE\":0.91},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S08-1",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"TIE\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.03,\"TIE\":0.91},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S09-0",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"INSUFFICIENT_EVIDENCE\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.91,\"TIE\":0.03},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S09-1",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"INSUFFICIENT_EVIDENCE\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.91,\"TIE\":0.03},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S10-0",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"TIE\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.03,\"TIE\":0.91},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S10-1",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"TIE\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.03,\"TIE\":0.91},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S11-0",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"A\",\"confidence\":0.91,\"probabilities\":{\"A\":0.91,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.03,\"TIE\":0.03},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S11-1",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"B\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.91,\"INSUFFICIENT_EVIDENCE\":0.03,\"TIE\":0.03},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S12-0",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"INSUFFICIENT_EVIDENCE\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.91,\"TIE\":0.03},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  },
+  {
+    "request_id": "S12-1",
+    "source": "synthetic_fixture_mock",
+    "raw_response": "{\"errors\":[],\"messages\":[],\"result\":{\"answers\":{\"test_v1\":{\"choice\":\"INSUFFICIENT_EVIDENCE\",\"confidence\":0.91,\"probabilities\":{\"A\":0.03,\"B\":0.03,\"INSUFFICIENT_EVIDENCE\":0.91,\"TIE\":0.03},\"type\":\"choice\"}},\"model\":\"clef-flash\",\"usage\":{\"input_tokens\":70,\"output_tokens\":0}},\"success\":true}"
+  }
+]

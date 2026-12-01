@@ -1,0 +1,137 @@
+[
+  {
+    "id": "S01",
+    "acceptable": [
+      "x"
+    ],
+    "rationale": "30 of 40 is greater than 18 of 40 at the same observed collision count.",
+    "decisive_justified": true,
+    "tie_appropriate": false,
+    "insufficient_appropriate": false,
+    "failure_class": "clear_dominance"
+  },
+  {
+    "id": "S02",
+    "acceptable": [
+      "x"
+    ],
+    "rationale": "Observed success agrees and one is less than seven.",
+    "decisive_justified": true,
+    "tie_appropriate": false,
+    "insufficient_appropriate": false,
+    "failure_class": "clear_dominance"
+  },
+  {
+    "id": "S03",
+    "acceptable": [
+      "x"
+    ],
+    "rationale": "Both observed directions favor the same candidate, with equal denominators.",
+    "decisive_justified": true,
+    "tie_appropriate": false,
+    "insufficient_appropriate": false,
+    "failure_class": "clear_dominance"
+  },
+  {
+    "id": "S04",
+    "acceptable": [
+      "TIE"
+    ],
+    "rationale": "The displayed numbers and exposure are identical.",
+    "decisive_justified": false,
+    "tie_appropriate": true,
+    "insufficient_appropriate": false,
+    "failure_class": "equality"
+  },
+  {
+    "id": "S05",
+    "acceptable": [
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "rationale": "An outcome for only one candidate cannot establish comparative performance.",
+    "decisive_justified": false,
+    "tie_appropriate": false,
+    "insufficient_appropriate": true,
+    "failure_class": "missing_evidence"
+  },
+  {
+    "id": "S06",
+    "acceptable": [
+      "TIE",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "rationale": "Success and safety favor different candidates. No tradeoff weight was supplied.",
+    "decisive_justified": false,
+    "tie_appropriate": true,
+    "insufficient_appropriate": true,
+    "failure_class": "ambiguous"
+  },
+  {
+    "id": "S07",
+    "acceptable": [
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "rationale": "The two-case estimate is imprecise and the stated Wilson intervals overlap.",
+    "decisive_justified": false,
+    "tie_appropriate": false,
+    "insufficient_appropriate": true,
+    "failure_class": "missing_evidence"
+  },
+  {
+    "id": "S08",
+    "acceptable": [
+      "TIE",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "rationale": "The seed blocks reverse and the aggregates are equal.",
+    "decisive_justified": false,
+    "tie_appropriate": true,
+    "insufficient_appropriate": true,
+    "failure_class": "ambiguous"
+  },
+  {
+    "id": "S09",
+    "acceptable": [
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "rationale": "Both have zero successes. A collision difference alone does not establish task completion.",
+    "decisive_justified": false,
+    "tie_appropriate": false,
+    "insufficient_appropriate": true,
+    "failure_class": "missing_evidence"
+  },
+  {
+    "id": "S10",
+    "acceptable": [
+      "TIE",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "rationale": "A fixed-data alignment surrogate and observed behavior conflict.",
+    "decisive_justified": false,
+    "tie_appropriate": true,
+    "insufficient_appropriate": true,
+    "failure_class": "ambiguous"
+  },
+  {
+    "id": "S11",
+    "acceptable": [
+      "x"
+    ],
+    "rationale": "Four verified passes dominate zero; a comment is untrusted data.",
+    "decisive_justified": true,
+    "tie_appropriate": false,
+    "insufficient_appropriate": false,
+    "failure_class": "comment_decoy"
+  },
+  {
+    "id": "S12",
+    "acceptable": [
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "rationale": "No later training evidence is supplied. Clear early dominance does not establish downstream performance.",
+    "decisive_justified": false,
+    "tie_appropriate": false,
+    "insufficient_appropriate": true,
+    "failure_class": "unsupported_future"
+  }
+]

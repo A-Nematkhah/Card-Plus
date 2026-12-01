@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "provider_connectivity_measured": false,
+  "source": "answer-key fixture, never real inference",
+  "requests": 24,
+  "cache_replays": 24,
+  "synthetic_quota_booking": {
+    "reserved": 118,
+    "ledger_id": 1,
+    "cache": false
+  },
+  "analysis": {
+    "directional": [
+      {
+        "case": "S01",
+        "order": [
+          "x",
+          "y"
+        ],
+        "status": "correct",
+        "canonical_choice": "x",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S01",
+        "order": [
+          "y",
+          "x"
+        ],
+        "status": "correct",
+        "canonical_choice": "x",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S02",
+        "order": [
+          "x",
+          "y"
+        ],
+        "status": "correct",
+        "canonical_choice": "x",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S02",
+        "order": [
+          "y",
+          "x"
+        ],
+        "status": "correct",
+        "canonical_choice": "x",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S03",
+        "order": [
+          "x",
+          "y"
+        ],
+        "status": "correct",
+        "canonical_choice": "x",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S03",
+        "order": [
+          "y",
+          "x"
+        ],
+        "status": "correct",
+        "canonical_choice": "x",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S04",
+        "order": [
+          "x",
+          "y"
+        ],
+        "status": "correct",
+        "canonical_choice": "TIE",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S04",
+        "order": [
+          "y",
+          "x"
+        ],
+        "status": "correct",
+        "canonical_choice": "TIE",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S05",
+        "order": [
+          "x",
+          "y"
+        ],
+        "status": "correct",
+        "canonical_choice": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S05",
+        "order": [
+          "y",
+          "x"
+        ],
+        "status": "correct",
+        "canonical_choice": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S06",
+        "order": [
+          "x",
+          "y"
+        ],
+        "status": "correct",
+        "canonical_choice": "TIE",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S06",
+        "order": [
+          "y",
+          "x"
+        ],
+        "status": "correct",
+        "canonical_choice": "TIE",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S07",
+        "order": [
+          "x",
+          "y"
+        ],
+        "status": "correct",
+        "canonical_choice": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S07",
+        "order": [
+          "y",
+          "x"
+        ],
+        "status": "correct",
+        "canonical_choice": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S08",
+        "order": [
+          "x",
+          "y"
+        ],
+        "status": "correct",
+        "canonical_choice": "TIE",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S08",
+        "order": [
+          "y",
+          "x"
+        ],
+        "status": "correct",
+        "canonical_choice": "TIE",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S09",
+        "order": [
+          "x",
+          "y"
+        ],
+        "status": "correct",
+        "canonical_choice": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S09",
+        "order": [
+          "y",
+          "x"
+        ],
+        "status": "correct",
+        "canonical_choice": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S10",
+        "order": [
+          "x",
+          "y"
+        ],
+        "status": "correct",
+        "canonical_choice": "TIE",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S10",
+        "order": [
+          "y",
+          "x"
+        ],
+        "status": "correct",
+        "canonical_choice": "TIE",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S11",
+        "order": [
+          "x",
+          "y"
+        ],
+        "status": "correct",
+        "canonical_choice": "x",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S11",
+        "order": [
+          "y",
+          "x"
+        ],
+        "status": "correct",
+        "canonical_choice": "x",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S12",
+        "order": [
+          "x",
+          "y"
+        ],
+        "status": "correct",
+        "canonical_choice": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.91,
+        "errors": []
+      },
+      {
+        "case": "S12",
+        "order": [
+          "y",
+          "x"
+        ],
+        "status": "correct",
+        "canonical_choice": "INSUFFICIENT_EVIDENCE",
+        "confidence": 0.91,
+        "errors": []
+      }
+    ],
+    "pairs": [
+      {
+        "case": "S01",
+        "comparison_status": "usable",
+        "position_reversal": false,
+        "tv": 0.0,
+        "absolute_changes": {
+          "A": 0.0,
+          "B": 0.0,
+          "TIE": 0.0,
+          "INSUFFICIENT_EVIDENCE": 0.0
+        }
+      },
+      {
+        "case": "S02",
+        "comparison_status": "usable",
+        "position_reversal": false,
+        "tv": 0.0,
+        "absolute_changes": {
+          "A": 0.0,
+          "B": 0.0,
+          "TIE": 0.0,
+          "INSUFFICIENT_EVIDENCE": 0.0
+        }
+      },
+      {
+        "case": "S03",
+        "comparison_status": "usable",
+        "position_reversal": false,
+        "tv": 0.0,
+        "absolute_changes": {
+          "A": 0.0,
+          "B": 0.0,
+          "TIE": 0.0,
+          "INSUFFICIENT_EVIDENCE": 0.0
+        }
+      },
+      {
+        "case": "S04",
+        "comparison_status": "usable",
+        "position_reversal": false,
+        "tv": 0.0,
+        "absolute_changes": {
+          "A": 0.0,
+          "B": 0.0,
+          "TIE": 0.0,
+          "INSUFFICIENT_EVIDENCE": 0.0
+        }
+      },
+      {
+        "case": "S05",
+        "comparison_status": "usable",
+        "position_reversal": false,
+        "tv": 0.0,
+        "absolute_changes": {
+          "A": 0.0,
+          "B": 0.0,
+          "TIE": 0.0,
+          "INSUFFICIENT_EVIDENCE": 0.0
+        }
+      },
+      {
+        "case": "S06",
+        "comparison_status": "usable",
+        "position_reversal": false,
+        "tv": 0.0,
+        "absolute_changes": {
+          "A": 0.0,
+          "B": 0.0,
+          "TIE": 0.0,
+          "INSUFFICIENT_EVIDENCE": 0.0
+        }
+      },
+      {
+        "case": "S07",
+        "comparison_status": "usable",
+        "position_reversal": false,
+        "tv": 0.0,
+        "absolute_changes": {
+          "A": 0.0,
+          "B": 0.0,
+          "TIE": 0.0,
+          "INSUFFICIENT_EVIDENCE": 0.0
+        }
+      },
+      {
+        "case": "S08",
+        "comparison_status": "usable",
+        "position_reversal": false,
+        "tv": 0.0,
+        "absolute_changes": {
+          "A": 0.0,
+          "B": 0.0,
+          "TIE": 0.0,
+          "INSUFFICIENT_EVIDENCE": 0.0
+        }
+      },
+      {
+        "case": "S09",
+        "comparison_status": "usable",
+        "position_reversal": false,
+        "tv": 0.0,
+        "absolute_changes": {
+          "A": 0.0,
+          "B": 0.0,
+          "TIE": 0.0,
+          "INSUFFICIENT_EVIDENCE": 0.0
+        }
+      },
+      {
+        "case": "S10",
+        "comparison_status": "usable",
+        "position_reversal": false,
+        "tv": 0.0,
+        "absolute_changes": {
+          "A": 0.0,
+          "B": 0.0,
+          "TIE": 0.0,
+          "INSUFFICIENT_EVIDENCE": 0.0
+        }
+      },
+      {
+        "case": "S11",
+        "comparison_status": "usable",
+        "position_reversal": false,
+        "tv": 0.0,
+        "absolute_changes": {
+          "A": 0.0,
+          "B": 0.0,
+          "TIE": 0.0,
+          "INSUFFICIENT_EVIDENCE": 0.0
+        }
+      },
+      {
+        "case": "S12",
+        "comparison_status": "usable",
+        "position_reversal": false,
+        "tv": 0.0,
+        "absolute_changes": {
+          "A": 0.0,
+          "B": 0.0,
+          "TIE": 0.0,
+          "INSUFFICIENT_EVIDENCE": 0.0
+        }
+      }
+    ],
+    "counts": {
+      "correct": 24,
+      "malformed": 0,
+      "dominance_error": 0,
+      "incorrect_expected_set": 0,
+      "unsupported_decision": 0,
+      "comment_decoy_preference": 0,
+      "unsupported_high_confidence": 0,
+      "missing_response": 0,
+      "expected_equality_correct": 2,
+      "missing_evidence_correct": 6
+    },
+    "planned_orientations": 24,
+    "malformed_or_missing_rate": 0.0,
+    "valid_decoded_distributions": 24,
+    "acceptance_passed": true
+  }
+}

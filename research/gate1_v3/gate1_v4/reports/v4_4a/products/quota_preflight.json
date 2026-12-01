@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "internal_daily_neurons": 8000,
+  "actual_usage_utc": null,
+  "actual_cost_usd": 0,
+  "future_usage_required": "Free plan plus fresh account-wide UTC usage under the existing exclusive-use safeguard",
+  "forecast_status": "Local byte-based reservation heuristic with per-question state duplication and 512-byte padding; not a verified tokenizer bound.",
+  "verified_provider_accounting": false,
+  "paid_fallback": false,
+  "authorization": false,
+  "batches": {
+    "A": {
+      "requests": 24,
+      "whole_request_byte_failures": 0,
+      "local_context_estimator_failures": 0,
+      "historical_rate_heuristic_batch_neurons": 118,
+      "verified_batch_reservation": null,
+      "heuristic_exceeds_internal_cap": false,
+      "live_eligible": false
+    },
+    "B": {
+      "requests": 6,
+      "whole_request_byte_failures": 0,
+      "local_context_estimator_failures": 6,
+      "historical_rate_heuristic_batch_neurons": null,
+      "verified_batch_reservation": null,
+      "heuristic_exceeds_internal_cap": null,
+      "live_eligible": false
+    },
+    "C": {
+      "requests": 6,
+      "whole_request_byte_failures": 0,
+      "local_context_estimator_failures": 0,
+      "historical_rate_heuristic_batch_neurons": 17952,
+      "verified_batch_reservation": null,
+      "heuristic_exceeds_internal_cap": true,
+      "live_eligible": false
+    },
+    "D": {
+      "requests": 6,
+      "whole_request_byte_failures": 0,
+      "local_context_estimator_failures": 0,
+      "historical_rate_heuristic_batch_neurons": 1794,
+      "verified_batch_reservation": null,
+      "heuristic_exceeds_internal_cap": false,
+      "live_eligible": false
+    }
+  }
+}
