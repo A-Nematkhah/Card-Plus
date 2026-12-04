@@ -193,3 +193,82 @@ def test_checkpoint_recovery_registers_missing_archive_version(tmp_path):
     assert archive.versions[0].iteration == 1
     assert archive.versions[0].reward_code == reward
     assert archive.versions[0].version_score == 1.0
+
+
+@pytest.fixture
+def crowdnav_step_inputs(tmp_path):
+    pytest.importorskip("gym")
+    pytest.importorskip("torch")
+    pytest.importorskip("stable_baselines3")
+
+    code_dir = tmp_path / "code_0"
+    code_dir.mkdir()
+    reward = "def compute_dense_reward(action, obs):\n    return 0.0\n"
+    (code_dir / "specific_0.py").write_text(reward, encoding="utf-8")
+    (tmp_path / "llm_response_code_0.pkl").write_bytes(pickle.dumps({
+        "message_history": [], "trajectories_for_check_list": [],
+    }))
+    return SimpleNamespace(
+        step=1, seed=1, log_path=str(tmp_path), exp_name="card",
+        task_name="circle-crossing-v0", benchmark_name="crowdnav", checkpoint=False,
+        use_return_check=False, load_model=False, train_seed_num=1,
+    )
+
+
+def test_step_recovers_secondary_seed_after_primary_checkpoint(tmp_path, monkeypatch, crowdnav_step_inputs):
+    import numpy as np
+    from code_generation.self_reflection import crowdnav_step
+
+    args = crowdnav_step_inputs
+    args.train_seed_num = 2
+    attempts = []
+
+    def train(*, seed, **kwargs):
+        attempts.append(seed)
+        if attempts == [1, 2]:
+            raise OSError("secondary seed interrupted")
+        return {"timesteps": np.array([30]), "successes": np.array([[seed / 2, np.nan]])}, [], []
+
+    monkeypatch.setattr(crowdnav_step, "train_and_eval", train)
+    monkeypatch.setattr(crowdnav_step, "build_step_feedback", lambda *args, **kwargs: "")
+    with pytest.raises(OSError, match="secondary seed interrupted"):
+        crowdnav_step.run_step(args)
+    mean_path = tmp_path / "code_0" / "evaluations_mean.npz"
+    assert (tmp_path / "checkpoint_1.pkl").is_file()
+    assert not mean_path.exists()
+    assert not (tmp_path / "rl_query_code_1.pkl").exists()
+
+    args.checkpoint = True
+    crowdnav_step.run_step(args)
+    crowdnav_step.run_step(args)
+    assert attempts == [1, 2, 2]
+    with np.load(mean_path) as data:
+        assert data["successes"].tolist() == [[0.5, 1.0]]
+
+
+@pytest.mark.parametrize("mode", ["gate", "warn"])
+def test_step_handles_missing_dataset_according_to_gate_mode(
+    tmp_path, monkeypatch, crowdnav_step_inputs, mode,
+):
+    from code_generation.self_reflection import crowdnav_step
+
+    args = crowdnav_step_inputs
+    args.use_dataset_rescore = True
+    args.dataset_mode = mode
+    args.dataset_path = str(tmp_path / "missing")
+    training = []
+
+    def train(**kwargs):
+        training.append(kwargs["seed"])
+        return {}, [], []
+
+    monkeypatch.setattr(crowdnav_step, "train_and_eval", train)
+    monkeypatch.setattr(crowdnav_step, "build_step_feedback", lambda *args, **kwargs: "")
+    if mode == "gate":
+        with pytest.raises(FileNotFoundError, match="dataset_path not found"):
+            crowdnav_step.run_step(args)
+        assert training == []
+        assert not (tmp_path / "checkpoint_1.pkl").exists()
+    else:
+        crowdnav_step.run_step(args)
+        assert training == [1]

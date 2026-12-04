@@ -1,9 +1,9 @@
 """CrowdNav policy training, reward validation, and rollout collection."""
 
-import glob
 import os
 import shutil
 import traceback
+from contextlib import ExitStack
 from pathlib import Path
 
 import numpy as np
@@ -135,144 +135,146 @@ def train_and_eval_ppo(
     if args.task_name not in CROWDNAV_TASKS:
         raise ValueError(f"Unknown CrowdNav task: {args.task_name}")
 
-    if args.use_wandb:
-        if wandb is None:
-            raise ImportError("wandb is not installed; pip install wandb or drop --use_wandb")
-        run = wandb.init(
-            project=args.benchmark_name,
-            entity=args.entity,
-            dir=log_path_root,
-            group=args.task_name,
-            config=vars(args),
-            name="-".join([args.llm_model_name, "zeroshot", args.task_name, args.exp_name, f"step_{step}", f"seed_{seed}"]),
-            mode="offline" if args.offline else "online",
-            sync_tensorboard=True,
-            save_code=True,
-        )
-        if specific_code_path is not None and glob.glob(os.path.join(os.path.dirname(specific_code_path), "*.py")):
-            dest = Path(wandb.run.dir) / "reward_codes" / run.id
-            dest.mkdir(parents=True, exist_ok=True)
-            for src in Path(specific_code_path).parent.glob("*.py"):
-                shutil.copy2(src, dest / src.name)
+    with ExitStack() as cleanup:
+        if args.use_wandb:
+            if wandb is None:
+                raise ImportError("wandb is not installed; pip install wandb or drop --use_wandb")
+            run = wandb.init(
+                project=args.benchmark_name,
+                entity=args.entity,
+                dir=log_path_root,
+                group=args.task_name,
+                config=vars(args),
+                name="-".join([args.llm_model_name, "zeroshot", args.task_name, args.exp_name, f"step_{step}", f"seed_{seed}"]),
+                mode="offline" if args.offline else "online",
+                sync_tensorboard=True,
+                save_code=True,
+            )
+            cleanup.callback(run.finish)
+            reward_files = list(Path(specific_code_path).parent.glob("*.py"))
+            if reward_files:
+                dest = Path(run.dir) / "reward_codes" / run.id
+                dest.mkdir(parents=True, exist_ok=True)
+                for src in reward_files:
+                    shutil.copy2(src, dest / src.name)
 
-    using_cuda = torch.cuda.is_available()
-    set_seed_everywhere(seed, using_cuda)
-    torch.set_num_threads(max(1, int(getattr(args, "torch_threads", 1))))
+        using_cuda = torch.cuda.is_available()
+        set_seed_everywhere(seed, using_cuda)
+        torch.set_num_threads(max(1, int(getattr(args, "torch_threads", 1))))
 
-    train_log_path = os.path.join(log_path_root, "tensorboard_log")
-    os.makedirs(train_log_path, exist_ok=True)
-    eval_log_path = os.path.join(train_log_path, "eval")
-    os.makedirs(eval_log_path, exist_ok=True)
-    reward_code = None if use_ground_truth_reward else specific_code
-    ckpt_path = os.path.join(train_log_path, "latest_model.pt")
+        train_log_path = os.path.join(log_path_root, "tensorboard_log")
+        os.makedirs(train_log_path, exist_ok=True)
+        eval_log_path = os.path.join(train_log_path, "eval")
+        os.makedirs(eval_log_path, exist_ok=True)
+        reward_code = None if use_ground_truth_reward else specific_code
+        ckpt_path = os.path.join(train_log_path, "latest_model.pt")
 
-    print_with_color(
-        "CrowdNav train backend: PPO + selfAttn_merge_srnn "
-        f"(GST={'on' if os.environ.get('CARD_GST', '0').strip().lower() in ('1', 'true', 'yes', 'on') else 'off/const_vel'})",
-        "BLUE",
-    )
-
-    # Heal interrupted / corrupt checkpoints so resume never dies on a half-written .pt.
-    npz_path = os.path.join(eval_log_path, "evaluations.npz")
-    if os.path.isfile(ckpt_path) and not is_usable_torch_checkpoint(ckpt_path):
         print_with_color(
-            f"Corrupt PPO checkpoint removed (will retrain): {ckpt_path}",
-            "YELLOW",
+            "CrowdNav train backend: PPO + selfAttn_merge_srnn "
+            f"(GST={'on' if os.environ.get('CARD_GST', '0').strip().lower() in ('1', 'true', 'yes', 'on') else 'off/const_vel'})",
+            "BLUE",
         )
-        remove_corrupt_checkpoint(ckpt_path)
-    meta = read_checkpoint_meta(ckpt_path) if os.path.isfile(ckpt_path) else {}
-    train_finished = bool(
-        meta.get("complete")
-        or os.path.isfile(npz_path)
-        or os.path.isfile(os.path.join(eval_log_path, "final_eval.json"))
-    )
 
-    if load_model and not resume_model_path:
-        if not os.path.isfile(ckpt_path) or not is_usable_torch_checkpoint(ckpt_path):
+        # Heal interrupted / corrupt checkpoints so resume never dies on a half-written .pt.
+        npz_path = os.path.join(eval_log_path, "evaluations.npz")
+        if os.path.isfile(ckpt_path) and not is_usable_torch_checkpoint(ckpt_path):
             print_with_color(
-                "--load_model requested but checkpoint missing/corrupt; training instead",
+                f"Corrupt PPO checkpoint removed (will retrain): {ckpt_path}",
                 "YELLOW",
             )
-            load_model = False
-        elif not train_finished:
-            # Mid-train kill: do not skip the remaining budget.
-            print_with_color(
-                f"Incomplete short-train checkpoint (steps={meta.get('steps', '?')}); "
-                "resuming PPO instead of --load_model skip",
-                "YELLOW",
-            )
-            resume_model_path = ckpt_path
-            load_model = False
-    elif (
-        (not load_model)
-        and (not resume_model_path)
-        and train_finished
-        and os.path.isfile(ckpt_path)
-        and is_usable_torch_checkpoint(ckpt_path)
-    ):
-        # Eval artifacts already present: skip another full short budget.
-        load_model = True
+            remove_corrupt_checkpoint(ckpt_path)
+        meta = read_checkpoint_meta(ckpt_path) if os.path.isfile(ckpt_path) else {}
+        train_finished = bool(
+            meta.get("complete")
+            or os.path.isfile(npz_path)
+            or os.path.isfile(os.path.join(eval_log_path, "final_eval.json"))
+        )
 
-    if load_model and not resume_model_path:
-        model, traj_vec = load_policy_adapter(ckpt_path, task_name=args.task_name, seed=seed)
-        record_cost_event(getattr(args, "log_path", None), "ppo_checkpoint_reused", step=step, seed=seed)
-        learning_result = {}
-        if os.path.isfile(npz_path):
-            loaded = np.load(npz_path)
-            learning_result = {key: loaded[key] for key in loaded.files}
-        traj_vec.close()
-    else:
-        resume = resume_model_path
-        if resume and resume.endswith(".zip"):
-            print_with_color(
-                f"Ignoring legacy SAC zip resume ({resume}); training PPO from scratch/checkpoint .pt only",
-                "YELLOW",
-            )
-            resume = None
-        if (
-            resume is None
-            and (not train_finished)
+        if load_model and not resume_model_path:
+            if not os.path.isfile(ckpt_path) or not is_usable_torch_checkpoint(ckpt_path):
+                print_with_color(
+                    "--load_model requested but checkpoint missing/corrupt; training instead",
+                    "YELLOW",
+                )
+                load_model = False
+            elif not train_finished:
+                # Mid-train kill: do not skip the remaining budget.
+                print_with_color(
+                    f"Incomplete short-train checkpoint (steps={meta.get('steps', '?')}); "
+                    "resuming PPO instead of --load_model skip",
+                    "YELLOW",
+                )
+                resume_model_path = ckpt_path
+                load_model = False
+        elif (
+            (not load_model)
+            and (not resume_model_path)
+            and train_finished
             and os.path.isfile(ckpt_path)
             and is_usable_torch_checkpoint(ckpt_path)
         ):
-            # Auto-resume mid-train weights when present.
-            resume = ckpt_path
-        done_steps = int(meta.get("steps", 0) or 0) if resume else 0
-        remain = steps_budget
-        if resume and done_steps > 0 and not train_finished:
-            remain = max(int(steps_budget) - done_steps, int(getattr(args, "eval_freq", 20_000)))
-            print_with_color(
-                f"Resuming short-train: done={done_steps} remain≈{remain} (target={steps_budget})",
-                "BLUE",
+            # Eval artifacts already present: skip another full short budget.
+            load_model = True
+
+        if load_model and not resume_model_path:
+            model, traj_vec = load_policy_adapter(ckpt_path, task_name=args.task_name, seed=seed)
+            try:
+                record_cost_event(getattr(args, "log_path", None), "ppo_checkpoint_reused", step=step, seed=seed)
+                learning_result = {}
+                if os.path.isfile(npz_path):
+                    with np.load(npz_path) as loaded:
+                        learning_result = {key: loaded[key] for key in loaded.files}
+            finally:
+                traj_vec.close()
+        else:
+            resume = resume_model_path
+            if resume and resume.endswith(".zip"):
+                print_with_color(
+                    f"Ignoring legacy SAC zip resume ({resume}); training PPO from scratch/checkpoint .pt only",
+                    "YELLOW",
+                )
+                resume = None
+            if (
+                resume is None
+                and (not train_finished)
+                and os.path.isfile(ckpt_path)
+                and is_usable_torch_checkpoint(ckpt_path)
+            ):
+                # Auto-resume mid-train weights when present.
+                resume = ckpt_path
+            done_steps = int(meta.get("steps", 0) or 0) if resume else 0
+            remain = steps_budget
+            if resume and done_steps > 0 and not train_finished:
+                remain = max(int(steps_budget) - done_steps, int(getattr(args, "eval_freq", 20_000)))
+                print_with_color(
+                    f"Resuming short-train: done={done_steps} remain≈{remain} (target={steps_budget})",
+                    "BLUE",
+                )
+            model, learning_result, ckpt_path = train_ppo(
+                task_name=args.task_name,
+                seed=seed,
+                total_steps=remain,
+                use_ground_truth_reward=use_ground_truth_reward,
+                reward_code=reward_code,
+                save_dir=train_log_path,
+                resume_path=resume,
+                # Mid-train eval for SH curves; end-of-short final eval (default 100 eps).
+                eval_freq_steps=int(getattr(args, "eval_freq", 20_000)),
+                n_eval_episodes=int(getattr(args, "n_eval_episodes", 10)),
+                final_eval_episodes=int(getattr(args, "final_eval_episodes", 100)),
+                max_episode_steps=int(getattr(args, "max_episode_steps", 200)),
             )
-        model, learning_result, ckpt_path = train_ppo(
-            task_name=args.task_name,
-            seed=seed,
-            total_steps=remain,
-            use_ground_truth_reward=use_ground_truth_reward,
-            reward_code=reward_code,
-            save_dir=train_log_path,
-            resume_path=resume,
-            # Mid-train eval for SH curves; end-of-short final eval (default 100 eps).
-            eval_freq_steps=int(getattr(args, "eval_freq", 20_000)),
-            n_eval_episodes=int(getattr(args, "n_eval_episodes", 10)),
-            final_eval_episodes=int(getattr(args, "final_eval_episodes", 100)),
-            max_episode_steps=int(getattr(args, "max_episode_steps", 200)),
+            record_cost_event(
+                getattr(args, "log_path", None), "ppo_session_completed",
+                step=step, seed=seed, steps=read_checkpoint_meta(ckpt_path).get("steps"),
+            )
+        trajectories_for_check = _collect_feedback_trajectories(
+            args, model, seed, reward_code, args.trajectory_num,
         )
-        record_cost_event(
-            getattr(args, "log_path", None), "ppo_session_completed",
-            step=step, seed=seed, steps=read_checkpoint_meta(ckpt_path).get("steps"),
+        diff_len_trajectories = _collect_feedback_trajectories(
+            args, model, seed + 17, reward_code, args.n_eval_episodes,
         )
-    trajectories_for_check = _collect_feedback_trajectories(
-        args, model, seed, reward_code, args.trajectory_num,
-    )
-    diff_len_trajectories = _collect_feedback_trajectories(
-        args, model, seed + 17, reward_code, args.n_eval_episodes,
-    )
-    if args.use_wandb:
-        run.finish()
-        wandb.finish()
-    return learning_result, trajectories_for_check, diff_len_trajectories
+        return learning_result, trajectories_for_check, diff_len_trajectories
 
 
 def resolve_crowdnav_algo(args=None) -> str:

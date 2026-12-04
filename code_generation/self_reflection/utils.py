@@ -5,6 +5,7 @@ import numpy as np
 import torch
 import re
 import colorama
+from card_plus.io_utils import atomic_output
 from card_plus.logging_utils import print_with_color as print_with_color
 
 colorama.init()
@@ -118,7 +119,7 @@ def get_learning_result_mean(learning_result_list: list, save_path: str):
             if key == "timesteps":
                 data_all_dict[key].append(learning_result[key])
             else:
-                data_all_dict[key].append(np.mean(learning_result[key], axis=1, keepdims=True))
+                data_all_dict[key].append(np.nanmean(learning_result[key], axis=1, keepdims=True))
     learning_result_mean_dict = {}
     for key in data_all_dict:
         if key == "timesteps":
@@ -127,7 +128,11 @@ def get_learning_result_mean(learning_result_list: list, save_path: str):
             learning_result_mean_dict[key] = np.concatenate(data_all_dict[key], axis=1)
             learning_result_mean_dict[key+MEAN_SUFFIX] = np.mean(learning_result_mean_dict[key], axis=1)
             learning_result_mean_dict[key+STD_SUFFIX] = np.std(learning_result_mean_dict[key], axis=1)
-    np.savez(save_path, **learning_result_mean_dict)
+    target = os.fspath(save_path)
+    if not target.endswith('.npz'):
+        target += '.npz'
+    with atomic_output(target) as stream:
+        np.savez(stream, **learning_result_mean_dict)
     return {key: value for key, value in learning_result_mean_dict.items() 
             if key == "timesteps" or MEAN_SUFFIX in key or STD_SUFFIX in key}
 
@@ -149,7 +154,7 @@ def get_learning_result_feedback_simple(learning_result: dict, log_point_num):
             arr = np.concatenate([pad, arr], axis=0)
         elif arr.shape[0] > n:
             arr = arr[-n:]
-        return np.mean(arr, axis=axis), np.std(arr, axis=axis)
+        return np.nanmean(arr, axis=axis), np.nanstd(arr, axis=axis)
 
     results_mean, results_std = _mean_std('results')
     ep_lengths_mean, ep_lengths_std = _mean_std('ep_lengths')

@@ -52,7 +52,9 @@ import hashlib
 import json
 import sys
 import time
+from contextlib import contextmanager
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -144,6 +146,20 @@ def _expand_policy_jobs(
     return jobs
 
 
+@contextmanager
+def _stage_collection(destination: Path):
+    """Publish a complete dataset with a same-filesystem directory rename."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=f".{destination.name}.", dir=destination.parent) as temp:
+        staging = Path(temp) / destination.name
+        yield staging
+        # Windows cannot rename over an existing directory, even if it is empty.
+        # rmdir also refuses to touch a dataset published by another collector.
+        if destination.is_dir() and not destination.is_symlink():
+            destination.rmdir()
+        staging.rename(destination)
+
+
 def collect(
     out_dir: Path,
     *,
@@ -167,14 +183,10 @@ def collect(
     selection: str = "hardest",
     human_num: int = 20,
 ) -> dict:
-    if human_num is not None and not 1 <= human_num <= 20:
-        raise ValueError("human_num must be between 1 and 20")
-    out_dir = Path(out_dir)
-    episodes_dir = out_dir / "episodes"
-
     human_num = int(human_num)
-    if human_num < 1:
-        raise ValueError(f"human_num={human_num} must be >= 1")
+    if not 1 <= human_num <= 20:
+        raise ValueError("human_num must be between 1 and 20")
+    destination = Path(out_dir)
     env_config: Dict[str, Any] = {
         "randomization": str(randomization),
         "human_num": human_num,
@@ -187,8 +199,12 @@ def collect(
         noise_std=float(noise_std),
         sac_path=sac_path,
     )
-    if any(episodes_dir.glob("*")) or (out_dir / "index.json").exists():
-        raise FileExistsError(f"Collection requires a fresh output directory: {out_dir}")
+    if not jobs:
+        raise ValueError("Collection requires at least one policy run")
+    if destination.is_symlink() or (destination.exists() and (
+        not destination.is_dir() or any(destination.iterdir())
+    )):
+        raise FileExistsError(f"Collection requires a fresh output directory: {destination}")
     source = learned_source(sac_path, sac_provenance) if any(
         key in {"sac", "noisy_sac"} for _, key, _ in jobs
     ) else None
@@ -222,107 +238,107 @@ def collect(
             f"{specs[0].human_num}. Unset CARD_HUMAN_NUM or pass human_num via "
             f"--human-num only (explicit collect config must win)."
         )
-    episodes_dir.mkdir(parents=True, exist_ok=True)
-    save_manifest(specs, out_dir / "manifest.json")
-    summary = summarize_manifest(specs)
-    summary["pool_scanned"] = pool_n
-    summary["min_near_path"] = float(min_near_path)
-    summary["min_clearance"] = min_clearance
-    summary["max_clearance"] = max_clearance
-    summary["selection"] = str(selection)
-    summary["randomization"] = str(randomization)
-    summary["human_num"] = specs[0].human_num if specs else human_num
-    (out_dir / "manifest_summary.json").write_text(
-        json.dumps(summary, indent=2), encoding="utf-8"
-    )
-    print(f"[collect] manifest done in {time.time() - t0:.1f}s — {summary}")
+    with _stage_collection(destination) as out_dir:
+        episodes_dir = out_dir / "episodes"
+        episodes_dir.mkdir(parents=True, exist_ok=True)
+        save_manifest(specs, out_dir / "manifest.json")
+        summary = summarize_manifest(specs)
+        summary["pool_scanned"] = pool_n
+        summary["min_near_path"] = float(min_near_path)
+        summary["min_clearance"] = min_clearance
+        summary["max_clearance"] = max_clearance
+        summary["selection"] = str(selection)
+        summary["randomization"] = str(randomization)
+        summary["human_num"] = specs[0].human_num if specs else human_num
+        (out_dir / "manifest_summary.json").write_text(
+            json.dumps(summary, indent=2), encoding="utf-8"
+        )
+        print(f"[collect] manifest done in {time.time() - t0:.1f}s — {summary}")
 
-    index = []
-    initial_identities = {}
-    for run_name, policy in prepared_jobs:
-        print(f"[collect] policy={run_name} over {len(specs)} cases")
-        for spec in specs:
-            ep = record_episode(
-                spec,
-                policy,
-                policy_name=run_name,
-                max_steps=max_steps,
-                env_config=env_config,
-            )
-            attach_labels(ep)
-            if ep.scenario.human_num != spec.human_num:
-                raise RuntimeError(f"Pedestrian count changed for {spec.scenario_id}")
-            initial = ep.scenario.to_dict()
-            identity = {
-                "effective_seed": OFFSETS[spec.phase] + spec.this_seed + spec.test_case,
-                "initial_state_sha256": state_digest(initial["initial_robot"], initial["initial_humans"]),
-                "initial_observation_sha256": hashlib.sha256(ep.initial_obs.astype("<f4").tobytes()).hexdigest(),
-            }
-            if initial_identities.setdefault(spec.scenario_id, identity) != identity:
-                raise ValueError(f"Scenario identity changed between policies: {spec.scenario_id}")
-            fname = f"{spec.scenario_id}__{run_name}.pkl"
-            path = save_episode(ep, episodes_dir / fname)
-            row = {
-                "path": str(path.relative_to(out_dir)).replace("\\", "/"),
-                "scenario_id": spec.scenario_id,
-                "test_case": spec.test_case,
-                "policy": run_name,
-                "T": ep.T,
-                "outcome": ep.labels.outcome if ep.labels else None,
-                "progress": ep.labels.progress if ep.labels else None,
-                "humans_near_path": spec.difficulty.get("humans_near_path"),
-                "min_clearance_to_path": spec.difficulty.get("min_clearance_to_path"),
-            }
-            index.append(row)
-            print(
-                f"  case={spec.test_case:04d} policy={run_name:22s} "
-                f"T={ep.T:3d} outcome={row['outcome']}"
-            )
+        index = []
+        initial_identities = {}
+        for run_name, policy in prepared_jobs:
+            print(f"[collect] policy={run_name} over {len(specs)} cases")
+            for spec in specs:
+                ep = record_episode(
+                    spec,
+                    policy,
+                    policy_name=run_name,
+                    max_steps=max_steps,
+                    env_config=env_config,
+                )
+                attach_labels(ep)
+                if ep.scenario.human_num != spec.human_num:
+                    raise RuntimeError(f"Pedestrian count changed for {spec.scenario_id}")
+                initial = ep.scenario.to_dict()
+                identity = {
+                    "effective_seed": OFFSETS[spec.phase] + spec.this_seed + spec.test_case,
+                    "initial_state_sha256": state_digest(initial["initial_robot"], initial["initial_humans"]),
+                    "initial_observation_sha256": hashlib.sha256(ep.initial_obs.astype("<f4").tobytes()).hexdigest(),
+                }
+                if initial_identities.setdefault(spec.scenario_id, identity) != identity:
+                    raise ValueError(f"Scenario identity changed between policies: {spec.scenario_id}")
+                fname = f"{spec.scenario_id}__{run_name}.npz"
+                path = save_episode(ep, episodes_dir / fname)
+                row = {
+                    "path": path.relative_to(out_dir).as_posix(),
+                    "scenario_id": spec.scenario_id,
+                    "test_case": spec.test_case,
+                    "policy": run_name,
+                    "T": ep.T,
+                    "outcome": ep.labels.outcome if ep.labels else None,
+                    "progress": ep.labels.progress if ep.labels else None,
+                    "humans_near_path": spec.difficulty.get("humans_near_path"),
+                    "min_clearance_to_path": spec.difficulty.get("min_clearance_to_path"),
+                }
+                index.append(row)
+                print(
+                    f"  case={spec.test_case:04d} policy={run_name:22s} "
+                    f"T={ep.T:3d} outcome={row['outcome']}"
+                )
 
-    (out_dir / "index.json").write_text(json.dumps(index, indent=2), encoding="utf-8")
-    meta = {
-        "dataset_format_version": int(DATASET_FORMAT_VERSION),
-        "n_cases": int(n_cases),
-        "pool": pool_n,
-        "case_offset": int(case_offset),
-        "this_seed": int(this_seed),
-        "policies": list(policies),
-        "policy_runs": [j[0] for j in jobs],
-        "random_seeds": list(random_seeds),
-        "noise_seeds": list(noise_seeds),
-        "noise_std": float(noise_std),
-        "randomization": str(randomization),
-        "human_num": human_num,
-        "min_near_path": float(min_near_path),
-        "min_clearance": min_clearance,
-        "max_clearance": max_clearance,
-        "selection": str(selection),
-        "n_episodes": len(index),
-        "seconds": round(time.time() - t0, 2),
-    }
-    (out_dir / "collect_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    # Write stratified train/val scenario split for Phase-2 gate calibration.
-    try:
-        eps = [load_episode(out_dir / row["path"]) for row in index]
-        ensure_dataset_split(out_dir, eps, seed=int(this_seed), force=True)
-    except Exception as exc:
-        print(f"[collect] warning: could not write scenario_split.json: {exc}")
-    files = ["manifest.json", "index.json", "manifest_summary.json", *(row["path"] for row in index)]
-    if (out_dir / "scenario_split.json").is_file():
-        files.append("scenario_split.json")
-    collection_provenance(out_dir, {
-        **{k: v for k, v in meta.items() if k != "seconds"},
-        "max_steps": max_steps, "corridor": corridor, "allow_soft_fill": allow_soft_fill,
-        "phase": "test", "rng": "NumPy global simulator reset; policy generators seeded separately",
-        "initial_identities": initial_identities,
-    }, source, files)
-    print(f"[collect] wrote {len(index)} episodes -> {out_dir}")
+        (out_dir / "index.json").write_text(json.dumps(index, indent=2), encoding="utf-8")
+        meta = {
+            "dataset_format_version": int(DATASET_FORMAT_VERSION),
+            "n_cases": int(n_cases),
+            "pool": pool_n,
+            "case_offset": int(case_offset),
+            "this_seed": int(this_seed),
+            "policies": list(policies),
+            "policy_runs": [j[0] for j in jobs],
+            "random_seeds": list(random_seeds),
+            "noise_seeds": list(noise_seeds),
+            "noise_std": float(noise_std),
+            "randomization": str(randomization),
+            "human_num": human_num,
+            "min_near_path": float(min_near_path),
+            "min_clearance": min_clearance,
+            "max_clearance": max_clearance,
+            "selection": str(selection),
+            "n_episodes": len(index),
+            "seconds": round(time.time() - t0, 2),
+        }
+        (out_dir / "collect_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        # Only the first policy episode per scenario is needed for stratification.
+        split_episodes = [load_episode(out_dir / row["path"]) for row in index[:len(specs)]]
+        ensure_dataset_split(out_dir, split_episodes, seed=int(this_seed), force=True)
+        files = [
+            "manifest.json", "index.json", "manifest_summary.json", "scenario_split.json",
+            *(row["path"] for row in index),
+        ]
+        collection_provenance(out_dir, {
+            **{k: v for k, v in meta.items() if k != "seconds"},
+            "max_steps": max_steps, "corridor": corridor, "allow_soft_fill": allow_soft_fill,
+            "phase": "test", "rng": "NumPy global simulator reset; policy generators seeded separately",
+            "initial_identities": initial_identities,
+        }, source, files)
+    print(f"[collect] wrote {len(index)} episodes -> {destination}")
     return meta
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     p = argparse.ArgumentParser(description="Collect CrowdNav offline dataset")
-    p.add_argument("--out", type=str, required=True, help="Output directory")
+    p.add_argument("--out", type=str, required=True, help="New or empty output directory")
     p.add_argument(
         "--n-cases",
         type=int,

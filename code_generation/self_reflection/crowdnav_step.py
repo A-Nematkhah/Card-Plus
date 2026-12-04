@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+from zipfile import is_zipfile
 
 from code_generation.self_reflection.crowdnav_exp import mapping_dicts
 from card_plus.dataset.numeric_reward import compile_numeric_reward
@@ -125,8 +126,6 @@ def run_step(args):
     tpe_v2_result = None
     dataset_gate_result = None
     extra_evaluations = []
-    dataset_gate_rejected = False
-    rl_ran = True
     reward_function = None
     archive = RewardArchive(run_dir=args.log_path, cfg=card_plus_cfg) if card_plus_cfg.any_enabled else None
     restored_step = state is not None
@@ -144,6 +143,8 @@ def run_step(args):
                     reward_step=args.step - 1,
                 )
             except Exception as exc:
+                if dataset_gate_cfg.dataset_mode.lower() != "warn":
+                    raise
                 print_with_color(f"dataset gate failed (continuing without it): {exc}", "YELLOW")
                 dataset_gate_result = None
         if args.use_return_check and trajectories_for_check_list:
@@ -168,25 +169,20 @@ def run_step(args):
                     benchmark_name=args.benchmark_name,
                 )
 
-        skip_rl = bool(
+        tpe_rejected = bool(
             card_plus_cfg.use_tpe_v2
             and tpe_v2_result is not None
             and should_skip_rl_for_tpe_v2(card_plus_cfg, tpe_v2_result)
         )
         dataset_gate_rejected = should_skip_rl_for_dataset_gate(dataset_gate_result)
         if dataset_gate_rejected:
-            skip_rl = True
             print(
                 "dataset_gate: skipping RL "
                 f"(composite={dataset_gate_result.composite:.4f}; "
                 f"{', '.join(dataset_gate_result.reasons) or 'keep=False'})"
             )
-        if skip_rl:
-            if (
-                card_plus_cfg.use_tpe_v2
-                and tpe_v2_result is not None
-                and should_skip_rl_for_tpe_v2(card_plus_cfg, tpe_v2_result)
-            ):
+        if tpe_rejected or dataset_gate_rejected:
+            if tpe_rejected:
                 print(
                     "CARD+ TPE v2 gate: dense-shaping check failed (hacked); "
                     "skipping RL training for this version."
@@ -219,28 +215,29 @@ def run_step(args):
         print("=" * 20 + f"{args.exp_name} checkpoint saved!" + "=" * 20)
         print(f"load path is: {checkpoint_file}" + "=" * 20)
 
-        if rl_ran and args.train_seed_num > 1:
-            learning_result_list = [learning_result]
-            for seed in range(args.seed + 1, args.seed + args.train_seed_num):
-                learning_result_more, _, _ = train_and_eval(
-                    args=args,
-                    seed=seed,
-                    step=args.step,
-                    use_ground_truth_reward=False,
-                    specific_code=specific_code,
-                    specific_code_path=specific_code_path,
-                    load_model=args.load_model,
-                )
-                learning_result_list.append(learning_result_more)
-                if getattr(args, "label_registry_autoappend", False):
-                    extra_evaluations.append((seed, learning_result_more))
-            get_learning_result_mean(
-                learning_result_list=learning_result_list,
-                save_path=os.path.join(os.path.dirname(specific_code_path), "evaluations_mean.npz"),
+    mean_path = Path(specific_code_path).with_name("evaluations_mean.npz")
+    # Earlier checkpoints only guarantee that the primary seed finished.
+    recover_extra_seeds = state.rl_ran and args.train_seed_num > 1 and (
+        not restored_step or not is_zipfile(mean_path)
+    )
+    if recover_extra_seeds:
+        learning_result_list = [state.train_info[0]]
+        for seed in range(args.seed + 1, args.seed + args.train_seed_num):
+            evaluation, _, _ = train_and_eval(
+                args=args,
+                seed=seed,
+                step=args.step,
+                use_ground_truth_reward=False,
+                specific_code=specific_code,
+                specific_code_path=specific_code_path,
+                load_model=args.load_model,
             )
+            learning_result_list.append(evaluation)
+            extra_evaluations.append((seed, evaluation))
+        get_learning_result_mean(learning_result_list, str(mean_path))
 
     if (getattr(args, "label_registry_autoappend", False) and state.rl_ran
-            and not restored_step and not args.load_model):
+            and (not restored_step or recover_extra_seeds) and not args.load_model):
         try:
             _register_gate2_trials(
                 args, dataset_gate_cfg, dataset_gate_result, specific_code,

@@ -11,12 +11,15 @@ import numpy as np
 import torch
 import torch.nn as nn
 
+from card_plus.io_utils import atomic_output, atomic_write_text
 from code_generation.self_reflection.crowdnav_env_utils import (
     CROWDNAV_ROOT,
     _ensure_crowdnav_path,
     load_reward_function,
 )
 from code_generation.self_reflection.crowdnav_pp_env import make_pp_vec_env
+
+PPO_VALIDATION_PHASE = "val"
 
 
 def checkpoint_meta_path(ckpt_path: str) -> str:
@@ -312,6 +315,9 @@ def train_ppo(
     from code_generation.self_reflection.torch_compat import install_torch_load_compat
 
     install_torch_load_compat()
+    save_dir = os.path.abspath(save_dir)
+    if resume_path:
+        resume_path = os.path.abspath(resume_path)
     _ensure_crowdnav_path()
     prev_cwd = os.getcwd()
     os.chdir(CROWDNAV_ROOT)
@@ -341,6 +347,29 @@ def train_ppo(
         # Keep policy no_cuda flag aligned with actual vec device.
         algo_args.cuda = device.type == "cuda"
         algo_args.no_cuda = device.type != "cuda"
+
+        num_updates = max(1, int(algo_args.num_env_steps) // algo_args.num_steps // algo_args.num_processes)
+        do_mid_eval = int(eval_freq_steps) > 0
+        eval_every = (
+            max(1, int(eval_freq_steps) // max(1, algo_args.num_steps * algo_args.num_processes))
+            if do_mid_eval
+            else None
+        )
+        end_eps = int(final_eval_episodes) if final_eval_episodes is not None else 0
+        if end_eps > 0 or (do_mid_eval and num_updates > 1):
+            # With the same nominal seed, val cases are below the simulator's
+            # train-phase offset. Use val even when only the final check runs.
+            eval_envs, _, _ = make_pp_vec_env(
+                task_name,
+                seed=seed,
+                phase=PPO_VALIDATION_PHASE,
+                auto_reset=False,  # _eval_episodes resets explicitly at each episode.
+                use_ground_truth_reward=use_ground_truth_reward,
+                reward_code=reward_code,
+                max_episode_steps=max_episode_steps,
+                device=device,
+                restore_llm_reward=(not use_ground_truth_reward),
+            )
 
         actor_critic = Policy(
             envs.observation_space.spaces,
@@ -405,26 +434,6 @@ def train_ppo(
         proxy_log = []
         episode_rewards = deque(maxlen=100)
 
-        num_updates = max(1, int(algo_args.num_env_steps) // algo_args.num_steps // algo_args.num_processes)
-        do_mid_eval = int(eval_freq_steps) > 0
-        eval_every = (
-            max(1, int(eval_freq_steps) // max(1, algo_args.num_steps * algo_args.num_processes))
-            if do_mid_eval
-            else None
-        )
-        end_eps = int(final_eval_episodes) if final_eval_episodes is not None else 0
-        if do_mid_eval and num_updates > 1:
-            # Evaluation resets its environment while PPO still holds a live rollout.
-            eval_envs, _, _ = make_pp_vec_env(
-                task_name,
-                seed=seed,
-                use_ground_truth_reward=use_ground_truth_reward,
-                reward_code=reward_code,
-                max_episode_steps=max_episode_steps,
-                device=device,
-                restore_llm_reward=(not use_ground_truth_reward),
-            )
-
         for j in range(num_updates):
             for step in range(algo_args.num_steps):
                 with torch.no_grad():
@@ -487,9 +496,14 @@ def train_ppo(
             # Mid-train eval for SH success curves (skip duplicate on last update;
             # end-of-short final_eval runs below with more episodes).
             if eval_envs is not None and eval_every is not None and (j % eval_every == 0) and (j < num_updates - 1):
-                metrics = _eval_episodes(
-                    actor_critic, eval_envs, device, algo_args, n_eval_episodes
-                )
+                # CrowdNav resets NumPy's global RNG when it generates a validation case.
+                training_rng = np.random.get_state()
+                try:
+                    metrics = _eval_episodes(
+                        actor_critic, eval_envs, device, algo_args, n_eval_episodes
+                    )
+                finally:
+                    np.random.set_state(training_rng)
                 timesteps_log.append(total_num_steps)
                 results_log.append(metrics["results"].reshape(-1))
                 lengths_log.append(metrics["ep_lengths"].reshape(-1))
@@ -522,8 +536,7 @@ def train_ppo(
 
         # End-of-short evaluation only (default 100 episodes).
         if end_eps > 0:
-            final_envs = eval_envs if eval_envs is not None else envs
-            metrics = _eval_episodes(actor_critic, final_envs, device, algo_args, end_eps)
+            metrics = _eval_episodes(actor_critic, eval_envs, device, algo_args, end_eps)
             timesteps_log.append(total_num_steps)
             results_log.append(metrics["results"].reshape(-1))
             lengths_log.append(metrics["ep_lengths"].reshape(-1))
@@ -540,13 +553,6 @@ def train_ppo(
                 f"progress={float(np.mean(metrics['goal_progress'])):.3f}",
                 flush=True,
             )
-
-        atomic_torch_save(
-            actor_critic.state_dict(),
-            ckpt_path,
-            steps=int(total_num_steps),
-            complete=True,
-        )
 
         # Pad ragged eval rows with NaN (mid-eval may use fewer episodes than final).
         def _stack(rows):
@@ -569,11 +575,14 @@ def train_ppo(
             "soft_near": _stack(soft_near_log),
             "proxy_scores": _stack(proxy_log),
         }
-        np.savez(os.path.join(eval_dir, "evaluations.npz"), **learning_result)
+        with atomic_output(os.path.join(eval_dir, "evaluations.npz")) as stream:
+            np.savez(stream, **learning_result)
         # Also write a compact summary for the end-of-short eval.
         if end_eps > 0 and successes_log:
             summary = {
                 "final_eval_episodes": end_eps,
+                "eval_phase": PPO_VALIDATION_PHASE,
+                "eval_seed": int(seed),
                 "success_rate": float(np.mean(successes_log[-1])),
                 "mean_return": float(np.mean(results_log[-1])),
                 "mean_length": float(np.mean(lengths_log[-1])),
@@ -583,16 +592,23 @@ def train_ppo(
                 "proxy_score": float(np.nanmean(proxy_log[-1])),
                 "timesteps": int(timesteps_log[-1]),
             }
-            with open(os.path.join(eval_dir, "final_eval.json"), "w", encoding="utf-8") as f:
-                json.dump(summary, f, indent=2)
+            atomic_write_text(os.path.join(eval_dir, "final_eval.json"), json.dumps(summary, indent=2))
+        atomic_torch_save(
+            actor_critic.state_dict(),
+            ckpt_path,
+            steps=int(total_num_steps),
+            complete=True,
+        )
         adapter = PolicyPredictAdapter(actor_critic, device, algo_args)
         return adapter, learning_result, ckpt_path
     finally:
         try:
-            if eval_envs is not None:
-                eval_envs.close()
-            if envs is not None:
-                envs.close()
+            try:
+                if eval_envs is not None:
+                    eval_envs.close()
+            finally:
+                if envs is not None:
+                    envs.close()
         finally:
             os.chdir(prev_cwd)
 
@@ -607,9 +623,11 @@ def load_policy_adapter(
     max_episode_steps: Optional[int] = None,
 ) -> Tuple[PolicyPredictAdapter, Any]:
     """Load a ``.pt`` policy and return (adapter, vec_env) for rollouts."""
+    checkpoint_path = os.path.abspath(checkpoint_path)
     _ensure_crowdnav_path()
     prev_cwd = os.getcwd()
     os.chdir(CROWDNAV_ROOT)
+    envs = None
     try:
         from rl.networks.model import Policy  # type: ignore
 
@@ -642,5 +660,9 @@ def load_policy_adapter(
         actor_critic.to(device)
         actor_critic.eval()
         return PolicyPredictAdapter(actor_critic, device, algo_args), envs
+    except BaseException:
+        if envs is not None:
+            envs.close()
+        raise
     finally:
         os.chdir(prev_cwd)

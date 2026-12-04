@@ -299,6 +299,7 @@ def make_pp_vec_env(
     env_config: Optional[Dict[str, Any]] = None,
     device: Optional[torch.device] = None,
     restore_llm_reward: bool = True,
+    auto_reset: bool = True,
 ):
     """Single-process DummyVecEnv + VecPyTorch + optional GST + LLM reward restore."""
     from code_generation.self_reflection.torch_compat import install_torch_load_compat
@@ -344,7 +345,7 @@ def make_pp_vec_env(
     from rl.vec_env.dummy_vec_env import DummyVecEnv  # type: ignore
 
     VecPyTorchCls = _make_vec_pytorch_cls()
-    envs = DummyVecEnv([_thunk])
+    envs = DummyVecEnv([_thunk], auto_reset=auto_reset)
     # DummyVecEnv.talk2Env expects env.env; DualView is a Wrapper so .env is the sim.
     envs = VecPyTorchCls(envs, device)
     if use_gst:
@@ -360,8 +361,10 @@ def make_pp_vec_env(
 
 def smoke_reset(task_name: str = "circle-crossing-v0") -> Dict[str, Any]:
     """Reset once through the GST stack; used for verification."""
-    envs, config, device = make_pp_vec_env(task_name, seed=0, use_ground_truth_reward=True)
+    previous_cwd = os.getcwd()
+    envs = None
     try:
+        envs, config, device = make_pp_vec_env(task_name, seed=0, use_ground_truth_reward=True)
         obs = envs.reset()
         keys = list(obs.keys()) if isinstance(obs, dict) else []
         return {
@@ -374,4 +377,8 @@ def smoke_reset(task_name: str = "circle-crossing-v0") -> Dict[str, Any]:
             "human_num": config.sim.human_num,
         }
     finally:
-        envs.close()
+        try:
+            if envs is not None:
+                envs.close()
+        finally:
+            os.chdir(previous_cwd)

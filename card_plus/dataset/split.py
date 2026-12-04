@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Sequence, Set, Union
 import numpy as np
 
 from card_plus.dataset.schema import Episode
+from card_plus.io_utils import atomic_write_text
 
 PathLike = Union[str, Path]
 
@@ -44,7 +45,7 @@ def stratified_train_val_ids(
     val_fraction: float = 0.25,
     seed: int = 0,
     n_bins: int = 4,
-) -> Dict[str, List[str]]:
+) -> Dict[str, Any]:
     """Split unique scenario_ids into train/val, stratified by difficulty bins."""
     by_id: Dict[str, Episode] = {}
     for ep in episodes:
@@ -91,7 +92,7 @@ def stratified_train_val_ids(
 def write_split(split: Dict[str, Any], path: PathLike) -> Path:
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(split, indent=2), encoding="utf-8")
+    atomic_write_text(p, json.dumps(split, indent=2))
     return p
 
 

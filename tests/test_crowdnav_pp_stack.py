@@ -116,11 +116,15 @@ def test_dual_view_reward_overrides_scalar():
     assert float(info["proxy_score"]) == 1.0  # ReachGoal → success maps to 1
 
 
-def test_smoke_reset_const_vel_no_gst(monkeypatch):
+def test_smoke_reset_const_vel_no_gst(monkeypatch, tmp_path):
+    from pathlib import Path
+
+    monkeypatch.chdir(tmp_path)
     monkeypatch.delenv("CARD_GST", raising=False)
     from code_generation.self_reflection.crowdnav_pp_env import smoke_reset
 
     out = smoke_reset()
+    assert Path.cwd() == tmp_path
     assert out["ok"] is True
     assert "robot_node" in out["obs_keys"]
     assert out["predict_method"] == "const_vel"

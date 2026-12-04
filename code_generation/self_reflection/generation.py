@@ -308,7 +308,7 @@ class ZeroShotGenerator:
             max_tries=max_tries,
         )
 
-    def first_generation(self, system_prompt: str, first_generation_prompt: str, instruction: str, map_dict: dict, step=0) -> Tuple[str, str]:
+    def first_generation(self, system_prompt: str, first_generation_prompt: str, instruction: str, map_dict: dict, step=0) -> Tuple[str, str, str, str]:
         self.seed_first_generation(system_prompt, first_generation_prompt, instruction)
         response, general_code, specific_code = self.propose_reward(
             map_dict, step, generate_type="first_generation"

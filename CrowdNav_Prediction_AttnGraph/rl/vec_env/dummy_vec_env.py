@@ -10,12 +10,14 @@ class DummyVecEnv(VecEnv):
     Useful when debugging and when num_env == 1 (in the latter case,
     avoids communication overhead)
     """
-    def __init__(self, env_fns):
+    def __init__(self, env_fns, *, auto_reset=True):
         """
         Arguments:
 
         env_fns: iterable of callables      functions that build environments
+        auto_reset: whether to reset a finished environment within step_wait
         """
+        self.auto_reset = auto_reset
         self.envs = [fn() for fn in env_fns]
         env = self.envs[0]
         VecEnv.__init__(self, len(env_fns), env.observation_space, env.action_space)
@@ -51,7 +53,7 @@ class DummyVecEnv(VecEnv):
             #    action = int(action)
 
             obs, self.buf_rews[e], self.buf_dones[e], self.buf_infos[e] = self.envs[e].step(action)
-            if self.buf_dones[e]:
+            if self.buf_dones[e] and self.auto_reset:
                 obs = self.envs[e].reset()
             self._save_obs(e, obs)
         return (self._obs_from_buf(), np.copy(self.buf_rews), np.copy(self.buf_dones),

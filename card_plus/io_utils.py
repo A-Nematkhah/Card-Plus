@@ -14,7 +14,8 @@ PathLike = Union[str, Path]
 
 
 @contextmanager
-def _atomic_output(path: PathLike):
+def atomic_output(path: PathLike):
+    """Publish a binary stream to its target only after a successful write."""
     target = Path(path)
     stream = NamedTemporaryFile(
         mode="wb", dir=target.parent, prefix=f".{target.name}.", suffix=".tmp", delete=False
@@ -29,7 +30,7 @@ def _atomic_output(path: PathLike):
 
 
 def atomic_write_bytes(path: PathLike, content: bytes) -> None:
-    with _atomic_output(path) as stream:
+    with atomic_output(path) as stream:
         stream.write(content)
 
 
@@ -38,7 +39,7 @@ def atomic_write_text(path: PathLike, content: str) -> None:
 
 
 def atomic_write_pickle(path: PathLike, payload: Any) -> None:
-    with _atomic_output(path) as stream:
+    with atomic_output(path) as stream:
         pickle.dump(payload, stream)
 
 
